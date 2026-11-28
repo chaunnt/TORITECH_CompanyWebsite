@@ -167,6 +167,11 @@
       "artifact_slug": "d831718f-1047-43aa-9148-4a242ea5e855",
       "title": "Khách B2B TP.HCM – đợt 1 (bảng tính)",
       "reason": "Bảng tính danh sách khách hàng B2B (Sheets) – dữ liệu kinh doanh nội bộ, không phải mô hình/dự án; có thể chứa dữ liệu khách hàng thật"
+    },
+    {
+      "artifact_slug": "b27884b8-41f5-49a6-be68-24fc580447ce",
+      "title": "Dự án Chăm sóc tinh thần – Bối cảnh & Hướng dẫn",
+      "reason": "tài liệu nội bộ (bối cảnh/hướng dẫn dự án), chứa email cá nhân và lộ trình cá nhân của chủ sở hữu; không phải trang mô hình – cần chủ sở hữu duyệt nếu muốn đăng bản giới thiệu dịch vụ"
     }
   ]
 }
