@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<!-- toritech:meta -->
+<meta name="description" content="AI Agent gửi mỗi tuần vài lời nhắn ngắn, nhớ chuyện từng người kể và dẫn họ theo lộ trình micro-coaching 60–90 ngày. Doanh nghiệp chỉ nhận báo cáo ẩn danh của cả nhóm; tình huống nguy hiểm luôn có người thật xử lý."><link rel="canonical" href="https://toritech.vn/du-an/tro-ly-dong-hanh-tinh-than.html">
+<link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml">
+<meta property="og:type" content="article"><meta property="og:site_name" content="TORITECH"><meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Trợ lý AI đồng hành tinh thần cho người đi làm – MCP &amp; AI Agent | TORITECH"><meta property="og:description" content="AI Agent gửi mỗi tuần vài lời nhắn ngắn, nhớ chuyện từng người kể và dẫn họ theo lộ trình micro-coaching 60–90 ngày. Doanh nghiệp chỉ nhận báo cáo ẩn danh của cả nhóm; tình huống nguy hiểm luôn có người thật xử lý."><meta property="og:url" content="https://toritech.vn/du-an/tro-ly-dong-hanh-tinh-than.html">
+<meta property="og:image" content="https://toritech.vn/assets/img/du-an/tro-ly-dong-hanh-tinh-than.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Trợ lý AI đồng hành tinh thần cho người đi làm – MCP &amp; AI Agent | TORITECH"><meta name="twitter:description" content="AI Agent gửi mỗi tuần vài lời nhắn ngắn, nhớ chuyện từng người kể và dẫn họ theo lộ trình micro-coaching 60–90 ngày. Doanh nghiệp chỉ nhận báo cáo ẩn danh của cả nhóm; tình huống nguy hiểm luôn có người thật xử lý."><meta name="twitter:image" content="https://toritech.vn/assets/img/du-an/tro-ly-dong-hanh-tinh-than.jpg">
+<!-- /toritech:meta -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trợ lý AI đồng hành tinh thần cho người đi làm</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<style>
+body{background:#f6f8fb}
+.hero-p{background:linear-gradient(150deg,#13202f,#1f3b4d 55%,#2f6f6a);color:#e2e8f0;padding:56px 0 48px}
+.hero-p h1{color:#fff;font-size:clamp(28px,4.2vw,44px);line-height:1.15;margin:12px 0}
+.hero-p .lead{color:#d3dde6;max-width:780px}
+.hero-p .eyebrow{background:rgba(255,255,255,.1);color:#a7f3d0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.chips span{border:1px solid rgba(255,255,255,.22);border-radius:99px;padding:5px 12px;font-size:13px;color:#e2e8f0}
+.sec{padding:52px 0}.sec h2{margin:0 0 8px}.sec .lead{margin-bottom:22px}
+.alt{background:#eef4f3}
+.fn{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.fn .card h3{font-size:16px;margin:6px 0 4px}.fn .card p{margin:0;color:var(--muted);font-size:14.5px}
+.num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#e6f4f1;color:#2f6f6a;font-weight:700;font-size:13px}
+table.t{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14.5px}
+table.t th,table.t td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}table.t th{background:#f1f5f9}
+.tblw{overflow-x:auto}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+.pb{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.pb .card{border-left:5px solid #2f9e8f}.pb .card.no{border-left-color:#f97316}
+.pb h3{margin:0 0 10px}.pb ul{margin:0;padding-left:20px}.pb li{margin-bottom:8px}
+
+/* ===== Mô hình tương tác ===== */
+.lab{background:#0f1b26;border-radius:18px;padding:18px;color:#e2e8f0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tabs button{font:inherit;font-size:14px;border:1px solid #2b4152;background:#16283a;color:#cbd5e1;border-radius:99px;padding:8px 14px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:#5eead4;color:#06241f;border-color:#5eead4;font-weight:700}
+.pane{display:none}.pane.on{display:block}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.box{background:#16283a;border:1px solid #233a4d;border-radius:14px;padding:14px}
+.box h3{color:#fff;font-size:15px;margin:0 0 10px}
+.q{margin-bottom:12px}.q p{margin:0 0 6px;font-size:14px;color:#cbd5e1}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts button{font:inherit;font-size:13.5px;border:1px solid #2b4152;background:#0f1b26;color:#e2e8f0;border-radius:10px;padding:7px 11px;cursor:pointer}
+.opts button.sel{border-color:#5eead4;background:#123a36}
+.route{border-radius:12px;padding:12px;background:#0f1b26;border:1px dashed #2b4152;min-height:120px}
+.route b{color:#5eead4}
+.bricks{display:flex;gap:4px;margin-top:10px;flex-wrap:wrap}
+.bricks i{display:block;width:26px;height:14px;border-radius:3px;background:#233a4d}
+.bricks i.done{background:#5eead4}.bricks i.now{background:#fbbf24}
+.week{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.day{background:#0f1b26;border:1px solid #233a4d;border-radius:12px;padding:10px;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.day.on{border-color:#5eead4}
+.day small{display:block;color:#94a3b8;font-size:12px}.day b{font-size:14px}
+.phone{background:#f8fafc;color:#1e293b;border-radius:14px;padding:14px;font-size:14.5px;line-height:1.55;min-height:150px}
+.phone .sub{font-weight:700;margin-bottom:6px}
+.phone .meta{font-size:12px;color:#64748b;margin-bottom:8px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center;font-size:13.5px}
+.ctl button{font:inherit;font-size:13.5px;border-radius:10px;padding:7px 11px;cursor:pointer;border:1px solid #2b4152;background:#0f1b26;color:#e2e8f0}
+.ctl button.sel{border-color:#fbbf24;background:#3a2e10}
+.mem{font-size:13px;color:#cbd5e1;margin-top:10px}
+.mem code{background:#0f1b26;border:1px solid #233a4d;border-radius:6px;padding:1px 6px;color:#a7f3d0;font-size:12.5px}
+.wall{position:relative}
+.lock{font-size:13px;background:#3a1d1d;color:#fecaca;border:1px solid #7f1d1d;border-radius:10px;padding:8px 10px;margin-top:10px}
+canvas{width:100%;height:auto;display:block;background:#0f1b26;border-radius:10px}
+.kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.kpi div{background:#0f1b26;border:1px solid #233a4d;border-radius:10px;padding:8px;text-align:center}
+.kpi b{display:block;font-size:20px;color:#fff}.kpi small{color:#94a3b8;font-size:12px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tags span{font-size:12.5px;background:#0f1b26;border:1px solid #233a4d;border-radius:99px;padding:3px 9px}
+.emp{display:grid;gap:8px}
+.msg{background:#0f1b26;border:1px solid #233a4d;border-radius:10px;padding:8px 10px;font-size:13.5px}
+.msg.blur{filter:blur(4px);user-select:none}
+.range{display:flex;align-items:center;gap:8px;font-size:13.5px;margin-top:8px}
+.range input{flex:1}
+.flow{display:grid;gap:8px}
+.step{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;background:#0f1b26;border:1px solid #233a4d;border-radius:12px;padding:10px;opacity:.35;transition:opacity .3s}
+.step.on{opacity:1;border-color:#5eead4}.step.red.on{border-color:#f87171}
+.step .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#233a4d;font-weight:700}
+.step.red .ic{background:#7f1d1d;color:#fecaca}
+.step p{margin:0;font-size:13.5px;color:#cbd5e1}.step b{color:#fff;font-size:14px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}.week{grid-template-columns:1fr}.kpi{grid-template-columns:1fr 1fr 1fr}}
+</style>
+</head>
+<body>
+<!-- toritech:top -->
+<style>
+#tt-top,#tt-top :not(svg,svg *),#tt-foot,#tt-foot :not(svg,svg *){all:revert;box-sizing:border-box}
+#tt-top{display:block;width:100%;align-self:stretch;justify-self:stretch;grid-column:1/-1;margin:0;background:#0b1426;color:#e2e8f0;font:500 14px/1.4 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;border-bottom:1px solid #1e2a44;position:relative;z-index:2147483000}
+#tt-top .tt-in{max-width:1200px;margin:0 auto;padding:9px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#tt-top a{color:inherit;text-decoration:none}
+#tt-top .tt-brand{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.04em;color:#fff}
+#tt-top .tt-brand svg{width:26px;height:26px;display:block}
+#tt-top .tt-crumb{flex:1;min-width:0;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+#tt-top .tt-crumb a{color:#cbd5e1}#tt-top .tt-crumb a:hover{color:#22d3ee}
+#tt-top .tt-btn{display:inline-block;padding:6px 12px;border-radius:999px;border:1px solid #334155;font-size:13px;font-weight:600;white-space:nowrap}
+#tt-top .tt-btn:hover{border-color:#22d3ee;color:#22d3ee}
+#tt-top .tt-cta{background:#14b8a6;border-color:#14b8a6;color:#04201c}
+#tt-top .tt-cta:hover{background:#2dd4bf;color:#04201c}
+#tt-foot{display:block;width:100%;align-self:stretch;justify-self:stretch;grid-column:1/-1;margin:0;background:#0b1426;color:#cbd5e1;font:400 14px/1.55 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;position:relative;z-index:2}
+#tt-foot .tt-in{max-width:1200px;margin:0 auto;padding:32px 16px 22px}
+#tt-foot h2{margin:0 0 4px;font-size:20px;font-weight:700;color:#fff}
+#tt-foot .tt-sub{margin:0 0 18px;color:#94a3b8;font-size:13.5px}
+#tt-foot a{color:inherit;text-decoration:none}
+#tt-foot ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+#tt-foot li{margin:0;padding:0}
+#tt-foot li a{display:flex;gap:12px;align-items:flex-start;padding:10px;border:1px solid #1e2a44;border-radius:12px;background:#111c33;height:100%}
+#tt-foot li a:hover{border-color:#22d3ee}
+#tt-foot li img{width:112px;height:59px;object-fit:cover;border-radius:6px;flex:none;background:#1e2a44;display:block}
+#tt-foot li b{display:block;color:#fff;font-size:14px;font-weight:600;line-height:1.35}
+#tt-foot li small{display:block;color:#94a3b8;font-size:12px;margin-top:3px}
+#tt-foot .tt-more{display:inline-block;margin-top:16px;color:#22d3ee;font-weight:600}
+#tt-foot .tt-legal{margin-top:24px;padding-top:14px;border-top:1px solid #1e2a44;font-size:12.5px;color:#94a3b8;display:flex;gap:6px 16px;flex-wrap:wrap}
+#tt-foot .tt-legal a:hover{color:#22d3ee}
+@media print{#tt-top,#tt-foot{display:none}}
+</style>
+<div id="tt-top" role="banner"><div class="tt-in"><a class="tt-brand" href="../index.html" aria-label="TORITECH – Trang chủ"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="tt-lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#14b8a6"/></linearGradient></defs><path d="M20 3l15 8.5v17L20 37 5 28.5v-17z" fill="url(#tt-lg)"/><path d="M20 3l15 8.5L20 20 5 11.5z" fill="#a5f3fc" opacity=".55"/><path d="M13 15h14M20 15v13" stroke="#062029" stroke-width="3.2" stroke-linecap="round"/></svg>TORITECH</a><nav class="tt-crumb" aria-label="Vị trí"><a href="../du-an.html">Dự án</a> / <a href="../du-an-mcp-ai-agent.html">MCP &amp; AI Agent</a> / Trợ lý AI đồng hành tinh thần cho người đi làm</nav><a class="tt-btn" href="../du-an-mcp-ai-agent.html">← Về hạng mục MCP &amp; AI Agent</a><a class="tt-btn tt-cta" href="../lien-he.html">Liên hệ</a></div></div>
+<!-- /toritech:top -->
+<main>
+<header class="hero-p"><div class="wrap">
+<span class="eyebrow">MCP & AI Agent · Trợ lý nhân viên</span>
+<h1>Trợ lý AI đồng hành tinh thần cho người đi làm</h1>
+<p class="lead">Áp lực công việc thường tích lại âm thầm. Người ta ít khi tự đi tìm hỗ trợ, cho tới lúc đã mệt. Trợ lý AI đồng hành của TORITECH gửi mỗi tuần vài lời nhắn ngắn, nhớ những gì từng người đã kể, và dẫn họ theo một lộ trình bồi đắp tư duy 60–90 ngày (micro-coaching: huấn luyện từng bước rất nhỏ).</p>
+<p class="lead" style="margin-top:10px"><b style="color:#fff">Dịch vụ không chữa trị và không thay chuyên gia tâm lý.</b> Doanh nghiệp chỉ nhận báo cáo tổng hợp ẩn danh của cả nhóm, không bao giờ đọc được nội dung riêng của một nhân viên.</p>
+<div class="chips"><span>Lời nhắn 1-1 ≤ 120 chữ</span><span>Nhớ ngữ cảnh từng người</span><span>5 cung đường 60–90 ngày</span><span>Email → Zalo</span><span>Báo cáo ẩn danh cho doanh nghiệp</span><span>Quy trình an toàn có người thật</span><span>Đang chạy thử</span></div>
+</div></header>
+
+<section class="sec"><div class="wrap">
+<h2>Vì sao chương trình chăm sóc nhân viên hiện nay ít người dùng?</h2>
+<ul class="check">
+<li><b>Người mệt không muốn thêm việc.</b> Ứng dụng phải mở, buổi workshop phải đăng ký, đường dây tư vấn phải chủ động gọi. Đều là thêm một việc.</li>
+<li><b>Sợ bị đọc.</b> Nhân viên không dám kể thật nếu nghĩ quản lý hay bộ phận nhân sự có thể xem.</li>
+<li><b>Nội dung đại trà.</b> Bài viết "10 cách giảm stress" không nhớ chuyện của ai, nên khó thành thói quen.</li>
+<li><b>Doanh nghiệp không đo được.</b> Chủ doanh nghiệp không biết chương trình có ai dùng và nhóm đang căng ở đâu.</li>
+</ul>
+</div></section>
+
+<section class="sec alt"><div class="wrap">
+<h2>Trợ lý AI đồng hành hoạt động thế nào?</h2>
+<p class="lead">Hai luồng nội dung chạy song song. Người vận hành duyệt kịch bản và giọng văn một lần. Mọi tình huống bất thường đều có người thật xử lý.</p>
+<div class="fn">
+<div class="card"><span class="num">1</span><h3>Thông điệp chung theo chủ đề tháng</h3><p>Mỗi sáng 1 góc nhìn và 1 câu hỏi để tự ngẫm. AI soạn sẵn chuỗi 30–90 ngày, người vận hành duyệt một lần rồi hẹn giờ gửi.</p></div>
+<div class="card"><span class="num">2</span><h3>Kèm 1-1 theo vòng lặp 3 bước</h3><p>Nhớ ngữ cảnh → chọn "viên gạch" kế tiếp trong lộ trình → gửi lời nhắn cá nhân hoá. AI ghi nhận cảm xúc và hỏi nhẹ để người dùng nói ra, chưa vội đưa lời giải.</p></div>
+<div class="card"><span class="num">3</span><h3>Nhịp gửi cố định, không ép</h3><p>Thứ Hai mở tuần, Thứ Tư hỏi thăm, Thứ Sáu đóng tuần, cuối tháng có thư nhìn lại. Không bắt trả lời, không ép giữ chuỗi ngày.</p></div>
+<div class="card"><span class="num">4</span><h3>Báo cáo ẩn danh cho doanh nghiệp</h3><p>Nhịp năng lượng của nhóm, các chủ đề áp lực nổi lên trong tuần, tỷ lệ tham gia. Đây là thứ doanh nghiệp mua, không phải nội dung của từng người.</p></div>
+</div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+<h2>Mô hình tương tác: thử một vòng đồng hành</h2>
+<p class="lead">Bốn màn hình dưới đây mô phỏng luồng chính của sản phẩm. Nhân vật, lời nhắn và số liệu đều là dữ liệu giả lập.</p>
+<div class="lab">
+<div class="tabs" role="tablist">
+<button role="tab" aria-selected="true" data-p="p1">1. Chọn cung đường</button>
+<button role="tab" aria-selected="false" data-p="p2">2. Một tuần lời nhắn</button>
+<button role="tab" aria-selected="false" data-p="p3">3. Bức tường riêng tư</button>
+<button role="tab" aria-selected="false" data-p="p4">4. Quy trình an toàn</button>
+</div>
+
+<div class="pane on" id="p1">
+<div class="grid2">
+<div class="box"><h3>AI chỉ hỏi 2 câu</h3>
+<div class="q"><p>Dạo này điều gì làm bạn mệt nhất?</p><div class="opts" data-q="a">
+<button data-v="ap">Việc dồn, chạy chỉ tiêu</button><button data-v="ct">Tự thấy mình chưa đủ tốt</button><button data-v="gt">Hay căng với người khác</button><button data-v="tt">Khó tập trung, hay trì hoãn</button><button data-v="dh">Không rõ mình nên đi đâu</button></div></div>
+<div class="q"><p>Bạn đang làm vai trò nào?</p><div class="opts" data-q="b">
+<button data-v="nv">Nhân viên</button><button data-v="ql">Quản lý nhóm</button><button data-v="cd">Chủ doanh nghiệp</button></div></div>
+<p class="note" style="color:#94a3b8">Không chia 15–20 mục: người đang mệt sẽ ngại chọn. Cũng không để AI gửi tuỳ hứng, vì người dùng cần thấy mình đang đi theo một lộ trình.</p>
+</div>
+<div class="box"><h3>Gợi ý của trợ lý</h3><div class="route" id="route">Chọn 1 đáp án ở mỗi câu để xem gợi ý.</div></div>
+</div>
+</div>
+
+<div class="pane" id="p2">
+<div class="week" id="week"></div>
+<div class="grid2">
+<div class="box"><h3>Lời nhắn gửi tới hộp thư (giả lập)</h3><div class="phone" id="phone"></div>
+<div class="ctl"><span>Tuần trước người dùng:</span><button data-r="reply" class="sel">Có trả lời</button><button data-r="silent">Im lặng</button></div></div>
+<div class="box"><h3>Trợ lý "nhớ" gì trước khi viết?</h3>
+<div class="mem" id="mem"></div>
+<p class="note" style="color:#94a3b8">Quy tắc viết: ≤ 120 chữ, xưng "mình", 1 ý và nhiều nhất 1 câu hỏi nhẹ. Không hô hào, không giảng giải, không đưa danh sách cách đối phó. Người dùng im lặng thì vẫn giữ nhịp, giọng nhẹ hơn, không trách.</p>
+</div>
+</div>
+</div>
+
+<div class="pane" id="p3">
+<div class="grid2">
+<div class="box"><h3>Phía nhân viên (chỉ họ thấy)</h3>
+<div class="emp">
+<div class="msg">"Tuần này mình bị dí báo cáo, tối nào cũng mở máy tới khuya…"</div>
+<div class="msg">"Cảm ơn bạn, hôm qua mình thử tắt máy lúc 21h, ngủ được hơn."</div>
+<div class="msg">"Mình hơi ngại nói với trưởng nhóm là việc đang quá tải."</div>
+</div>
+<div class="lock">Nội dung này không đi vào báo cáo và không được ghi vào tài liệu vận hành. Nhật ký chỉ lưu ngày, loại thư, chủ đề và có hay không có thư trả lời.</div>
+</div>
+<div class="box"><h3>Phía doanh nghiệp (báo cáo ẩn danh)</h3>
+<div class="range"><span>Quy mô nhóm</span><input type="range" id="team" min="2" max="40" value="18"><b id="teamv">18</b></div>
+<div id="dash"></div>
+</div>
+</div>
+</div>
+
+<div class="pane" id="p4">
+<div class="ctl" style="margin:0 0 12px"><span>Tình huống:</span><button data-s="0" class="sel">Bình thường</button><button data-s="1">Bất thường</button><button data-s="2">Nguy hiểm tới tính mạng</button></div>
+<div class="flow" id="flow">
+<div class="step" data-l="0"><span class="ic">1</span><div><b>Lộ trình như thường</b><p>Trợ lý tiếp tục nhịp gửi, nhắc lại đúng 1 chi tiết người dùng từng kể và lồng bài học tuần vào chính chuyện đó.</p></div></div>
+<div class="step" data-l="1"><span class="ic">2</span><div><b>Hỏi người dùng có muốn nhờ ai hỗ trợ không</b><p>Dấu hiệu bất thường: căng thẳng kéo dài, nhắc tới nghỉ việc, mâu thuẫn nặng. Nếu họ đồng ý, trợ lý soạn lời nhắn cho họ xem trước (gửi quản lý, nhân sự hoặc một người họ tin), họ gật mới gửi. Nếu họ từ chối, không gửi gì cho ai.</p></div></div>
+<div class="step red" data-l="2"><span class="ic">!</span><div><b>Trả lời ngay và báo người thật</b><p>Khuyên gọi 115, nhờ người ở gần ở lại cùng, kèm số đường dây hỗ trợ tâm lý tra từ nguồn chính thức. Cùng lúc báo người liên hệ khẩn cấp mà người dùng đã đăng ký từ đầu. AI không tự gọi cấp cứu được, nên luôn phải có một người thật hành động.</p></div></div>
+</div>
+<p class="note" style="color:#94a3b8">Dịch vụ không xử lý khủng hoảng, không chẩn đoán, không thay chuyên gia. Điều này được ghi rõ trong điều khoản và người dùng đồng ý ngay ngày đầu.</p>
+</div>
+</div>
+</div></section>
+
+<section class="sec alt"><div class="wrap">
+<h2>Năm cung đường, mỗi cung 60–90 ngày</h2>
+<div class="tblw"><table class="t">
+<tr><th>Cung đường</th><th>Trọng tâm</th><th>Phù hợp với</th></tr>
+<tr><td>Gỡ áp lực &amp; kiệt sức (burnout)</td><td>Việc lo được và việc ngoài tầm, ranh giới giờ làm, hồi năng lượng</td><td>Người chạy KPI, quản lý cấp trung, chủ doanh nghiệp</td></tr>
+<tr><td>Bớt cầu toàn &amp; tự trách</td><td>Mức "đủ tốt", tử tế với bản thân</td><td>Người hay nghĩ nhiều, tự ép mình cao</td></tr>
+<tr><td>Làm chủ cảm xúc &amp; giao tiếp</td><td>Nhận ra cơn giận, lắng nghe, nói "không" khéo</td><td>Người dễ căng với đồng nghiệp, khách hàng, gia đình</td></tr>
+<tr><td>Giữ nhịp sống &amp; tập trung</td><td>Thói quen nhỏ, giảm xao nhãng</td><td>Người hay trì hoãn</td></tr>
+<tr><td>Định hướng &amp; sự rõ ràng</td><td>Gỡ bế tắc ở ngã rẽ nghề nghiệp</td><td>Người đang chênh vênh</td></tr>
+</table></div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+<h2>Kiến trúc kỹ thuật và kiểm soát</h2>
+<div class="tblw"><table class="t">
+<tr><th>Thành phần</th><th>Cách làm</th></tr>
+<tr><td>Kênh gửi</td><td>Email doanh nghiệp trước, sau đó Zalo OA/ZNS. Thư chữ trơn, ít link, ít ảnh để không rơi vào tab quảng cáo.</td></tr>
+<tr><td>AI Agent &amp; MCP</td><td>AI Agent gửi thư qua connector MCP (Model Context Protocol, chuẩn kết nối AI với công cụ). Lịch gửi tự động chạy theo khung giờ cố định.</td></tr>
+<tr><td>Trí nhớ</td><td>Mô hình nhỏ trích ý chính từ thư trả lời để làm trí nhớ, mô hình lớn hơn viết lời nhắn. Nội dung gốc nằm trong hộp thư, không chép sang nơi khác.</td></tr>
+<tr><td>Giao diện thư</td><td>Khung HTML cố định, AI chỉ viết lời: rẻ hơn, đồng nhất hơn và không cần tạo ảnh.</td></tr>
+<tr><td>Chi phí</td><td>Chi phí AI cho mỗi người chỉ ở mức vài chục nghìn đồng cho một lộ trình 2 tháng. Khoản tốn nhất là người trực an toàn, không phải AI.</td></tr>
+<tr><td>Pháp lý</td><td>Đây là dữ liệu sức khoẻ nhạy cảm. Trước khi bán cho doanh nghiệp, điều khoản cho nhân viên phải được luật sư rà theo Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15 và Nghị định 356/2025/NĐ-CP.</td></tr>
+</table></div>
+<p style="margin-top:22px"><a class="btn btn-primary" href="../lien-he.html?topic=mcp">Đăng ký dùng thử cho nhóm</a></p>
+</div></section>
+
+<section class="sec"><div class="wrap">
+<h2>Lộ trình triển khai</h2>
+<ul class="check">
+<li><b>Giai đoạn 1 – chạy thử nội bộ (đang làm):</b> chạy lộ trình 8 tuần qua email với người dùng đầu tiên để hoàn thiện giọng văn và nhịp gửi.</li>
+<li><b>Giai đoạn 2 – bán thử:</b> chốt giá và mô hình trả tiền (doanh nghiệp trả theo đầu người hay cá nhân tự mua), hoàn thiện điều khoản, dựng báo cáo ẩn danh mẫu, thử với 1–2 doanh nghiệp.</li>
+<li><b>Tiếp cận:</b> với doanh nghiệp, tặng chính người nhận 7 ngày dùng thử thay vì xin lịch demo. Với cá nhân, thư đầu tiên chính là sản phẩm mẫu: 1 thông điệp dưới 50 chữ và đúng 1 nút đăng ký.</li>
+</ul>
+</div></section>
+
+<section class="sec alt" id="phan-bien"><div class="wrap">
+<h2>Phản biện: có nên làm sản phẩm này?</h2><p class="lead">Đặt AI vào chuyện tinh thần của nhân viên dễ gây phản cảm nếu làm sai. Đây là lý do nên làm, và cái giá nếu bỏ qua.</p>
+<div class="pb">
+<div class="card"><h3>Vì sao nên làm</h3><ul>
+<li>Lời nhắn ngắn tự tìm tới hộp thư người dùng, không đòi họ mở thêm một ứng dụng. Đó là rào cản lớn nhất với người đang mệt.</li>
+<li>Thiết kế đặt quyền riêng tư lên trước: doanh nghiệp chỉ thấy số liệu gộp. Nhờ vậy nhân viên mới dám kể thật, và AI mới có chất liệu để cá nhân hoá.</li>
+<li>Chi phí AI cho mỗi người thấp, nên làm được lời nhắn 1-1 với giá của một chương trình đại trà.</li>
+<li>TORITECH chạy thử trên chính mình trước khi bán, nên giọng văn và nhịp gửi được chỉnh từ trải nghiệm thật, không phải giả định.</li>
+</ul></div>
+<div class="card no"><h3>Nếu không làm thì sao</h3><ul>
+<li>Doanh nghiệp vẫn chỉ biết nhân viên kiệt sức khi họ đã xin nghỉ. Khi đó chi phí tuyển và đào tạo lại lớn hơn nhiều so với một lời hỏi thăm đúng lúc.</li>
+<li>Nhân viên tự tìm tới các chatbot đại trà, không có quy trình an toàn và không có người thật đứng sau khi có chuyện nghiêm trọng.</li>
+<li>Nếu làm vội mà bỏ bức tường riêng tư hoặc quy trình an toàn, một sự cố lộ dữ liệu có thể làm mất lòng tin của cả công ty. Vì vậy hai phần này là điều kiện bắt buộc, không phải tính năng thêm.</li>
+</ul></div>
+</div>
+<p style="margin-top:22px"><a class="btn btn-primary" href="../lien-he.html?topic=mcp">Trao đổi triển khai</a></p>
+</div></section>
+</main>
+
+<script>
+(function(){
+// Tabs
+var tabs=document.querySelectorAll('.tabs button');
+tabs.forEach(function(b){b.addEventListener('click',function(){
+ tabs.forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false')});
+ document.querySelectorAll('.pane').forEach(function(p){p.classList.toggle('on',p.id===b.dataset.p)});
+ if(b.dataset.p==='p3')drawDash();
+})});
+
+// 1. Chọn cung đường
+var R={ap:['Gỡ áp lực & kiệt sức','Việc lo được và việc ngoài tầm, giờ đóng máy, hồi năng lượng'],ct:['Bớt cầu toàn & tự trách','Mức "đủ tốt", tử tế với bản thân'],gt:['Làm chủ cảm xúc & giao tiếp','Nhận ra cơn giận, lắng nghe, nói "không" khéo'],tt:['Giữ nhịp sống & tập trung','Thói quen nhỏ, giảm xao nhãng'],dh:['Định hướng & sự rõ ràng','Gỡ bế tắc ở ngã rẽ nghề nghiệp']};
+var V={nv:'bản dành cho nhân viên',ql:'bản dành cho quản lý nhóm',cd:'bản dành cho chủ doanh nghiệp (thêm chủ đề: tách vai trò, không gánh một mình)'};
+var ans={};
+document.querySelectorAll('.opts').forEach(function(g){g.addEventListener('click',function(e){
+ var b=e.target.closest('button');if(!b)return;
+ g.querySelectorAll('button').forEach(function(x){x.classList.toggle('sel',x===b)});
+ ans[g.dataset.q]=b.dataset.v;showRoute();
+})});
+function showRoute(){
+ var el=document.getElementById('route');
+ if(!ans.a||!ans.b){el.textContent=ans.a?'Chọn thêm vai trò của bạn.':'Chọn điều làm bạn mệt nhất.';return}
+ var r=R[ans.a],h='<p style="margin:0 0 6px">Mình gợi ý cung <b>'+r[0]+'</b>, '+V[ans.b]+'.</p><p style="margin:0;font-size:13.5px;color:#cbd5e1">Trọng tâm: '+r[1]+'. Lộ trình 8 tuần, mỗi tuần 1 "viên gạch", 3 lời nhắn ngắn.</p><div class="bricks" aria-label="8 viên gạch">';
+ for(var i=0;i<8;i++)h+='<i class="'+(i===0?'now':'')+'"></i>';
+ el.innerHTML=h+'</div>';
+}
+
+// 2. Một tuần lời nhắn
+var days=[['Thứ Hai','05:47','Mở tuần'],['Thứ Tư','05:47','Hỏi thăm giữa tuần'],['Thứ Sáu','17:47','Đóng tuần']];
+var M={reply:[
+ ['Tuần này chỉ một chuyện nhỏ','Tuần trước bạn kể tối nào cũng mở máy tới khuya vì báo cáo. Tuần này mình rủ bạn thử một việc: chia việc thành hai cột, cột "mình lo được hôm nay" và cột "ngoài tầm tay". Chỉ làm cột đầu. Sáng nay cột đầu của bạn có mấy việc?'],
+ ['Giữa tuần rồi','Hôm thứ Hai bạn chọn ba việc cho cột "lo được". Không cần xong hết đâu. Có việc nào bạn thấy nhẹ hơn khi đã viết nó ra không?'],
+ ['Đóng máy sớm một hôm nhé','Hết tuần rồi. Tối nay thử đóng máy trước 21h, những việc còn lại để sang cột của thứ Hai. Cuối tuần bạn muốn dành cho điều gì nhất?']],
+ silent:[
+ ['Một câu cho đầu tuần','Tuần trước bận quá phải không? Không sao cả. Tuần này chỉ một gợi ý: trước khi mở máy, viết ra một việc bạn lo được hôm nay. Vậy thôi.'],
+ ['Ghé qua chút thôi','Không cần trả lời đâu. Nếu hôm nay dài, nhớ uống nước và đứng dậy đi vài bước nhé.'],
+ ['Tuần này khép lại','Dù tuần này thế nào, bạn đã đi hết nó. Thứ Hai mình lại gửi một gợi ý nhỏ.']]};
+var mode='reply',cur=0;
+var wk=document.getElementById('week');
+days.forEach(function(d,i){var b=document.createElement('button');b.className='day'+(i===0?' on':'');b.innerHTML='<small>'+d[0]+' · '+d[1]+'</small><b>'+d[2]+'</b>';b.addEventListener('click',function(){cur=i;renderMsg()});wk.appendChild(b)});
+document.querySelectorAll('[data-r]').forEach(function(b){b.addEventListener('click',function(){mode=b.dataset.r;document.querySelectorAll('[data-r]').forEach(function(x){x.classList.toggle('sel',x===b)});renderMsg()})});
+function renderMsg(){
+ wk.querySelectorAll('.day').forEach(function(x,i){x.classList.toggle('on',i===cur)});
+ var m=M[mode][cur],w=m[1].trim().split(/\s+/).length;
+ document.getElementById('phone').innerHTML='<div class="meta">Tới: Minh (nhân vật giả lập) · '+days[cur][0]+' '+days[cur][1]+' · '+w+' chữ</div><div class="sub">'+m[0]+'</div><div>'+m[1]+'</div>';
+ document.getElementById('mem').innerHTML=mode==='reply'
+ ?'<p style="margin:0 0 6px">Trí nhớ ngắn về Minh:</p><p><code>cung: Gỡ áp lực</code> <code>tuần: 1/8</code> <code>trả lời tuần trước: có</code></p><p>Chi tiết được nhắc lại: <code>hay mở máy tới khuya vì báo cáo</code>. Viên gạch tuần này: <code>việc lo được và việc ngoài tầm</code>.</p>'
+ :'<p style="margin:0 0 6px">Trí nhớ ngắn về Minh:</p><p><code>cung: Gỡ áp lực</code> <code>tuần: 2/8</code> <code>trả lời tuần trước: không</code></p><p>Không có thư trả lời → giữ nhịp, rút ngắn lời nhắn, bỏ câu hỏi bắt buộc, không nhắc chuyện im lặng.</p>';
+}
+renderMsg();
+
+// 3. Báo cáo ẩn danh
+var MIN=5;
+function rnd(s){return function(){s=(s*9301+49297)%233280;return s/233280}}
+function drawDash(){
+ var n=+document.getElementById('team').value;document.getElementById('teamv').textContent=n;
+ var d=document.getElementById('dash');
+ if(n<MIN){d.innerHTML='<div class="lock">Nhóm dưới '+MIN+' người: không hiển thị báo cáo, vì số liệu gộp của nhóm quá nhỏ có thể đoán ra từng người.</div>';return}
+ var r=rnd(n*7),part=Math.round(55+r()*30);
+ d.innerHTML='<div class="kpi"><div><b>'+part+'%</b><small>tham gia</small></div><div><b>'+Math.round(n*part/100)+'/'+n+'</b><small>có trả lời</small></div><div><b>8</b><small>tuần</small></div></div><canvas id="cv" width="640" height="220" aria-label="Biểu đồ nhịp năng lượng trung bình của nhóm theo tuần"></canvas><p style="font-size:13px;margin:10px 0 6px;color:#cbd5e1">Chủ đề áp lực nổi lên tuần này:</p><div class="tags"><span>Khối lượng việc cuối năm</span><span>Họp ngoài giờ</span><span>Giấc ngủ</span></div><div class="lock" style="background:#12302c;color:#a7f3d0;border-color:#1f6f63">Không có tên, không có trích dẫn, không xem được theo từng người.</div>';
+ var c=document.getElementById('cv'),x=c.getContext('2d'),W=c.width,H=c.height,P=34;
+ x.clearRect(0,0,W,H);x.strokeStyle='#233a4d';x.lineWidth=1;x.fillStyle='#94a3b8';x.font='12px sans-serif';
+ for(var i=0;i<=4;i++){var y=P+(H-2*P)*i/4;x.beginPath();x.moveTo(P,y);x.lineTo(W-10,y);x.stroke()}
+ var pts=[],v=2.6+r()*0.4;
+ for(var k=0;k<8;k++){v=Math.max(1.5,Math.min(4.6,v+(r()-0.35)*0.6));pts.push(v)}
+ x.strokeStyle='#5eead4';x.lineWidth=3;x.beginPath();
+ pts.forEach(function(p,k){var px=P+(W-P-20)*k/7,py=H-P-(H-2*P)*(p-1)/4;k?x.lineTo(px,py):x.moveTo(px,py)});x.stroke();
+ pts.forEach(function(p,k){var px=P+(W-P-20)*k/7,py=H-P-(H-2*P)*(p-1)/4;x.fillStyle='#5eead4';x.beginPath();x.arc(px,py,4,0,7);x.fill();x.fillStyle='#94a3b8';x.fillText('T'+(k+1),px-7,H-10)});
+ x.fillText('Năng lượng trung bình (1–5)',P,18);
+}
+document.getElementById('team').addEventListener('input',drawDash);
+
+// 4. Quy trình an toàn
+document.querySelectorAll('[data-s]').forEach(function(b){b.addEventListener('click',function(){
+ document.querySelectorAll('[data-s]').forEach(function(x){x.classList.toggle('sel',x===b)});setLevel(+b.dataset.s)})});
+function setLevel(l){document.querySelectorAll('#flow .step').forEach(function(s){s.classList.toggle('on',+s.dataset.l===l)})}
+setLevel(0);
+})();
+</script>
+<!-- toritech:foot -->
+<div id="tt-foot" role="contentinfo"><div class="tt-in"><h2>Cùng hạng mục: MCP &amp; AI Agent</h2><p class="tt-sub">Các dự án và hồ sơ khác của TORITECH trong hạng mục này.</p><ul><li><a href="van-thu-so-vi-pham-giao-thong.html"><img src="../assets/img/du-an/thumb/van-thu-so-vi-pham-giao-thong.webp" alt="" loading="lazy" width="112" height="59"><span><b>Văn thư số xử lý vi phạm giao thông</b><small>Mô phỏng 2.5D</small></span></a></li><li><a href="dvc-connector-ai.html"><img src="../assets/img/du-an/thumb/dvc-connector-ai.webp" alt="" loading="lazy" width="112" height="59"><span><b>DVC Connector – Tự động hoá dịch vụ công bằng AI</b><small>Trang sản phẩm</small></span></a></li><li><a href="claude-van-hanh-nhan-tin-cskh-mcp.html"><img src="../assets/img/du-an/thumb/claude-van-hanh-nhan-tin-cskh-mcp.webp" alt="" loading="lazy" width="112" height="59"><span><b>AI Agent vận hành hệ thống nhắn tin CSKH qua MCP</b><small>Mô phỏng 2.5D</small></span></a></li><li><a href="vmgportal-ai-sms.html"><img src="../assets/img/du-an/thumb/vmgportal-ai-sms.webp" alt="" loading="lazy" width="112" height="59"><span><b>VMGPortal – AI Agent vận hành Nền tảng nhắn tin SMS của VMG</b><small>Trang sản phẩm</small></span></a></li><li><a href="tu-dong-ban-bao-hiem-xe-qua-zalo.html"><img src="../assets/img/du-an/thumb/tu-dong-ban-bao-hiem-xe-qua-zalo.webp" alt="" loading="lazy" width="112" height="59"><span><b>Tự động bán bảo hiểm xe qua Zalo</b><small>Trang sản phẩm</small></span></a></li><li><a href="tro-ly-giao-thong-bao-hiem-tnds.html"><img src="../assets/img/du-an/thumb/tro-ly-giao-thong-bao-hiem-tnds.webp" alt="" loading="lazy" width="112" height="59"><span><b>Tặng gói trợ lý giao thông kèm bảo hiểm TNDS ô tô, xe máy</b><small>Mô hình tương tác</small></span></a></li><li><a href="ai-ho-tro-thu-tuc-hanh-chinh-cong.html"><img src="../assets/img/du-an/thumb/ai-ho-tro-thu-tuc-hanh-chinh-cong.webp" alt="" loading="lazy" width="112" height="59"><span><b>Mô hình AI hỗ trợ thủ tục hành chính công</b><small>Mô hình tương tác</small></span></a></li></ul><a class="tt-more" href="../du-an-mcp-ai-agent.html">Xem toàn bộ hạng mục MCP &amp; AI Agent →</a><div class="tt-legal"><span>© CÔNG TY TNHH TORITECH · MST 0317545179</span><span>Hotline/Zalo <a href="tel:+84343902960">0343 902 960</a> · <a href="mailto:chau.nguyen@toritech.vn">chau.nguyen@toritech.vn</a></span><a href="../index.html">Trang chủ</a><a href="../du-an.html">Tất cả dự án</a><a href="../lien-he.html">Liên hệ</a><a href="../chinh-sach-bao-ve-du-lieu-ca-nhan.html">Bảo vệ dữ liệu cá nhân</a></div></div></div><script>(function(){function fit(){var W=document.documentElement.clientWidth;["tt-top","tt-foot"].forEach(function(id){var e=document.getElementById(id);if(!e)return;e.style.marginLeft="0";e.style.width="";var r=e.getBoundingClientRect();if(Math.abs(r.left)>.5||Math.abs(r.width-W)>.5){e.style.marginLeft=(-r.left)+"px";e.style.width=W+"px";e.style.maxWidth="none"}});var t=document.getElementById("tt-top");if(t){t.style.marginTop="0";var y=t.getBoundingClientRect().top+(window.scrollY||0);if(y>.5)t.style.marginTop=(-y)+"px"}}fit();addEventListener("resize",fit);addEventListener("load",fit)})();</script>
+<!-- /toritech:foot -->
+</body>
+</html>

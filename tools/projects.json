@@ -139,6 +139,14 @@
       "title": "Use Case – Luồng đặt lịch dịch vụ & thu phí",
       "desc": "Sơ đồ use case hệ thống đặt lịch với hai luồng: thu phí trước rồi mới tạo lịch hẹn, hoặc tạo lịch trước và thu phí online/tại cơ sở sau. Kèm vòng đời trạng thái lịch hẹn và gợi ý triển khai cho developer, đối tác.",
       "kind": "Mô hình tương tác"
+    },
+    {
+      "artifact_slug": "site-tro-ly-dong-hanh-tinh-than",
+      "href": "du-an/tro-ly-dong-hanh-tinh-than.html",
+      "cat": "mcp",
+      "title": "Trợ lý AI đồng hành tinh thần cho người đi làm",
+      "desc": "AI Agent gửi mỗi tuần vài lời nhắn ngắn, nhớ chuyện từng người kể và dẫn họ theo lộ trình micro-coaching 60–90 ngày. Doanh nghiệp chỉ nhận báo cáo ẩn danh của cả nhóm; tình huống nguy hiểm luôn có người thật xử lý.",
+      "kind": "Mô hình tương tác"
     }
   ],
   "docs": [],
