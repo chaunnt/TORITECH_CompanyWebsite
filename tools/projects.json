@@ -180,6 +180,26 @@
       "artifact_slug": "b27884b8-41f5-49a6-be68-24fc580447ce",
       "title": "Dự án Chăm sóc tinh thần – Bối cảnh & Hướng dẫn",
       "reason": "tài liệu nội bộ (bối cảnh/hướng dẫn dự án), chứa email cá nhân và lộ trình cá nhân của chủ sở hữu; không phải trang mô hình – cần chủ sở hữu duyệt nếu muốn đăng bản giới thiệu dịch vụ"
+    },
+    {
+      "artifact_slug": "3ea15c75-b69a-4ef0-9b80-a96cd37b251e",
+      "title": "Công văn đề xuất thí điểm Cổng Chuyển tiếp Thông báo Thuế",
+      "reason": "không đăng: công văn/đề xuất gửi cơ quan là tài liệu cơ mật"
+    },
+    {
+      "artifact_slug": "105125e9-f981-421c-8462-85a4784a5b59",
+      "title": "Thuyết minh Đề án kỹ thuật Cổng Chuyển tiếp Dữ liệu Thông báo Thuế",
+      "reason": "không đăng: công văn/đề xuất gửi cơ quan là tài liệu cơ mật"
+    },
+    {
+      "artifact_slug": "648d4479-8b54-4f62-971c-367a718e7968",
+      "title": "Đề án kỹ thuật – Nền tảng đặt lịch đăng kiểm xe cơ giới và kiểm định khí thải xe máy",
+      "reason": "không đăng: công văn/đề xuất gửi cơ quan là tài liệu cơ mật"
+    },
+    {
+      "artifact_slug": "6e980770-5e84-43b6-b827-674db3882f8b",
+      "title": "Biên bản ghi nhớ hợp tác (bản sửa đổi)",
+      "reason": "cần chủ sở hữu duyệt: biên bản ghi nhớ hợp tác với cơ quan, nêu tên riêng đơn vị/đối tác; tài liệu thoả thuận không phải mô hình/dự án"
     }
   ]
 }
