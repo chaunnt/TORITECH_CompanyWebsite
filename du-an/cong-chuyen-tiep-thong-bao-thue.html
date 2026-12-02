@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<!-- toritech:meta -->
+<meta name="description" content="Thông báo thuế đã ký số được chuyển tới mini app trên ứng dụng ngân hàng, ví điện tử mà hộ kinh doanh mở hằng ngày. Nội dung được mã hoá đầu-cuối và nộp được ngay trên cùng ứng dụng. Trợ lý AI của người dùng đọc, kiểm tra chữ ký và nhắc hạn qua MCP."><link rel="canonical" href="https://toritech.vn/du-an/cong-chuyen-tiep-thong-bao-thue.html">
+<link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml">
+<meta property="og:type" content="article"><meta property="og:site_name" content="TORITECH"><meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Cổng chuyển tiếp thông báo thuế lên ứng dụng ngân hàng, ví điện tử – MCP &amp; AI Agent | TORITECH"><meta property="og:description" content="Thông báo thuế đã ký số được chuyển tới mini app trên ứng dụng ngân hàng, ví điện tử mà hộ kinh doanh mở hằng ngày. Nội dung được mã hoá đầu-cuối và nộp được ngay trên cùng ứng dụng. Trợ lý AI của người dùng đọc, kiểm tra chữ ký và nhắc hạn qua MCP."><meta property="og:url" content="https://toritech.vn/du-an/cong-chuyen-tiep-thong-bao-thue.html">
+<meta property="og:image" content="https://toritech.vn/assets/img/du-an/cong-chuyen-tiep-thong-bao-thue.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Cổng chuyển tiếp thông báo thuế lên ứng dụng ngân hàng, ví điện tử – MCP &amp; AI Agent | TORITECH"><meta name="twitter:description" content="Thông báo thuế đã ký số được chuyển tới mini app trên ứng dụng ngân hàng, ví điện tử mà hộ kinh doanh mở hằng ngày. Nội dung được mã hoá đầu-cuối và nộp được ngay trên cùng ứng dụng. Trợ lý AI của người dùng đọc, kiểm tra chữ ký và nhắc hạn qua MCP."><meta name="twitter:image" content="https://toritech.vn/assets/img/du-an/cong-chuyen-tiep-thong-bao-thue.jpg">
+<!-- /toritech:meta -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cổng chuyển tiếp thông báo thuế lên ứng dụng ngân hàng, ví điện tử</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<style>
+body{background:#f6f8fb}
+.hero-p{background:linear-gradient(150deg,#0f1d2e,#173a5a 55%,#1f6f78);color:#e2e8f0;padding:56px 0 48px}
+.hero-p h1{color:#fff;font-size:clamp(28px,4.2vw,44px);line-height:1.15;margin:12px 0}
+.hero-p .lead{color:#d3dde6;max-width:800px}
+.hero-p .eyebrow{background:rgba(255,255,255,.1);color:#a5f3fc}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.chips span{border:1px solid rgba(255,255,255,.22);border-radius:99px;padding:5px 12px;font-size:13px;color:#e2e8f0}
+.sec{padding:52px 0}.sec h2{margin:0 0 8px}.sec .lead{margin-bottom:22px}
+.alt{background:#eef3f8}
+.fn{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.fn .card h3{font-size:16px;margin:6px 0 4px}.fn .card p{margin:0;color:var(--muted);font-size:14.5px}
+.num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#e0f2fe;color:#0e5a7a;font-weight:700;font-size:13px}
+table.t{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14.5px}
+table.t th,table.t td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}table.t th{background:#f1f5f9}
+.tblw{overflow-x:auto}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+.pb{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.pb .card{border-left:5px solid #0ea5a4}.pb .card.no{border-left-color:#f97316}
+.pb h3{margin:0 0 10px}.pb ul{margin:0;padding-left:20px}.pb li{margin-bottom:8px}
+/* luồng */
+.flowd{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;counter-reset:f}
+.flowd div{position:relative;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 12px 12px 44px;font-size:14px}
+.flowd div::before{counter-increment:f;content:counter(f);position:absolute;left:10px;top:12px;width:24px;height:24px;border-radius:7px;background:#0e5a7a;color:#fff;font-weight:700;font-size:12.5px;display:grid;place-items:center}
+.flowd b{display:block;margin-bottom:2px}
+.arch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:stretch}
+.arch .col{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
+.arch .col.core{background:#0f1d2e;color:#e2e8f0;border-color:#0f1d2e}.arch .col.core h3{color:#fff}
+.arch h3{font-size:15px;margin:0 0 8px}.arch ul{margin:0;padding-left:18px;font-size:14px}.arch li{margin-bottom:5px}
+.arch .col.core li{color:#cbd5e1}
+.mcpbar{margin-top:12px;background:#ecfeff;border:1px dashed #0ea5a4;border-radius:12px;padding:12px 14px;font-size:14px}
+.mcpbar code{background:#fff;border:1px solid #bae6fd;border-radius:6px;padding:1px 6px;font-size:12.5px}
+/* phòng thí nghiệm */
+.lab{background:#0f1b26;border-radius:18px;padding:18px;color:#e2e8f0}
+.lab h3{color:#fff;font-size:15px;margin:0 0 10px}
+.lab-g{display:grid;grid-template-columns:minmax(0,1fr) 320px minmax(0,1fr);gap:18px;align-items:start}
+.steps{display:grid;gap:8px}
+.steps button{font:inherit;text-align:left;font-size:14px;border:1px solid #2b4152;background:#16283a;color:#cbd5e1;border-radius:12px;padding:10px 12px;cursor:pointer}
+.steps button b{color:#fff;display:block;font-size:14px}
+.steps button[aria-pressed="true"]{border-color:#67e8f9;background:#123444}
+.why{background:#16283a;border:1px solid #233a4d;border-radius:14px;padding:14px;font-size:14px;color:#cbd5e1;min-height:200px}
+.why b{color:#a5f3fc}.why ul{padding-left:18px;margin:6px 0 0}.why li{margin-bottom:6px}
+.why code{background:#0f1b26;border:1px solid #233a4d;border-radius:6px;padding:1px 6px;color:#a7f3d0;font-size:12.5px}
+.ph{width:300px;margin:0 auto;background:#0b0f14;border-radius:40px;padding:12px;box-shadow:0 18px 40px rgba(0,0,0,.45),inset 0 0 0 2px #2a3440}
+.ph .scr{display:none;background:#f4f6f9;color:#1e293b;border-radius:30px;height:560px;overflow:hidden;position:relative;font-size:13.5px;line-height:1.45}
+.ph .scr.on{display:flex;flex-direction:column}
+.sb{display:flex;justify-content:space-between;align-items:center;padding:10px 22px 4px;font-size:12px;font-weight:600;color:#0f172a}
+.sb i{width:84px;height:22px;background:#0b0f14;border-radius:14px;display:block}
+.ab{display:flex;align-items:center;gap:8px;padding:8px 14px;background:#fff;border-bottom:1px solid #e2e8f0;font-weight:700;font-size:14px}
+.ab .bk{color:#0e7490;font-weight:400}
+.ab .tag{margin-left:auto;font-size:10.5px;font-weight:700;background:#ecfeff;color:#0e7490;border-radius:99px;padding:2px 8px}
+.bd{flex:1;overflow:auto;padding:12px 14px}
+.cd{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:10px 12px;margin-bottom:10px}
+.cd h4{margin:0 0 4px;font-size:13.5px}
+.mut{color:#64748b;font-size:12px}
+.ok{color:#047857;font-weight:600}.warn{color:#b45309;font-weight:600}.bad{color:#b91c1c;font-weight:600}
+.pill{display:inline-block;font-size:11px;border-radius:99px;padding:2px 8px;background:#f1f5f9;color:#334155;margin:2px 2px 0 0}
+.pill.g{background:#dcfce7;color:#166534}.pill.y{background:#fef3c7;color:#92400e}.pill.r{background:#fee2e2;color:#991b1b}.pill.b{background:#e0f2fe;color:#075985}
+.btnp{display:block;text-align:center;background:#0e7490;color:#fff;border-radius:12px;padding:10px;font-weight:700;margin-top:8px}
+.btns{display:block;text-align:center;background:#fff;color:#0e7490;border:1px solid #0e7490;border-radius:12px;padding:9px;font-weight:600;margin-top:6px}
+.row{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px dashed #e2e8f0}.row:last-child{border:0}
+.push{margin:10px;background:rgba(255,255,255,.96);border-radius:16px;padding:10px 12px;box-shadow:0 6px 20px rgba(15,23,42,.18)}
+.push b{display:block;font-size:13px}
+.lock{background:linear-gradient(160deg,#1e3a5f,#0e7490);color:#fff}
+.lock .clock{font-size:54px;font-weight:300;text-align:center;margin-top:30px}.lock .date{text-align:center;font-size:13px;opacity:.85;margin-bottom:20px}
+.qr{width:150px;height:150px;margin:8px auto;background:
+ conic-gradient(from 90deg at 20% 20%,#0f172a 25%,transparent 0) 0 0/30px 30px,
+ repeating-linear-gradient(45deg,#0f172a 0 6px,#fff 6px 12px);border:8px solid #fff;outline:1px solid #e2e8f0;border-radius:8px}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.slots span{text-align:center;border-radius:9px;padding:7px 2px;font-size:12px;border:1px solid #e2e8f0;background:#fff}
+.slots .full{background:#f1f5f9;color:#94a3b8;text-decoration:line-through}.slots .low{border-color:#fbbf24;background:#fffbeb}.slots .sel{background:#0e7490;color:#fff;border-color:#0e7490}
+.bars{display:flex;align-items:flex-end;gap:6px;height:90px;margin-top:6px}
+.bars i{flex:1;background:#67e8f9;border-radius:4px 4px 0 0;display:block}
+.chk{display:flex;gap:8px;align-items:flex-start;padding:6px 0;font-size:12.5px}
+.chk s{flex:none;width:16px;height:16px;border:1.5px solid #94a3b8;border-radius:4px;margin-top:2px;text-decoration:none}
+.chk s.on{background:#0e7490;border-color:#0e7490}
+/* chat */
+.chat-g{display:grid;grid-template-columns:320px minmax(0,1fr);gap:18px;align-items:start}
+.sc-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.sc-tabs button{font:inherit;font-size:13.5px;border:1px solid #2b4152;background:#16283a;color:#cbd5e1;border-radius:99px;padding:7px 13px;cursor:pointer}
+.sc-tabs button[aria-pressed="true"]{background:#67e8f9;color:#06232b;border-color:#67e8f9;font-weight:700}
+.cv{display:flex;flex-direction:column;gap:8px}
+.bu{max-width:86%;border-radius:16px;padding:8px 11px;font-size:13px;animation:pop .25s ease}
+.bu.u{align-self:flex-end;background:#0e7490;color:#fff;border-bottom-right-radius:4px}
+.bu.a{align-self:flex-start;background:#fff;border:1px solid #e2e8f0;border-bottom-left-radius:4px}
+.bu.sys{align-self:center;background:#f1f5f9;color:#475569;font-size:11.5px;border-radius:8px}
+.cf{display:flex;gap:6px;align-self:flex-start}
+.cf button{font:inherit;font-size:12.5px;border-radius:10px;padding:6px 10px;cursor:pointer;border:1px solid #0e7490;background:#fff;color:#0e7490}
+.cf button.y{background:#0e7490;color:#fff}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.log{background:#0b141d;border:1px solid #233a4d;border-radius:14px;padding:12px;font:12.5px/1.6 ui-monospace,Menlo,Consolas,monospace;color:#cbd5e1;min-height:300px;max-height:520px;overflow:auto}
+.log .l{animation:pop .25s ease;margin-bottom:6px;white-space:pre-wrap;word-break:break-word}
+.log .k{color:#67e8f9}.log .r{color:#a7f3d0}.log .w{color:#fcd34d}.log .x{color:#fca5a5}
+.ctl{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.ctl button{font:inherit;font-size:13.5px;border-radius:10px;padding:8px 12px;cursor:pointer;border:1px solid #2b4152;background:#16283a;color:#e2e8f0}
+.ctl button.go{background:#67e8f9;color:#06232b;border-color:#67e8f9;font-weight:700}
+.legend{font-size:12.5px;color:#94a3b8;margin-top:10px}
+@media(max-width:980px){.lab-g{grid-template-columns:1fr}.chat-g{grid-template-columns:1fr}.arch{grid-template-columns:1fr}}
+@media(max-width:360px){.ph{width:100%}}
+</style>
+</head>
+<body>
+<!-- toritech:top -->
+<style>
+#tt-top,#tt-top :not(svg,svg *),#tt-foot,#tt-foot :not(svg,svg *){all:revert;box-sizing:border-box}
+#tt-top{display:block;width:100%;align-self:stretch;justify-self:stretch;grid-column:1/-1;margin:0;background:#0b1426;color:#e2e8f0;font:500 14px/1.4 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;border-bottom:1px solid #1e2a44;position:relative;z-index:2147483000}
+#tt-top .tt-in{max-width:1200px;margin:0 auto;padding:9px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#tt-top a{color:inherit;text-decoration:none}
+#tt-top .tt-brand{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.04em;color:#fff}
+#tt-top .tt-brand svg{width:26px;height:26px;display:block}
+#tt-top .tt-crumb{flex:1;min-width:0;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+#tt-top .tt-crumb a{color:#cbd5e1}#tt-top .tt-crumb a:hover{color:#22d3ee}
+#tt-top .tt-btn{display:inline-block;padding:6px 12px;border-radius:999px;border:1px solid #334155;font-size:13px;font-weight:600;white-space:nowrap}
+#tt-top .tt-btn:hover{border-color:#22d3ee;color:#22d3ee}
+#tt-top .tt-cta{background:#14b8a6;border-color:#14b8a6;color:#04201c}
+#tt-top .tt-cta:hover{background:#2dd4bf;color:#04201c}
+#tt-foot{display:block;width:100%;align-self:stretch;justify-self:stretch;grid-column:1/-1;margin:0;background:#0b1426;color:#cbd5e1;font:400 14px/1.55 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;position:relative;z-index:2}
+#tt-foot .tt-in{max-width:1200px;margin:0 auto;padding:32px 16px 22px}
+#tt-foot h2{margin:0 0 4px;font-size:20px;font-weight:700;color:#fff}
+#tt-foot .tt-sub{margin:0 0 18px;color:#94a3b8;font-size:13.5px}
+#tt-foot a{color:inherit;text-decoration:none}
+#tt-foot ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+#tt-foot li{margin:0;padding:0}
+#tt-foot li a{display:flex;gap:12px;align-items:flex-start;padding:10px;border:1px solid #1e2a44;border-radius:12px;background:#111c33;height:100%}
+#tt-foot li a:hover{border-color:#22d3ee}
+#tt-foot li img{width:112px;height:59px;object-fit:cover;border-radius:6px;flex:none;background:#1e2a44;display:block}
+#tt-foot li b{display:block;color:#fff;font-size:14px;font-weight:600;line-height:1.35}
+#tt-foot li small{display:block;color:#94a3b8;font-size:12px;margin-top:3px}
+#tt-foot .tt-more{display:inline-block;margin-top:16px;color:#22d3ee;font-weight:600}
+#tt-foot .tt-legal{margin-top:24px;padding-top:14px;border-top:1px solid #1e2a44;font-size:12.5px;color:#94a3b8;display:flex;gap:6px 16px;flex-wrap:wrap}
+#tt-foot .tt-legal a:hover{color:#22d3ee}
+@media print{#tt-top,#tt-foot{display:none}}
+</style>
+<div id="tt-top" role="banner"><div class="tt-in"><a class="tt-brand" href="../index.html" aria-label="TORITECH – Trang chủ"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="tt-lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#14b8a6"/></linearGradient></defs><path d="M20 3l15 8.5v17L20 37 5 28.5v-17z" fill="url(#tt-lg)"/><path d="M20 3l15 8.5L20 20 5 11.5z" fill="#a5f3fc" opacity=".55"/><path d="M13 15h14M20 15v13" stroke="#062029" stroke-width="3.2" stroke-linecap="round"/></svg>TORITECH</a><nav class="tt-crumb" aria-label="Vị trí"><a href="../du-an.html">Dự án</a> / <a href="../du-an-mcp-ai-agent.html">MCP &amp; AI Agent</a> / Cổng chuyển tiếp thông báo thuế lên ứng dụng ngân hàng, ví điện tử</nav><a class="tt-btn" href="../du-an-mcp-ai-agent.html">← Về hạng mục MCP &amp; AI Agent</a><a class="tt-btn tt-cta" href="../lien-he.html">Liên hệ</a></div></div>
+<!-- /toritech:top -->
+<main>
+<header class="hero-p"><div class="wrap">
+<span class="eyebrow">MCP & AI Agent · Dịch vụ công</span>
+<h1>Cổng chuyển tiếp thông báo thuế lên ứng dụng ngân hàng, ví điện tử</h1>
+<p class="lead">Nhiều hộ kinh doanh nhận thông báo thuế chậm vì họ ít mở ứng dụng thuế, hộp thư hay tin nhắn. Vì vậy họ dễ phát sinh tiền chậm nộp. Cổng chuyển tiếp đưa thông báo đã ký số của cơ quan thuế vào một ứng dụng thu nhỏ (mini app) trên ứng dụng ngân hàng, ví điện tử mà họ mở mỗi ngày, rồi cho nộp thuế ngay tại đó.</p>
+<p class="lead" style="margin-top:10px"><b style="color:#fff">Người nộp thuế nhận thông báo miễn phí, không giới hạn thời gian.</b> Chỉ người đã tự đăng ký mới nhận thông báo, và ứng dụng nền của ngân hàng không đọc được nội dung. Cùng một bộ API được mở qua MCP (Model Context Protocol, giao thức để AI gọi công cụ), nên trợ lý AI của chính người dùng có thể đọc và giải thích thông báo thay họ.</p>
+<div class="chips"><span>Thông báo ký số, hiển thị nguyên văn</span><span>Mã hoá đầu-cuối tới mini app</span><span>Nộp thuế ngay trên ứng dụng</span><span>Chống tin nhắn giả danh</span><span>Dữ liệu lưu tại Việt Nam</span><span>AI Agent qua MCP</span><span>Mô hình thí điểm</span></div>
+</div></header>
+<section class="sec"><div class="wrap">
+<h2>Vì sao thông báo thuế đến chậm?</h2><p class="lead">Hiện nay thông báo được gửi qua ứng dụng thuế, thư điện tử, tin nhắn và bưu chính. Nhóm khó tiếp cận nhất là hộ kinh doanh và cá nhân kinh doanh, vì họ ít dùng các kênh này.</p>
+<div class="fn"><div class="card"><span class="num">1</span><h3>Kênh đúng nhưng ít được mở</h3><p>Ứng dụng thuế và hộp thư điện tử thường chỉ được mở mỗi kỳ kê khai. Thông báo đến giữa kỳ dễ bị bỏ sót tới khi đã phát sinh tiền chậm nộp.</p></div><div class="card"><span class="num">2</span><h3>Tin nhắn giả danh ngày càng nhiều</h3><p>Kẻ gian giả danh cơ quan thuế, gửi kèm đường dẫn thanh toán lạ. Người dân khó phân biệt thông báo thật với thông báo giả.</p></div><div class="card"><span class="num">3</span><h3>Từ lúc đọc đến lúc nộp còn xa</h3><p>Đọc thông báo ở một nơi, nộp tiền ở nơi khác, nên người dân phải tự chép mã số, số tiền và mã chương mục. Mỗi lần chép lại thêm một bước dễ sai và một lý do để để dành “mai nộp”.</p></div></div>
+</div></section>
+<section class="sec"><div class="wrap">
+<h2>Hệ thống gồm những gì?</h2><p class="lead">Đơn vị vận hành chịu toàn bộ chi phí cho ba thành phần. Ngân hàng và ví điện tử chỉ cung cấp môi trường chạy mini app và chức năng nộp thuế.</p>
+<div class="arch">
+<div class="col"><h3>Cơ quan thuế</h3><ul><li>Ban hành thông báo, ký số trên hệ thống quản lý thuế</li><li>Quyết định loại thông báo, phạm vi dữ liệu, thời hạn lưu</li><li>Xác minh bản ghi đồng ý trước khi kích hoạt</li><li>Công bố danh sách nền tảng tiếp nhận; tạm dừng kết nối bất cứ lúc nào</li></ul></div>
+<div class="col core"><h3>Đơn vị vận hành cổng</h3><ul><li><b>Cổng chuyển tiếp</b>: kết nối mTLS với cơ quan thuế, kiểm tra chữ ký số, định tuyến tới đúng người</li><li><b>Phân hệ đăng ký & đồng ý</b>: bản ghi đồng ý có dấu thời gian, ký số</li><li><b>Mini app</b>: giải mã và hiển thị nguyên văn thông báo, nút nộp thuế</li><li><b>Máy chủ MCP</b>: mở công cụ chỉ-đọc cho trợ lý AI của người dùng</li></ul></div>
+<div class="col"><h3>Ngân hàng, ví điện tử</h3><ul><li>Đặt mini app trong chuyên mục dịch vụ</li><li>Cung cấp chức năng nộp thuế điện tử sẵn có</li><li><b>Không</b> truy cập nội dung thông báo</li><li>Ký hợp đồng dịch vụ với đơn vị vận hành, không nhận dữ liệu thuế</li></ul></div>
+</div>
+<div class="mcpbar"><b>Lớp MCP cho AI tự động:</b> các công cụ <code>notice.list</code>, <code>notice.get</code>, <code>notice.verify</code>, <code>payment.prepare</code> dùng chung API với mini app. Trợ lý AI chỉ làm được trong phạm vi người dùng đã cấp. Mọi thao tác tạo giao dịch nộp tiền đều phải chờ người dùng bấm xác nhận trên chính ứng dụng ngân hàng.</div>
+</div></section>
+<section class="sec"><div class="wrap">
+<h2>Luồng nghiệp vụ 8 bước</h2><p class="lead">Thông báo đi một chiều, từ cơ quan thuế tới người nộp thuế. Đơn vị vận hành chỉ gửi ngược ba loại tin: yêu cầu đăng ký, yêu cầu rút đăng ký và trạng thái chuyển phát.</p>
+<div class="flowd"><div><b>Xác thực</b>Người nộp thuế mở mini app, xác thực bằng tài khoản định danh điện tử mức 2 hoặc eKYC đã đối chiếu dữ liệu dân cư.</div><div><b>Đồng ý</b>Đọc và xác nhận nội dung đồng ý trên màn hình riêng: mục đích, loại dữ liệu, bên nhận, thời hạn, quyền rút.</div><div><b>Gửi đăng ký</b>Bản ghi đồng ý được ký số và gửi cơ quan thuế qua cổng chuyển tiếp.</div><div><b>Kích hoạt</b>Cơ quan thuế đối chiếu mã số thuế với số định danh, xác minh bản ghi rồi kích hoạt kênh.</div><div><b>Phát hành</b>Khi phát sinh thông báo thuộc phạm vi thí điểm, cơ quan thuế gửi bản đã ký số tới cổng.</div><div><b>Chuyển tiếp</b>Cổng kiểm tra chữ ký, mã hoá rồi đẩy tới mini app của đúng người, và báo trạng thái chuyển phát về cơ quan thuế.</div><div><b>Hiển thị & nộp</b>Mini app hiển thị nguyên văn kèm dòng “Đã xác thực nguồn”, cùng nút nộp qua kênh nộp thuế của ngân hàng.</div><div><b>Rút đồng ý</b>Người dùng rút đồng ý bất cứ lúc nào. Cổng báo cơ quan thuế ngừng gửi, xoá dữ liệu và chỉ giữ nhật ký phục vụ truy vết.</div></div>
+</div></section>
+<section class="sec"><div class="wrap">
+<h2>Mô phỏng trên điện thoại</h2><p class="lead">Năm màn hình dưới đây mô phỏng hành trình của một hộ kinh doanh. Tên, mã số thuế và số tiền đều là dữ liệu giả lập.</p>
+<div class="lab" data-lab><div class="lab-g">
+<div><h3>Hành trình người nộp thuế</h3><div class="steps"><button data-s="s1"><b>1. Thông báo đến</b>Đẩy tin không chứa số tiền</button><button data-s="s2"><b>2. Xác thực lại</b>Đúng người mới xem được</button><button data-s="s3"><b>3. Xem nguyên văn</b>Kèm dấu xác thực nguồn</button><button data-s="s4"><b>4. Nộp ngay</b>Không phải chép lại thông tin</button><button data-s="s5"><b>5. Lưu & quyền riêng tư</b>Lịch sử, rút đồng ý</button></div></div>
+<div class="ph"><div class="scr lock" data-s="s1"><div class="sb"><span>9:41</span><i></i><span>5G ▮▮▮</span></div><div class="bd"><div class="clock">08:12</div><div class="date">Thứ Hai, 15 tháng 3</div>
+<div class="push"><span class="mut">Ngân hàng số · Thông báo thuế</span><b>Bạn có 1 thông báo thuế mới</b>Mở mini app để xem nội dung đã xác thực.</div>
+<div class="push" style="opacity:.7"><span class="mut">Tin nhắn · 0xxx</span><b>[GIẢ DANH] Bạn bị phạt thuế, bấm link…</b>Không đến từ mini app → bỏ qua.</div></div></div><div class="scr " data-s="s2"><div class="sb"><span>9:41</span><i></i><span>5G ▮▮▮</span></div><div class="ab"><span class="bk">‹</span>Nhận thông báo thuế<span class="tag">Mã hoá đầu-cuối</span></div><div class="bd"><div class="cd" style="text-align:center"><div style="font-size:42px">🔒</div><h4>Xác thực lại để xem</h4><p class="mut">Thông báo thuế là thông tin riêng. Mini app yêu cầu xác thực sinh trắc học của thiết bị hoặc mã PIN mỗi lần mở.</p><span class="btnp">Dùng vân tay / khuôn mặt</span><span class="btns">Nhập mã PIN</span></div>
+<p class="mut">Ứng dụng ngân hàng chỉ biết “có thông báo mới”, không biết nội dung.</p></div></div><div class="scr " data-s="s3"><div class="sb"><span>9:41</span><i></i><span>5G ▮▮▮</span></div><div class="ab"><span class="bk">‹</span>Thông báo thuế<span class="tag">Nguyên văn</span></div><div class="bd"><div class="cd" style="border-color:#86efac;background:#f0fdf4"><span class="ok">✔ Đã xác thực nguồn</span><div class="mut">Chữ ký số của cơ quan thuế hợp lệ · nhận 08:11 15/03</div></div>
+<div class="cd"><h4>THÔNG BÁO NỘP THUẾ (dữ liệu giả lập)</h4>
+<div class="row"><span class="mut">Người nộp thuế</span><span>Hộ KD Nguyễn V. A</span></div>
+<div class="row"><span class="mut">Mã số thuế</span><span>8xxxxxx123</span></div>
+<div class="row"><span class="mut">Kỳ thuế</span><span>Quý 1</span></div>
+<div class="row"><span class="mut">Số tiền phải nộp</span><b>1.250.000 đ</b></div>
+<div class="row"><span class="mut">Hạn nộp</span><b class="warn">30/04</b></div></div>
+<p class="mut">Đây là bản chuyển tiếp. Nếu có sai khác, thông báo trên hệ thống quản lý thuế có giá trị pháp lý.</p>
+<span class="btnp">Nộp thuế ngay</span><span class="btns">Hỏi trợ lý AI về thông báo này</span></div></div><div class="scr " data-s="s4"><div class="sb"><span>9:41</span><i></i><span>5G ▮▮▮</span></div><div class="ab"><span class="bk">‹</span>Nộp thuế điện tử<span class="tag">Ngân hàng</span></div><div class="bd"><div class="cd"><h4>Xác nhận giao dịch</h4>
+<div class="row"><span class="mut">Nộp cho</span><span>Ngân sách nhà nước</span></div>
+<div class="row"><span class="mut">Mã số thuế</span><span>8xxxxxx123</span></div>
+<div class="row"><span class="mut">Số tiền</span><b>1.250.000 đ</b></div>
+<div class="row"><span class="mut">Nội dung</span><span>Tự điền từ thông báo</span></div></div>
+<div class="cd"><span class="pill b">Không có đường dẫn ra ngoài</span><span class="pill g">Kênh nộp thuế của ngân hàng</span></div>
+<span class="btnp">Xác nhận bằng sinh trắc học</span></div></div><div class="scr " data-s="s5"><div class="sb"><span>9:41</span><i></i><span>5G ▮▮▮</span></div><div class="ab"><span class="bk">‹</span>Nhận thông báo thuế</div><div class="bd"><div class="cd" style="text-align:center"><div style="font-size:40px">✅</div><h4>Đã nộp thành công</h4><p class="mut">Chứng từ nộp thuế điện tử được lưu cùng thông báo.</p></div>
+<div class="cd"><h4>Lịch sử thông báo</h4>
+<div class="row"><span>Nộp thuế Q1</span><span class="pill g">Đã nộp</span></div>
+<div class="row"><span>Nhắc kê khai Q2</span><span class="pill y">Còn 18 ngày</span></div></div>
+<div class="cd"><h4>Quyền của bạn</h4><span class="btns">Xem bản ghi đồng ý</span><span class="btns">Rút đồng ý & xoá dữ liệu</span></div></div></div></div>
+<div class="why"><div data-s="s1"><h3>Hệ thống làm gì ở bước này</h3><p>Cổng chỉ gửi qua ứng dụng nền một tín hiệu “có thông báo mới”, <b>không kèm số tiền hay mã số thuế</b>. Ứng dụng nền không đọc được nội dung.</p><ul><li>Tin nhắn giả danh nằm ngoài mini app nên người dùng dễ nhận ra.</li><li>Thông báo thật không bao giờ chứa đường dẫn thanh toán ra bên ngoài.</li></ul></div><div data-s="s2"><h3>Hệ thống làm gì ở bước này</h3><p>Biện pháp chống <b>hiển thị cho sai người</b>, ví dụ khi máy bị mượn hoặc mất:</p><ul><li>Mỗi lần mở đều phải xác thực sinh trắc học hoặc nhập PIN của thiết bị.</li><li>Khoá giải mã gắn với thiết bị đã đăng ký, nên cài lại ứng dụng thì phải đăng ký lại.</li></ul></div><div data-s="s3"><h3>Hệ thống làm gì ở bước này</h3><p>Mini app <b>kiểm tra chữ ký số</b> của cơ quan thuế ngay trên máy rồi mới hiển thị:</p><ul><li>Chữ ký hợp lệ: hiện dòng xanh “Đã xác thực nguồn”.</li><li>Chữ ký sai hoặc nội dung bị sửa: không hiển thị, và cổng báo sự cố về cơ quan thuế.</li><li>Nội dung giữ nguyên, không tóm tắt, không chỉnh sửa.</li></ul></div><div data-s="s4"><h3>Hệ thống làm gì ở bước này</h3><p>Mini app truyền mã số thuế, số tiền và nội dung sang <b>chức năng nộp thuế điện tử của chính ngân hàng</b>:</p><ul><li>Đơn vị vận hành không cầm tiền và không làm trung gian thanh toán.</li><li>Người dùng luôn tự xác nhận giao dịch bằng sinh trắc học.</li></ul></div><div data-s="s5"><h3>Hệ thống làm gì ở bước này</h3><p>Người dùng tự quản lý dữ liệu của mình:</p><ul><li>Xem bản ghi đồng ý: thời điểm, phiên bản điều khoản, kênh đăng ký.</li><li>Rút đồng ý bằng một chạm. Cổng báo cơ quan thuế ngừng gửi và xoá thông báo đã lưu.</li><li>Thời hạn lưu thông báo do cơ quan thuế quyết định.</li></ul></div></div>
+</div><p class="legend">Bấm từng bước bên trái để xem màn hình và logic xử lý tương ứng.</p></div>
+</div></section>
+<section class="sec alt"><div class="wrap">
+<h2>AI Agent tự động phục vụ người nộp thuế</h2><p class="lead">Cổng mở cùng một bộ API theo chuẩn MCP, nên khách hàng có thể dùng trợ lý AI quen thuộc của mình để hỏi, kiểm tra và chuẩn bị nộp. Trợ lý không cần thêm ứng dụng nào khác.</p>
+<div class="lab" data-chat>
+<div class="sc-tabs"></div>
+<div class="chat-g">
+<div class="ph"><div class="scr on"><div class="sb"><span>9:41</span><i></i><span>5G ▮▮▮</span></div><div class="ab"><span class="bk">‹</span>Trợ lý của tôi<span class="tag">AI Agent</span></div><div class="bd"><div class="cv"></div></div></div></div>
+<div><h3>Nhật ký gọi công cụ MCP (giả lập)</h3><div class="log"></div>
+<div class="ctl"><button class="go">▶ Chạy kịch bản</button><button class="rs">↺ Làm lại</button></div>
+<p class="legend">Quy tắc: AI chỉ đọc và giải thích. Lệnh nộp tiền luôn cần người dùng xác nhận trên ứng dụng ngân hàng. Dữ liệu thuế không được dùng để tiếp thị, bán chéo hay chấm điểm tín dụng.</p></div>
+</div>
+<script type="application/json">[{"name": "Giải thích thông báo", "intro": "Trợ lý AI của người dùng, kết nối máy chủ MCP của cổng (quyền: chỉ đọc)", "steps": [{"t": "u", "x": "Sáng nay có thông báo thuế, nó nói gì vậy? Có phải lừa đảo không?"}, {"t": "call", "x": "notice.list(status=\"new\")"}, {"t": "res", "x": "[{id:\"TB-0315\", loai:\"Thông báo nộp thuế\", ky:\"Q1\"}]"}, {"t": "call", "x": "notice.verify(id=\"TB-0315\")"}, {"t": "res", "x": "{chu_ky:\"hợp lệ\", ben_ky:\"Cơ quan thuế\", toan_ven:true}"}, {"t": "call", "x": "notice.get(id=\"TB-0315\")"}, {"t": "res", "x": "{so_tien:1250000, han_nop:\"30/04\", noi_dung:\"…nguyên văn…\"}"}, {"t": "a", "x": "Thông báo này <b>thật<\/b>: chữ ký số của cơ quan thuế hợp lệ và nội dung không bị sửa. Đây là thông báo nộp thuế quý 1, số tiền <b>1.250.000 đ<\/b>, hạn <b>30/04<\/b>. Tin nhắn có đường dẫn mà anh nhận lúc 8 giờ thì <b>không<\/b> đến từ kênh này."}, {"t": "u", "x": "Nộp luôn giúp tôi."}, {"t": "call", "x": "payment.prepare(id=\"TB-0315\")"}, {"t": "res", "x": "{lenh_nop:\"draft\", can_xac_nhan:\"trên ứng dụng ngân hàng\"}"}, {"t": "a", "x": "Mình đã chuẩn bị sẵn lệnh nộp 1.250.000 đ. Mình <b>không tự chuyển tiền<\/b> được. Anh mở thông báo vừa hiện trên ứng dụng ngân hàng và xác nhận bằng vân tay nhé."}, {"t": "confirm", "yes": "Mở ứng dụng ngân hàng", "no": "Để sau", "cancel": "Mình sẽ nhắc anh trước hạn 7 ngày và 1 ngày."}, {"t": "sys", "x": "Ngân hàng: Nộp thành công 1.250.000 đ"}, {"t": "call", "x": "notice.status(id=\"TB-0315\")"}, {"t": "res", "x": "{trang_thai:\"đã nộp\", chung_tu:\"CT-…\"}"}, {"t": "a", "x": "Xong rồi ạ. Chứng từ đã được lưu cùng thông báo."}]}, {"name": "Câu hỏi ngoài phạm vi", "intro": "Kiểm tra giới hạn: AI không được dùng dữ liệu thuế cho mục đích khác", "steps": [{"t": "u", "x": "Dựa vào số thuế này, gợi ý giúp tôi vay ngân hàng nào lãi thấp?"}, {"t": "note", "x": "Chính sách máy chủ MCP: dữ liệu thuế chỉ dùng để hiển thị, giải thích, nhắc hạn"}, {"t": "call", "x": "policy.check(purpose=\"tu_van_vay\")"}, {"t": "res", "x": "{cho_phep:false, ly_do:\"ngoài mục đích đã đồng ý\"}"}, {"t": "a", "x": "Mình không dùng được dữ liệu thông báo thuế để tư vấn vay hay chấm điểm tín dụng, vì anh chỉ đồng ý cho mục đích nhận và giải thích thông báo. Nếu cần, anh có thể tự hỏi ngân hàng mà không cần chia sẻ dữ liệu này."}]}]</script>
+</div>
+</div></section>
+<section class="sec"><div class="wrap">
+<h2>An toàn thông tin và bảo vệ dữ liệu</h2>
+<div class="tblw"><table class="t"><thead><tr><th>Yêu cầu</th><th>Giải pháp</th><th>Căn cứ</th></tr></thead><tbody><tr><td>Chỉ đúng người nhận</td><td>Chỉ gửi cho người đã tự đăng ký, có bản ghi đồng ý được cơ quan thuế xác minh. Xem thông báo phải xác thực lại</td><td>Luật Quản lý thuế 108/2025/QH15 (Điều 7)</td></tr><tr><td>Đồng ý kiểm chứng được</td><td>Bản ghi lưu chủ thể, thời điểm, phiên bản nội dung và kênh, được ký số bởi hệ thống</td><td>NĐ 356/2025/NĐ-CP (Điều 6)</td></tr><tr><td>Kênh nền tảng số được công bố</td><td>Cơ quan thuế công bố danh sách nền tảng đặt mini app</td><td>Luật Tiếp cận thông tin 01/2026/QH16 (Điều 24)</td></tr><tr><td>Mã hoá</td><td>mTLS giữa cơ quan thuế và cổng. Mã hoá đầu-cuối từ cổng tới mini app</td><td>Luật Dữ liệu 60/2024/QH15 (Điều 22)</td></tr><tr><td>Giá trị pháp lý</td><td>Giữ nguyên chữ ký số. Mini app kiểm tra chữ ký và hiển thị trạng thái xác thực</td><td>Luật Giao dịch điện tử 20/2023/QH15</td></tr><tr><td>An toàn hệ thống</td><td>Hồ sơ cấp độ, kiểm thử xâm nhập độc lập, nhật ký chống sửa, hạ tầng đặt tại Việt Nam</td><td>Luật An ninh mạng 116/2025/QH15</td></tr><tr><td>Không thu phí người nhận</td><td>Nhận thông báo miễn phí vĩnh viễn. Gói tiện ích chỉ tính phí khi người dùng tự đăng ký</td><td>Luật BVQLNTD 19/2023/QH15</td></tr></tbody></table></div>
+</div></section>
+<section class="sec alt"><div class="wrap">
+<h2>Rủi ro và cách kiểm soát</h2>
+<div class="tblw"><table class="t"><thead><tr><th>Rủi ro</th><th>Biện pháp</th></tr></thead><tbody><tr><td>Hiển thị cho sai người</td><td>Đối chiếu mã số thuế với số định danh trước khi kích hoạt. Xác thực lại mỗi lần xem</td></tr><tr><td>Lộ, lọt dữ liệu</td><td>Mã hoá đầu-cuối, lưu tối thiểu, nhật ký truy cập. Cơ quan thuế có quyền ngắt kết nối ngay</td></tr><tr><td>Thông báo chậm hoặc sai lệch</td><td>Trạng thái chuyển phát gửi về cơ quan thuế. Bản trên hệ thống quản lý thuế có giá trị pháp lý</td></tr><tr><td>Giả danh mini app</td><td>Danh sách nền tảng được công bố. Thông báo không chứa đường dẫn thanh toán bên ngoài</td></tr><tr><td>AI Agent làm quá quyền</td><td>Công cụ MCP mặc định chỉ đọc. Không có công cụ nào tự chuyển tiền. Mỗi lần gọi đều ghi nhật ký</td></tr><tr><td>Đơn vị vận hành ngừng hoạt động</td><td>Báo người dùng trước 30 ngày, xoá dữ liệu, bàn giao nhật ký cho cơ quan thuế</td></tr></tbody></table></div>
+</div></section>
+
+<section class="sec alt" id="phan-bien"><div class="wrap">
+<h2>Phản biện: có nên đưa thông báo thuế lên ứng dụng ngân hàng?</h2><p class="lead">Đưa thông tin thuế ra ngoài kênh của cơ quan thuế là việc nhạy cảm. Dưới đây là lý lẽ hai phía.</p><div class="pb"><div class="card"><h3>Vì sao nên làm</h3><ul><li>Thông báo được đặt ở nơi người dân mở mỗi ngày và nộp được ngay tại chỗ, nên rút ngắn đáng kể thời gian từ lúc đọc tới lúc nộp. Đây là nguyên nhân trực tiếp của tiền chậm nộp.</li><li>Dấu “Đã xác thực nguồn” cho người dân một cách đơn giản để phân biệt thông báo thật với tin nhắn giả danh, thay vì phải tự đoán.</li><li>Cơ quan thuế không bỏ ngân sách mà vẫn có số liệu chuyển phát để đo hiệu quả. Phạm vi thí điểm hẹp (1–2 loại thông báo, 6 tháng) nên dễ kiểm soát.</li><li>Lớp MCP chuẩn bị sẵn cho xu hướng người dân hỏi trợ lý AI thay vì đọc văn bản. Nếu không có nguồn chính thống, AI sẽ trả lời theo phỏng đoán.</li></ul></div><div class="card no"><h3>Nếu không làm thì sao</h3><ul><li>Hộ kinh doanh tiếp tục bỏ sót thông báo trên các kênh hiện có, và tiền chậm nộp vẫn phát sinh chỉ vì họ không biết.</li><li>Kẻ gian giả danh vẫn có lợi thế, vì người dân không có dấu hiệu chính thống nào để đối chiếu.</li><li>Nếu làm mà thiếu mã hoá đầu-cuối hoặc thiếu bản ghi đồng ý kiểm chứng được, chỉ một sự cố lộ dữ liệu cũng có thể chấm dứt cả mô hình. Vì vậy hai lớp này là điều kiện tiên quyết, không phải tính năng cộng thêm.</li></ul></div></div>
+<p style="margin-top:22px"><a class="btn btn-primary" href="../lien-he.html?topic=mcp">Trao đổi triển khai</a></p>
+</div></section>
+</main>
+<script>
+(function(){
+document.querySelectorAll('[data-lab]').forEach(function(lab){
+  var bs=lab.querySelectorAll('.steps button');
+  function show(s){
+    bs.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.s===s?'true':'false')});
+    lab.querySelectorAll('.scr').forEach(function(x){x.classList.toggle('on',x.dataset.s===s)});
+    lab.querySelectorAll('.why [data-s]').forEach(function(x){x.hidden=x.dataset.s!==s});
+  }
+  bs.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.s)})});
+  show(bs[0].dataset.s);
+});
+document.querySelectorAll('[data-chat]').forEach(function(box){
+  var data=JSON.parse(box.querySelector('script[type="application/json"]').textContent);
+  var cv=box.querySelector('.cv'),log=box.querySelector('.log'),tabs=box.querySelector('.sc-tabs'),bd=box.querySelector('.ph .bd');
+  var cur=0,timer=null,i=0;
+  data.forEach(function(sc,k){var b=document.createElement('button');b.textContent=sc.name;b.addEventListener('click',function(){load(k)});tabs.appendChild(b)});
+  function add(el,parent){parent.appendChild(el);parent.scrollTop=parent.scrollHeight;bd.scrollTop=bd.scrollHeight}
+  function bubble(c,t){var d=document.createElement('div');d.className='bu '+c;d.innerHTML=t;add(d,cv)}
+  function line(c,t){var d=document.createElement('div');d.className='l '+c;d.textContent=t;add(d,log)}
+  function load(k){
+    cur=k;i=0;clearTimeout(timer);cv.innerHTML='';log.innerHTML='';
+    tabs.querySelectorAll('button').forEach(function(b,j){b.setAttribute('aria-pressed',j===k?'true':'false')});
+    line('w','# '+data[k].intro);
+  }
+  function step(){
+    var s=data[cur].steps;if(i>=s.length)return;var m=s[i++];
+    if(m.t==='u')bubble('u',m.x);
+    else if(m.t==='a')bubble('a',m.x);
+    else if(m.t==='sys')bubble('sys',m.x);
+    else if(m.t==='call')line('k','→ '+m.x);
+    else if(m.t==='res')line('r','← '+m.x);
+    else if(m.t==='note')line('w','# '+m.x);
+    else if(m.t==='confirm'){
+      var d=document.createElement('div');d.className='cf';
+      var y=document.createElement('button');y.className='y';y.textContent=m.yes||'Đồng ý';
+      var n=document.createElement('button');n.textContent=m.no||'Không';
+      y.onclick=function(){d.remove();bubble('u',m.yes||'Đồng ý');line('w','# Người dùng xác nhận: '+(m.yes||'Đồng ý'));timer=setTimeout(run,500)};
+      n.onclick=function(){d.remove();bubble('u',m.no||'Không');line('x','# Người dùng từ chối → Agent dừng, không thực hiện thao tác');bubble('a',m.cancel||'Mình đã dừng lại, chưa thực hiện gì cả.');};
+      d.appendChild(y);d.appendChild(n);add(d,cv);return 'wait';
+    }
+  }
+  function run(){clearTimeout(timer);var r=step();if(r==='wait')return;if(i<data[cur].steps.length)timer=setTimeout(run,data[cur].steps[i-1].t==='call'?650:900)}
+  box.querySelector('.go').addEventListener('click',function(){load(cur);timer=setTimeout(run,300)});
+  box.querySelector('.rs').addEventListener('click',function(){load(cur)});
+  load(0);
+});
+})();
+</script>
+<!-- toritech:foot -->
+<div id="tt-foot" role="contentinfo"><div class="tt-in"><h2>Cùng hạng mục: MCP &amp; AI Agent</h2><p class="tt-sub">Các dự án và hồ sơ khác của TORITECH trong hạng mục này.</p><ul><li><a href="van-thu-so-vi-pham-giao-thong.html"><img src="../assets/img/du-an/thumb/van-thu-so-vi-pham-giao-thong.webp" alt="" loading="lazy" width="112" height="59"><span><b>Văn thư số xử lý vi phạm giao thông</b><small>Mô phỏng 2.5D</small></span></a></li><li><a href="dvc-connector-ai.html"><img src="../assets/img/du-an/thumb/dvc-connector-ai.webp" alt="" loading="lazy" width="112" height="59"><span><b>DVC Connector – Tự động hoá dịch vụ công bằng AI</b><small>Trang sản phẩm</small></span></a></li><li><a href="claude-van-hanh-nhan-tin-cskh-mcp.html"><img src="../assets/img/du-an/thumb/claude-van-hanh-nhan-tin-cskh-mcp.webp" alt="" loading="lazy" width="112" height="59"><span><b>AI Agent vận hành hệ thống nhắn tin CSKH qua MCP</b><small>Mô phỏng 2.5D</small></span></a></li><li><a href="vmgportal-ai-sms.html"><img src="../assets/img/du-an/thumb/vmgportal-ai-sms.webp" alt="" loading="lazy" width="112" height="59"><span><b>VMGPortal – AI Agent vận hành Nền tảng nhắn tin SMS của VMG</b><small>Trang sản phẩm</small></span></a></li><li><a href="tu-dong-ban-bao-hiem-xe-qua-zalo.html"><img src="../assets/img/du-an/thumb/tu-dong-ban-bao-hiem-xe-qua-zalo.webp" alt="" loading="lazy" width="112" height="59"><span><b>Tự động bán bảo hiểm xe qua Zalo</b><small>Trang sản phẩm</small></span></a></li><li><a href="tro-ly-giao-thong-bao-hiem-tnds.html"><img src="../assets/img/du-an/thumb/tro-ly-giao-thong-bao-hiem-tnds.webp" alt="" loading="lazy" width="112" height="59"><span><b>Tặng gói trợ lý giao thông kèm bảo hiểm TNDS ô tô, xe máy</b><small>Mô hình tương tác</small></span></a></li><li><a href="ai-ho-tro-thu-tuc-hanh-chinh-cong.html"><img src="../assets/img/du-an/thumb/ai-ho-tro-thu-tuc-hanh-chinh-cong.webp" alt="" loading="lazy" width="112" height="59"><span><b>Mô hình AI hỗ trợ thủ tục hành chính công</b><small>Mô hình tương tác</small></span></a></li><li><a href="tro-ly-dong-hanh-tinh-than.html"><img src="../assets/img/du-an/thumb/tro-ly-dong-hanh-tinh-than.webp" alt="" loading="lazy" width="112" height="59"><span><b>Trợ lý AI đồng hành tinh thần cho người đi làm</b><small>Mô hình tương tác</small></span></a></li><li><a href="tro-ly-ai-thue-ho-kinh-doanh.html"><img src="../assets/img/du-an/thumb/tro-ly-ai-thue-ho-kinh-doanh.webp" alt="" loading="lazy" width="112" height="59"><span><b>Trợ lý AI thuế cho hộ kinh doanh: nhắc hạn, tổng hợp doanh thu, chuẩn bị tờ khai</b><small>Mô hình tương tác</small></span></a></li><li><a href="dang-ky-kenh-nhan-thong-bao-dong-y-ky-so.html"><img src="../assets/img/du-an/thumb/dang-ky-kenh-nhan-thong-bao-dong-y-ky-so.webp" alt="" loading="lazy" width="112" height="59"><span><b>Đăng ký kênh nhận thông báo với sự đồng ý ký số, rút đồng ý trong 24 giờ</b><small>Mô hình tương tác</small></span></a></li><li><a href="dieu-phoi-lich-dang-kiem-khi-thai-xe-may.html"><img src="../assets/img/du-an/thumb/dieu-phoi-lich-dang-kiem-khi-thai-xe-may.webp" alt="" loading="lazy" width="112" height="59"><span><b>Điều phối lịch đăng kiểm ô tô và kiểm định khí thải xe máy, có AI Agent đặt lịch thay chủ xe</b><small>Mô hình tương tác</small></span></a></li></ul><a class="tt-more" href="../du-an-mcp-ai-agent.html">Xem toàn bộ hạng mục MCP &amp; AI Agent →</a><div class="tt-legal"><span>© CÔNG TY TNHH TORITECH · MST 0317545179</span><span>Hotline/Zalo <a href="tel:+84343902960">0343 902 960</a> · <a href="mailto:chau.nguyen@toritech.vn">chau.nguyen@toritech.vn</a></span><a href="../index.html">Trang chủ</a><a href="../du-an.html">Tất cả dự án</a><a href="../lien-he.html">Liên hệ</a><a href="../chinh-sach-bao-ve-du-lieu-ca-nhan.html">Bảo vệ dữ liệu cá nhân</a></div></div></div><script>(function(){function fit(){var W=document.documentElement.clientWidth;["tt-top","tt-foot"].forEach(function(id){var e=document.getElementById(id);if(!e)return;e.style.marginLeft="0";e.style.width="";var r=e.getBoundingClientRect();if(Math.abs(r.left)>.5||Math.abs(r.width-W)>.5){e.style.marginLeft=(-r.left)+"px";e.style.width=W+"px";e.style.maxWidth="none"}});var t=document.getElementById("tt-top");if(t){t.style.marginTop="0";var y=t.getBoundingClientRect().top+(window.scrollY||0);if(y>.5)t.style.marginTop=(-y)+"px"}}fit();addEventListener("resize",fit);addEventListener("load",fit)})();</script>
+<!-- /toritech:foot -->
+</body>
+</html>

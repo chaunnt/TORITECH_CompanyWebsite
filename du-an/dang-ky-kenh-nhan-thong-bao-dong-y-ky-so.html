@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<!-- toritech:meta -->
+<meta name="description" content="Lớp nền cho mọi mô hình chuyển tiếp thông báo: xác thực định danh mức 2, đồng ý trên màn hình riêng, bản ghi đồng ý ký số để cơ quan phát hành xác minh. Người dùng rút đồng ý bằng một chạm hoặc một câu với trợ lý AI, và hệ thống ngừng gửi trong 24 giờ."><link rel="canonical" href="https://toritech.vn/du-an/dang-ky-kenh-nhan-thong-bao-dong-y-ky-so.html">
+<link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml">
+<meta property="og:type" content="article"><meta property="og:site_name" content="TORITECH"><meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Đăng ký kênh nhận thông báo với sự đồng ý ký số, rút đồng ý trong 24 giờ – MCP &amp; AI Agent | TORITECH"><meta property="og:description" content="Lớp nền cho mọi mô hình chuyển tiếp thông báo: xác thực định danh mức 2, đồng ý trên màn hình riêng, bản ghi đồng ý ký số để cơ quan phát hành xác minh. Người dùng rút đồng ý bằng một chạm hoặc một câu với trợ lý AI, và hệ thống ngừng gửi trong 24 giờ."><meta property="og:url" content="https://toritech.vn/du-an/dang-ky-kenh-nhan-thong-bao-dong-y-ky-so.html">
+<meta property="og:image" content="https://toritech.vn/assets/img/du-an/dang-ky-kenh-nhan-thong-bao-dong-y-ky-so.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Đăng ký kênh nhận thông báo với sự đồng ý ký số, rút đồng ý trong 24 giờ – MCP &amp; AI Agent | TORITECH"><meta name="twitter:description" content="Lớp nền cho mọi mô hình chuyển tiếp thông báo: xác thực định danh mức 2, đồng ý trên màn hình riêng, bản ghi đồng ý ký số để cơ quan phát hành xác minh. Người dùng rút đồng ý bằng một chạm hoặc một câu với trợ lý AI, và hệ thống ngừng gửi trong 24 giờ."><meta name="twitter:image" content="https://toritech.vn/assets/img/du-an/dang-ky-kenh-nhan-thong-bao-dong-y-ky-so.jpg">
+<!-- /toritech:meta -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đăng ký kênh nhận thông báo với sự đồng ý ký số, rút đồng ý trong 24 giờ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<style>
+body{background:#f6f8fb}
+.hero-p{background:linear-gradient(150deg,#0f1d2e,#173a5a 55%,#1f6f78);color:#e2e8f0;padding:56px 0 48px}
+.hero-p h1{color:#fff;font-size:clamp(28px,4.2vw,44px);line-height:1.15;margin:12px 0}
+.hero-p .lead{color:#d3dde6;max-width:800px}
+.hero-p .eyebrow{background:rgba(255,255,255,.1);color:#a5f3fc}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.chips span{border:1px solid rgba(255,255,255,.22);border-radius:99px;padding:5px 12px;font-size:13px;color:#e2e8f0}
+.sec{padding:52px 0}.sec h2{margin:0 0 8px}.sec .lead{margin-bottom:22px}
+.alt{background:#eef3f8}
+.fn{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.fn .card h3{font-size:16px;margin:6px 0 4px}.fn .card p{margin:0;color:var(--muted);font-size:14.5px}
+.num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#e0f2fe;color:#0e5a7a;font-weight:700;font-size:13px}
+table.t{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14.5px}
+table.t th,table.t td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}table.t th{background:#f1f5f9}
+.tblw{overflow-x:auto}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+.pb{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.pb .card{border-left:5px solid #0ea5a4}.pb .card.no{border-left-color:#f97316}
+.pb h3{margin:0 0 10px}.pb ul{margin:0;padding-left:20px}.pb li{margin-bottom:8px}
+/* luồng */
+.flowd{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;counter-reset:f}
+.flowd div{position:relative;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 12px 12px 44px;font-size:14px}
+.flowd div::before{counter-increment:f;content:counter(f);position:absolute;left:10px;top:12px;width:24px;height:24px;border-radius:7px;background:#0e5a7a;color:#fff;font-weight:700;font-size:12.5px;display:grid;place-items:center}
+.flowd b{display:block;margin-bottom:2px}
+.arch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:stretch}
+.arch .col{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
+.arch .col.core{background:#0f1d2e;color:#e2e8f0;border-color:#0f1d2e}.arch .col.core h3{color:#fff}
+.arch h3{font-size:15px;margin:0 0 8px}.arch ul{margin:0;padding-left:18px;font-size:14px}.arch li{margin-bottom:5px}
+.arch .col.core li{color:#cbd5e1}
+.mcpbar{margin-top:12px;background:#ecfeff;border:1px dashed #0ea5a4;border-radius:12px;padding:12px 14px;font-size:14px}
+.mcpbar code{background:#fff;border:1px solid #bae6fd;border-radius:6px;padding:1px 6px;font-size:12.5px}
+/* phòng thí nghiệm */
+.lab{background:#0f1b26;border-radius:18px;padding:18px;color:#e2e8f0}
+.lab h3{color:#fff;font-size:15px;margin:0 0 10px}
+.lab-g{display:grid;grid-template-columns:minmax(0,1fr) 320px minmax(0,1fr);gap:18px;align-items:start}
+.steps{display:grid;gap:8px}
+.steps button{font:inherit;text-align:left;font-size:14px;border:1px solid #2b4152;background:#16283a;color:#cbd5e1;border-radius:12px;padding:10px 12px;cursor:pointer}
+.steps button b{color:#fff;display:block;font-size:14px}
+.steps button[aria-pressed="true"]{border-color:#67e8f9;background:#123444}
+.why{background:#16283a;border:1px solid #233a4d;border-radius:14px;padding:14px;font-size:14px;color:#cbd5e1;min-height:200px}
+.why b{color:#a5f3fc}.why ul{padding-left:18px;margin:6px 0 0}.why li{margin-bottom:6px}
+.why code{background:#0f1b26;border:1px solid #233a4d;border-radius:6px;padding:1px 6px;color:#a7f3d0;font-size:12.5px}
+.ph{width:300px;margin:0 auto;background:#0b0f14;border-radius:40px;padding:12px;box-shadow:0 18px 40px rgba(0,0,0,.45),inset 0 0 0 2px #2a3440}
+.ph .scr{display:none;background:#f4f6f9;color:#1e293b;border-radius:30px;height:560px;overflow:hidden;position:relative;font-size:13.5px;line-height:1.45}
+.ph .scr.on{display:flex;flex-direction:column}
+.sb{display:flex;justify-content:space-between;align-items:center;padding:10px 22px 4px;font-size:12px;font-weight:600;color:#0f172a}
+.sb i{width:84px;height:22px;background:#0b0f14;border-radius:14px;display:block}
+.ab{display:flex;align-items:center;gap:8px;padding:8px 14px;background:#fff;border-bottom:1px solid #e2e8f0;font-weight:700;font-size:14px}
+.ab .bk{color:#0e7490;font-weight:400}
+.ab .tag{margin-left:auto;font-size:10.5px;font-weight:700;background:#ecfeff;color:#0e7490;border-radius:99px;padding:2px 8px}
+.bd{flex:1;overflow:auto;padding:12px 14px}
+.cd{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:10px 12px;margin-bottom:10px}
+.cd h4{margin:0 0 4px;font-size:13.5px}
+.mut{color:#64748b;font-size:12px}
+.ok{color:#047857;font-weight:600}.warn{color:#b45309;font-weight:600}.bad{color:#b91c1c;font-weight:600}
+.pill{display:inline-block;font-size:11px;border-radius:99px;padding:2px 8px;background:#f1f5f9;color:#334155;margin:2px 2px 0 0}
+.pill.g{background:#dcfce7;color:#166534}.pill.y{background:#fef3c7;color:#92400e}.pill.r{background:#fee2e2;color:#991b1b}.pill.b{background:#e0f2fe;color:#075985}
+.btnp{display:block;text-align:center;background:#0e7490;color:#fff;border-radius:12px;padding:10px;font-weight:700;margin-top:8px}
+.btns{display:block;text-align:center;background:#fff;color:#0e7490;border:1px solid #0e7490;border-radius:12px;padding:9px;font-weight:600;margin-top:6px}
+.row{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px dashed #e2e8f0}.row:last-child{border:0}
+.push{margin:10px;background:rgba(255,255,255,.96);border-radius:16px;padding:10px 12px;box-shadow:0 6px 20px rgba(15,23,42,.18)}
+.push b{display:block;font-size:13px}
+.lock{background:linear-gradient(160deg,#1e3a5f,#0e7490);color:#fff}
+.lock .clock{font-size:54px;font-weight:300;text-align:center;margin-top:30px}.lock .date{text-align:center;font-size:13px;opacity:.85;margin-bottom:20px}
+.qr{width:150px;height:150px;margin:8px auto;background:
+ conic-gradient(from 90deg at 20% 20%,#0f172a 25%,transparent 0) 0 0/30px 30px,
+ repeating-linear-gradient(45deg,#0f172a 0 6px,#fff 6px 12px);border:8px solid #fff;outline:1px solid #e2e8f0;border-radius:8px}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.slots span{text-align:center;border-radius:9px;padding:7px 2px;font-size:12px;border:1px solid #e2e8f0;background:#fff}
+.slots .full{background:#f1f5f9;color:#94a3b8;text-decoration:line-through}.slots .low{border-color:#fbbf24;background:#fffbeb}.slots .sel{background:#0e7490;color:#fff;border-color:#0e7490}
+.bars{display:flex;align-items:flex-end;gap:6px;height:90px;margin-top:6px}
+.bars i{flex:1;background:#67e8f9;border-radius:4px 4px 0 0;display:block}
+.chk{display:flex;gap:8px;align-items:flex-start;padding:6px 0;font-size:12.5px}
+.chk s{flex:none;width:16px;height:16px;border:1.5px solid #94a3b8;border-radius:4px;margin-top:2px;text-decoration:none}
+.chk s.on{background:#0e7490;border-color:#0e7490}
+/* chat */
+.chat-g{display:grid;grid-template-columns:320px minmax(0,1fr);gap:18px;align-items:start}
+.sc-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.sc-tabs button{font:inherit;font-size:13.5px;border:1px solid #2b4152;background:#16283a;color:#cbd5e1;border-radius:99px;padding:7px 13px;cursor:pointer}
+.sc-tabs button[aria-pressed="true"]{background:#67e8f9;color:#06232b;border-color:#67e8f9;font-weight:700}
+.cv{display:flex;flex-direction:column;gap:8px}
+.bu{max-width:86%;border-radius:16px;padding:8px 11px;font-size:13px;animation:pop .25s ease}
+.bu.u{align-self:flex-end;background:#0e7490;color:#fff;border-bottom-right-radius:4px}
+.bu.a{align-self:flex-start;background:#fff;border:1px solid #e2e8f0;border-bottom-left-radius:4px}
+.bu.sys{align-self:center;background:#f1f5f9;color:#475569;font-size:11.5px;border-radius:8px}
+.cf{display:flex;gap:6px;align-self:flex-start}
+.cf button{font:inherit;font-size:12.5px;border-radius:10px;padding:6px 10px;cursor:pointer;border:1px solid #0e7490;background:#fff;color:#0e7490}
+.cf button.y{background:#0e7490;color:#fff}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.log{background:#0b141d;border:1px solid #233a4d;border-radius:14px;padding:12px;font:12.5px/1.6 ui-monospace,Menlo,Consolas,monospace;color:#cbd5e1;min-height:300px;max-height:520px;overflow:auto}
+.log .l{animation:pop .25s ease;margin-bottom:6px;white-space:pre-wrap;word-break:break-word}
+.log .k{color:#67e8f9}.log .r{color:#a7f3d0}.log .w{color:#fcd34d}.log .x{color:#fca5a5}
+.ctl{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.ctl button{font:inherit;font-size:13.5px;border-radius:10px;padding:8px 12px;cursor:pointer;border:1px solid #2b4152;background:#16283a;color:#e2e8f0}
+.ctl button.go{background:#67e8f9;color:#06232b;border-color:#67e8f9;font-weight:700}
+.legend{font-size:12.5px;color:#94a3b8;margin-top:10px}
+@media(max-width:980px){.lab-g{grid-template-columns:1fr}.chat-g{grid-template-columns:1fr}.arch{grid-template-columns:1fr}}
+@media(max-width:360px){.ph{width:100%}}
+</style>
+</head>
+<body>
+<!-- toritech:top -->
+<style>
+#tt-top,#tt-top :not(svg,svg *),#tt-foot,#tt-foot :not(svg,svg *){all:revert;box-sizing:border-box}
+#tt-top{display:block;width:100%;align-self:stretch;justify-self:stretch;grid-column:1/-1;margin:0;background:#0b1426;color:#e2e8f0;font:500 14px/1.4 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;border-bottom:1px solid #1e2a44;position:relative;z-index:2147483000}
+#tt-top .tt-in{max-width:1200px;margin:0 auto;padding:9px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#tt-top a{color:inherit;text-decoration:none}
+#tt-top .tt-brand{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.04em;color:#fff}
+#tt-top .tt-brand svg{width:26px;height:26px;display:block}
+#tt-top .tt-crumb{flex:1;min-width:0;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+#tt-top .tt-crumb a{color:#cbd5e1}#tt-top .tt-crumb a:hover{color:#22d3ee}
+#tt-top .tt-btn{display:inline-block;padding:6px 12px;border-radius:999px;border:1px solid #334155;font-size:13px;font-weight:600;white-space:nowrap}
+#tt-top .tt-btn:hover{border-color:#22d3ee;color:#22d3ee}
+#tt-top .tt-cta{background:#14b8a6;border-color:#14b8a6;color:#04201c}
+#tt-top .tt-cta:hover{background:#2dd4bf;color:#04201c}
+#tt-foot{display:block;width:100%;align-self:stretch;justify-self:stretch;grid-column:1/-1;margin:0;background:#0b1426;color:#cbd5e1;font:400 14px/1.55 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;position:relative;z-index:2}
+#tt-foot .tt-in{max-width:1200px;margin:0 auto;padding:32px 16px 22px}
+#tt-foot h2{margin:0 0 4px;font-size:20px;font-weight:700;color:#fff}
+#tt-foot .tt-sub{margin:0 0 18px;color:#94a3b8;font-size:13.5px}
+#tt-foot a{color:inherit;text-decoration:none}
+#tt-foot ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+#tt-foot li{margin:0;padding:0}
+#tt-foot li a{display:flex;gap:12px;align-items:flex-start;padding:10px;border:1px solid #1e2a44;border-radius:12px;background:#111c33;height:100%}
+#tt-foot li a:hover{border-color:#22d3ee}
+#tt-foot li img{width:112px;height:59px;object-fit:cover;border-radius:6px;flex:none;background:#1e2a44;display:block}
+#tt-foot li b{display:block;color:#fff;font-size:14px;font-weight:600;line-height:1.35}
+#tt-foot li small{display:block;color:#94a3b8;font-size:12px;margin-top:3px}
+#tt-foot .tt-more{display:inline-block;margin-top:16px;color:#22d3ee;font-weight:600}
+#tt-foot .tt-legal{margin-top:24px;padding-top:14px;border-top:1px solid #1e2a44;font-size:12.5px;color:#94a3b8;display:flex;gap:6px 16px;flex-wrap:wrap}
+#tt-foot .tt-legal a:hover{color:#22d3ee}
+@media print{#tt-top,#tt-foot{display:none}}
+</style>
+<div id="tt-top" role="banner"><div class="tt-in"><a class="tt-brand" href="../index.html" aria-label="TORITECH – Trang chủ"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="tt-lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#14b8a6"/></linearGradient></defs><path d="M20 3l15 8.5v17L20 37 5 28.5v-17z" fill="url(#tt-lg)"/><path d="M20 3l15 8.5L20 20 5 11.5z" fill="#a5f3fc" opacity=".55"/><path d="M13 15h14M20 15v13" stroke="#062029" stroke-width="3.2" stroke-linecap="round"/></svg>TORITECH</a><nav class="tt-crumb" aria-label="Vị trí"><a href="../du-an.html">Dự án</a> / <a href="../du-an-mcp-ai-agent.html">MCP &amp; AI Agent</a> / Đăng ký kênh nhận thông báo với sự đồng ý ký số, rút đồng ý trong 24 giờ</nav><a class="tt-btn" href="../du-an-mcp-ai-agent.html">← Về hạng mục MCP &amp; AI Agent</a><a class="tt-btn tt-cta" href="../lien-he.html">Liên hệ</a></div></div>
+<!-- /toritech:top -->
+<main>
+<header class="hero-p"><div class="wrap">
+<span class="eyebrow">MCP & AI Agent · Dịch vụ công</span>
+<h1>Đăng ký kênh nhận thông báo với sự đồng ý ký số, rút đồng ý trong 24 giờ</h1>
+<p class="lead">Muốn đưa thông báo của cơ quan nhà nước như thuế, bảo hiểm hay đăng kiểm lên một ứng dụng thương mại, câu hỏi đầu tiên luôn là: <b style="color:#fff">ai cho phép?</b> Mô hình này trả lời bằng một bản ghi đồng ý có ký số. Người dân tự đăng ký, cơ quan phát hành xác minh trước khi gửi, và người dân rút đồng ý bằng một chạm. Trong 24 giờ sau đó hệ thống ngừng gửi và xoá dữ liệu.</p>
+<p class="lead" style="margin-top:10px">Đây là lớp nền chung cho mọi mô hình chuyển tiếp thông báo. Lớp này cũng cho phép một trợ lý AI trả lời người dân rằng “ai đang giữ dữ liệu của tôi” và giúp họ rút quyền mà không phải tìm trong menu.</p>
+<div class="chips"><span>Định danh điện tử mức 2 / eKYC</span><span>Màn hình đồng ý riêng</span><span>Bản ghi đồng ý ký số</span><span>Cơ quan phát hành xác minh</span><span>Rút đồng ý → ngừng gửi trong 24 giờ</span><span>Trợ lý quyền riêng tư qua MCP</span></div>
+</div></header>
+<section class="sec"><div class="wrap">
+<h2>Vì sao cần một bản ghi đồng ý “kiểm chứng được”?</h2><p class="lead">Một ô “Tôi đồng ý với điều khoản” không đủ khi dữ liệu do cơ quan nhà nước phát hành.</p>
+<div class="fn"><div class="card"><span class="num">1</span><h3>Cơ quan phát hành phải tự bảo vệ mình</h3><p>Cơ quan chỉ được cung cấp thông tin riêng cho chính chủ thể, hoặc bên được chủ thể uỷ quyền. Họ cần bằng chứng uỷ quyền mà họ tự kiểm tra được, chứ không chỉ một lời cam kết của doanh nghiệp.</p></div><div class="card"><span class="num">2</span><h3>Pháp luật đòi hỏi kiểm chứng được</h3><p>Nghị định 356/2025/NĐ-CP yêu cầu sự đồng ý thể hiện qua nền tảng số phải kiểm chứng được chủ thể, thời điểm và nội dung đã đồng ý.</p></div><div class="card"><span class="num">3</span><h3>Người dân phải rút được dễ như lúc đăng ký</h3><p>Nếu rút đồng ý phải gọi tổng đài hay gửi văn bản thì quyền đó chỉ có trên giấy. Rút đồng ý phải là một nút bấm có hiệu lực thật.</p></div></div>
+</div></section>
+<section class="sec"><div class="wrap">
+<h2>Bốn bên, bốn vai</h2><p class="lead">Mô hình không phụ thuộc lĩnh vực. Bảng dưới đây là phân vai chung, áp dụng cho thông báo thuế, bảo hiểm xã hội, đăng kiểm và các thông báo tương tự.</p>
+<div class="tblw"><table class="t"><thead><tr><th>Bên</th><th>Vai trò</th><th>Quan hệ pháp lý</th></tr></thead><tbody><tr><td>Cơ quan phát hành thông báo</td><td>Quyết định loại thông báo, phạm vi dữ liệu, thời hạn lưu. Phê duyệt mẫu nội dung đồng ý. Xác minh từng bản ghi trước khi kích hoạt. Tạm dừng kết nối khi có rủi ro</td><td>Biên bản ghi nhớ và thoả thuận kết nối kỹ thuật với đơn vị vận hành</td></tr><tr><td>Đơn vị vận hành cổng & mini app</td><td>Tự đầu tư, vận hành. Ghi nhận đồng ý, ký số bản ghi. Chuyển tiếp nguyên văn. Báo cáo vận hành hằng tháng</td><td>Bên kiểm soát và xử lý dữ liệu cá nhân của người dùng mini app</td></tr><tr><td>Nền tảng đối tác (ngân hàng, ví)</td><td>Đặt mini app, cung cấp chức năng thanh toán. Không truy cập nội dung thông báo</td><td>Hợp đồng dịch vụ với đơn vị vận hành</td></tr><tr><td>Người dân</td><td>Tự đăng ký, đồng ý, rút đồng ý bất cứ lúc nào</td><td>Chủ thể dữ liệu, người uỷ quyền nhận thông tin</td></tr></tbody></table></div>
+</div></section>
+<section class="sec alt"><div class="wrap">
+<h2>Vòng đời của một sự đồng ý</h2>
+<div class="flowd"><div><b>Xác thực danh tính</b>Tài khoản định danh điện tử mức 2 hoặc eKYC đã đối chiếu dữ liệu dân cư. Không thu ảnh giấy tờ, không lưu sinh trắc học.</div><div><b>Đọc nội dung đồng ý</b>Màn hình riêng, không gộp với điều khoản chung: uỷ quyền nhận thông báo, mục đích, loại dữ liệu, thời hạn, quyền rút.</div><div><b>Ký số bản ghi</b>Hệ thống tạo bản ghi gồm định danh, phiên bản nội dung, thời điểm và kênh, rồi ký số và gửi kèm yêu cầu đăng ký.</div><div><b>Xác minh, kích hoạt</b>Cơ quan phát hành kiểm tra chữ ký, đối chiếu định danh với mã hồ sơ. Đạt thì kích hoạt kênh, không đạt thì từ chối kèm lý do.</div><div><b>Sử dụng</b>Thông báo được chuyển tiếp nguyên văn. Mỗi lượt hiển thị đều được ghi nhật ký.</div><div><b>Rút đồng ý</b>Một chạm trên mini app hoặc một câu với trợ lý AI. Trong 24 giờ: báo cơ quan ngừng gửi, xoá thông báo đã lưu, giữ nhật ký truy vết.</div></div>
+</div></section>
+<section class="sec"><div class="wrap">
+<h2>Mô phỏng trên điện thoại</h2><p class="lead">Bốn màn hình mô phỏng đăng ký và quản lý sự đồng ý trên mini app. Mã và thời gian đều là dữ liệu giả lập.</p>
+<div class="lab" data-lab><div class="lab-g">
+<div><h3>Đăng ký và quản lý đồng ý</h3><div class="steps"><button data-s="s1"><b>1. Xác thực</b>Định danh mức 2</button><button data-s="s2"><b>2. Đồng ý</b>Màn hình riêng</button><button data-s="s3"><b>3. Bản ghi ký số</b>Gửi cơ quan xác minh</button><button data-s="s4"><b>4. Dữ liệu của tôi</b>Xem, rút, xoá</button></div></div>
+<div class="ph"><div class="scr " data-s="s1"><div class="sb"><span>9:41</span><i></i><span>5G ▮▮▮</span></div><div class="ab"><span class="bk">‹</span>Đăng ký nhận thông báo<span class="tag">Bước 1/4</span></div><div class="bd"><div class="cd" style="text-align:center"><div style="font-size:40px">🪪</div><h4>Xác thực danh tính</h4><p class="mut">Chọn một cách xác thực đã đối chiếu dữ liệu dân cư.</p><span class="btnp">Tài khoản định danh điện tử mức 2</span><span class="btns">eKYC của ngân hàng (đã đối chiếu)</span></div>
+<div class="cd"><span class="pill g">Không chụp giấy tờ</span><span class="pill g">Không lưu sinh trắc học</span></div></div></div><div class="scr " data-s="s2"><div class="sb"><span>9:41</span><i></i><span>5G ▮▮▮</span></div><div class="ab"><span class="bk">‹</span>Nội dung đồng ý<span class="tag">Bước 2/4</span></div><div class="bd"><div class="cd"><h4>Bạn uỷ quyền cho mini app nhận thông báo của chính bạn</h4>
+<div class="row"><span class="mut">Mục đích</span><span>Hiển thị thông báo</span></div>
+<div class="row"><span class="mut">Dữ liệu</span><span>Nội dung thông báo, mã hồ sơ</span></div>
+<div class="row"><span class="mut">Bên nhận</span><span>Đơn vị vận hành mini app</span></div>
+<div class="row"><span class="mut">Thời hạn</span><span>Đến khi bạn rút</span></div>
+<div class="row"><span class="mut">Không chia sẻ cho</span><span>Ngân hàng, ví, bên quảng cáo</span></div></div>
+<div class="chk"><s></s><span>Tôi đã đọc và đồng ý (phiên bản 1.2)</span></div>
+<span class="btnp" style="opacity:.5">Xác nhận</span></div></div><div class="scr " data-s="s3"><div class="sb"><span>9:41</span><i></i><span>5G ▮▮▮</span></div><div class="ab"><span class="bk">‹</span>Đang xác minh<span class="tag">Bước 3/4</span></div><div class="bd"><div class="cd"><span class="pill y">Chờ cơ quan phát hành xác minh</span><h4>Bản ghi đồng ý của bạn</h4>
+<div class="row"><span class="mut">Mã bản ghi</span><span>DY-7F3A…</span></div>
+<div class="row"><span class="mut">Thời điểm</span><span>10:24:07 02/12</span></div>
+<div class="row"><span class="mut">Phiên bản</span><span>1.2</span></div>
+<div class="row"><span class="mut">Kênh</span><span>Mini app · ngân hàng số</span></div>
+<div class="row"><span class="mut">Chữ ký hệ thống</span><span class="ok">Đã ký</span></div></div>
+<div class="cd"><span class="ok">✔ Đã kích hoạt lúc 10:31</span><p class="mut">Cơ quan đã đối chiếu định danh với mã hồ sơ của bạn.</p></div></div></div><div class="scr " data-s="s4"><div class="sb"><span>9:41</span><i></i><span>5G ▮▮▮</span></div><div class="ab"><span class="bk">‹</span>Dữ liệu của tôi<span class="tag">Quyền của bạn</span></div><div class="bd"><div class="cd"><h4>Đang hiệu lực</h4><div class="row"><span>Thông báo thuế</span><span class="pill g">Đang nhận</span></div><div class="row"><span>Nhắc hạn đăng kiểm</span><span class="pill g">Đang nhận</span></div></div>
+<div class="cd"><h4>Ai đã xem dữ liệu của tôi?</h4><div class="row"><span class="mut">02/12 10:40</span><span>Bạn · mở thông báo</span></div><div class="row"><span class="mut">02/12 10:39</span><span>Cổng · chuyển tiếp</span></div></div>
+<span class="btns" style="color:#b91c1c;border-color:#b91c1c">Rút đồng ý & xoá dữ liệu</span>
+<p class="mut">Sau khi rút: ngừng gửi và xoá thông báo đã lưu trong 24 giờ. Nhật ký truy vết vẫn được giữ theo quy định.</p></div></div></div>
+<div class="why"><div data-s="s1"><h3>Hệ thống làm gì ở bước này</h3><p>Mini app chỉ nhận <b>kết quả xác thực</b> (đạt hoặc không, kèm số định danh đã đối chiếu), không nhận ảnh giấy tờ.</p><ul><li>Dùng lại eKYC sẵn có của ngân hàng nên người dân không phải chụp lại giấy tờ.</li><li>Tài khoản chưa đạt mức 2 thì không được đăng ký, nhằm chặn từ gốc rủi ro gửi nhầm người.</li></ul></div><div data-s="s2"><h3>Hệ thống làm gì ở bước này</h3><p>Thiết kế theo <b>Điều 9 Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15</b>:</p><ul><li>Màn hình riêng, không gộp với điều khoản sử dụng chung.</li><li>Ô đồng ý không tick sẵn. Nút xác nhận chỉ sáng khi người dùng tự tick.</li><li>Mẫu nội dung do cơ quan phát hành duyệt trước, và có số phiên bản.</li></ul></div><div data-s="s3"><h3>Hệ thống làm gì ở bước này</h3><p>Bản ghi đồng ý (giả lập):</p><p><code>{"ma":"DY-7F3A…","chu_the":"hash(định danh)","noi_dung_v":"1.2","thoi_diem":"…T10:24:07+07","kenh":"miniapp/bank","chu_ky":"…"}</code></p><ul><li>Lưu <b>bản băm</b> của số định danh, không lưu nguyên văn ở nhật ký.</li><li>Cơ quan phát hành tự kiểm tra chữ ký bằng khoá công khai của đơn vị vận hành.</li></ul></div><div data-s="s4"><h3>Hệ thống làm gì ở bước này</h3><p>Quyền của chủ thể dữ liệu được làm thành <b>chức năng tự phục vụ</b>:</p><ul><li>Xem từng sự đồng ý đang hiệu lực và nhật ký truy cập.</li><li>Rút đồng ý. Trong 24 giờ hệ thống báo cơ quan ngừng gửi và xoá thông báo đã lưu, có biên bản xoá.</li><li>Rút đồng ý không làm mất các kênh thông báo chính thức khác theo quy định.</li></ul></div></div>
+</div><p class="legend">Bấm từng bước bên trái để xem màn hình và logic xử lý.</p></div>
+</div></section>
+<section class="sec alt"><div class="wrap">
+<h2>Trợ lý AI quyền riêng tư</h2><p class="lead">Cùng bộ chức năng “Dữ liệu của tôi” được mở thành công cụ MCP. Người dân hỏi bằng lời thường, trợ lý tra đúng bản ghi và làm thay các thao tác rút hay xoá, luôn kèm bước xác nhận.</p>
+<div class="lab" data-chat>
+<div class="sc-tabs"></div>
+<div class="chat-g">
+<div class="ph"><div class="scr on"><div class="sb"><span>9:41</span><i></i><span>5G ▮▮▮</span></div><div class="ab"><span class="bk">‹</span>Trợ lý của tôi<span class="tag">AI Agent</span></div><div class="bd"><div class="cv"></div></div></div></div>
+<div><h3>Nhật ký gọi công cụ MCP (giả lập)</h3><div class="log"></div>
+<div class="ctl"><button class="go">▶ Chạy kịch bản</button><button class="rs">↺ Làm lại</button></div>
+<p class="legend">Quy tắc: các công cụ consent.revoke và data.delete bắt buộc có bước xác nhận của người dùng ngay trong cuộc trò chuyện. Không có công cụ nào cho phép AI tự tạo đồng ý mới thay người dùng.</p></div>
+</div>
+<script type="application/json">[{"name": "Ai đang giữ dữ liệu của tôi?", "intro": "Trợ lý quyền riêng tư (MCP) — công cụ consent.* của đơn vị vận hành", "steps": [{"t": "u", "x": "Tôi đã cho những ứng dụng nào nhận thông báo của tôi vậy?"}, {"t": "call", "x": "consent.list(status=\"active\")"}, {"t": "res", "x": "[{ma:\"DY-7F3A\", loai:\"thông báo thuế\", tu:\"02/12\"}, {ma:\"DY-21C0\", loai:\"nhắc hạn đăng kiểm\", tu:\"15/09\"}]"}, {"t": "call", "x": "access_log.summary(days=30)"}, {"t": "res", "x": "{luot_chuyen_tiep:3, luot_ban_mo:3, truy_cap_quan_tri:0}"}, {"t": "a", "x": "Anh đang có <b>2 sự đồng ý<\/b> còn hiệu lực: nhận thông báo thuế (từ 02/12) và nhắc hạn đăng kiểm (từ 15/09). Trong 30 ngày qua có 3 thông báo được chuyển tới anh, anh đã mở cả 3, và <b>không có<\/b> lượt truy cập nào của nhân viên quản trị."}]}, {"name": "Rút đồng ý bằng một câu", "intro": "Rút đồng ý là thao tác thay đổi dữ liệu → bắt buộc người dùng xác nhận", "steps": [{"t": "u", "x": "Tôi không muốn nhận nhắc hạn đăng kiểm ở đây nữa, xoá luôn đi."}, {"t": "call", "x": "consent.get(ma=\"DY-21C0\")"}, {"t": "res", "x": "{loai:\"nhắc hạn đăng kiểm\", du_lieu_luu:\"4 thông báo\"}"}, {"t": "a", "x": "Mình sẽ <b>rút đồng ý<\/b> nhắc hạn đăng kiểm. Trong 24 giờ, hệ thống báo cơ quan ngừng gửi và xoá 4 thông báo đã lưu. Nhật ký truy vết vẫn được giữ theo quy định. Anh xác nhận nhé?"}, {"t": "confirm", "yes": "Xác nhận rút", "no": "Thôi, giữ lại", "cancel": "Mình giữ nguyên, chưa thay đổi gì."}, {"t": "call", "x": "consent.revoke(ma=\"DY-21C0\", xac_nhan_boi=\"nguoi_dung\")"}, {"t": "res", "x": "{trang_thai:\"đang rút\", han_hoan_tat:\"≤ 24h\", ma_yeu_cau:\"RY-0931\"}"}, {"t": "note", "x": "Cổng → cơ quan phát hành: ngừng gửi; hàng đợi xoá dữ liệu đã lên lịch"}, {"t": "a", "x": "Đã gửi yêu cầu (mã <b>RY-0931<\/b>). Mình sẽ báo khi đã xoá xong và kèm biên bản xoá."}, {"t": "sys", "x": "14:02 hôm sau · Đã ngừng gửi và xoá 4 thông báo"}]}]</script>
+</div>
+</div></section>
+<section class="sec"><div class="wrap">
+<h2>Cam kết vận hành</h2>
+<div class="tblw"><table class="t"><thead><tr><th>Hạng mục</th><th>Cam kết</th></tr></thead><tbody><tr><td>Ngừng gửi sau khi rút đồng ý</td><td>Trong vòng 24 giờ, có xác nhận gửi người dùng</td></tr><tr><td>Xoá dữ liệu</td><td>Xoá thông báo đã lưu và lập biên bản xoá. Chỉ giữ nhật ký phục vụ truy vết</td></tr><tr><td>Báo sự cố</td><td>Báo ngay cho cơ quan phát hành khi phát hiện hoặc nghi ngờ truy cập trái phép, hiển thị sai người. Thông báo vi phạm theo pháp luật về bảo vệ dữ liệu cá nhân</td></tr><tr><td>Báo cáo hằng tháng</td><td>Số người đăng ký và rút đăng ký, số thông báo chuyển phát thành công và thất bại, sự cố và cách xử lý</td></tr><tr><td>Khi chấm dứt</td><td>Báo người dùng trước ít nhất 30 ngày, ngừng tiếp nhận, xoá dữ liệu, bàn giao nhật ký khi được yêu cầu</td></tr><tr><td>Không độc quyền</td><td>Thoả thuận không tạo quyền ưu tiên cho đơn vị vận hành. Cơ quan phát hành có thể kết nối thêm đơn vị khác</td></tr></tbody></table></div>
+</div></section>
+
+<section class="sec alt" id="phan-bien"><div class="wrap">
+<h2>Phản biện: có cần làm kỹ phần đồng ý đến vậy?</h2><p class="lead">Lớp đồng ý không tạo ra tính năng người dân nhìn thấy ngay, nên dễ bị làm qua loa. Đây là lý do không nên.</p><div class="pb"><div class="card"><h3>Vì sao nên làm</h3><ul><li>Bằng chứng uỷ quyền mà cơ quan tự kiểm tra được là điều kiện để cơ quan dám mở kết nối. Không có lớp này thì mọi mô hình chuyển tiếp thông báo đều dừng ở vòng thảo luận.</li><li>Làm một lần, dùng lại cho nhiều loại thông báo: thuế, bảo hiểm, đăng kiểm. Mỗi lĩnh vực mới chỉ cần thêm mẫu nội dung đồng ý được duyệt.</li><li>Rút đồng ý dễ thì người dân dễ tin để đăng ký. Tỷ lệ đăng ký là chỉ số quyết định thí điểm có được mở rộng hay không.</li><li>Lớp đồng ý có cấu trúc giúp trợ lý AI trả lời chính xác câu hỏi “ai giữ dữ liệu của tôi” thay vì đoán.</li></ul></div><div class="card no"><h3>Nếu không làm thì sao</h3><ul><li>Cơ quan phát hành không có căn cứ để cung cấp thông tin cho bên thứ ba, nên mô hình không thể đi vào vận hành.</li><li>Một tranh chấp về việc “tôi chưa từng đồng ý” cũng đủ làm dừng cả thí điểm, vì không có bằng chứng thời điểm và nội dung.</li><li>Nếu rút đồng ý chỉ có trên giấy, đơn vị vận hành có nguy cơ vi phạm Luật Bảo vệ dữ liệu cá nhân, mức phạt cao và mất uy tín với cả các nền tảng đối tác.</li></ul></div></div>
+<p style="margin-top:22px"><a class="btn btn-primary" href="../lien-he.html?topic=mcp">Trao đổi triển khai</a></p>
+</div></section>
+</main>
+<script>
+(function(){
+document.querySelectorAll('[data-lab]').forEach(function(lab){
+  var bs=lab.querySelectorAll('.steps button');
+  function show(s){
+    bs.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.s===s?'true':'false')});
+    lab.querySelectorAll('.scr').forEach(function(x){x.classList.toggle('on',x.dataset.s===s)});
+    lab.querySelectorAll('.why [data-s]').forEach(function(x){x.hidden=x.dataset.s!==s});
+  }
+  bs.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.s)})});
+  show(bs[0].dataset.s);
+});
+document.querySelectorAll('[data-chat]').forEach(function(box){
+  var data=JSON.parse(box.querySelector('script[type="application/json"]').textContent);
+  var cv=box.querySelector('.cv'),log=box.querySelector('.log'),tabs=box.querySelector('.sc-tabs'),bd=box.querySelector('.ph .bd');
+  var cur=0,timer=null,i=0;
+  data.forEach(function(sc,k){var b=document.createElement('button');b.textContent=sc.name;b.addEventListener('click',function(){load(k)});tabs.appendChild(b)});
+  function add(el,parent){parent.appendChild(el);parent.scrollTop=parent.scrollHeight;bd.scrollTop=bd.scrollHeight}
+  function bubble(c,t){var d=document.createElement('div');d.className='bu '+c;d.innerHTML=t;add(d,cv)}
+  function line(c,t){var d=document.createElement('div');d.className='l '+c;d.textContent=t;add(d,log)}
+  function load(k){
+    cur=k;i=0;clearTimeout(timer);cv.innerHTML='';log.innerHTML='';
+    tabs.querySelectorAll('button').forEach(function(b,j){b.setAttribute('aria-pressed',j===k?'true':'false')});
+    line('w','# '+data[k].intro);
+  }
+  function step(){
+    var s=data[cur].steps;if(i>=s.length)return;var m=s[i++];
+    if(m.t==='u')bubble('u',m.x);
+    else if(m.t==='a')bubble('a',m.x);
+    else if(m.t==='sys')bubble('sys',m.x);
+    else if(m.t==='call')line('k','→ '+m.x);
+    else if(m.t==='res')line('r','← '+m.x);
+    else if(m.t==='note')line('w','# '+m.x);
+    else if(m.t==='confirm'){
+      var d=document.createElement('div');d.className='cf';
+      var y=document.createElement('button');y.className='y';y.textContent=m.yes||'Đồng ý';
+      var n=document.createElement('button');n.textContent=m.no||'Không';
+      y.onclick=function(){d.remove();bubble('u',m.yes||'Đồng ý');line('w','# Người dùng xác nhận: '+(m.yes||'Đồng ý'));timer=setTimeout(run,500)};
+      n.onclick=function(){d.remove();bubble('u',m.no||'Không');line('x','# Người dùng từ chối → Agent dừng, không thực hiện thao tác');bubble('a',m.cancel||'Mình đã dừng lại, chưa thực hiện gì cả.');};
+      d.appendChild(y);d.appendChild(n);add(d,cv);return 'wait';
+    }
+  }
+  function run(){clearTimeout(timer);var r=step();if(r==='wait')return;if(i<data[cur].steps.length)timer=setTimeout(run,data[cur].steps[i-1].t==='call'?650:900)}
+  box.querySelector('.go').addEventListener('click',function(){load(cur);timer=setTimeout(run,300)});
+  box.querySelector('.rs').addEventListener('click',function(){load(cur)});
+  load(0);
+});
+})();
+</script>
+<!-- toritech:foot -->
+<div id="tt-foot" role="contentinfo"><div class="tt-in"><h2>Cùng hạng mục: MCP &amp; AI Agent</h2><p class="tt-sub">Các dự án và hồ sơ khác của TORITECH trong hạng mục này.</p><ul><li><a href="van-thu-so-vi-pham-giao-thong.html"><img src="../assets/img/du-an/thumb/van-thu-so-vi-pham-giao-thong.webp" alt="" loading="lazy" width="112" height="59"><span><b>Văn thư số xử lý vi phạm giao thông</b><small>Mô phỏng 2.5D</small></span></a></li><li><a href="dvc-connector-ai.html"><img src="../assets/img/du-an/thumb/dvc-connector-ai.webp" alt="" loading="lazy" width="112" height="59"><span><b>DVC Connector – Tự động hoá dịch vụ công bằng AI</b><small>Trang sản phẩm</small></span></a></li><li><a href="claude-van-hanh-nhan-tin-cskh-mcp.html"><img src="../assets/img/du-an/thumb/claude-van-hanh-nhan-tin-cskh-mcp.webp" alt="" loading="lazy" width="112" height="59"><span><b>AI Agent vận hành hệ thống nhắn tin CSKH qua MCP</b><small>Mô phỏng 2.5D</small></span></a></li><li><a href="vmgportal-ai-sms.html"><img src="../assets/img/du-an/thumb/vmgportal-ai-sms.webp" alt="" loading="lazy" width="112" height="59"><span><b>VMGPortal – AI Agent vận hành Nền tảng nhắn tin SMS của VMG</b><small>Trang sản phẩm</small></span></a></li><li><a href="tu-dong-ban-bao-hiem-xe-qua-zalo.html"><img src="../assets/img/du-an/thumb/tu-dong-ban-bao-hiem-xe-qua-zalo.webp" alt="" loading="lazy" width="112" height="59"><span><b>Tự động bán bảo hiểm xe qua Zalo</b><small>Trang sản phẩm</small></span></a></li><li><a href="tro-ly-giao-thong-bao-hiem-tnds.html"><img src="../assets/img/du-an/thumb/tro-ly-giao-thong-bao-hiem-tnds.webp" alt="" loading="lazy" width="112" height="59"><span><b>Tặng gói trợ lý giao thông kèm bảo hiểm TNDS ô tô, xe máy</b><small>Mô hình tương tác</small></span></a></li><li><a href="ai-ho-tro-thu-tuc-hanh-chinh-cong.html"><img src="../assets/img/du-an/thumb/ai-ho-tro-thu-tuc-hanh-chinh-cong.webp" alt="" loading="lazy" width="112" height="59"><span><b>Mô hình AI hỗ trợ thủ tục hành chính công</b><small>Mô hình tương tác</small></span></a></li><li><a href="tro-ly-dong-hanh-tinh-than.html"><img src="../assets/img/du-an/thumb/tro-ly-dong-hanh-tinh-than.webp" alt="" loading="lazy" width="112" height="59"><span><b>Trợ lý AI đồng hành tinh thần cho người đi làm</b><small>Mô hình tương tác</small></span></a></li><li><a href="cong-chuyen-tiep-thong-bao-thue.html"><img src="../assets/img/du-an/thumb/cong-chuyen-tiep-thong-bao-thue.webp" alt="" loading="lazy" width="112" height="59"><span><b>Cổng chuyển tiếp thông báo thuế lên ứng dụng ngân hàng, ví điện tử</b><small>Mô hình tương tác</small></span></a></li><li><a href="tro-ly-ai-thue-ho-kinh-doanh.html"><img src="../assets/img/du-an/thumb/tro-ly-ai-thue-ho-kinh-doanh.webp" alt="" loading="lazy" width="112" height="59"><span><b>Trợ lý AI thuế cho hộ kinh doanh: nhắc hạn, tổng hợp doanh thu, chuẩn bị tờ khai</b><small>Mô hình tương tác</small></span></a></li><li><a href="dieu-phoi-lich-dang-kiem-khi-thai-xe-may.html"><img src="../assets/img/du-an/thumb/dieu-phoi-lich-dang-kiem-khi-thai-xe-may.webp" alt="" loading="lazy" width="112" height="59"><span><b>Điều phối lịch đăng kiểm ô tô và kiểm định khí thải xe máy, có AI Agent đặt lịch thay chủ xe</b><small>Mô hình tương tác</small></span></a></li></ul><a class="tt-more" href="../du-an-mcp-ai-agent.html">Xem toàn bộ hạng mục MCP &amp; AI Agent →</a><div class="tt-legal"><span>© CÔNG TY TNHH TORITECH · MST 0317545179</span><span>Hotline/Zalo <a href="tel:+84343902960">0343 902 960</a> · <a href="mailto:chau.nguyen@toritech.vn">chau.nguyen@toritech.vn</a></span><a href="../index.html">Trang chủ</a><a href="../du-an.html">Tất cả dự án</a><a href="../lien-he.html">Liên hệ</a><a href="../chinh-sach-bao-ve-du-lieu-ca-nhan.html">Bảo vệ dữ liệu cá nhân</a></div></div></div><script>(function(){function fit(){var W=document.documentElement.clientWidth;["tt-top","tt-foot"].forEach(function(id){var e=document.getElementById(id);if(!e)return;e.style.marginLeft="0";e.style.width="";var r=e.getBoundingClientRect();if(Math.abs(r.left)>.5||Math.abs(r.width-W)>.5){e.style.marginLeft=(-r.left)+"px";e.style.width=W+"px";e.style.maxWidth="none"}});var t=document.getElementById("tt-top");if(t){t.style.marginTop="0";var y=t.getBoundingClientRect().top+(window.scrollY||0);if(y>.5)t.style.marginTop=(-y)+"px"}}fit();addEventListener("resize",fit);addEventListener("load",fit)})();</script>
+<!-- /toritech:foot -->
+</body>
+</html>

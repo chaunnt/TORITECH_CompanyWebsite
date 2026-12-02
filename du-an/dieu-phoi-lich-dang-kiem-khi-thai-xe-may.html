@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<!-- toritech:meta -->
+<meta name="description" content="Một kho lịch hẹn dùng chung cho đăng kiểm ô tô và kiểm định khí thải xe máy: đặt trên ứng dụng sẵn có, cảnh báo phạt nguội trước khi đi, giữ chỗ 10 phút, QR tiếp nhận, bảng điều hành cho cơ quan quản lý. Trợ lý AI của chủ xe và đội xe doanh nghiệp đặt lịch qua MCP theo đúng quy tắc."><link rel="canonical" href="https://toritech.vn/du-an/dieu-phoi-lich-dang-kiem-khi-thai-xe-may.html">
+<link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml">
+<meta property="og:type" content="article"><meta property="og:site_name" content="TORITECH"><meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Điều phối lịch đăng kiểm ô tô và kiểm định khí thải xe máy, có AI Agent đặt lịch thay chủ xe – MCP &amp; AI Agent | TORITECH"><meta property="og:description" content="Một kho lịch hẹn dùng chung cho đăng kiểm ô tô và kiểm định khí thải xe máy: đặt trên ứng dụng sẵn có, cảnh báo phạt nguội trước khi đi, giữ chỗ 10 phút, QR tiếp nhận, bảng điều hành cho cơ quan quản lý. Trợ lý AI của chủ xe và đội xe doanh nghiệp đặt lịch qua MCP theo đúng quy tắc."><meta property="og:url" content="https://toritech.vn/du-an/dieu-phoi-lich-dang-kiem-khi-thai-xe-may.html">
+<meta property="og:image" content="https://toritech.vn/assets/img/du-an/dieu-phoi-lich-dang-kiem-khi-thai-xe-may.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Điều phối lịch đăng kiểm ô tô và kiểm định khí thải xe máy, có AI Agent đặt lịch thay chủ xe – MCP &amp; AI Agent | TORITECH"><meta name="twitter:description" content="Một kho lịch hẹn dùng chung cho đăng kiểm ô tô và kiểm định khí thải xe máy: đặt trên ứng dụng sẵn có, cảnh báo phạt nguội trước khi đi, giữ chỗ 10 phút, QR tiếp nhận, bảng điều hành cho cơ quan quản lý. Trợ lý AI của chủ xe và đội xe doanh nghiệp đặt lịch qua MCP theo đúng quy tắc."><meta name="twitter:image" content="https://toritech.vn/assets/img/du-an/dieu-phoi-lich-dang-kiem-khi-thai-xe-may.jpg">
+<!-- /toritech:meta -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Điều phối lịch đăng kiểm ô tô và kiểm định khí thải xe máy, có AI Agent đặt lịch thay chủ xe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<style>
+body{background:#f6f8fb}
+.hero-p{background:linear-gradient(150deg,#0f1d2e,#173a5a 55%,#1f6f78);color:#e2e8f0;padding:56px 0 48px}
+.hero-p h1{color:#fff;font-size:clamp(28px,4.2vw,44px);line-height:1.15;margin:12px 0}
+.hero-p .lead{color:#d3dde6;max-width:800px}
+.hero-p .eyebrow{background:rgba(255,255,255,.1);color:#a5f3fc}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.chips span{border:1px solid rgba(255,255,255,.22);border-radius:99px;padding:5px 12px;font-size:13px;color:#e2e8f0}
+.sec{padding:52px 0}.sec h2{margin:0 0 8px}.sec .lead{margin-bottom:22px}
+.alt{background:#eef3f8}
+.fn{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.fn .card h3{font-size:16px;margin:6px 0 4px}.fn .card p{margin:0;color:var(--muted);font-size:14.5px}
+.num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#e0f2fe;color:#0e5a7a;font-weight:700;font-size:13px}
+table.t{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14.5px}
+table.t th,table.t td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}table.t th{background:#f1f5f9}
+.tblw{overflow-x:auto}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+.pb{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.pb .card{border-left:5px solid #0ea5a4}.pb .card.no{border-left-color:#f97316}
+.pb h3{margin:0 0 10px}.pb ul{margin:0;padding-left:20px}.pb li{margin-bottom:8px}
+/* luồng */
+.flowd{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;counter-reset:f}
+.flowd div{position:relative;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 12px 12px 44px;font-size:14px}
+.flowd div::before{counter-increment:f;content:counter(f);position:absolute;left:10px;top:12px;width:24px;height:24px;border-radius:7px;background:#0e5a7a;color:#fff;font-weight:700;font-size:12.5px;display:grid;place-items:center}
+.flowd b{display:block;margin-bottom:2px}
+.arch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:stretch}
+.arch .col{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
+.arch .col.core{background:#0f1d2e;color:#e2e8f0;border-color:#0f1d2e}.arch .col.core h3{color:#fff}
+.arch h3{font-size:15px;margin:0 0 8px}.arch ul{margin:0;padding-left:18px;font-size:14px}.arch li{margin-bottom:5px}
+.arch .col.core li{color:#cbd5e1}
+.mcpbar{margin-top:12px;background:#ecfeff;border:1px dashed #0ea5a4;border-radius:12px;padding:12px 14px;font-size:14px}
+.mcpbar code{background:#fff;border:1px solid #bae6fd;border-radius:6px;padding:1px 6px;font-size:12.5px}
+/* phòng thí nghiệm */
+.lab{background:#0f1b26;border-radius:18px;padding:18px;color:#e2e8f0}
+.lab h3{color:#fff;font-size:15px;margin:0 0 10px}
+.lab-g{display:grid;grid-template-columns:minmax(0,1fr) 320px minmax(0,1fr);gap:18px;align-items:start}
+.steps{display:grid;gap:8px}
+.steps button{font:inherit;text-align:left;font-size:14px;border:1px solid #2b4152;background:#16283a;color:#cbd5e1;border-radius:12px;padding:10px 12px;cursor:pointer}
+.steps button b{color:#fff;display:block;font-size:14px}
+.steps button[aria-pressed="true"]{border-color:#67e8f9;background:#123444}
+.why{background:#16283a;border:1px solid #233a4d;border-radius:14px;padding:14px;font-size:14px;color:#cbd5e1;min-height:200px}
+.why b{color:#a5f3fc}.why ul{padding-left:18px;margin:6px 0 0}.why li{margin-bottom:6px}
+.why code{background:#0f1b26;border:1px solid #233a4d;border-radius:6px;padding:1px 6px;color:#a7f3d0;font-size:12.5px}
+.ph{width:300px;margin:0 auto;background:#0b0f14;border-radius:40px;padding:12px;box-shadow:0 18px 40px rgba(0,0,0,.45),inset 0 0 0 2px #2a3440}
+.ph .scr{display:none;background:#f4f6f9;color:#1e293b;border-radius:30px;height:560px;overflow:hidden;position:relative;font-size:13.5px;line-height:1.45}
+.ph .scr.on{display:flex;flex-direction:column}
+.sb{display:flex;justify-content:space-between;align-items:center;padding:10px 22px 4px;font-size:12px;font-weight:600;color:#0f172a}
+.sb i{width:84px;height:22px;background:#0b0f14;border-radius:14px;display:block}
+.ab{display:flex;align-items:center;gap:8px;padding:8px 14px;background:#fff;border-bottom:1px solid #e2e8f0;font-weight:700;font-size:14px}
+.ab .bk{color:#0e7490;font-weight:400}
+.ab .tag{margin-left:auto;font-size:10.5px;font-weight:700;background:#ecfeff;color:#0e7490;border-radius:99px;padding:2px 8px}
+.bd{flex:1;overflow:auto;padding:12px 14px}
+.cd{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:10px 12px;margin-bottom:10px}
+.cd h4{margin:0 0 4px;font-size:13.5px}
+.mut{color:#64748b;font-size:12px}
+.ok{color:#047857;font-weight:600}.warn{color:#b45309;font-weight:600}.bad{color:#b91c1c;font-weight:600}
+.pill{display:inline-block;font-size:11px;border-radius:99px;padding:2px 8px;background:#f1f5f9;color:#334155;margin:2px 2px 0 0}
+.pill.g{background:#dcfce7;color:#166534}.pill.y{background:#fef3c7;color:#92400e}.pill.r{background:#fee2e2;color:#991b1b}.pill.b{background:#e0f2fe;color:#075985}
+.btnp{display:block;text-align:center;background:#0e7490;color:#fff;border-radius:12px;padding:10px;font-weight:700;margin-top:8px}
+.btns{display:block;text-align:center;background:#fff;color:#0e7490;border:1px solid #0e7490;border-radius:12px;padding:9px;font-weight:600;margin-top:6px}
+.row{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px dashed #e2e8f0}.row:last-child{border:0}
+.push{margin:10px;background:rgba(255,255,255,.96);border-radius:16px;padding:10px 12px;box-shadow:0 6px 20px rgba(15,23,42,.18)}
+.push b{display:block;font-size:13px}
+.lock{background:linear-gradient(160deg,#1e3a5f,#0e7490);color:#fff}
+.lock .clock{font-size:54px;font-weight:300;text-align:center;margin-top:30px}.lock .date{text-align:center;font-size:13px;opacity:.85;margin-bottom:20px}
+.qr{width:150px;height:150px;margin:8px auto;background:
+ conic-gradient(from 90deg at 20% 20%,#0f172a 25%,transparent 0) 0 0/30px 30px,
+ repeating-linear-gradient(45deg,#0f172a 0 6px,#fff 6px 12px);border:8px solid #fff;outline:1px solid #e2e8f0;border-radius:8px}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.slots span{text-align:center;border-radius:9px;padding:7px 2px;font-size:12px;border:1px solid #e2e8f0;background:#fff}
+.slots .full{background:#f1f5f9;color:#94a3b8;text-decoration:line-through}.slots .low{border-color:#fbbf24;background:#fffbeb}.slots .sel{background:#0e7490;color:#fff;border-color:#0e7490}
+.bars{display:flex;align-items:flex-end;gap:6px;height:90px;margin-top:6px}
+.bars i{flex:1;background:#67e8f9;border-radius:4px 4px 0 0;display:block}
+.chk{display:flex;gap:8px;align-items:flex-start;padding:6px 0;font-size:12.5px}
+.chk s{flex:none;width:16px;height:16px;border:1.5px solid #94a3b8;border-radius:4px;margin-top:2px;text-decoration:none}
+.chk s.on{background:#0e7490;border-color:#0e7490}
+/* chat */
+.chat-g{display:grid;grid-template-columns:320px minmax(0,1fr);gap:18px;align-items:start}
+.sc-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.sc-tabs button{font:inherit;font-size:13.5px;border:1px solid #2b4152;background:#16283a;color:#cbd5e1;border-radius:99px;padding:7px 13px;cursor:pointer}
+.sc-tabs button[aria-pressed="true"]{background:#67e8f9;color:#06232b;border-color:#67e8f9;font-weight:700}
+.cv{display:flex;flex-direction:column;gap:8px}
+.bu{max-width:86%;border-radius:16px;padding:8px 11px;font-size:13px;animation:pop .25s ease}
+.bu.u{align-self:flex-end;background:#0e7490;color:#fff;border-bottom-right-radius:4px}
+.bu.a{align-self:flex-start;background:#fff;border:1px solid #e2e8f0;border-bottom-left-radius:4px}
+.bu.sys{align-self:center;background:#f1f5f9;color:#475569;font-size:11.5px;border-radius:8px}
+.cf{display:flex;gap:6px;align-self:flex-start}
+.cf button{font:inherit;font-size:12.5px;border-radius:10px;padding:6px 10px;cursor:pointer;border:1px solid #0e7490;background:#fff;color:#0e7490}
+.cf button.y{background:#0e7490;color:#fff}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.log{background:#0b141d;border:1px solid #233a4d;border-radius:14px;padding:12px;font:12.5px/1.6 ui-monospace,Menlo,Consolas,monospace;color:#cbd5e1;min-height:300px;max-height:520px;overflow:auto}
+.log .l{animation:pop .25s ease;margin-bottom:6px;white-space:pre-wrap;word-break:break-word}
+.log .k{color:#67e8f9}.log .r{color:#a7f3d0}.log .w{color:#fcd34d}.log .x{color:#fca5a5}
+.ctl{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.ctl button{font:inherit;font-size:13.5px;border-radius:10px;padding:8px 12px;cursor:pointer;border:1px solid #2b4152;background:#16283a;color:#e2e8f0}
+.ctl button.go{background:#67e8f9;color:#06232b;border-color:#67e8f9;font-weight:700}
+.legend{font-size:12.5px;color:#94a3b8;margin-top:10px}
+@media(max-width:980px){.lab-g{grid-template-columns:1fr}.chat-g{grid-template-columns:1fr}.arch{grid-template-columns:1fr}}
+@media(max-width:360px){.ph{width:100%}}
+</style>
+</head>
+<body>
+<!-- toritech:top -->
+<style>
+#tt-top,#tt-top :not(svg,svg *),#tt-foot,#tt-foot :not(svg,svg *){all:revert;box-sizing:border-box}
+#tt-top{display:block;width:100%;align-self:stretch;justify-self:stretch;grid-column:1/-1;margin:0;background:#0b1426;color:#e2e8f0;font:500 14px/1.4 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;border-bottom:1px solid #1e2a44;position:relative;z-index:2147483000}
+#tt-top .tt-in{max-width:1200px;margin:0 auto;padding:9px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#tt-top a{color:inherit;text-decoration:none}
+#tt-top .tt-brand{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.04em;color:#fff}
+#tt-top .tt-brand svg{width:26px;height:26px;display:block}
+#tt-top .tt-crumb{flex:1;min-width:0;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+#tt-top .tt-crumb a{color:#cbd5e1}#tt-top .tt-crumb a:hover{color:#22d3ee}
+#tt-top .tt-btn{display:inline-block;padding:6px 12px;border-radius:999px;border:1px solid #334155;font-size:13px;font-weight:600;white-space:nowrap}
+#tt-top .tt-btn:hover{border-color:#22d3ee;color:#22d3ee}
+#tt-top .tt-cta{background:#14b8a6;border-color:#14b8a6;color:#04201c}
+#tt-top .tt-cta:hover{background:#2dd4bf;color:#04201c}
+#tt-foot{display:block;width:100%;align-self:stretch;justify-self:stretch;grid-column:1/-1;margin:0;background:#0b1426;color:#cbd5e1;font:400 14px/1.55 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;position:relative;z-index:2}
+#tt-foot .tt-in{max-width:1200px;margin:0 auto;padding:32px 16px 22px}
+#tt-foot h2{margin:0 0 4px;font-size:20px;font-weight:700;color:#fff}
+#tt-foot .tt-sub{margin:0 0 18px;color:#94a3b8;font-size:13.5px}
+#tt-foot a{color:inherit;text-decoration:none}
+#tt-foot ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+#tt-foot li{margin:0;padding:0}
+#tt-foot li a{display:flex;gap:12px;align-items:flex-start;padding:10px;border:1px solid #1e2a44;border-radius:12px;background:#111c33;height:100%}
+#tt-foot li a:hover{border-color:#22d3ee}
+#tt-foot li img{width:112px;height:59px;object-fit:cover;border-radius:6px;flex:none;background:#1e2a44;display:block}
+#tt-foot li b{display:block;color:#fff;font-size:14px;font-weight:600;line-height:1.35}
+#tt-foot li small{display:block;color:#94a3b8;font-size:12px;margin-top:3px}
+#tt-foot .tt-more{display:inline-block;margin-top:16px;color:#22d3ee;font-weight:600}
+#tt-foot .tt-legal{margin-top:24px;padding-top:14px;border-top:1px solid #1e2a44;font-size:12.5px;color:#94a3b8;display:flex;gap:6px 16px;flex-wrap:wrap}
+#tt-foot .tt-legal a:hover{color:#22d3ee}
+@media print{#tt-top,#tt-foot{display:none}}
+</style>
+<div id="tt-top" role="banner"><div class="tt-in"><a class="tt-brand" href="../index.html" aria-label="TORITECH – Trang chủ"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="tt-lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#14b8a6"/></linearGradient></defs><path d="M20 3l15 8.5v17L20 37 5 28.5v-17z" fill="url(#tt-lg)"/><path d="M20 3l15 8.5L20 20 5 11.5z" fill="#a5f3fc" opacity=".55"/><path d="M13 15h14M20 15v13" stroke="#062029" stroke-width="3.2" stroke-linecap="round"/></svg>TORITECH</a><nav class="tt-crumb" aria-label="Vị trí"><a href="../du-an.html">Dự án</a> / <a href="../du-an-mcp-ai-agent.html">MCP &amp; AI Agent</a> / Điều phối lịch đăng kiểm ô tô và kiểm định khí thải xe máy, có AI Agent đặt lịch thay chủ xe</nav><a class="tt-btn" href="../du-an-mcp-ai-agent.html">← Về hạng mục MCP &amp; AI Agent</a><a class="tt-btn tt-cta" href="../lien-he.html">Liên hệ</a></div></div>
+<!-- /toritech:top -->
+<main>
+<header class="hero-p"><div class="wrap">
+<span class="eyebrow">MCP & AI Agent · Dịch vụ công</span>
+<h1>Điều phối lịch đăng kiểm ô tô và kiểm định khí thải xe máy, có AI Agent đặt lịch thay chủ xe</h1>
+<p class="lead">Từ 01/7/2027, xe máy tại các đô thị lớn bắt đầu phải kiểm định khí thải. Một thành phố có hơn 11 triệu xe máy nhưng chỉ khoảng 400 cơ sở, mỗi xe mất 7–10 phút. Năm đầu, phần lớn xe chưa có chứng nhận nên cùng phải đi kiểm định. Nền tảng này là một <b style="color:#fff">kho lịch hẹn dùng chung</b> cho mọi kênh: người dân đặt trên ứng dụng sẵn có, được cảnh báo phạt nguội và giấy tờ trước khi đi, còn cơ quan quản lý nhìn thấy nơi sắp quá tải.</p>
+<p class="lead" style="margin-top:10px">Bộ API đặt lịch cũng được mở qua MCP. Chủ xe chỉ cần nói với trợ lý AI “đặt giúp tôi sáng thứ Bảy, gần nhà”, và các đội xe doanh nghiệp có thể để AI tự xếp lịch cho hàng trăm xe.</p>
+<div class="chips"><span>Một kho lịch cho mọi kênh</span><span>80% đặt trước · 20% đến trực tiếp</span><span>Cảnh báo phạt nguội trước khi đi</span><span>Giữ chỗ 10 phút</span><span>QR tiếp nhận tại cơ sở</span><span>Bảng điều hành cho cơ quan quản lý</span><span>AI Agent đặt lịch qua MCP</span></div>
+</div></header>
+<section class="sec"><div class="wrap">
+<h2>Bài toán năm đầu</h2><p class="lead">Ùn tắc đăng kiểm giai đoạn 2022–2023 chỉ được giải quyết căn bản khi áp dụng đặt lịch trực tuyến. Với xe máy, quy mô lớn hơn nhiều lần, nên cơ chế điều phối phải có sẵn trước ngày phát sinh nhu cầu.</p>
+<div class="tblw"><table class="t"><thead><tr><th>Bài toán</th><th>Hệ quả nếu không xử lý</th><th>Giải pháp của nền tảng</th></tr></thead><tbody><tr><td>Nhu cầu dồn vào một số địa điểm, khung giờ</td><td>Ùn ứ cục bộ, mất trật tự giao thông quanh cơ sở</td><td>Phân bổ lịch theo công suất khai báo của từng cơ sở, từng khung giờ</td></tr><tr><td>Xe chưa xử lý vi phạm, thiếu giấy tờ</td><td>Bị từ chối kiểm định, phải đi lại nhiều lần. Riêng khâu kiểm tra phạt nguội đã làm năng suất tiếp nhận giảm 30–40% trong giai đoạn đầu</td><td>Cảnh báo phạt nguội, triệu hồi, giấy tờ <b>trước khi</b> xác nhận lịch</td></tr><tr><td>Thiếu số liệu thời gian thực</td><td>Cơ quan quản lý không có căn cứ điều tiết, quy hoạch mạng lưới</td><td>Bảng điều hành theo cơ sở, địa bàn, khung giờ. Cảnh báo sớm quá tải</td></tr><tr><td>Bắt người dân cài thêm ứng dụng</td><td>Ít người dùng, tốn chi phí truyền thông</td><td>Tích hợp vào ứng dụng sẵn có: công dân số, ngân hàng, ví, Zalo, trợ lý AI</td></tr><tr><td>Mỗi cơ sở một phần mềm riêng</td><td>Trùng lặp hạ tầng, không có kho lịch chung, khó đồng bộ bảo mật</td><td>Một nền tảng tập trung, chuẩn kết nối mở, không độc quyền</td></tr></tbody></table></div>
+</div></section>
+<section class="sec"><div class="wrap">
+<h2>Kiến trúc ba lớp</h2><p class="lead">Nền tảng đứng trước quy trình tiếp nhận. Kết quả kiểm định và giấy chứng nhận vẫn do cơ sở thực hiện trên phần mềm nghiệp vụ của cơ quan đăng kiểm. Nền tảng không can thiệp phần mềm đó.</p>
+<div class="arch">
+<div class="col"><h3>Lớp 1 · Quản lý nhà nước</h3><ul><li>Quyết định phạm vi, quy chế vận hành, tỷ lệ slot đặt trước</li><li>Quyết định quyền truy cập dữ liệu</li><li>Theo dõi bảng điều hành, kiểm tra, giám sát</li></ul></div>
+<div class="col core"><h3>Lớp 2 · Nền tảng công nghệ</h3><ul><li><b>Trục điều phối lịch</b>: kho slot duy nhất, khoá tạm khi đặt, chống trùng theo biển số</li><li><b>Cổng API</b>: OAuth 2.0, khoá API theo đối tác, giới hạn tần suất</li><li><b>Kiểm tra điều kiện</b>: hạn kiểm định, phạt nguội, triệu hồi (khi được phép)</li><li><b>Ứng dụng tiếp nhận</b>: quét QR, chế độ ngoại tuyến</li><li>Thanh toán, thông báo, bảng điều hành, nhật ký</li></ul></div>
+<div class="col"><h3>Lớp 3 · Kênh tiếp cận</h3><ul><li>Ứng dụng công dân số</li><li>Ngân hàng, ví điện tử, ví thu phí giao thông</li><li>Zalo Mini App / OA</li><li>Trang web, mã QR tại cơ sở, tổng đài</li><li><b>Trợ lý AI qua MCP</b></li></ul></div>
+</div>
+<div class="mcpbar"><b>Công cụ MCP:</b> <code>vehicle.check</code>, <code>slots.search</code>, <code>slots.hold</code>, <code>booking.confirm</code>, <code>booking.reschedule</code>, <code>booking.cancel</code>, <code>fleet.plan</code>. Mọi kênh, kể cả AI, đều lấy slot từ cùng một kho, nên một slot chỉ cấp cho một lịch tại một thời điểm.</div>
+</div></section>
+<section class="sec alt"><div class="wrap">
+<h2>Quy tắc slot và chống giữ chỗ ảo</h2><p class="lead">Quy tắc này do cơ quan quản lý điều chỉnh theo từng giai đoạn. Trợ lý AI cũng bị ràng buộc bởi đúng các quy tắc đó.</p>
+<div class="tblw"><table class="t"><thead><tr><th>Tình huống</th><th>Quy tắc</th></tr></thead><tbody><tr><td>Mở slot</td><td>Cơ sở khai báo số lượt theo dây chuyền và khung giờ. Tối đa 80% dành cho đặt lịch, tối thiểu 20% cho xe đến trực tiếp</td></tr><tr><td>Giới hạn đặt</td><td>Mỗi biển số chỉ có 1 lịch còn hiệu lực cho mỗi loại kiểm định. Mỗi tài khoản giữ tối đa 5 biển số đang chờ, trừ doanh nghiệp vận tải đã xác thực</td></tr><tr><td>Giữ chỗ</td><td>Slot được giữ tạm 10 phút để xác nhận hoặc thanh toán. Quá hạn thì tự trả về kho</td></tr><tr><td>Huỷ, dời</td><td>Miễn phí nếu trước giờ hẹn ít nhất 2 giờ. Tối đa 2 lần dời cho một lịch</td></tr><tr><td>Không đến</td><td>Không đến 2 lần liên tiếp mà không huỷ thì bị khoá đặt lịch 7 ngày, nhưng vẫn được kiểm định trực tiếp</td></tr><tr><td>Đến trễ</td><td>Trễ đến 15 phút vẫn được ưu tiên trong khung giờ. Trễ hơn thì chuyển sang luồng trực tiếp hoặc dời lịch</td></tr><tr><td>Sự cố tại cơ sở</td><td>Cơ sở khoá slot của dây chuyền hỏng. Hệ thống báo người bị ảnh hưởng và đề xuất giờ hoặc cơ sở thay thế</td></tr><tr><td>Hoàn tiền</td><td>Lịch bị huỷ do cơ sở hoặc sự cố hệ thống được hoàn 100% trong 3 ngày làm việc</td></tr></tbody></table></div>
+</div></section>
+<section class="sec"><div class="wrap">
+<h2>Mô phỏng trên điện thoại</h2><p class="lead">Năm màn hình mô phỏng hành trình của một chủ xe máy và của nhân viên tiếp nhận. Biển số và cơ sở đều là dữ liệu giả lập.</p>
+<div class="lab" data-lab><div class="lab-g">
+<div><h3>Hành trình đặt lịch</h3><div class="steps"><button data-s="s1"><b>1. Khai báo xe</b>Từ ứng dụng sẵn có</button><button data-s="s2"><b>2. Cảnh báo trước</b>Phạt nguội, giấy tờ</button><button data-s="s3"><b>3. Chọn cơ sở, giờ</b>Gợi ý nơi vắng</button><button data-s="s4"><b>4. Giữ chỗ & QR</b>10 phút để xác nhận</button><button data-s="s5"><b>5. Tiếp nhận</b>Làn ưu tiên</button></div></div>
+<div class="ph"><div class="scr " data-s="s1"><div class="sb"><span>9:41</span><i></i><span>5G ▮▮▮</span></div><div class="ab"><span class="bk">‹</span>Đặt lịch kiểm định<span class="tag">Dữ liệu giả lập</span></div><div class="bd"><div class="cd"><h4>Chọn loại kiểm định</h4><span class="pill b">Khí thải xe máy</span><span class="pill">Đăng kiểm ô tô</span></div>
+<div class="cd"><div class="row"><span class="mut">Biển số</span><b>59X1-xxx.xx</b></div><div class="row"><span class="mut">Loại xe</span><span>Xe tay ga 125cc</span></div><div class="row"><span class="mut">Năm sản xuất</span><span>2016</span></div><div class="row"><span class="mut">Chu kỳ</span><span>24 tháng/lần</span></div></div>
+<div class="chk"><s class="on"></s><span>Đồng ý xử lý dữ liệu để đặt lịch (bắt buộc)</span></div>
+<div class="chk"><s class="on"></s><span>Đồng ý tra cứu phạt nguội, triệu hồi (riêng)</span></div>
+<div class="chk"><s></s><span>Nhận ưu đãi bảo dưỡng, bảo hiểm (không bắt buộc)</span></div>
+<span class="btnp">Kiểm tra điều kiện</span></div></div><div class="scr " data-s="s2"><div class="sb"><span>9:41</span><i></i><span>5G ▮▮▮</span></div><div class="ab"><span class="bk">‹</span>Kiểm tra trước khi đi<span class="tag">Cảnh báo</span></div><div class="bd"><div class="cd" style="border-color:#fca5a5;background:#fef2f2"><b class="bad">⚠ 1 vi phạm chưa xử lý</b><p class="mut">Ghi nhận qua camera ngày 08/10 · cần xử lý trước khi kiểm định</p><span class="btns">Xem hướng dẫn xử lý</span></div>
+<div class="cd"><h4>Giấy tờ cần mang</h4><div class="row"><span>Đăng ký xe (bản điện tử được chấp nhận)</span><span class="ok">✔</span></div><div class="row"><span>Không thuộc diện triệu hồi</span><span class="ok">✔</span></div><div class="row"><span>Hạn kiểm định khí thải</span><span class="warn">Chưa có</span></div></div>
+<span class="btnp">Tôi đã hiểu, tiếp tục chọn giờ</span></div></div><div class="scr " data-s="s3"><div class="sb"><span>9:41</span><i></i><span>5G ▮▮▮</span></div><div class="ab"><span class="bk">‹</span>Chọn khung giờ · Thứ Bảy<span class="tag">Thời gian thực</span></div><div class="bd"><div class="cd"><div class="row"><span><b>Cơ sở A</b> · 1,2 km</span><span class="pill r">Đông</span></div><div class="row"><span><b>Cơ sở B</b> · 2,8 km</span><span class="pill g">Vắng</span></div></div>
+<div class="cd"><h4>Cơ sở B · còn 37/60 slot</h4><div class="slots"><span class="full">07:30</span><span class="low">07:45</span><span>08:00</span><span class="sel">08:15</span><span>08:30</span><span class="full">08:45</span><span>09:00</span><span class="low">09:15</span><span>09:30</span></div>
+<p class="mut" style="margin-top:6px">Ô vàng: còn 1–2 chỗ · ô gạch: hết chỗ</p></div>
+<span class="btnp">Giữ chỗ 08:15</span></div></div><div class="scr " data-s="s4"><div class="sb"><span>9:41</span><i></i><span>5G ▮▮▮</span></div><div class="ab"><span class="bk">‹</span>Lịch hẹn của bạn<span class="tag">QR</span></div><div class="bd"><div class="cd" style="text-align:center"><span class="pill g">Đã xác nhận</span><h4 style="margin-top:6px">Thứ Bảy · 08:15 · Cơ sở B</h4><div class="qr"></div><div class="mut">Mã lịch hẹn: LH-58K2Q</div></div>
+<div class="cd"><div class="row"><span>Nhắc lịch</span><span>trước 24 giờ, trước 2 giờ</span></div><div class="row"><span>Huỷ/dời miễn phí</span><span>đến 06:15 thứ Bảy</span></div><div class="row"><span>Thanh toán</span><span>Tại cơ sở hoặc trả trước</span></div></div>
+<span class="btns">Thêm vào lịch</span></div></div><div class="scr " data-s="s5"><div class="sb"><span>9:41</span><i></i><span>5G ▮▮▮</span></div><div class="ab"><span class="bk">‹</span>Ứng dụng tiếp nhận · Cơ sở B<span class="tag">Nhân viên</span></div><div class="bd"><div class="cd"><h4>Khung 08:00–08:30 · Dây chuyền 2</h4><div class="row"><span>LH-58K2Q · 59X1-xxx</span><span class="pill g">Đã quét QR</span></div><div class="row"><span>LH-77P1A · 59D2-xxx</span><span class="pill y">Trễ 6 phút</span></div><div class="row"><span>LH-19B0C · 50H1-xxx</span><span class="pill">Chưa đến</span></div></div>
+<div class="cd"><h4>Điều khiển dây chuyền</h4><span class="btns">Tạm khoá dây chuyền 2 (sự cố)</span><p class="mut">Khi khoá, hệ thống tự báo người đã đặt và đề xuất giờ hoặc cơ sở khác.</p></div>
+<div class="cd"><span class="pill b">Ngoại tuyến sẵn sàng</span><p class="mut">Danh sách đã đồng bộ lúc 07:55</p></div></div></div></div>
+<div class="why"><div data-s="s1"><h3>Hệ thống làm gì ở bước này</h3><p>Người dùng đăng nhập qua kênh đã xác thực định danh. Hệ thống ghi nhận <b>đồng ý riêng cho từng mục đích</b>:</p><ul><li>Đặt lịch là bắt buộc. Tra cứu vi phạm là đồng ý riêng.</li><li>Ô nhận ưu đãi <b>không tick sẵn</b> và không phải điều kiện để đặt lịch.</li><li>Kênh đối tác phải gửi kèm bằng chứng đồng ý, nếu thiếu thì yêu cầu bị từ chối.</li></ul></div><div data-s="s2"><h3>Hệ thống làm gì ở bước này</h3><p>Phân hệ kiểm tra tra cứu <b>hạn kiểm định, vi phạm chưa xử lý, triệu hồi</b> qua nền tảng chia sẻ dữ liệu chính thức, khi đã được cơ quan có thẩm quyền cho phép:</p><ul><li>Kết quả chỉ là <b>cảnh báo</b>. Quyết định tiếp nhận hay từ chối thuộc về cơ sở.</li><li>Chi tiết vi phạm không được lưu sau khi hiển thị, chỉ lưu “có hoặc không có cảnh báo”.</li><li>Trước khi được phép kết nối, nền tảng vẫn chạy bằng dữ liệu người dân tự khai báo.</li></ul></div><div data-s="s3"><h3>Hệ thống làm gì ở bước này</h3><p>Slot được tính từ <b>công suất khai báo</b> của từng dây chuyền, trừ phần 20% để dành cho xe đến trực tiếp:</p><ul><li>Hệ thống gợi ý cơ sở và khung giờ ít tải hơn trong cùng địa bàn.</li><li>Mọi kênh dùng một kho, nên không thể có hai người cùng giữ 08:15.</li><li>Năm đầu, cơ quan quản lý có thể mở đặt lịch theo nhóm năm sản xuất để giãn nhu cầu ra 12 tháng.</li></ul></div><div data-s="s4"><h3>Hệ thống làm gì ở bước này</h3><p>Slot được <b>khoá tạm 10 phút</b>. Nếu người dùng không xác nhận hoặc thanh toán trong thời gian đó, slot tự trả về kho.</p><ul><li>Thanh toán trước đi thẳng từ tài khoản người dân tới cơ sở qua tổ chức thanh toán được cấp phép. Nền tảng không làm trung gian.</li><li>Ngoài giá dịch vụ và lệ phí theo quy định, nền tảng không thu thêm khoản nào.</li></ul></div><div data-s="s5"><h3>Hệ thống làm gì ở bước này</h3><p>Nhân viên quét QR, đối chiếu biển số rồi đưa xe vào <b>làn ưu tiên</b>. Sau đó cơ sở kiểm định trên phần mềm nghiệp vụ hiện hành.</p><ul><li>Mất mạng tại cơ sở thì dùng danh sách đã đồng bộ (chế độ ngoại tuyến).</li><li>Nền tảng gián đoạn thì cơ sở chuyển sang tiếp nhận trực tiếp như quy định.</li><li>Xe bị từ chối được cập nhật lý do, rồi hệ thống gửi hướng dẫn khắc phục và nút đặt lại.</li></ul></div></div>
+</div><p class="legend">Bấm từng bước bên trái để xem màn hình và logic xử lý.</p></div>
+</div></section>
+<section class="sec alt"><div class="wrap">
+<h2>AI Agent tự động cho khách hàng</h2><p class="lead">Không chỉ là trang đặt lịch: cùng một kho slot được mở cho trợ lý AI của chủ xe và của doanh nghiệp vận tải. AI chịu đúng các quy tắc như người dùng (1 lịch mỗi biển số, giữ chỗ 10 phút, giới hạn dời), nên không tạo ra lịch ảo.</p>
+<div class="lab" data-chat>
+<div class="sc-tabs"></div>
+<div class="chat-g">
+<div class="ph"><div class="scr on"><div class="sb"><span>9:41</span><i></i><span>5G ▮▮▮</span></div><div class="ab"><span class="bk">‹</span>Trợ lý của tôi<span class="tag">AI Agent</span></div><div class="bd"><div class="cv"></div></div></div></div>
+<div><h3>Nhật ký gọi công cụ MCP (giả lập)</h3><div class="log"></div>
+<div class="ctl"><button class="go">▶ Chạy kịch bản</button><button class="rs">↺ Làm lại</button></div>
+<p class="legend">Quy tắc: slots.hold chỉ giữ tạm 10 phút. booking.confirm và booking.confirm_batch luôn cần người dùng xác nhận. Nhật ký ghi rõ lịch nào do AI đặt, thay cho ai.</p></div>
+</div>
+<script type="application/json">[{"name": "Chủ xe nhờ AI đặt lịch", "intro": "Trợ lý AI của chủ xe, kết nối máy chủ MCP đặt lịch (đã đăng nhập, đã đồng ý tra cứu)", "steps": [{"t": "u", "x": "Đặt giúp tôi lịch kiểm định khí thải xe máy sáng thứ Bảy, chỗ nào gần nhà mà vắng."}, {"t": "call", "x": "vehicle.check(bien_so=\"59X1-xxx.xx\", loai=\"khi_thai\")"}, {"t": "res", "x": "{can_kiem_dinh:true, canh_bao:[\"1 vi phạm chưa xử lý\"]}"}, {"t": "a", "x": "Xe anh đến hạn kiểm định khí thải. Lưu ý: xe đang có <b>1 vi phạm chưa xử lý<\/b>, nên anh xử lý trước để không bị từ chối. Em vẫn tìm giờ trước nhé."}, {"t": "call", "x": "slots.search(ngay=\"thu_bay\", buoi=\"sang\", gan=\"nhà\", ban_kinh_km=3)"}, {"t": "res", "x": "[{co_so:\"B\", km:2.8, tai:\"vắng\", gio:[\"08:00\",\"08:15\",\"09:00\"]}, {co_so:\"A\", km:1.2, tai:\"đông\"}]"}, {"t": "call", "x": "slots.hold(co_so=\"B\", gio=\"08:15\")"}, {"t": "res", "x": "{giu_den:\"+10 phút\", ma_giu:\"H-31\"}"}, {"t": "a", "x": "Cơ sở A gần hơn nhưng đang đông. Em đề xuất <b>Cơ sở B (2,8 km), 08:15 thứ Bảy<\/b> và đã giữ chỗ 10 phút. Anh xác nhận đặt không ạ?"}, {"t": "confirm", "yes": "Đặt luôn", "no": "Tìm giờ khác", "cancel": "Em đã trả slot về kho. Anh muốn buổi chiều không?"}, {"t": "call", "x": "booking.confirm(ma_giu=\"H-31\")"}, {"t": "res", "x": "{ma_lich:\"LH-58K2Q\", qr:\"…\", nhac:[\"-24h\",\"-2h\"]}"}, {"t": "a", "x": "Đã đặt xong: <b>LH-58K2Q<\/b>. Em sẽ nhắc anh trước 24 giờ và trước 2 giờ, kèm cảnh báo nếu có vi phạm mới."}]}, {"name": "Đội xe doanh nghiệp", "intro": "AI Agent của doanh nghiệp vận tải (tài khoản đã xác thực, được giữ > 5 biển số)", "steps": [{"t": "u", "x": "Lên lịch kiểm định cho 40 xe máy giao hàng sắp đến hạn trong tháng 7, mỗi ngày không quá 5 xe để không thiếu người chạy."}, {"t": "call", "x": "fleet.due(thang=\"2027-07\", loai=\"khi_thai\")"}, {"t": "res", "x": "40 xe · 6 xe có cảnh báo vi phạm"}, {"t": "call", "x": "fleet.plan(xe=40, toi_da_moi_ngay=5, khung=\"07:30-09:30\", uu_tien=\"co_so_vang\")"}, {"t": "res", "x": "{ngay:8, co_so:3, lich_nhap:40, xe_can_xu_ly_truoc:6}"}, {"t": "a", "x": "Em xếp được 40 xe trong <b>8 ngày<\/b> ở 3 cơ sở vắng, mỗi ngày tối đa 5 xe, chạy sáng sớm. Có <b>6 xe đang có vi phạm<\/b>, em đã xếp vào tuần cuối để đội kịp xử lý. Anh duyệt để em giữ chỗ không?"}, {"t": "confirm", "yes": "Duyệt kế hoạch", "no": "Chưa", "cancel": "Kế hoạch được lưu ở trạng thái nháp, chưa giữ slot nào."}, {"t": "call", "x": "booking.confirm_batch(ke_hoach=\"KH-07\")"}, {"t": "res", "x": "{da_dat:40, that_bai:0}"}, {"t": "a", "x": "Đã đặt 40 lịch và gửi QR cho từng tài xế qua Zalo. Nếu cơ sở báo sự cố dây chuyền, em sẽ tự đề xuất dời lịch cho các xe bị ảnh hưởng."}]}]</script>
+</div>
+</div></section>
+<section class="sec"><div class="wrap">
+<h2>Chỉ tiêu đánh giá trong 12 tháng thí điểm</h2>
+<div class="tblw"><table class="t"><thead><tr><th>Chỉ tiêu</th><th>Mục tiêu</th></tr></thead><tbody><tr><td>Cơ sở tham gia được cấu hình công suất, khung giờ</td><td>100% danh sách đã thống nhất</td></tr><tr><td>Lượt kiểm định có đặt lịch trước</td><td>≥ 50% ở tháng thứ 6, ≥ 70% ở tháng thứ 12</td></tr><tr><td>Lịch hẹn được tiếp nhận đúng khung giờ</td><td>≥ 90%</td></tr><tr><td>Thời gian chờ bình quân của xe đã đặt lịch</td><td>≤ 15 phút</td></tr><tr><td>Xe đặt lịch được cảnh báo vi phạm, giấy tờ trước khi đến</td><td>100%, trong phạm vi dữ liệu được phép</td></tr><tr><td>Độ sẵn sàng hệ thống</td><td>≥ 99,5%/tháng · RTO ≤ 4 giờ · RPO ≤ 15 phút</td></tr><tr><td>Mức độ hài lòng sau kiểm định</td><td>≥ 85%</td></tr></tbody></table></div>
+</div></section>
+<section class="sec alt"><div class="wrap">
+<h2>An ninh mạng và dữ liệu cá nhân</h2>
+<div class="tblw"><table class="t"><thead><tr><th>Nhóm</th><th>Biện pháp</th></tr></thead><tbody><tr><td>Cấp độ hệ thống</td><td>Đề xuất cấp độ 3 vì xử lý dữ liệu của hơn 100.000 chủ thể. Kiểm tra, đánh giá an ninh mạng trước khi vận hành (NĐ 331/2026/NĐ-CP)</td></tr><tr><td>Kết nối dữ liệu đăng kiểm</td><td>Chỉ qua nền tảng tích hợp, chia sẻ dữ liệu của Nhà nước, sau khi được cho phép (Luật Dữ liệu 60/2024/QH15, Điều 17)</td></tr><tr><td>Dữ liệu</td><td>TLS 1.2 trở lên. Mã hoá AES-256 với trường dữ liệu cá nhân. Che số điện thoại và số định danh trên màn hình quản trị</td></tr><tr><td>Truy cập</td><td>Phân quyền theo vai trò. Xác thực hai yếu tố cho tài khoản quản trị, cơ quan quản lý và cơ sở. Khoá tài khoản sau 5 lần đăng nhập sai</td></tr><tr><td>Nhật ký</td><td>Lưu tối thiểu 12 tháng, không sửa xoá được. Giám sát 24/7</td></tr><tr><td>Dữ liệu cá nhân</td><td>Không thu sinh trắc học hay ảnh giấy tờ. Rút đồng ý và xoá trong 72 giờ. Báo vi phạm trong 72 giờ (Luật BVDLCN 91/2025/QH15)</td></tr><tr><td>Không độc quyền</td><td>Chuẩn kết nối công khai. Bàn giao số liệu và tài liệu chuẩn kết nối khi kết thúc thí điểm</td></tr></tbody></table></div>
+</div></section>
+
+<section class="sec alt" id="phan-bien"><div class="wrap">
+<h2>Phản biện: có nên làm một nền tảng điều phối chung?</h2><p class="lead">Nhiều cơ sở có thể tự mua phần mềm đặt lịch riêng. Dưới đây là lý do không nên chỉ dừng ở đó.</p><div class="pb"><div class="card"><h3>Vì sao nên làm</h3><ul><li>Bài toán năm đầu là bài toán phân bổ cả mạng lưới. Phần mềm riêng của từng cơ sở không biết cơ sở bên cạnh đang vắng, nên không giãn được nhu cầu.</li><li>Cảnh báo phạt nguội và giấy tờ trước khi đi giảm lượt bị từ chối, bù cho phần năng suất bị giảm 30–40% do khâu kiểm tra mới.</li><li>Mở API qua MCP từ đầu thì trợ lý AI và đội xe doanh nghiệp đặt lịch theo đúng quy tắc của kho chung, thay vì tự viết công cụ dò slot và tạo lịch ảo.</li><li>Cơ quan quản lý có số liệu thời gian thực để điều chỉnh tỷ lệ 80/20, mở ca hoặc cấp phép thêm cơ sở, thay vì đợi báo cáo cuối tháng.</li></ul></div><div class="card no"><h3>Nếu không làm thì sao</h3><ul><li>Ngày 01/7/2027 đến với một mạng lưới không có điều phối, và kịch bản xếp hàng từ đêm của năm 2023 có thể lặp lại ở quy mô xe máy.</li><li>Mỗi cơ sở tự đầu tư một hệ thống nhỏ, trùng lặp hạ tầng và bảo mật không đồng đều. Kho lịch rời rạc lại tạo kẽ hở cho đặt lịch ảo và bán lại.</li><li>Nếu làm mà để lộ dữ liệu vi phạm hoặc để một nhà cung cấp độc quyền, niềm tin vào cả chủ trương sẽ bị ảnh hưởng. Vì vậy cấp độ 3, chuẩn kết nối mở và bàn giao khi kết thúc là điều kiện bắt buộc.</li></ul></div></div>
+<p style="margin-top:22px"><a class="btn btn-primary" href="../lien-he.html?topic=mcp">Trao đổi triển khai</a></p>
+</div></section>
+</main>
+<script>
+(function(){
+document.querySelectorAll('[data-lab]').forEach(function(lab){
+  var bs=lab.querySelectorAll('.steps button');
+  function show(s){
+    bs.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.s===s?'true':'false')});
+    lab.querySelectorAll('.scr').forEach(function(x){x.classList.toggle('on',x.dataset.s===s)});
+    lab.querySelectorAll('.why [data-s]').forEach(function(x){x.hidden=x.dataset.s!==s});
+  }
+  bs.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.s)})});
+  show(bs[0].dataset.s);
+});
+document.querySelectorAll('[data-chat]').forEach(function(box){
+  var data=JSON.parse(box.querySelector('script[type="application/json"]').textContent);
+  var cv=box.querySelector('.cv'),log=box.querySelector('.log'),tabs=box.querySelector('.sc-tabs'),bd=box.querySelector('.ph .bd');
+  var cur=0,timer=null,i=0;
+  data.forEach(function(sc,k){var b=document.createElement('button');b.textContent=sc.name;b.addEventListener('click',function(){load(k)});tabs.appendChild(b)});
+  function add(el,parent){parent.appendChild(el);parent.scrollTop=parent.scrollHeight;bd.scrollTop=bd.scrollHeight}
+  function bubble(c,t){var d=document.createElement('div');d.className='bu '+c;d.innerHTML=t;add(d,cv)}
+  function line(c,t){var d=document.createElement('div');d.className='l '+c;d.textContent=t;add(d,log)}
+  function load(k){
+    cur=k;i=0;clearTimeout(timer);cv.innerHTML='';log.innerHTML='';
+    tabs.querySelectorAll('button').forEach(function(b,j){b.setAttribute('aria-pressed',j===k?'true':'false')});
+    line('w','# '+data[k].intro);
+  }
+  function step(){
+    var s=data[cur].steps;if(i>=s.length)return;var m=s[i++];
+    if(m.t==='u')bubble('u',m.x);
+    else if(m.t==='a')bubble('a',m.x);
+    else if(m.t==='sys')bubble('sys',m.x);
+    else if(m.t==='call')line('k','→ '+m.x);
+    else if(m.t==='res')line('r','← '+m.x);
+    else if(m.t==='note')line('w','# '+m.x);
+    else if(m.t==='confirm'){
+      var d=document.createElement('div');d.className='cf';
+      var y=document.createElement('button');y.className='y';y.textContent=m.yes||'Đồng ý';
+      var n=document.createElement('button');n.textContent=m.no||'Không';
+      y.onclick=function(){d.remove();bubble('u',m.yes||'Đồng ý');line('w','# Người dùng xác nhận: '+(m.yes||'Đồng ý'));timer=setTimeout(run,500)};
+      n.onclick=function(){d.remove();bubble('u',m.no||'Không');line('x','# Người dùng từ chối → Agent dừng, không thực hiện thao tác');bubble('a',m.cancel||'Mình đã dừng lại, chưa thực hiện gì cả.');};
+      d.appendChild(y);d.appendChild(n);add(d,cv);return 'wait';
+    }
+  }
+  function run(){clearTimeout(timer);var r=step();if(r==='wait')return;if(i<data[cur].steps.length)timer=setTimeout(run,data[cur].steps[i-1].t==='call'?650:900)}
+  box.querySelector('.go').addEventListener('click',function(){load(cur);timer=setTimeout(run,300)});
+  box.querySelector('.rs').addEventListener('click',function(){load(cur)});
+  load(0);
+});
+})();
+</script>
+<!-- toritech:foot -->
+<div id="tt-foot" role="contentinfo"><div class="tt-in"><h2>Cùng hạng mục: MCP &amp; AI Agent</h2><p class="tt-sub">Các dự án và hồ sơ khác của TORITECH trong hạng mục này.</p><ul><li><a href="van-thu-so-vi-pham-giao-thong.html"><img src="../assets/img/du-an/thumb/van-thu-so-vi-pham-giao-thong.webp" alt="" loading="lazy" width="112" height="59"><span><b>Văn thư số xử lý vi phạm giao thông</b><small>Mô phỏng 2.5D</small></span></a></li><li><a href="dvc-connector-ai.html"><img src="../assets/img/du-an/thumb/dvc-connector-ai.webp" alt="" loading="lazy" width="112" height="59"><span><b>DVC Connector – Tự động hoá dịch vụ công bằng AI</b><small>Trang sản phẩm</small></span></a></li><li><a href="claude-van-hanh-nhan-tin-cskh-mcp.html"><img src="../assets/img/du-an/thumb/claude-van-hanh-nhan-tin-cskh-mcp.webp" alt="" loading="lazy" width="112" height="59"><span><b>AI Agent vận hành hệ thống nhắn tin CSKH qua MCP</b><small>Mô phỏng 2.5D</small></span></a></li><li><a href="vmgportal-ai-sms.html"><img src="../assets/img/du-an/thumb/vmgportal-ai-sms.webp" alt="" loading="lazy" width="112" height="59"><span><b>VMGPortal – AI Agent vận hành Nền tảng nhắn tin SMS của VMG</b><small>Trang sản phẩm</small></span></a></li><li><a href="tu-dong-ban-bao-hiem-xe-qua-zalo.html"><img src="../assets/img/du-an/thumb/tu-dong-ban-bao-hiem-xe-qua-zalo.webp" alt="" loading="lazy" width="112" height="59"><span><b>Tự động bán bảo hiểm xe qua Zalo</b><small>Trang sản phẩm</small></span></a></li><li><a href="tro-ly-giao-thong-bao-hiem-tnds.html"><img src="../assets/img/du-an/thumb/tro-ly-giao-thong-bao-hiem-tnds.webp" alt="" loading="lazy" width="112" height="59"><span><b>Tặng gói trợ lý giao thông kèm bảo hiểm TNDS ô tô, xe máy</b><small>Mô hình tương tác</small></span></a></li><li><a href="ai-ho-tro-thu-tuc-hanh-chinh-cong.html"><img src="../assets/img/du-an/thumb/ai-ho-tro-thu-tuc-hanh-chinh-cong.webp" alt="" loading="lazy" width="112" height="59"><span><b>Mô hình AI hỗ trợ thủ tục hành chính công</b><small>Mô hình tương tác</small></span></a></li><li><a href="tro-ly-dong-hanh-tinh-than.html"><img src="../assets/img/du-an/thumb/tro-ly-dong-hanh-tinh-than.webp" alt="" loading="lazy" width="112" height="59"><span><b>Trợ lý AI đồng hành tinh thần cho người đi làm</b><small>Mô hình tương tác</small></span></a></li><li><a href="cong-chuyen-tiep-thong-bao-thue.html"><img src="../assets/img/du-an/thumb/cong-chuyen-tiep-thong-bao-thue.webp" alt="" loading="lazy" width="112" height="59"><span><b>Cổng chuyển tiếp thông báo thuế lên ứng dụng ngân hàng, ví điện tử</b><small>Mô hình tương tác</small></span></a></li><li><a href="tro-ly-ai-thue-ho-kinh-doanh.html"><img src="../assets/img/du-an/thumb/tro-ly-ai-thue-ho-kinh-doanh.webp" alt="" loading="lazy" width="112" height="59"><span><b>Trợ lý AI thuế cho hộ kinh doanh: nhắc hạn, tổng hợp doanh thu, chuẩn bị tờ khai</b><small>Mô hình tương tác</small></span></a></li><li><a href="dang-ky-kenh-nhan-thong-bao-dong-y-ky-so.html"><img src="../assets/img/du-an/thumb/dang-ky-kenh-nhan-thong-bao-dong-y-ky-so.webp" alt="" loading="lazy" width="112" height="59"><span><b>Đăng ký kênh nhận thông báo với sự đồng ý ký số, rút đồng ý trong 24 giờ</b><small>Mô hình tương tác</small></span></a></li></ul><a class="tt-more" href="../du-an-mcp-ai-agent.html">Xem toàn bộ hạng mục MCP &amp; AI Agent →</a><div class="tt-legal"><span>© CÔNG TY TNHH TORITECH · MST 0317545179</span><span>Hotline/Zalo <a href="tel:+84343902960">0343 902 960</a> · <a href="mailto:chau.nguyen@toritech.vn">chau.nguyen@toritech.vn</a></span><a href="../index.html">Trang chủ</a><a href="../du-an.html">Tất cả dự án</a><a href="../lien-he.html">Liên hệ</a><a href="../chinh-sach-bao-ve-du-lieu-ca-nhan.html">Bảo vệ dữ liệu cá nhân</a></div></div></div><script>(function(){function fit(){var W=document.documentElement.clientWidth;["tt-top","tt-foot"].forEach(function(id){var e=document.getElementById(id);if(!e)return;e.style.marginLeft="0";e.style.width="";var r=e.getBoundingClientRect();if(Math.abs(r.left)>.5||Math.abs(r.width-W)>.5){e.style.marginLeft=(-r.left)+"px";e.style.width=W+"px";e.style.maxWidth="none"}});var t=document.getElementById("tt-top");if(t){t.style.marginTop="0";var y=t.getBoundingClientRect().top+(window.scrollY||0);if(y>.5)t.style.marginTop=(-y)+"px"}}fit();addEventListener("resize",fit);addEventListener("load",fit)})();</script>
+<!-- /toritech:foot -->
+</body>
+</html>

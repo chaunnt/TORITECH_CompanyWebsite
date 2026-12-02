@@ -147,6 +147,38 @@
       "title": "Trợ lý AI đồng hành tinh thần cho người đi làm",
       "desc": "AI Agent gửi mỗi tuần vài lời nhắn ngắn, nhớ chuyện từng người kể và dẫn họ theo lộ trình micro-coaching 60–90 ngày. Doanh nghiệp chỉ nhận báo cáo ẩn danh của cả nhóm; tình huống nguy hiểm luôn có người thật xử lý.",
       "kind": "Mô hình tương tác"
+    },
+    {
+      "artifact_slug": "105125e9-f981-421c-8462-85a4784a5b59",
+      "href": "du-an/cong-chuyen-tiep-thong-bao-thue.html",
+      "cat": "mcp",
+      "title": "Cổng chuyển tiếp thông báo thuế lên ứng dụng ngân hàng, ví điện tử",
+      "desc": "Thông báo thuế đã ký số được chuyển tới mini app trên ứng dụng ngân hàng, ví điện tử mà hộ kinh doanh mở hằng ngày. Nội dung được mã hoá đầu-cuối và nộp được ngay trên cùng ứng dụng. Trợ lý AI của người dùng đọc, kiểm tra chữ ký và nhắc hạn qua MCP.",
+      "kind": "Mô hình tương tác"
+    },
+    {
+      "artifact_slug": "3ea15c75-b69a-4ef0-9b80-a96cd37b251e",
+      "href": "du-an/tro-ly-ai-thue-ho-kinh-doanh.html",
+      "cat": "mcp",
+      "title": "Trợ lý AI thuế cho hộ kinh doanh: nhắc hạn, tổng hợp doanh thu, chuẩn bị tờ khai",
+      "desc": "AI Agent nhắc hạn kê khai, gom doanh thu từ hoá đơn và sao kê mà chủ hộ tự kết nối, dựng nháp tờ khai và giải thích từng chỉ tiêu. Chủ hộ duyệt và tự nộp. Gói tự nguyện, không tự gia hạn thu phí, dùng được qua Zalo, mini app hoặc trợ lý AI riêng qua MCP.",
+      "kind": "Mô hình tương tác"
+    },
+    {
+      "artifact_slug": "6e980770-5e84-43b6-b827-674db3882f8b",
+      "href": "du-an/dang-ky-kenh-nhan-thong-bao-dong-y-ky-so.html",
+      "cat": "mcp",
+      "title": "Đăng ký kênh nhận thông báo với sự đồng ý ký số, rút đồng ý trong 24 giờ",
+      "desc": "Lớp nền cho mọi mô hình chuyển tiếp thông báo: xác thực định danh mức 2, đồng ý trên màn hình riêng, bản ghi đồng ý ký số để cơ quan phát hành xác minh. Người dùng rút đồng ý bằng một chạm hoặc một câu với trợ lý AI, và hệ thống ngừng gửi trong 24 giờ.",
+      "kind": "Mô hình tương tác"
+    },
+    {
+      "artifact_slug": "648d4479-8b54-4f62-971c-367a718e7968",
+      "href": "du-an/dieu-phoi-lich-dang-kiem-khi-thai-xe-may.html",
+      "cat": "mcp",
+      "title": "Điều phối lịch đăng kiểm ô tô và kiểm định khí thải xe máy, có AI Agent đặt lịch thay chủ xe",
+      "desc": "Một kho lịch hẹn dùng chung cho đăng kiểm ô tô và kiểm định khí thải xe máy: đặt trên ứng dụng sẵn có, cảnh báo phạt nguội trước khi đi, giữ chỗ 10 phút, QR tiếp nhận, bảng điều hành cho cơ quan quản lý. Trợ lý AI của chủ xe và đội xe doanh nghiệp đặt lịch qua MCP theo đúng quy tắc.",
+      "kind": "Mô hình tương tác"
     }
   ],
   "docs": [],
@@ -180,26 +212,6 @@
       "artifact_slug": "b27884b8-41f5-49a6-be68-24fc580447ce",
       "title": "Dự án Chăm sóc tinh thần – Bối cảnh & Hướng dẫn",
       "reason": "tài liệu nội bộ (bối cảnh/hướng dẫn dự án), chứa email cá nhân và lộ trình cá nhân của chủ sở hữu; không phải trang mô hình – cần chủ sở hữu duyệt nếu muốn đăng bản giới thiệu dịch vụ"
-    },
-    {
-      "artifact_slug": "3ea15c75-b69a-4ef0-9b80-a96cd37b251e",
-      "title": "Công văn đề xuất thí điểm Cổng Chuyển tiếp Thông báo Thuế",
-      "reason": "không đăng: công văn/đề xuất gửi cơ quan là tài liệu cơ mật"
-    },
-    {
-      "artifact_slug": "105125e9-f981-421c-8462-85a4784a5b59",
-      "title": "Thuyết minh Đề án kỹ thuật Cổng Chuyển tiếp Dữ liệu Thông báo Thuế",
-      "reason": "không đăng: công văn/đề xuất gửi cơ quan là tài liệu cơ mật"
-    },
-    {
-      "artifact_slug": "648d4479-8b54-4f62-971c-367a718e7968",
-      "title": "Đề án kỹ thuật – Nền tảng đặt lịch đăng kiểm xe cơ giới và kiểm định khí thải xe máy",
-      "reason": "không đăng: công văn/đề xuất gửi cơ quan là tài liệu cơ mật"
-    },
-    {
-      "artifact_slug": "6e980770-5e84-43b6-b827-674db3882f8b",
-      "title": "Biên bản ghi nhớ hợp tác (bản sửa đổi)",
-      "reason": "cần chủ sở hữu duyệt: biên bản ghi nhớ hợp tác với cơ quan, nêu tên riêng đơn vị/đối tác; tài liệu thoả thuận không phải mô hình/dự án"
     }
   ]
 }
