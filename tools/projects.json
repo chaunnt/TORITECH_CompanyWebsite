@@ -212,6 +212,11 @@
       "artifact_slug": "b27884b8-41f5-49a6-be68-24fc580447ce",
       "title": "Dự án Chăm sóc tinh thần – Bối cảnh & Hướng dẫn",
       "reason": "tài liệu nội bộ (bối cảnh/hướng dẫn dự án), chứa email cá nhân và lộ trình cá nhân của chủ sở hữu; không phải trang mô hình – cần chủ sở hữu duyệt nếu muốn đăng bản giới thiệu dịch vụ"
+    },
+    {
+      "artifact_slug": "9b3c4ff5-1276-49f9-9136-35b13bdf6efe",
+      "title": "Bảng đáp ứng yêu cầu pháp lý – Thông báo vi phạm giao thông và quyết định xử phạt",
+      "reason": "không đăng: công văn/đề xuất gửi cơ quan là tài liệu cơ mật"
     }
   ]
 }
