@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<!-- toritech:meta -->
+<meta name="description" content="AI Agent dùng công cụ MCP chỉ đọc để đối chiếu hoá đơn đầu vào trên cổng hoá đơn điện tử với sổ mua hàng, phát hiện hoá đơn sót, bị thay thế, người bán ngừng hoạt động hay khoản lớn trả tiền mặt, rồi tạo chứng từ nháp chờ kế toán trưởng duyệt."><link rel="canonical" href="https://toritech.vn/du-an/doi-soat-hoa-don-dau-vao.html">
+<link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml">
+<meta property="og:type" content="article"><meta property="og:site_name" content="TORITECH"><meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="AI Agent đối soát hoá đơn điện tử đầu vào qua MCP – MCP &amp; AI Agent | TORITECH"><meta property="og:description" content="AI Agent dùng công cụ MCP chỉ đọc để đối chiếu hoá đơn đầu vào trên cổng hoá đơn điện tử với sổ mua hàng, phát hiện hoá đơn sót, bị thay thế, người bán ngừng hoạt động hay khoản lớn trả tiền mặt, rồi tạo chứng từ nháp chờ kế toán trưởng duyệt."><meta property="og:url" content="https://toritech.vn/du-an/doi-soat-hoa-don-dau-vao.html">
+<meta property="og:image" content="https://toritech.vn/assets/img/du-an/doi-soat-hoa-don-dau-vao.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="AI Agent đối soát hoá đơn điện tử đầu vào qua MCP – MCP &amp; AI Agent | TORITECH"><meta name="twitter:description" content="AI Agent dùng công cụ MCP chỉ đọc để đối chiếu hoá đơn đầu vào trên cổng hoá đơn điện tử với sổ mua hàng, phát hiện hoá đơn sót, bị thay thế, người bán ngừng hoạt động hay khoản lớn trả tiền mặt, rồi tạo chứng từ nháp chờ kế toán trưởng duyệt."><meta name="twitter:image" content="https://toritech.vn/assets/img/du-an/doi-soat-hoa-don-dau-vao.jpg">
+<!-- /toritech:meta -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Agent đối soát hoá đơn điện tử đầu vào qua MCP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<style>
+body{background:#f6f8fb}
+.hero-p{background:linear-gradient(150deg,#0f1d2e,#1b3b5e 55%,#155e63);color:#e2e8f0;padding:56px 0 48px}
+.hero-p h1{color:#fff;font-size:clamp(27px,4.1vw,42px);line-height:1.18;margin:12px 0}
+.hero-p .lead{color:#d3dde6;max-width:820px}
+.hero-p .eyebrow{background:rgba(255,255,255,.1);color:#a5f3fc}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.chips span{border:1px solid rgba(255,255,255,.22);border-radius:99px;padding:5px 12px;font-size:13px;color:#e2e8f0}
+.hero-p .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.sec{padding:52px 0}.sec h2{margin:0 0 8px}.sec .lead{margin-bottom:22px}
+.alt{background:#eef3f8}
+.g3{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.g3 .card h3{font-size:16px;margin:6px 0 4px}.g3 .card p{margin:0;color:var(--muted);font-size:14.5px}
+.num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#e0f2fe;color:#0e5a7a;font-weight:700;font-size:13px}
+table.t{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14.5px}
+table.t th,table.t td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}table.t th{background:#f1f5f9}
+table.t code{font-size:13px;background:#f1f5f9;padding:1px 6px;border-radius:5px;white-space:nowrap}
+.tblw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+.pill{display:inline-block;font-size:12px;font-weight:600;border-radius:99px;padding:2px 9px;background:#dcfce7;color:#166534;white-space:nowrap}
+.pill.w{background:#fef3c7;color:#92400e}.pill.x{background:#fee2e2;color:#991b1b}.pill.b{background:#e0f2fe;color:#075985}
+/* luồng */
+.flowd{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;counter-reset:f}
+.flowd div{position:relative;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 12px 12px 44px;font-size:14px}
+.flowd div::before{counter-increment:f;content:counter(f);position:absolute;left:10px;top:12px;width:24px;height:24px;border-radius:7px;background:#0e5a7a;color:#fff;font-weight:700;font-size:12.5px;display:grid;place-items:center}
+/* demo */
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:860px){.demo{grid-template-columns:1fr}}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 14px;font:inherit;font-size:14px;cursor:pointer}
+.tabs button.on{background:#0e5a7a;border-color:#0e5a7a;color:#fff}
+.chat{background:#fff;border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column;height:460px}
+.chat .hd{padding:10px 14px;border-bottom:1px solid var(--line);font-weight:600;font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.chat .bd{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
+.bb{max-width:88%;padding:9px 12px;border-radius:14px;font-size:14px;line-height:1.5;white-space:pre-line}
+.bb.u{align-self:flex-end;background:#0e5a7a;color:#fff;border-bottom-right-radius:4px}
+.bb.a{align-self:flex-start;background:#f1f5f9;color:var(--text);border-bottom-left-radius:4px}
+.cf{display:flex;gap:8px;align-self:flex-start}
+.cf button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 12px;font:inherit;font-size:13.5px;cursor:pointer}
+.cf button.y{background:#16a34a;border-color:#16a34a;color:#fff}
+.log{background:#0b1426;color:#cbd5e1;border-radius:16px;padding:12px 14px;height:460px;overflow-y:auto;font:12.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.log .hd{color:#94a3b8;font-family:var(--font);font-size:13px;font-weight:600;margin-bottom:6px}
+.log div{white-space:pre-wrap;word-break:break-word}
+.log .c{color:#67e8f9}.log .r{color:#86efac}.log .w{color:#fcd34d}.log .x{color:#fca5a5}
+.ctl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+/* kết quả */
+.res{margin-top:18px}
+.res table.t{min-width:680px}
+table.t .pill{white-space:normal}
+/* máy tính */
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;align-items:end}
+.calc label{display:block;font-size:13.5px;color:var(--muted);margin-bottom:4px}
+.calc input{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:10px;padding:9px 10px;font:inherit;font-size:15px}
+.out{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:14px;font-size:15px}
+.out b{color:#0e5a7a;font-size:20px}
+/* phản biện */
+.pb{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.pb .card{border-left:5px solid #0ea5a4}.pb .card.no{border-left-color:#f97316}
+.pb h3{margin:0 0 10px}.pb ul{margin:0;padding-left:20px}.pb li{margin-bottom:8px}
+.warn{background:#fff7ed;border:1px solid #fed7aa;border-radius:14px;padding:16px 18px;font-size:14px;color:#7c2d12}
+.cta{background:linear-gradient(135deg,#0f1d2e,#155e63);color:#e2e8f0;border-radius:18px;padding:26px 24px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.cta h3{color:#fff;margin:0 0 4px}.cta p{margin:0;color:#cbd5e1}
+.cta .btns{display:flex;flex-wrap:wrap;gap:10px}
+</style>
+</head>
+<body>
+<!-- toritech:top -->
+<style>
+#tt-top,#tt-top :not(svg,svg *),#tt-foot,#tt-foot :not(svg,svg *){all:revert;box-sizing:border-box}
+#tt-top{display:block;width:100%;align-self:stretch;justify-self:stretch;grid-column:1/-1;margin:0;background:#0b1426;color:#e2e8f0;font:500 14px/1.4 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;border-bottom:1px solid #1e2a44;position:relative;z-index:2147483000}
+#tt-top .tt-in{max-width:1200px;margin:0 auto;padding:9px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#tt-top a{color:inherit;text-decoration:none}
+#tt-top .tt-brand{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.04em;color:#fff}
+#tt-top .tt-brand svg{width:26px;height:26px;display:block}
+#tt-top .tt-crumb{flex:1;min-width:0;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+#tt-top .tt-crumb a{color:#cbd5e1}#tt-top .tt-crumb a:hover{color:#22d3ee}
+#tt-top .tt-btn{display:inline-block;padding:6px 12px;border-radius:999px;border:1px solid #334155;font-size:13px;font-weight:600;white-space:nowrap}
+#tt-top .tt-btn:hover{border-color:#22d3ee;color:#22d3ee}
+#tt-top .tt-cta{background:#14b8a6;border-color:#14b8a6;color:#04201c}
+#tt-top .tt-cta:hover{background:#2dd4bf;color:#04201c}
+#tt-foot{display:block;width:100%;align-self:stretch;justify-self:stretch;grid-column:1/-1;margin:0;background:#0b1426;color:#cbd5e1;font:400 14px/1.55 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;position:relative;z-index:2}
+#tt-foot .tt-in{max-width:1200px;margin:0 auto;padding:32px 16px 22px}
+#tt-foot h2{margin:0 0 4px;font-size:20px;font-weight:700;color:#fff}
+#tt-foot .tt-sub{margin:0 0 18px;color:#94a3b8;font-size:13.5px}
+#tt-foot a{color:inherit;text-decoration:none}
+#tt-foot ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+#tt-foot li{margin:0;padding:0}
+#tt-foot li a{display:flex;gap:12px;align-items:flex-start;padding:10px;border:1px solid #1e2a44;border-radius:12px;background:#111c33;height:100%}
+#tt-foot li a:hover{border-color:#22d3ee}
+#tt-foot li img{width:112px;height:59px;object-fit:cover;border-radius:6px;flex:none;background:#1e2a44;display:block}
+#tt-foot li b{display:block;color:#fff;font-size:14px;font-weight:600;line-height:1.35}
+#tt-foot li small{display:block;color:#94a3b8;font-size:12px;margin-top:3px}
+#tt-foot .tt-more{display:inline-block;margin-top:16px;color:#22d3ee;font-weight:600}
+#tt-foot .tt-legal{margin-top:24px;padding-top:14px;border-top:1px solid #1e2a44;font-size:12.5px;color:#94a3b8;display:flex;gap:6px 16px;flex-wrap:wrap}
+#tt-foot .tt-legal a:hover{color:#22d3ee}
+@media print{#tt-top,#tt-foot{display:none}}
+</style>
+<div id="tt-top" role="banner"><div class="tt-in"><a class="tt-brand" href="../index.html" aria-label="TORITECH – Trang chủ"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="tt-lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#14b8a6"/></linearGradient></defs><path d="M20 3l15 8.5v17L20 37 5 28.5v-17z" fill="url(#tt-lg)"/><path d="M20 3l15 8.5L20 20 5 11.5z" fill="#a5f3fc" opacity=".55"/><path d="M13 15h14M20 15v13" stroke="#062029" stroke-width="3.2" stroke-linecap="round"/></svg>TORITECH</a><nav class="tt-crumb" aria-label="Vị trí"><a href="../du-an.html">Dự án</a> / <a href="../du-an-mcp-ai-agent.html">MCP &amp; AI Agent</a> / AI Agent đối soát hoá đơn điện tử đầu vào qua MCP</nav><a class="tt-btn" href="../du-an-mcp-ai-agent.html">← Về hạng mục MCP &amp; AI Agent</a><a class="tt-btn tt-cta" href="../lien-he.html">Liên hệ</a></div></div>
+<!-- /toritech:top -->
+
+<header class="hero-p">
+  <div class="wrap">
+    <span class="eyebrow">MCP &amp; AI Agent · Kế toán – Thuế</span>
+    <h1>AI Agent đối soát hoá đơn điện tử đầu vào qua MCP: khoá sổ tháng nhanh hơn, ít sót hoá đơn hơn</h1>
+    <p class="lead">Mỗi tháng, kế toán phải tải danh sách hoá đơn đầu vào trên cổng hoá đơn điện tử của cơ quan thuế rồi dò từng dòng với sổ mua hàng. Hoá đơn sót, hoá đơn bị thay thế sau khi đã hạch toán hay khoản chi lớn trả bằng tiền mặt thường chỉ lộ ra lúc quyết toán, khi đã muộn. Mô hình này cho AI Agent dùng các công cụ MCP (Model Context Protocol) chỉ đọc để đối chiếu hai nguồn, dựng sẵn danh sách sai lệch và chứng từ nháp. Kế toán chỉ việc duyệt.</p>
+    <div class="chips"><span>Chỉ đọc trên cổng thuế</span><span>Không ký, không nộp thay</span><span>Bút toán nháp chờ duyệt</span><span>Có nhật ký từng lần gọi</span></div>
+    <div class="btns"><a class="btn btn-primary" href="#minh-hoa">Xem minh hoạ</a><a class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.35)" href="../lien-he.html?topic=mcp">Liên hệ triển khai thử</a></div>
+  </div>
+</header>
+
+<main>
+<section class="sec">
+  <div class="wrap">
+    <h2>Đối soát hoá đơn đầu vào tốn công ở đâu?</h2>
+    <p class="lead">Phần dò số liệu rất lặp lại, nhưng mỗi sai lệch lại cần người hiểu nghiệp vụ xử lý. AI Agent nhận phần lặp lại để kế toán dành thời gian cho phần cần phán đoán.</p>
+    <div class="g3">
+      <div class="card"><span class="num">1</span><h3>Hoá đơn có trên cổng, chưa vào sổ</h3><p>Nhà cung cấp gửi email lạc, nhân viên mua hàng giữ bản thể hiện. Hoá đơn không được kê khai đúng kỳ, chi phí và thuế đầu vào bị treo.</p></div>
+      <div class="card"><span class="num">2</span><h3>Hoá đơn bị thay thế hoặc điều chỉnh</h3><p>Người bán lập hoá đơn thay thế hay điều chỉnh sau khi bên mua đã hạch toán bản gốc. Nếu không theo dõi, sổ sách giữ số liệu cũ.</p></div>
+      <div class="card"><span class="num">3</span><h3>Người bán đổi trạng thái mã số thuế</h3><p>Người bán chuyển sang ngừng hoạt động hoặc bị cảnh báo rủi ro. Hoá đơn của họ cần kiểm tra kỹ trước khi kê khai khấu trừ.</p></div>
+      <div class="card"><span class="num">4</span><h3>Khoản lớn trả bằng tiền mặt</h3><p>Hàng hoá, dịch vụ mua từ 5 triệu đồng trở lên cần chứng từ thanh toán không dùng tiền mặt thì thuế đầu vào mới được khấu trừ. Đối chiếu với sổ quỹ và sổ ngân hàng để phát hiện sớm.</p></div>
+      <div class="card"><span class="num">5</span><h3>Sai lệch nhỏ khó dò bằng mắt</h3><p>Chênh vài nghìn đồng do làm tròn, sai thuế suất, trùng số hoá đơn giữa hai ký hiệu. Dò bằng Excel dễ bỏ sót khi số dòng lớn.</p></div>
+      <div class="card"><span class="num">6</span><h3>Không ai nhớ đã kiểm tra gì</h3><p>Đối soát làm tay ít khi để lại dấu vết: ai kiểm tra, lúc nào, kết luận gì. Khi cơ quan thuế hỏi lại, phải dò lại từ đầu.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt">
+  <div class="wrap">
+    <h2>AI Agent dùng những công cụ MCP nào?</h2>
+    <p class="lead">MCP là giao thức chuẩn để trợ lý AI gọi công cụ của hệ thống khác theo quyền được cấp. Trong mô hình, Agent chỉ có các công cụ dưới đây. Công cụ ghi chỉ tạo bản nháp, và luôn chờ người duyệt.</p>
+    <div class="tblw"><table class="t">
+      <tr><th>Công cụ (tên minh hoạ)</th><th>Kết nối tới</th><th>Làm gì</th><th>Quyền</th></tr>
+      <tr><td><code>einvoice.list_purchase</code></td><td>Cổng hoá đơn điện tử của cơ quan thuế</td><td>Lấy danh sách hoá đơn đầu vào theo kỳ: số, ký hiệu, ngày, MST người bán, tiền hàng, thuế, trạng thái (gốc, thay thế, điều chỉnh, huỷ).</td><td><span class="pill">Chỉ đọc</span></td></tr>
+      <tr><td><code>einvoice.get_detail</code></td><td>Cổng hoá đơn điện tử</td><td>Xem chi tiết một hoá đơn, kể cả hoá đơn bị thay thế hay điều chỉnh liên quan.</td><td><span class="pill">Chỉ đọc</span></td></tr>
+      <tr><td><code>taxpayer.check_status</code></td><td>Tra cứu thông tin người nộp thuế công khai</td><td>Kiểm tra trạng thái mã số thuế của người bán (đang hoạt động, tạm ngừng, ngừng hoạt động).</td><td><span class="pill">Chỉ đọc</span></td></tr>
+      <tr><td><code>acct.list_purchase_ledger</code></td><td>Phần mềm kế toán của doanh nghiệp</td><td>Lấy sổ chi tiết mua hàng và thuế đầu vào đã hạch toán trong kỳ.</td><td><span class="pill">Chỉ đọc</span></td></tr>
+      <tr><td><code>acct.list_payments</code></td><td>Phần mềm kế toán (sổ quỹ, sổ ngân hàng)</td><td>Lấy chứng từ thanh toán gắn với từng hoá đơn để kiểm tra hình thức thanh toán.</td><td><span class="pill">Chỉ đọc</span></td></tr>
+      <tr><td><code>acct.create_voucher_draft</code></td><td>Phần mềm kế toán</td><td>Tạo chứng từ mua hàng ở trạng thái <b>nháp</b> cho hoá đơn chưa hạch toán. Không ghi sổ.</td><td><span class="pill w">Ghi nháp · cần duyệt</span></td></tr>
+      <tr><td><code>report.export_reconcile</code></td><td>Thư mục nội bộ</td><td>Xuất bảng đối soát (Excel/PDF) kèm nhật ký các lần gọi công cụ.</td><td><span class="pill b">Ghi file nội bộ</span></td></tr>
+    </table></div>
+    <p class="note">Mô hình không có công cụ ký số, nộp tờ khai hay xoá dữ liệu. Tên công cụ là minh hoạ. Khi triển khai, cách kết nối phụ thuộc phương thức mà cổng và phần mềm kế toán của doanh nghiệp cho phép.</p>
+  </div>
+</section>
+
+<section class="sec" id="minh-hoa">
+  <div class="wrap">
+    <h2>Minh hoạ: kế toán trò chuyện với AI Agent</h2>
+    <p class="lead">Chọn tình huống rồi bấm “Chạy”. Bên trái là cuộc trò chuyện, bên phải là nhật ký các lần gọi công cụ MCP. Toàn bộ là <b>dữ liệu giả lập</b>.</p>
+    <div class="tabs" id="tabs"></div>
+    <div class="demo">
+      <div>
+        <div class="chat"><div class="hd"><span>Trợ lý kế toán (AI Agent)</span><span class="pill b">Demo</span></div><div class="bd" id="cv"></div></div>
+        <div class="ctl"><button class="btn btn-primary btn-sm" id="go">Chạy</button><button class="btn btn-ghost btn-sm" id="rs">Làm lại</button></div>
+      </div>
+      <div class="log" id="lg"><div class="hd">Nhật ký gọi công cụ MCP</div></div>
+    </div>
+    <div class="res" id="res" hidden>
+      <h3>Bảng sai lệch Agent dựng ra (giả lập, kỳ 11/2026)</h3>
+      <div class="tblw"><table class="t">
+        <tr><th>Hoá đơn</th><th>Người bán</th><th>Tiền thuế</th><th>Phát hiện</th><th>Đề xuất</th></tr>
+        <tr><td>C26TAA · 0001845</td><td>Công ty Văn phòng phẩm A</td><td>184.000đ</td><td><span class="pill w">Có trên cổng, chưa vào sổ</span></td><td>Tạo chứng từ nháp, kế toán đính kèm bản thể hiện</td></tr>
+        <tr><td>C26TBB · 0000312</td><td>Công ty Dịch vụ B</td><td>2.400.000đ</td><td><span class="pill w">Đã bị thay thế bởi 0000327</span></td><td>Điều chỉnh bút toán theo hoá đơn thay thế</td></tr>
+        <tr><td>C26TCC · 0007710</td><td>Công ty Thiết bị C</td><td>1.150.000đ</td><td><span class="pill x">Thanh toán tiền mặt, 12,65 triệu</span></td><td>Kiểm tra chứng từ thanh toán trước khi kê khai khấu trừ</td></tr>
+        <tr><td>C26TDD · 0000098</td><td>Hộ kinh doanh D</td><td>—</td><td><span class="pill x">MST người bán đã ngừng hoạt động</span></td><td>Kế toán trưởng xem xét, liên hệ người bán</td></tr>
+        <tr><td>42 hoá đơn khác</td><td>—</td><td>—</td><td><span class="pill">Khớp</span></td><td>Không cần xử lý</td></tr>
+      </table></div>
+      <p class="note">Tên doanh nghiệp, số hoá đơn và số tiền đều là ví dụ, không phải dữ liệu thật.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt">
+  <div class="wrap">
+    <h2>Quy trình một kỳ đối soát</h2>
+    <p class="lead">Agent làm theo cùng một trình tự mỗi kỳ. Người chỉ tham gia ở bước duyệt.</p>
+    <div class="flowd">
+      <div><b>Kế toán mở phiên</b><br>Tự đăng nhập tài khoản tra cứu. Agent không giữ mật khẩu.</div>
+      <div><b>Lấy hai nguồn</b><br>Hoá đơn trên cổng và sổ mua hàng trong phần mềm kế toán.</div>
+      <div><b>Ghép cặp</b><br>Theo MST người bán, ký hiệu, số hoá đơn, số tiền. Có ngưỡng làm tròn.</div>
+      <div><b>Kiểm tra thêm</b><br>Trạng thái hoá đơn, trạng thái MST người bán, chứng từ thanh toán.</div>
+      <div><b>Dựng kết quả</b><br>Bảng sai lệch, chứng từ nháp, nhật ký gọi công cụ.</div>
+      <div><b>Người duyệt</b><br>Kế toán trưởng duyệt nháp. Chỉ khi đó mới ghi sổ.</div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <h2>Lợi ích cho từng vai trò</h2>
+    <div class="g3">
+      <div class="card"><h3>Kế toán viên</h3><p>Không phải tải file, ghép Excel và dò từng dòng. Chỉ xử lý những dòng Agent đánh dấu, kèm lý do và đề xuất cụ thể.</p></div>
+      <div class="card"><h3>Kế toán trưởng / CFO</h3><p>Thấy sai lệch ngay trong tháng thay vì lúc quyết toán. Chỉ ghi sổ sau khi duyệt, và mỗi kỳ có hồ sơ đối soát lưu lại.</p></div>
+      <div class="card"><h3>Chủ doanh nghiệp</h3><p>Giảm rủi ro mất quyền khấu trừ thuế đầu vào và bị truy thu do sót hay sai hoá đơn. Bộ máy kế toán không phải tăng người khi số hoá đơn tăng.</p></div>
+      <div class="card"><h3>IT / bảo mật</h3><p>Quyền tối thiểu, chỉ đọc trên cổng thuế. Phiên đăng nhập do người dùng mở. Mỗi lần gọi công cụ đều có nhật ký để kiểm toán.</p></div>
+    </div>
+
+    <h3 style="margin-top:34px">Tự ước tính thời gian tiết kiệm</h3>
+    <p class="note" style="margin-top:0">Nhập số liệu của chính doanh nghiệp. Chúng tôi không đưa con số chung vì mỗi đơn vị một khác.</p>
+    <div class="calc">
+      <div><label for="n">Số hoá đơn đầu vào mỗi tháng</label><input id="n" type="number" min="0" value="300"></div>
+      <div><label for="m">Phút dò tay cho mỗi hoá đơn</label><input id="m" type="number" min="0" step="0.5" value="2"></div>
+      <div><label for="p">Tỷ lệ hoá đơn sai lệch cần người xử lý (%)</label><input id="p" type="number" min="0" max="100" value="5"></div>
+      <div><label for="k">Phút xử lý mỗi dòng sai lệch</label><input id="k" type="number" min="0" value="10"></div>
+    </div>
+    <div class="out" id="out"></div>
+  </div>
+</section>
+
+<section class="sec alt">
+  <div class="wrap">
+    <h2>Làm tay và dùng AI Agent khác nhau thế nào?</h2>
+    <div class="tblw"><table class="t">
+      <tr><th>Tiêu chí</th><th>Làm tay bằng Excel</th><th>AI Agent qua MCP</th></tr>
+      <tr><td>Lấy dữ liệu</td><td>Tải file từ cổng, xuất sổ từ phần mềm, ghép cột</td><td>Agent gọi công cụ chỉ đọc, dữ liệu đã có cấu trúc</td></tr>
+      <tr><td>Hoá đơn thay thế, điều chỉnh</td><td>Dễ sót nếu bản gốc đã hạch toán</td><td>Đọc trạng thái từng hoá đơn và chỉ ra hoá đơn liên quan</td></tr>
+      <tr><td>Trạng thái MST người bán</td><td>Tra từng mã khi nghi ngờ</td><td>Kiểm tra toàn bộ người bán trong kỳ</td></tr>
+      <tr><td>Hình thức thanh toán</td><td>Thường chỉ kiểm tra khi quyết toán</td><td>Đối chiếu với sổ quỹ, sổ ngân hàng ngay trong kỳ</td></tr>
+      <tr><td>Ghi sổ</td><td>Nhập tay</td><td>Chứng từ nháp, người duyệt rồi mới ghi</td></tr>
+      <tr><td>Dấu vết kiểm tra</td><td>Rời rạc, phụ thuộc người làm</td><td>Nhật ký từng lần gọi công cụ, xuất kèm bảng đối soát</td></tr>
+    </table></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <h2>An toàn và giới hạn của mô hình</h2>
+    <div class="g3">
+      <div class="card"><h3>Chỉ đọc trên cổng thuế</h3><p>Agent không lập, không huỷ, không ký hoá đơn và không nộp tờ khai. Mọi việc có giá trị pháp lý vẫn do doanh nghiệp làm.</p></div>
+      <div class="card"><h3>Không giữ mật khẩu</h3><p>Kế toán tự mở phiên đăng nhập. Phiên có thời hạn và nên dùng tài khoản tra cứu riêng nếu hệ thống hỗ trợ phân quyền.</p></div>
+      <div class="card"><h3>Người duyệt trước khi ghi sổ</h3><p>Công cụ ghi duy nhất tạo chứng từ ở trạng thái nháp. Agent hỏi xác nhận trước khi tạo, và có thể bị từ chối.</p></div>
+      <div class="card"><h3>AI có thể sai</h3><p>Kết quả ghép cặp là gợi ý. Kế toán vẫn chịu trách nhiệm số liệu và kiểm tra lại các dòng đánh dấu trước khi kê khai.</p></div>
+    </div>
+    <h3 style="margin-top:30px">Căn cứ pháp lý liên quan (tham khảo)</h3>
+    <ul>
+      <li>Nghị định 123/2020/NĐ-CP về hoá đơn, chứng từ, được sửa đổi, bổ sung bởi Nghị định 70/2025/NĐ-CP (hiệu lực từ 01/06/2025): quy định hoá đơn điện tử, hoá đơn thay thế và hoá đơn điều chỉnh.</li>
+      <li>Luật Thuế giá trị gia tăng số 48/2024/QH15 (hiệu lực từ 01/07/2025): điều kiện khấu trừ thuế đầu vào, trong đó có chứng từ thanh toán không dùng tiền mặt với hàng hoá, dịch vụ mua từ 5 triệu đồng trở lên.</li>
+    </ul>
+    <p class="note">Thông tin pháp lý để tham khảo. Doanh nghiệp cần đối chiếu văn bản hiện hành và hướng dẫn của cơ quan thuế trước khi áp dụng.</p>
+
+    <div class="cta" style="margin-top:26px">
+      <div><h3>Muốn thử trên dữ liệu của doanh nghiệp mình?</h3><p>Bắt đầu với một kỳ dữ liệu ẩn danh, chỉ đọc, chưa cần kết nối ghi.</p></div>
+      <div class="btns"><a class="btn btn-primary" href="../lien-he.html?topic=mcp">Liên hệ tư vấn</a><a class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.35)" href="mailto:chau.nguyen@toritech.vn?subject=AI%20Agent%20%C4%91%E1%BB%91i%20so%C3%A1t%20ho%C3%A1%20%C4%91%C6%A1n">Gửi email</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="warn"><b>Lưu ý:</b> Đây là mô hình minh hoạ (demo) của TORITECH, dùng dữ liệu giả lập. Mô hình không phải sản phẩm hay dịch vụ chính thức của cơ quan nhà nước hoặc của nhà cung cấp phần mềm kế toán nào. TORITECH không cam kết kết quả và không chịu trách nhiệm về quyết định kê khai dựa trên mô hình. Tên, nhãn hiệu (nếu có) thuộc chủ sở hữu tương ứng. Hợp tác, triển khai thử: <a href="mailto:chau.nguyen@toritech.vn">chau.nguyen@toritech.vn</a> hoặc <a href="../lien-he.html?topic=mcp">trang Liên hệ</a>.</div>
+  </div>
+</section>
+
+<section class="sec alt" id="phan-bien">
+  <div class="wrap">
+    <h2>Phản biện: có nên làm không?</h2>
+    <div class="pb">
+      <div class="card">
+        <h3>Vì sao nên làm</h3>
+        <ul>
+          <li>Hoá đơn điện tử đầu vào đã có sẵn trên cổng của cơ quan thuế ở dạng có cấu trúc. Dữ liệu không thiếu, chỉ thiếu người ghép. Đây là việc AI Agent làm tốt mà không cần đổi phần mềm kế toán đang dùng.</li>
+          <li>Hoá đơn thay thế, điều chỉnh có thể phát sinh sau khi bên mua đã hạch toán. Đối soát mỗi tháng phát hiện ngay trong kỳ, nên sửa bằng một bút toán thay vì kê khai bổ sung nhiều kỳ.</li>
+          <li>Ngưỡng thanh toán không dùng tiền mặt để được khấu trừ đã hạ xuống 5 triệu đồng. Số giao dịch cần kiểm tra hình thức thanh toán tăng lên, khó dò hết bằng tay vào cuối năm.</li>
+          <li>Mô hình chỉ đọc và chỉ ghi nháp, nên có thể thử trên một kỳ dữ liệu mà không đụng sổ sách thật. Rủi ro khi bắt đầu thấp.</li>
+        </ul>
+      </div>
+      <div class="card no">
+        <h3>Nếu không làm thì sao</h3>
+        <ul>
+          <li>Hoá đơn sót chỉ lộ ra khi quyết toán hoặc khi cơ quan thuế đối chiếu. Lúc đó phải kê khai bổ sung và giải trình, thậm chí mất quyền khấu trừ nếu chứng từ thanh toán không đủ.</li>
+          <li>Công đối soát tăng theo số hoá đơn. Khi doanh nghiệp tăng trưởng, cách duy nhất để giữ chất lượng là thêm người hoặc chấp nhận dò mẫu, tức chấp nhận sót.</li>
+          <li>Kết quả kiểm tra nằm trong đầu từng người. Khi nhân sự kế toán nghỉ việc, doanh nghiệp mất luôn lịch sử ai đã kiểm tra gì.</li>
+          <li>Thời gian của kế toán viên dồn vào thao tác tải và ghép file, thay vì phân tích chi phí hay làm việc với nhà cung cấp về những hoá đơn có vấn đề.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note" style="margin-top:18px">Điều kiện để làm được: cổng hoá đơn và phần mềm kế toán của doanh nghiệp phải có cách kết nối hợp lệ (API, xuất dữ liệu hoặc tài khoản tra cứu). Nếu chưa có, cần khảo sát trước khi cam kết phạm vi.</p>
+  </div>
+</section>
+
+</main>
+
+<script>
+(function(){
+var data=[
+ {name:'Đối soát kỳ 11/2026',steps:[
+  {t:'u',x:'Đối soát hoá đơn đầu vào tháng 11/2026 giúp mình.'},
+  {t:'a',x:'Mình sẽ lấy hoá đơn trên cổng hoá đơn điện tử và sổ mua hàng tháng 11, rồi đối chiếu. Phiên tra cứu bạn mở lúc 08:12 vẫn còn hiệu lực.'},
+  {t:'call',x:'einvoice.list_purchase {"period":"2026-11"}'},
+  {t:'res',x:'46 hoá đơn (43 gốc, 2 thay thế, 1 điều chỉnh)'},
+  {t:'call',x:'acct.list_purchase_ledger {"from":"2026-11-01","to":"2026-11-30"}'},
+  {t:'res',x:'45 dòng đã hạch toán'},
+  {t:'note',x:'Ghép cặp theo MST + ký hiệu + số + tiền (ngưỡng làm tròn 10đ)'},
+  {t:'call',x:'taxpayer.check_status {"tax_ids":[...19 MST người bán]}'},
+  {t:'res',x:'18 đang hoạt động · 1 ngừng hoạt động (0312xxxxxx)'},
+  {t:'call',x:'acct.list_payments {"invoices":[...hoá đơn từ 5 triệu]}'},
+  {t:'res',x:'1 hoá đơn 12,65 triệu chi qua sổ quỹ tiền mặt'},
+  {t:'a',x:'Xong. 42 hoá đơn khớp. Có 4 dòng cần xem:\n• 1 hoá đơn có trên cổng nhưng chưa vào sổ\n• 1 hoá đơn đã bị thay thế, sổ vẫn giữ bản gốc\n• 1 khoản 12,65 triệu trả bằng tiền mặt\n• 1 người bán đã ngừng hoạt động\nBảng chi tiết ở bên dưới.'},
+  {t:'confirm',q:'Bạn có muốn mình tạo chứng từ NHÁP cho hoá đơn 0001845 chưa vào sổ không?',yes:'Tạo nháp',no:'Để mình tự làm',cancel:'Mình không tạo gì cả. Bảng đối soát vẫn có sẵn để bạn xử lý.'},
+  {t:'call',x:'acct.create_voucher_draft {"invoice":"C26TAA-0001845","status":"draft"}'},
+  {t:'res',x:'Đã tạo nháp PN-NHAP-1127, chưa ghi sổ'},
+  {t:'call',x:'report.export_reconcile {"period":"2026-11","format":"xlsx"}'},
+  {t:'res',x:'doi-soat-2026-11.xlsx (kèm nhật ký 7 lần gọi)'},
+  {t:'a',x:'Đã tạo chứng từ nháp PN-NHAP-1127 chờ kế toán trưởng duyệt, và xuất file đối soát kèm nhật ký. Mình không ghi sổ, không kê khai gì.',show:1}
+ ]},
+ {name:'Kiểm tra một hoá đơn',steps:[
+  {t:'u',x:'Hoá đơn 0000312 của Công ty Dịch vụ B còn dùng được không?'},
+  {t:'call',x:'einvoice.get_detail {"symbol":"C26TBB","number":"0000312"}'},
+  {t:'res',x:'Trạng thái: đã bị thay thế · hoá đơn thay thế 0000327 (ngày 21/11)'},
+  {t:'call',x:'einvoice.get_detail {"symbol":"C26TBB","number":"0000327"}'},
+  {t:'res',x:'Tiền hàng 24.000.000đ · thuế 10% 2.400.000đ'},
+  {t:'call',x:'acct.list_purchase_ledger {"invoice":"C26TBB-0000312"}'},
+  {t:'res',x:'Đã hạch toán theo bản gốc: tiền hàng 26.000.000đ'},
+  {t:'a',x:'Hoá đơn 0000312 đã bị thay thế bởi 0000327 ngày 21/11. Sổ của mình đang ghi theo bản gốc (26 triệu), bản thay thế là 24 triệu, chênh 2 triệu tiền hàng.\nBạn nên điều chỉnh bút toán theo hoá đơn 0000327 trước khi kê khai tháng 11.'},
+  {t:'confirm',q:'Tạo chứng từ điều chỉnh NHÁP không?',yes:'Tạo nháp',no:'Không',cancel:'OK, mình dừng ở đây. Chưa thay đổi gì trong sổ.'},
+  {t:'call',x:'acct.create_voucher_draft {"replace":"C26TBB-0000312","by":"C26TBB-0000327","status":"draft"}'},
+  {t:'res',x:'Đã tạo nháp DC-NHAP-0042'},
+  {t:'a',x:'Đã tạo nháp DC-NHAP-0042. Kế toán trưởng duyệt xong thì sổ mới thay đổi.'}
+ ]}
+];
+var cur=0,i=0,timer=null;
+var cv=document.getElementById('cv'),lg=document.getElementById('lg'),tabs=document.getElementById('tabs'),res=document.getElementById('res');
+function add(el,p){p.appendChild(el);p.scrollTop=p.scrollHeight}
+function bubble(c,x){var d=document.createElement('div');d.className='bb '+c;d.textContent=x;add(d,cv)}
+function line(c,x){var d=document.createElement('div');d.className=c;d.textContent=x;add(d,lg)}
+function load(k){clearTimeout(timer);cur=k;i=0;cv.innerHTML='';lg.innerHTML='<div class="hd">Nhật ký gọi công cụ MCP</div>';res.hidden=true;
+  Array.prototype.forEach.call(tabs.children,function(b,j){b.className=j===k?'on':''});}
+data.forEach(function(s,k){var b=document.createElement('button');b.type='button';b.textContent=s.name;b.onclick=function(){load(k)};tabs.appendChild(b)});
+function step(){var m=data[cur].steps[i++];if(!m)return 'end';
+  if(m.t==='u'||m.t==='a'){bubble(m.t,m.x);if(m.show&&cur===0)res.hidden=false}
+  else if(m.t==='call')line('c','→ '+m.x);
+  else if(m.t==='res')line('r','← '+m.x);
+  else if(m.t==='note')line('w','# '+m.x);
+  else if(m.t==='confirm'){
+    bubble('a',m.q);
+    var d=document.createElement('div');d.className='cf';
+    var y=document.createElement('button');y.className='y';y.type='button';y.textContent=m.yes;
+    var n=document.createElement('button');n.type='button';n.textContent=m.no;
+    y.onclick=function(){d.remove();bubble('u',m.yes);line('w','# Người dùng xác nhận: '+m.yes);timer=setTimeout(run,500)};
+    n.onclick=function(){d.remove();bubble('u',m.no);line('x','# Người dùng từ chối → Agent dừng, không ghi gì');bubble('a',m.cancel);if(cur===0)res.hidden=false};
+    d.appendChild(y);d.appendChild(n);add(d,cv);return 'wait';
+  }
+}
+function run(){clearTimeout(timer);var r=step();if(r==='wait'||r==='end')return;timer=setTimeout(run,data[cur].steps[i-1].t==='call'?650:900)}
+document.getElementById('go').onclick=function(){load(cur);timer=setTimeout(run,300)};
+document.getElementById('rs').onclick=function(){load(cur)};
+load(0);
+/* máy tính */
+function v(id){var x=parseFloat(document.getElementById(id).value);return isFinite(x)&&x>0?x:0}
+function fmt(x){return (Math.round(x*10)/10).toLocaleString('vi-VN')}
+function calc(){var n=v('n'),m=v('m'),p=Math.min(v('p'),100),k=v('k');
+  var before=n*m/60,after=n*p/100*k/60;
+  var o=document.getElementById('out');
+  o.innerHTML='Làm tay: khoảng <b>'+fmt(before+after)+'</b> giờ/tháng (dò '+fmt(before)+' giờ + xử lý sai lệch '+fmt(after)+' giờ).<br>'+
+   'Với AI Agent: còn khoảng <b>'+fmt(after)+'</b> giờ/tháng cho phần xử lý sai lệch và duyệt, cộng thời gian kiểm tra lại kết quả.'+
+   '<div class="note">Phép tính chỉ dựa trên số bạn nhập, giả định Agent làm thay phần dò và ghép. Kết quả thực tế phụ thuộc chất lượng dữ liệu và cách kết nối.</div>';}
+['n','m','p','k'].forEach(function(id){document.getElementById(id).addEventListener('input',calc)});calc();
+})();
+</script>
+<!-- toritech:foot -->
+<div id="tt-foot" role="contentinfo"><div class="tt-in"><h2>Cùng hạng mục: MCP &amp; AI Agent</h2><p class="tt-sub">Các dự án và hồ sơ khác của TORITECH trong hạng mục này.</p><ul><li><a href="van-thu-so-vi-pham-giao-thong.html"><img src="../assets/img/du-an/thumb/van-thu-so-vi-pham-giao-thong.webp" alt="" loading="lazy" width="112" height="59"><span><b>Văn thư số xử lý vi phạm giao thông</b><small>Mô phỏng 2.5D</small></span></a></li><li><a href="dvc-connector-ai.html"><img src="../assets/img/du-an/thumb/dvc-connector-ai.webp" alt="" loading="lazy" width="112" height="59"><span><b>DVC Connector – Tự động hoá dịch vụ công bằng AI</b><small>Trang sản phẩm</small></span></a></li><li><a href="claude-van-hanh-nhan-tin-cskh-mcp.html"><img src="../assets/img/du-an/thumb/claude-van-hanh-nhan-tin-cskh-mcp.webp" alt="" loading="lazy" width="112" height="59"><span><b>AI Agent vận hành hệ thống nhắn tin CSKH qua MCP</b><small>Mô phỏng 2.5D</small></span></a></li><li><a href="vmgportal-ai-sms.html"><img src="../assets/img/du-an/thumb/vmgportal-ai-sms.webp" alt="" loading="lazy" width="112" height="59"><span><b>VMGPortal – AI Agent vận hành Nền tảng nhắn tin SMS của VMG</b><small>Trang sản phẩm</small></span></a></li><li><a href="tu-dong-ban-bao-hiem-xe-qua-zalo.html"><img src="../assets/img/du-an/thumb/tu-dong-ban-bao-hiem-xe-qua-zalo.webp" alt="" loading="lazy" width="112" height="59"><span><b>Tự động bán bảo hiểm xe qua Zalo</b><small>Trang sản phẩm</small></span></a></li><li><a href="tro-ly-giao-thong-bao-hiem-tnds.html"><img src="../assets/img/du-an/thumb/tro-ly-giao-thong-bao-hiem-tnds.webp" alt="" loading="lazy" width="112" height="59"><span><b>Tặng gói trợ lý giao thông kèm bảo hiểm TNDS ô tô, xe máy</b><small>Mô hình tương tác</small></span></a></li><li><a href="ai-ho-tro-thu-tuc-hanh-chinh-cong.html"><img src="../assets/img/du-an/thumb/ai-ho-tro-thu-tuc-hanh-chinh-cong.webp" alt="" loading="lazy" width="112" height="59"><span><b>Mô hình AI hỗ trợ thủ tục hành chính công</b><small>Mô hình tương tác</small></span></a></li><li><a href="tro-ly-dong-hanh-tinh-than.html"><img src="../assets/img/du-an/thumb/tro-ly-dong-hanh-tinh-than.webp" alt="" loading="lazy" width="112" height="59"><span><b>Trợ lý AI đồng hành tinh thần cho người đi làm</b><small>Mô hình tương tác</small></span></a></li><li><a href="cong-chuyen-tiep-thong-bao-thue.html"><img src="../assets/img/du-an/thumb/cong-chuyen-tiep-thong-bao-thue.webp" alt="" loading="lazy" width="112" height="59"><span><b>Cổng chuyển tiếp thông báo thuế lên ứng dụng ngân hàng, ví điện tử</b><small>Mô hình tương tác</small></span></a></li><li><a href="tro-ly-ai-thue-ho-kinh-doanh.html"><img src="../assets/img/du-an/thumb/tro-ly-ai-thue-ho-kinh-doanh.webp" alt="" loading="lazy" width="112" height="59"><span><b>Trợ lý AI thuế cho hộ kinh doanh: nhắc hạn, tổng hợp doanh thu, chuẩn bị tờ khai</b><small>Mô hình tương tác</small></span></a></li><li><a href="dang-ky-kenh-nhan-thong-bao-dong-y-ky-so.html"><img src="../assets/img/du-an/thumb/dang-ky-kenh-nhan-thong-bao-dong-y-ky-so.webp" alt="" loading="lazy" width="112" height="59"><span><b>Đăng ký kênh nhận thông báo với sự đồng ý ký số, rút đồng ý trong 24 giờ</b><small>Mô hình tương tác</small></span></a></li><li><a href="dieu-phoi-lich-dang-kiem-khi-thai-xe-may.html"><img src="../assets/img/du-an/thumb/dieu-phoi-lich-dang-kiem-khi-thai-xe-may.webp" alt="" loading="lazy" width="112" height="59"><span><b>Điều phối lịch đăng kiểm ô tô và kiểm định khí thải xe máy, có AI Agent đặt lịch thay chủ xe</b><small>Mô hình tương tác</small></span></a></li></ul><a class="tt-more" href="../du-an-mcp-ai-agent.html">Xem toàn bộ hạng mục MCP &amp; AI Agent →</a><div class="tt-legal"><span>© CÔNG TY TNHH TORITECH · MST 0317545179</span><span>Hotline/Zalo <a href="tel:+84343902960">0343 902 960</a> · <a href="mailto:chau.nguyen@toritech.vn">chau.nguyen@toritech.vn</a></span><a href="../index.html">Trang chủ</a><a href="../du-an.html">Tất cả dự án</a><a href="../lien-he.html">Liên hệ</a><a href="../chinh-sach-bao-ve-du-lieu-ca-nhan.html">Bảo vệ dữ liệu cá nhân</a></div></div></div><script>(function(){function fit(){var W=document.documentElement.clientWidth;["tt-top","tt-foot"].forEach(function(id){var e=document.getElementById(id);if(!e)return;e.style.marginLeft="0";e.style.width="";var r=e.getBoundingClientRect();if(Math.abs(r.left)>.5||Math.abs(r.width-W)>.5){e.style.marginLeft=(-r.left)+"px";e.style.width=W+"px";e.style.maxWidth="none"}});var t=document.getElementById("tt-top");if(t){t.style.marginTop="0";var y=t.getBoundingClientRect().top+(window.scrollY||0);if(y>.5)t.style.marginTop=(-y)+"px"}}fit();addEventListener("resize",fit);addEventListener("load",fit)})();</script>
+<!-- /toritech:foot -->
+</body>
+</html>

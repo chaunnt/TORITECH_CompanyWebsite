@@ -179,6 +179,14 @@
       "title": "Điều phối lịch đăng kiểm ô tô và kiểm định khí thải xe máy, có AI Agent đặt lịch thay chủ xe",
       "desc": "Một kho lịch hẹn dùng chung cho đăng kiểm ô tô và kiểm định khí thải xe máy: đặt trên ứng dụng sẵn có, cảnh báo phạt nguội trước khi đi, giữ chỗ 10 phút, QR tiếp nhận, bảng điều hành cho cơ quan quản lý. Trợ lý AI của chủ xe và đội xe doanh nghiệp đặt lịch qua MCP theo đúng quy tắc.",
       "kind": "Mô hình tương tác"
+    },
+    {
+      "artifact_slug": "site-doi-soat-hoa-don-dau-vao",
+      "href": "du-an/doi-soat-hoa-don-dau-vao.html",
+      "cat": "mcp",
+      "title": "AI Agent đối soát hoá đơn điện tử đầu vào qua MCP",
+      "desc": "AI Agent dùng công cụ MCP chỉ đọc để đối chiếu hoá đơn đầu vào trên cổng hoá đơn điện tử với sổ mua hàng, phát hiện hoá đơn sót, bị thay thế, người bán ngừng hoạt động hay khoản lớn trả tiền mặt, rồi tạo chứng từ nháp chờ kế toán trưởng duyệt.",
+      "kind": "Mô hình tương tác"
     }
   ],
   "docs": [],
