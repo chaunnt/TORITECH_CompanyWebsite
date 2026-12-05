@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<!-- toritech:meta -->
+<meta name="description" content="AI Agent kết nối phần mềm kế toán qua MCP để tự hạch toán hoá đơn, đối chiếu ngân hàng, nhắc công nợ, lập tờ khai nháp và báo dòng tiền mỗi ngày; mọi khoản chi vẫn cần người duyệt. Kèm mô phỏng thông báo và máy tính so sánh chi phí với thuê kế toán hoặc đại lý thuế."><link rel="canonical" href="https://toritech.vn/du-an/ke-toan-ai-mcp.html">
+<link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml">
+<meta property="og:type" content="article"><meta property="og:site_name" content="TORITECH"><meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Kế toán AI qua MCP: chủ doanh nghiệp duyệt sổ sách trên điện thoại – MCP &amp; AI Agent | TORITECH"><meta property="og:description" content="AI Agent kết nối phần mềm kế toán qua MCP để tự hạch toán hoá đơn, đối chiếu ngân hàng, nhắc công nợ, lập tờ khai nháp và báo dòng tiền mỗi ngày; mọi khoản chi vẫn cần người duyệt. Kèm mô phỏng thông báo và máy tính so sánh chi phí với thuê kế toán hoặc đại lý thuế."><meta property="og:url" content="https://toritech.vn/du-an/ke-toan-ai-mcp.html">
+<meta property="og:image" content="https://toritech.vn/assets/img/du-an/ke-toan-ai-mcp.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Kế toán AI qua MCP: chủ doanh nghiệp duyệt sổ sách trên điện thoại – MCP &amp; AI Agent | TORITECH"><meta name="twitter:description" content="AI Agent kết nối phần mềm kế toán qua MCP để tự hạch toán hoá đơn, đối chiếu ngân hàng, nhắc công nợ, lập tờ khai nháp và báo dòng tiền mỗi ngày; mọi khoản chi vẫn cần người duyệt. Kèm mô phỏng thông báo và máy tính so sánh chi phí với thuê kế toán hoặc đại lý thuế."><meta name="twitter:image" content="https://toritech.vn/assets/img/du-an/ke-toan-ai-mcp.jpg">
+<!-- /toritech:meta -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kế toán AI trên phần mềm kế toán</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: bản đề xuất cho chủ doanh nghiệp, rõ số, rõ rủi ro
+   IDEA sổ cái + điện thoại của chủ DN: mọi bút toán đi qua một nút Duyệt
+   PICTURE điện thoại chạy thật, thông báo AI đổ về, bấm được
+   COLOUR nền đá #e7e4df, mực đen, đỏ gạch #c8371e cho AI, panel trắng
+   TYPE Schibsted Grotesk 800 + 400
+   LAYOUT tiêu đề trên cùng, điện thoại trái + so sánh chi phí phải; điện thoại xếp dưới tiêu đề ở màn hình nhỏ */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#141210,#eeeae4);--mut:light-dark(#5d5852,#a9a29a);--pan:light-dark(#fff,#221f1c);--line:light-dark(#cfcac2,#3a3531);--acc:light-dark(#c8371e,#ef6a4f);--ok:light-dark(#1f6b45,#5fc48f);--soft:light-dark(#f4f1ec,#1d1a18)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(32px,5vw,52px);font-weight:800}
+h2{font-size:clamp(26px,3.4vw,38px);font-weight:800}
+h3{font-size:19px;font-weight:700}
+p{margin:0 0 .8em;max-width:68ch}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.mut{color:var(--mut)}.nw{white-space:nowrap}
+.scroll{overflow-x:auto}
+.note{font-size:13px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<!-- toritech:top -->
+<style>
+#tt-top,#tt-top :not(svg,svg *),#tt-foot,#tt-foot :not(svg,svg *){all:revert;box-sizing:border-box}
+#tt-top{display:block;width:100%;align-self:stretch;justify-self:stretch;grid-column:1/-1;margin:0;background:#0b1426;color:#e2e8f0;font:500 14px/1.4 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;border-bottom:1px solid #1e2a44;position:relative;z-index:2147483000}
+#tt-top .tt-in{max-width:1200px;margin:0 auto;padding:9px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#tt-top a{color:inherit;text-decoration:none}
+#tt-top .tt-brand{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.04em;color:#fff}
+#tt-top .tt-brand svg{width:26px;height:26px;display:block}
+#tt-top .tt-crumb{flex:1;min-width:0;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+#tt-top .tt-crumb a{color:#cbd5e1}#tt-top .tt-crumb a:hover{color:#22d3ee}
+#tt-top .tt-btn{display:inline-block;padding:6px 12px;border-radius:999px;border:1px solid #334155;font-size:13px;font-weight:600;white-space:nowrap}
+#tt-top .tt-btn:hover{border-color:#22d3ee;color:#22d3ee}
+#tt-top .tt-cta{background:#14b8a6;border-color:#14b8a6;color:#04201c}
+#tt-top .tt-cta:hover{background:#2dd4bf;color:#04201c}
+#tt-foot{display:block;width:100%;align-self:stretch;justify-self:stretch;grid-column:1/-1;margin:0;background:#0b1426;color:#cbd5e1;font:400 14px/1.55 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;position:relative;z-index:2}
+#tt-foot .tt-in{max-width:1200px;margin:0 auto;padding:32px 16px 22px}
+#tt-foot h2{margin:0 0 4px;font-size:20px;font-weight:700;color:#fff}
+#tt-foot .tt-sub{margin:0 0 18px;color:#94a3b8;font-size:13.5px}
+#tt-foot a{color:inherit;text-decoration:none}
+#tt-foot ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+#tt-foot li{margin:0;padding:0}
+#tt-foot li a{display:flex;gap:12px;align-items:flex-start;padding:10px;border:1px solid #1e2a44;border-radius:12px;background:#111c33;height:100%}
+#tt-foot li a:hover{border-color:#22d3ee}
+#tt-foot li img{width:112px;height:59px;object-fit:cover;border-radius:6px;flex:none;background:#1e2a44;display:block}
+#tt-foot li b{display:block;color:#fff;font-size:14px;font-weight:600;line-height:1.35}
+#tt-foot li small{display:block;color:#94a3b8;font-size:12px;margin-top:3px}
+#tt-foot .tt-more{display:inline-block;margin-top:16px;color:#22d3ee;font-weight:600}
+#tt-foot .tt-legal{margin-top:24px;padding-top:14px;border-top:1px solid #1e2a44;font-size:12.5px;color:#94a3b8;display:flex;gap:6px 16px;flex-wrap:wrap}
+#tt-foot .tt-legal a:hover{color:#22d3ee}
+@media print{#tt-top,#tt-foot{display:none}}
+</style>
+<div id="tt-top" role="banner"><div class="tt-in"><a class="tt-brand" href="../index.html" aria-label="TORITECH – Trang chủ"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="tt-lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#14b8a6"/></linearGradient></defs><path d="M20 3l15 8.5v17L20 37 5 28.5v-17z" fill="url(#tt-lg)"/><path d="M20 3l15 8.5L20 20 5 11.5z" fill="#a5f3fc" opacity=".55"/><path d="M13 15h14M20 15v13" stroke="#062029" stroke-width="3.2" stroke-linecap="round"/></svg>TORITECH</a><nav class="tt-crumb" aria-label="Vị trí"><a href="../du-an.html">Dự án</a> / <a href="../du-an-mcp-ai-agent.html">MCP &amp; AI Agent</a> / Kế toán AI qua MCP: chủ doanh nghiệp duyệt sổ sách trên điện thoại</nav><a class="tt-btn" href="../du-an-mcp-ai-agent.html">← Về hạng mục MCP &amp; AI Agent</a><a class="tt-btn tt-cta" href="../lien-he.html">Liên hệ</a></div></div>
+<!-- /toritech:top -->
+
+<style>
+nav.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.top .scroll{display:flex;gap:4px;padding:8px max(5vw,16px);max-width:1240px;margin:0 auto}
+nav.top a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;padding:8px 12px;border-radius:999px}
+nav.top a:hover,nav.top a:focus-visible{background:var(--pan);outline:none}
+.hero{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:24px}
+.lead{font-size:18px;max-width:60ch}
+.phone{width:100%;max-width:360px;margin:0 auto;background:#0e0d0c;border-radius:44px;padding:12px;box-shadow:0 2px 0 #3a3531 inset,0 24px 40px -24px rgba(0,0,0,.5)}
+.scr{position:relative;border-radius:34px;overflow:hidden;height:620px;background:linear-gradient(170deg,#3b2a24,#1d2530 60%,#121418);color:#fff;padding:14px 12px}
+.sb{display:flex;justify-content:space-between;font-size:13px;font-weight:600;padding:0 10px;opacity:.9}
+.clock{text-align:center;margin:14px 0 12px}
+.clock b{display:block;font-size:56px;font-weight:600;line-height:1;letter-spacing:-.02em}
+.clock span{font-size:14px;opacity:.8}
+.feed{display:flex;flex-direction:column;gap:8px}
+.nt{background:rgba(245,242,238,.86);color:#141210;border-radius:18px;padding:10px 12px;font-size:13.5px;line-height:1.35;animation:drop .5s ease-out}
+@keyframes drop{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+.nh{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#5d5852;margin-bottom:3px}
+.ic{width:20px;height:20px;border-radius:6px;background:#c8371e;color:#fff;display:grid;place-items:center;font-weight:800;font-size:12px;flex:none}
+.nh b{color:#141210;flex:1}
+.nt strong{display:block;font-size:14px}
+.acts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.acts button{font:600 13px "Schibsted Grotesk",sans-serif;border:0;border-radius:10px;padding:0 12px;min-height:34px;background:#141210;color:#fff;cursor:pointer}
+.acts button.g{background:#d9d4cc;color:#141210}
+.acts button:focus-visible{outline:2px solid #c8371e;outline-offset:2px}
+.done{margin-top:6px;font-weight:600;color:#1f6b45;font-size:13px}
+.cmp{display:grid;gap:10px}
+.row{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.row .t{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.row .v{font-size:clamp(22px,2.6vw,30px);font-weight:800;white-space:nowrap}
+.bar{height:12px;background:var(--soft);border-radius:6px;margin:8px 0 6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ink);border-radius:6px;transition:width .4s}
+.row.ai{border-color:var(--acc);border-width:2px}
+.row.ai .bar i{background:var(--acc)}.row.ai .v{color:var(--acc)}
+.tags{display:flex;gap:6px;flex-wrap:wrap;font-size:13px}
+.tags span{background:var(--soft);border-radius:999px;padding:2px 10px}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.scr{height:560px}}
+</style>
+<nav class="top" aria-label="Mục lục"><div class="scroll">
+<a href="#so-sanh">So sánh chi phí</a><a href="#van-de">Mổ xẻ vấn đề</a><a href="#thong-bao">Thông báo mẫu</a><a href="#cach-chay">Cách hoạt động</a><a href="#doi-tuong">Ai nên dùng</a><a href="#tinh">Tự tính</a><a href="#trien-khai">Triển khai</a>
+</div></nav>
+
+<header class="band"><div class="wrap">
+<h1>Sổ sách kế toán do AI vận hành, chủ doanh nghiệp chỉ cần bấm duyệt trên điện thoại</h1>
+<p class="lead mut">AI Agent kết nối phần mềm kế toán qua MCP: tự hạch toán hóa đơn, đối chiếu ngân hàng, nhắc công nợ, lập tờ khai nháp và báo dòng tiền mỗi ngày. Doanh nghiệp nhỏ bỏ được chi phí kế toán cố định; doanh nghiệp vừa và lớn có thêm một lớp kiểm soát chạy 24/7 bên cạnh phòng kế toán.</p>
+<div class="hero" id="so-sanh">
+ <div>
+  <div class="phone" aria-label="Mô phỏng điện thoại chủ doanh nghiệp">
+   <div class="scr">
+    <div class="sb"><span id="sbt">07:00</span><span>5G ▮▮▮ 86%</span></div>
+    <div class="clock"><b id="clk">07:00</b><span>Thứ Hai, 7 tháng 12</span></div>
+    <div class="feed" id="feed" aria-live="polite"></div>
+   </div>
+  </div>
+  <p class="note" style="text-align:center;margin-top:10px">Mô phỏng. Bấm nút trên thông báo để xem AI xử lý tiếp.</p>
+ </div>
+ <div>
+  <h2 style="font-size:clamp(22px,2.6vw,30px)">Chi phí một năm cho doanh nghiệp nhỏ khoảng 150–300 chứng từ/tháng</h2>
+  <div class="cmp" id="cmp"></div>
+  <p class="note" style="margin-top:10px">Ước tính tham khảo, mặc định ở mục <a href="#tinh" style="color:inherit">Tự tính</a>: lương kế toán 12 triệu, BHXH phần DN 21,5%, lương tháng 13; đại lý 2,5 triệu/tháng; phí nền tảng AI giả định 1 triệu/tháng. Thị trường hiện có gói đại lý từ 300.000–1.000.000đ/tháng cho DN siêu nhỏ, nhưng phạm vi công việc rất hẹp.</p>
+ </div>
+</div>
+</div></header>
+
+<style>
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,32px);margin-top:20px}
+.card{background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2.4vw,26px)}
+.card h3{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.card h3 small{font-weight:600;font-size:14px;color:var(--mut)}
+.iss{list-style:none;padding:0;margin:0}
+.iss li{padding:12px 0;border-top:1px solid var(--line)}
+.iss li:first-child{border-top:0}
+.iss b{display:block}
+.iss span{color:var(--mut);font-size:15px}
+.iss em{font-style:normal;color:var(--acc);font-weight:600;font-size:14px;display:block;margin-top:2px}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="van-de" style="background:var(--pan)"><div class="wrap">
+<h2>Hai cách làm quen thuộc đều để lại một khoảng trống: không ai nhìn dòng tiền mỗi ngày</h2>
+<p class="mut">Mỗi vấn đề bên dưới kèm cách AI MCP xử lý trên chính dữ liệu phần mềm kế toán của doanh nghiệp.</p>
+<div class="cols">
+ <div class="card" style="background:var(--bg)">
+  <h3>Thuê kế toán cố định <small>~190–220 triệu/năm cho 1 người</small></h3>
+  <ul class="iss" id="iss1"></ul>
+ </div>
+ <div class="card" style="background:var(--bg)">
+  <h3>Thuê đại lý thuế, dịch vụ kế toán <small>~4–60 triệu/năm</small></h3>
+  <ul class="iss" id="iss2"></ul>
+ </div>
+</div>
+</div></section>
+
+<style>
+table{border-collapse:collapse;width:100%;background:var(--pan);border-radius:14px;overflow:hidden}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}
+th{font-size:14px;background:var(--soft)}
+td.ai,th.ai{background:color-mix(in srgb,var(--acc) 9%,var(--pan))}
+th.ai{color:var(--acc)}
+tr:last-child td{border-bottom:0}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:9em;font-size:14px}.stack td::before{content:attr(data-l);float:inline-start;width:8.5em;margin-inline-start:-8.5em;color:var(--mut);font-weight:600}}
+</style>
+<section class="band"><div class="wrap">
+<h2>Chất lượng công việc, so theo từng tiêu chí</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Tiêu chí</th><th>Kế toán cố định</th><th>Đại lý thuế</th><th class="ai">AI MCP + phần mềm kế toán</th></tr></thead>
+<tbody id="tbl"></tbody>
+</table></div>
+</div></section>
+
+<style>
+.ng{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px;margin-top:18px}
+.nc{background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.nc .nt{animation:none;background:var(--soft);color:var(--ink)}
+.nc .nt .nh{color:var(--mut)}.nc .nt .nh b{color:var(--ink)}
+.nc .acts button{background:var(--ink);color:var(--bg)}.nc .acts button.g{background:var(--line);color:var(--ink)}
+.nc .done{color:var(--ok)}
+.nc .how{font-size:14px;color:var(--mut);margin:0}
+.nc .how b{color:var(--ink)}
+.flt{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.flt button{font:600 14px "Schibsted Grotesk",sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--pan);color:var(--ink);cursor:pointer}
+.flt button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+</style>
+<section class="band" id="thong-bao" style="background:var(--pan)"><div class="wrap">
+<h2>Mỗi việc AI làm trong phần mềm kế toán đều về điện thoại dưới dạng một thông báo có nút xử lý</h2>
+<p class="mut">AI tự làm phần lặp lại; chỉ những việc liên quan đến tiền ra, số liệu đã khóa sổ hay nộp cho cơ quan thuế mới chờ chủ doanh nghiệp duyệt.</p>
+<div class="flt" id="flt" role="group" aria-label="Lọc theo nhóm"></div>
+<div class="ng" id="ng"></div>
+<p class="note" style="margin-top:12px">Tên khách hàng, số tiền và nội dung là dữ liệu mẫu.</p>
+</div></section>
+
+<style>
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin:26px 0 8px;position:relative}
+.st{position:relative;padding:54px 12px 0;text-align:left}
+.st::before{content:"";position:absolute;left:0;right:0;top:20px;height:8px;background:var(--ink)}
+.st:first-child::before{left:14px}.st:last-child::before{right:calc(100% - 26px)}
+.st::after{content:"";position:absolute;left:4px;top:10px;width:28px;height:28px;border-radius:50%;background:var(--pan);border:6px solid var(--ink)}
+.st.hi::after{border-color:var(--acc)}
+.st.hi::before{background:var(--acc)}
+.st b{display:block;font-size:16px}
+.st span{font-size:14px;color:var(--mut);display:block}
+@media(max-width:760px){.flow{grid-template-columns:minmax(0,1fr)}.st{padding:0 0 22px 48px}.st::before{left:14px!important;right:auto!important;top:0;bottom:0;width:8px;height:auto}.st::after{top:0;left:4px}}
+.guard{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-top:22px}
+.guard div{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.guard b{display:block;margin-bottom:2px}
+.guard span{font-size:15px;color:var(--mut)}
+</style>
+<section class="band" id="cach-chay"><div class="wrap">
+<h2>Cách hoạt động: AI đọc và ghi vào phần mềm kế toán qua MCP, không ai phải nhập tay</h2>
+<div class="flow">
+ <div class="st"><b>Nguồn dữ liệu</b><span>Cổng hóa đơn điện tử, sao kê ngân hàng, email, ảnh chứng từ</span></div>
+ <div class="st hi"><b>AI Agent</b><span>Đọc, phân loại, đối chiếu, phát hiện bất thường</span></div>
+ <div class="st hi"><b>MCP connector</b><span>Lớp kết nối có phân quyền, ghi nhật ký mọi lệnh</span></div>
+ <div class="st"><b>Phần mềm kế toán</b><span>Chứng từ, sổ sách, công nợ, tồn kho, tờ khai</span></div>
+ <div class="st hi"><b>Điện thoại chủ DN</b><span>Thông báo, nút Duyệt, báo cáo buổi sáng</span></div>
+</div>
+<div class="guard">
+ <div><b>Tiền ra luôn cần người duyệt</b><span>AI chỉ lập phiếu chi, ủy nhiệm chi nháp; không tự chuyển tiền.</span></div>
+ <div><b>Nhật ký không xóa được</b><span>Mỗi bút toán AI tạo, sửa đều ghi rõ lý do và chứng từ gốc.</span></div>
+ <div><b>Phân quyền theo vai trò</b><span>Chủ DN, kế toán, AI có quyền riêng; khóa sổ kỳ đã chốt.</span></div>
+ <div><b>Dữ liệu ở lại phần mềm kế toán</b><span>Không có ai mang sổ sách đi khi nghỉ việc hay đổi đại lý.</span></div>
+</div>
+</div></section>
+
+<style>
+.aud{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,32px);margin-top:18px}
+.aud .card{border-top:8px solid var(--ink)}
+.aud .card.b{border-top-color:var(--acc)}
+.aud ul{margin:8px 0 0;padding-left:20px}
+.aud li{margin:6px 0}
+@media(max-width:760px){.aud{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="doi-tuong" style="background:var(--pan)"><div class="wrap">
+<h2>Doanh nghiệp nhỏ thay thế, doanh nghiệp vừa và lớn tăng cường</h2>
+<div class="aud">
+ <div class="card" style="background:var(--bg)">
+  <h3>Doanh nghiệp nhỏ, hộ kinh doanh lên công ty</h3>
+  <p>Không cần tuyển kế toán cố định. AI làm phần việc hằng ngày, chủ DN duyệt trên điện thoại mất khoảng 10 phút mỗi ngày.</p>
+  <ul>
+   <li>Ghi sổ ngay khi có hóa đơn, không chờ cuối tháng gom chứng từ.</li>
+   <li>Biết trước số thuế phải nộp và hạn nộp, không bị phạt chậm.</li>
+   <li>Biết tiền đang nằm ở đâu: tiền mặt, ngân hàng, khách còn nợ.</li>
+   <li>Chỉ cần thuê dịch vụ soát xét, ký báo cáo tài chính năm theo đợt.</li>
+  </ul>
+ </div>
+ <div class="card b" style="background:var(--bg)">
+  <h3>Doanh nghiệp vừa và lớn đã có phòng kế toán</h3>
+  <p>AI không thay người mà làm "người thứ hai" kiểm tra mọi con số, giải phóng kế toán khỏi nhập liệu để làm phân tích.</p>
+  <ul>
+   <li>Đối chiếu ngân hàng, công nợ, hóa đơn tự động mỗi ngày.</li>
+   <li>Cảnh báo sửa chứng từ kỳ đã khóa, chi vượt định mức, NCC rủi ro.</li>
+   <li>Dự báo dòng tiền 14–30 ngày, báo trước ngày thiếu tiền.</li>
+   <li>Ban giám đốc nhận báo cáo quản trị sáng mỗi ngày, không cần đợi.</li>
+  </ul>
+ </div>
+</div>
+</div></section>
+
+<style>
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(18px,3vw,40px);margin-top:16px;align-items:start}
+.inp{display:grid;gap:14px;background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:18px}
+.inp label{display:grid;gap:4px;font-weight:600;font-size:15px}
+.inp label span{font-weight:400;font-size:13px;color:var(--mut)}
+.inp input{font:16px "Schibsted Grotesk",sans-serif;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%;min-height:44px}
+.inp input:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.mode{display:flex;gap:6px;flex-wrap:wrap}
+.mode button{font:600 14px "Schibsted Grotesk",sans-serif;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;flex:1}
+.mode button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.res{position:sticky;top:76px}
+.big{font-size:clamp(34px,5vw,56px);font-weight:800;line-height:1;color:var(--acc)}
+.hid{display:none}
+@media(max-width:820px){.calc{grid-template-columns:minmax(0,1fr)}.res{position:static}}
+</style>
+<section class="band" id="tinh"><div class="wrap">
+<h2>Tự tính với số liệu của doanh nghiệp bạn</h2>
+<div class="calc">
+ <div class="inp">
+  <div class="mode" role="group" aria-label="Quy mô"><button id="mS" aria-pressed="true">DN nhỏ: thay thế</button><button id="mL" aria-pressed="false">DN vừa, lớn: tăng cường</button></div>
+  <label for="iL">Lương kế toán/tháng (triệu) <span>Kế toán tổng hợp tại thành phố lớn</span><input id="iL" type="number" min="0" step="0.5" value="12"></label>
+  <label for="iO">Chi phí khác cho 1 kế toán/năm (triệu) <span>Máy tính, đào tạo, chỗ ngồi, tuyển dụng thay thế</span><input id="iO" type="number" min="0" value="12"></label>
+  <label for="iF" class="sm">Phí đại lý thuế/tháng (triệu) <span>Cộng thêm 1 tháng phí cho quyết toán năm</span><input id="iF" type="number" min="0" step="0.1" value="2.5"></label>
+  <label for="iM">Bản quyền phần mềm kế toán/năm (triệu) <span>Tùy gói, nhập theo báo giá thực tế</span><input id="iM" type="number" min="0" value="6"></label>
+  <label for="iP">Phí nền tảng AI MCP/tháng (triệu) <span>Giá giả định để minh họa</span><input id="iP" type="number" min="0" step="0.1" value="1"></label>
+  <label for="iR" class="sm">Soát xét và ký BCTC năm (triệu) <span>Thuê theo đợt, giữ đúng trách nhiệm pháp lý</span><input id="iR" type="number" min="0" value="6"></label>
+  <label for="iN" class="lg hid">Số kế toán hiện có <input id="iN" type="number" min="1" value="4"></label>
+  <label for="iT" class="lg hid">Phần trăm thời gian dành cho nhập liệu, đối chiếu <span>AI gánh phần này</span><input id="iT" type="number" min="0" max="100" value="40"></label>
+ </div>
+ <div class="res" aria-live="polite">
+  <p class="mut" id="rl" style="margin:0 0 6px">Tiết kiệm mỗi năm so với thuê kế toán cố định</p>
+  <div class="big" id="rv">0</div>
+  <p id="rs" style="margin-top:10px"></p>
+  <div class="cmp" id="cmp2"></div>
+ </div>
+</div>
+</div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:18px}
+.steps div{background:var(--bg);border-radius:14px;padding:16px;border:1px solid var(--line)}
+.steps b{display:block;font-size:18px;margin-bottom:4px}
+.steps i{font-style:normal;color:var(--acc);font-weight:700;font-size:14px}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+footer{padding:28px max(5vw,16px);font-size:13px;color:var(--mut);border-top:1px solid var(--line)}
+</style>
+<section class="band" id="trien-khai" style="background:var(--pan)"><div class="wrap">
+<h2>Chạy thử trong 30 ngày trên dữ liệu thật, song song cách làm hiện tại</h2>
+<div class="steps">
+ <div><i>Tuần 1</i><b>Kết nối</b>Cấp quyền phần mềm kế toán, hóa đơn điện tử, ngân hàng cho MCP connector; đặt người duyệt và hạn mức.</div>
+ <div><i>Tuần 2</i><b>Chạy bóng</b>AI làm song song với kế toán hoặc đại lý hiện tại, chỉ ghi nháp để so kết quả.</div>
+ <div><i>Tuần 3</i><b>Bật thông báo</b>Chủ DN nhận báo cáo sáng, duyệt hóa đơn, công nợ, tiền chi trên điện thoại.</div>
+ <div><i>Tuần 4</i><b>Chốt tháng</b>So số liệu khóa sổ, tờ khai nháp; quyết định thay thế hay tăng cường.</div>
+</div>
+<p class="note" style="margin-top:18px">Giới hạn cần biết: AI không thay trách nhiệm pháp lý của người đại diện; doanh nghiệp vẫn nên thuê soát xét báo cáo tài chính năm. Nghiệp vụ đặc thù (giá thành sản xuất phức tạp, hợp nhất, chuyển giá) vẫn cần chuyên gia xem lại.</p>
+</div></section>
+
+<footer><div class="wrap">Trang này mô tả giải pháp tích hợp AI qua MCP với phần mềm kế toán doanh nghiệp đang dùng, thông qua kết nối được doanh nghiệp cấp quyền. Số liệu chi phí là ước tính tham khảo, thông báo là dữ liệu mẫu.</div></footer>
+
+<script>
+{
+const N=[
+ {g:"Hóa đơn",t:"06:45",ti:"3 hóa đơn đầu vào mới",b:"Đã lấy từ cổng HĐĐT và hạch toán nháp vào phần mềm kế toán. 1 hóa đơn của NCC Minh Phát có MST đang tạm ngừng hoạt động.",a:["Xem hóa đơn","Bỏ qua"],r:"Đã giữ lại hóa đơn Minh Phát, không kê khai khấu trừ. 2 hóa đơn còn lại đã ghi sổ.",h:"<b>Trong phần mềm kế toán:</b> tạo chứng từ mua hàng, kiểm tra MST và trạng thái NCC."},
+ {g:"Dòng tiền",t:"07:00",ti:"Báo cáo sáng",b:"Tiền: 1,24 tỷ. Khách nợ: 860 triệu. Phải trả: 540 triệu. Hôm qua thu 128 triệu, chi 96 triệu.",a:["Xem chi tiết"],r:"Đã mở báo cáo dòng tiền 7 ngày.",h:"<b>Trong phần mềm kế toán:</b> tổng hợp sổ quỹ, tiền gửi, công nợ phải thu, phải trả."},
+ {g:"Ngân hàng",t:"07:05",ti:"Đối chiếu ngân hàng",b:"Khớp 42/44 giao dịch hôm qua. 2 khoản chưa rõ: nhận 15.000.000đ nội dung \"CK TT\".",a:["Gán khách hàng","Để sau"],r:"Đã gán 15.000.000đ cho Công ty An Phát, trừ công nợ HĐ 0001288.",h:"<b>Trong phần mềm kế toán:</b> tạo phiếu thu, chi tiền gửi theo sao kê, đối trừ công nợ."},
+ {g:"Dòng tiền",t:"07:10",ti:"Cảnh báo thiếu tiền ngày 18/12",b:"Lương 412 triệu và thuế GTGT trùng tuần. Số dư dự báo còn âm 85 triệu. Đề xuất dời thanh toán NCC Hưng Long sang 22/12.",a:["Đồng ý dời","Xem phương án"],r:"Đã cập nhật kế hoạch chi và soạn email báo NCC Hưng Long để bạn gửi.",h:"<b>Trong phần mềm kế toán:</b> đọc lịch công nợ đến hạn, lương, thuế để dựng dự báo 14 ngày."},
+ {g:"Công nợ",t:"08:30",ti:"Khách quá hạn 12 ngày",b:"Công ty Bảo Tín còn nợ 86.400.000đ, 2 hóa đơn. Gửi thư nhắc nợ kèm bảng đối chiếu?",a:["Gửi nhắc nợ","Gọi sau"],r:"Đã gửi email nhắc nợ kèm biên bản đối chiếu công nợ từ phần mềm kế toán.",h:"<b>Trong phần mềm kế toán:</b> lập biên bản đối chiếu công nợ theo khách hàng."},
+ {g:"Chi tiền",t:"09:15",ti:"Duyệt ủy nhiệm chi",b:"Thanh toán NCC Thành Đạt 48.200.000đ, khớp đơn mua và phiếu nhập kho.",a:["Duyệt chi","Từ chối"],r:"Đã duyệt. Ủy nhiệm chi chuyển sang ngân hàng chờ bạn xác nhận OTP.",h:"<b>Trong phần mềm kế toán:</b> lập ủy nhiệm chi nháp, đối chiếu 3 chiều đơn mua, nhập kho, hóa đơn."},
+ {g:"Kiểm soát",t:"10:20",ti:"Chi phí thiếu hóa đơn",b:"Phiếu chi tiếp khách 25.000.000đ chưa có hóa đơn hợp lệ. Nếu thiếu sẽ không được trừ khi tính thuế TNDN.",a:["Nhắc người chi","Đánh dấu"],r:"Đã nhắc anh Quân bổ sung hóa đơn trước 31/12.",h:"<b>Trong phần mềm kế toán:</b> rà soát chứng từ chi chưa gắn hóa đơn đầu vào."},
+ {g:"Kiểm soát",t:"11:02",ti:"Sửa chứng từ kỳ đã khóa",b:"Tài khoản kế toán viên Lan vừa sửa phiếu chi tháng 10 (đã khóa sổ): 12 triệu thành 21 triệu.",a:["Xem nhật ký","Hoàn tác"],r:"Đã khôi phục số liệu cũ và gửi yêu cầu giải trình.",h:"<b>Trong phần mềm kế toán:</b> theo dõi nhật ký truy cập, so phiên bản chứng từ."},
+ {g:"Hóa đơn",t:"14:00",ti:"Xuất hóa đơn đơn hàng #1312",b:"Đơn đã giao đủ. Hóa đơn 63.800.000đ đã soạn sẵn, đúng MST và địa chỉ khách.",a:["Phát hành","Sửa"],r:"Đã phát hành hóa đơn và gửi email cho khách.",h:"<b>Trong phần mềm kế toán:</b> lập hóa đơn bán hàng từ đơn hàng, đẩy sang hóa đơn điện tử."},
+ {g:"Thuế",t:"16:30",ti:"Tờ khai GTGT quý IV đã lập nháp",b:"Thuế phải nộp dự kiến 38.600.000đ. Hạn nộp 30/01. Còn 1 hóa đơn đầu vào chưa xác minh.",a:["Xem tờ khai","Nhắc tôi 25/01"],r:"Đã đặt lịch nhắc 25/01, AI sẽ cập nhật lại tờ khai khi đủ chứng từ.",h:"<b>Trong phần mềm kế toán:</b> tổng hợp bảng kê mua vào, bán ra, lập tờ khai 01/GTGT."},
+ {g:"Lương",t:"17:00",ti:"Bảng lương tháng 12",b:"Tổng lương 412.000.000đ, BHXH phần DN 89.000.000đ, thuế TNCN khấu trừ 14.500.000đ. 2 nhân viên thay đổi lương.",a:["Duyệt bảng lương","Xem thay đổi"],r:"Đã duyệt. Bút toán lương và trích bảo hiểm đã ghi sổ.",h:"<b>Trong phần mềm kế toán:</b> hạch toán chi phí lương, các khoản trích theo lương."},
+ {g:"Kho",t:"17:30",ti:"Tồn kho dưới định mức",b:"Mã SP-204 còn 18 cái, bán trung bình 9 cái/ngày. Đề xuất đặt 200 cái từ NCC Thành Đạt.",a:["Tạo đơn mua","Bỏ qua"],r:"Đã tạo đơn mua nháp 200 cái chờ bạn gửi NCC.",h:"<b>Trong phần mềm kế toán:</b> đọc tồn kho, tốc độ bán, lập đơn mua hàng nháp."}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const card=(n,i)=>`<div class="nt" data-i="${i}"><div class="nh"><span class="ic">AI</span><b>Kế toán AI</b><span>${n.t}</span></div><strong>${esc(n.ti)}</strong>${esc(n.b)}<div class="acts">${n.a.map((x,k)=>`<button type="button" class="${k?'g':''}" data-k="${k}">${esc(x)}</button>`).join('')}</div></div>`;
+const act=e=>{const b=e.target.closest('button[data-k]');if(!b)return;const nt=b.closest('.nt');const n=N[+nt.dataset.i];const a=nt.querySelector('.acts');a.outerHTML=`<div class="done">✓ ${b.dataset.k==='0'?esc(n.r):'Đã ghi nhận: '+esc(b.textContent)}</div>`};
+/* phone feed */
+const feed=document.getElementById('feed'),clk=document.getElementById('clk'),sbt=document.getElementById('sbt');
+const order=[1,0,2,3,4,5,6,7,8,9,10,11];let p=0;
+const push=()=>{const i=order[p%order.length];p++;feed.insertAdjacentHTML('afterbegin',card(N[i],i));clk.textContent=sbt.textContent=N[i].t;while(feed.children.length>4)feed.lastElementChild.remove()};
+push();push();push();
+const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let timer=rm?null:setInterval(push,4200);
+feed.addEventListener('click',e=>{act(e);if(timer){clearInterval(timer);timer=setInterval(push,9000)}});
+/* gallery */
+const ng=document.getElementById('ng'),flt=document.getElementById('flt');
+const groups=["Tất cả",...new Set(N.map(n=>n.g))];let cur="Tất cả";
+const drawG=()=>{ng.innerHTML=N.map((n,i)=>cur==="Tất cả"||n.g===cur?`<div class="nc">${card(n,i)}<p class="how">${n.h}</p></div>`:'').join('');flt.innerHTML=groups.map(g=>`<button type="button" aria-pressed="${g===cur}">${esc(g)}</button>`).join('')};
+flt.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.textContent;drawG()});
+ng.addEventListener('click',act);drawG();
+/* issues */
+const I1=[
+ ["Chi phí cố định cao hơn lương nhìn thấy","Ngoài lương còn BHXH phần DN 21,5%, lương tháng 13, thiết bị, đào tạo, nghỉ phép. 12 triệu lương thành khoảng 200 triệu/năm.","AI: phí theo tháng, không BHXH, không nghỉ phép."],
+ ["Phụ thuộc một người","Kế toán nghỉ việc, ốm, nghỉ thai sản giữa mùa quyết toán là sổ sách đứng. Người mới mất 1–2 tháng để nắm.","AI: chạy liên tục, quy trình nằm trong hệ thống chứ không trong đầu ai."],
+ ["Chủ DN khó kiểm tra lại","Chủ không đọc được sổ, chỉ biết tin. Sai sót hoặc gian lận (chi khống, sửa chứng từ) thường phát hiện muộn.","AI: cảnh báo sửa chứng từ, chi bất thường ngay khi xảy ra."],
+ ["Nhập liệu chiếm phần lớn thời gian","Gõ hóa đơn, đối chiếu sao kê, làm bảng kê tốn phần lớn ngày công; không còn thời gian phân tích.","AI: tự lấy hóa đơn, sao kê và ghi sổ nháp."],
+ ["Báo cáo quản trị đến muộn","Muốn biết lãi lỗ, tiền mặt thật phải đợi cuối tháng và phải hỏi.","AI: báo cáo sáng mỗi ngày trên điện thoại."],
+ ["Rủi ro mất, giữ dữ liệu","Nghỉ việc không bàn giao, giữ mật khẩu chữ ký số, file Excel riêng.","AI: mọi thứ ở trong phần mềm kế toán, có nhật ký và phân quyền."]
+];
+const I2=[
+ ["Làm dồn theo tháng, theo quý","Đại lý thường chỉ nhận chứng từ cuối kỳ để kịp tờ khai; số liệu trên sổ trễ 1–3 tháng.","AI: ghi sổ ngay khi có giao dịch."],
+ ["Làm cho cơ quan thuế, không làm cho chủ DN","Mục tiêu là nộp đúng hạn, không phải theo dõi dòng tiền, công nợ, tồn kho.","AI: dự báo dòng tiền, nhắc công nợ, cảnh báo tồn kho."],
+ ["Chủ DN vẫn phải gom chứng từ","Chụp ảnh, gửi Zalo, tìm hóa đơn thất lạc. Thiếu chứng từ là chi phí bị loại.","AI: tự lấy từ cổng hóa đơn và ngân hàng, nhắc đúng chứng từ còn thiếu."],
+ ["Một người phụ trách hàng chục khách","Doanh nghiệp nhỏ thường bị ưu tiên thấp, phản hồi chậm vào mùa cao điểm.","AI: phản hồi tức thì, không có mùa cao điểm."],
+ ["Gói giá rẻ, phạm vi hẹp","Gói 300.000–1.000.000đ/tháng chủ yếu là báo cáo thuế; sổ sách, sửa sai, quyết toán thường tính thêm. Sai sót vẫn là doanh nghiệp chịu phạt.","AI: kiểm tra chéo trước khi lập tờ khai, báo trước số thuế."],
+ ["Dữ liệu nằm ở bên ngoài","Đổi đại lý là xin lại dữ liệu, có khi bằng phần mềm khác.","AI: làm trực tiếp trên phần mềm kế toán của doanh nghiệp."]
+];
+const li=a=>a.map(x=>`<li><b>${x[0]}</b><span>${x[1]}</span><em>${x[2]}</em></li>`).join('');
+document.getElementById('iss1').innerHTML=li(I1);document.getElementById('iss2').innerHTML=li(I2);
+const T=[
+ ["Tần suất cập nhật sổ","Hằng ngày, trong giờ làm","Theo tháng hoặc quý","Liên tục, ngay khi có giao dịch"],
+ ["Chủ DN thấy dòng tiền","Phải hỏi, đợi báo cáo","Gần như không","Báo cáo sáng và cảnh báo trên điện thoại"],
+ ["Kiểm soát sai sót, gian lận","Phụ thuộc người làm","Chỉ kiểm khi lên tờ khai","Kiểm 100% chứng từ, cảnh báo tức thì"],
+ ["Nhắc công nợ khách hàng","Nếu có thời gian","Không thuộc phạm vi","Tự nhắc theo hạn, kèm đối chiếu"],
+ ["Rủi ro gián đoạn","Cao khi nghỉ việc","Trung bình mùa cao điểm","Thấp, có nhật ký và quy trình cố định"],
+ ["Trách nhiệm pháp lý, ký BCTC","Kế toán trưởng hoặc phụ trách","Đại lý có chứng chỉ hành nghề","Người đại diện ký, nên thuê soát xét năm"],
+ ["Nghiệp vụ phức tạp, đặc thù","Tốt nếu người giỏi","Tốt nếu đại lý giỏi","Cần chuyên gia xem lại"]
+];
+document.getElementById('tbl').innerHTML=T.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td class="ai">${r[3]}</td></tr>`).join('');
+/* calculator */
+const $=id=>document.getElementById(id),v=id=>Math.max(0,parseFloat($(id).value)||0);
+const fm=x=>Math.round(x).toLocaleString('vi-VN')+' triệu';
+let big=false;
+const rows=(el,list)=>{const mx=Math.max(...list.map(r=>r.v),1);el.innerHTML=list.map(r=>`<div class="row${r.ai?' ai':''}"><div class="t"><b>${r.n}</b><span class="v">${fm(r.v)}</span></div><div class="bar"><i style="width:${(r.v/mx*100).toFixed(1)}%"></i></div><div class="tags">${r.tg.map(t=>`<span>${t}</span>`).join('')}</div></div>`).join('')};
+const calc=()=>{
+ const L=v('iL'),O=v('iO'),F=v('iF'),M=v('iM'),P=v('iP'),R=v('iR'),K=Math.max(1,v('iN')),Tp=Math.min(100,v('iT'))/100;
+ const per=L*13+L*12*.215+O;
+ const inh=per+M,agc=F*13,ai=P*12+M+R;
+ const small=[
+  {n:"Thuê kế toán cố định",v:inh,tg:["Cập nhật hằng ngày","Phụ thuộc 1 người"]},
+  {n:"Thuê đại lý thuế",v:agc,tg:["Cập nhật theo kỳ","Không theo dõi dòng tiền"]},
+  {n:"AI MCP trên phần mềm kế toán",v:ai,ai:1,tg:["Cập nhật liên tục","Duyệt trên điện thoại","Gồm soát xét năm"]}];
+ rows($('cmp'),small);
+ if(!big){
+  rows($('cmp2'),small);
+  $('rl').textContent='Tiết kiệm mỗi năm so với thuê kế toán cố định';
+  $('rv').textContent=fm(inh-ai);
+  $('rs').innerHTML=`Bằng khoảng <b>${inh>0?Math.round((1-ai/inh)*100):0}%</b> chi phí. So với đại lý thuế, chênh lệch ${ai<=agc?'tiết kiệm '+fm(agc-ai):'thêm '+fm(ai-agc)} mỗi năm, đổi lại sổ được cập nhật mỗi ngày và có cảnh báo dòng tiền.`;
+ }else{
+  const team=per*K+M,free=per*K*Tp,addon=P*12;
+  rows($('cmp2'),[
+   {n:"Phòng kế toán hiện tại",v:team,tg:[K+" người","Nhập liệu chiếm "+Math.round(Tp*100)+"%"]},
+   {n:"Giá trị giờ công AI gánh",v:free,tg:["Dành cho phân tích, kiểm soát"]},
+   {n:"Chi phí thêm cho AI",v:addon,ai:1,tg:["Kiểm tra 24/7","Dự báo dòng tiền"]}]);
+  $('rl').textContent='Giờ công được giải phóng mỗi năm, quy ra tiền';
+  $('rv').textContent=fm(free);
+  $('rs').innerHTML=`Tương đương <b>${(K*Tp).toFixed(1)} người</b> làm toàn thời gian, với chi phí thêm ${fm(addon)}/năm. Có thể không tuyển thêm khi doanh nghiệp tăng trưởng, hoặc chuyển người sang kiểm soát nội bộ.`;
+ }
+};
+const setMode=b=>{big=b;$('mS').setAttribute('aria-pressed',!b);$('mL').setAttribute('aria-pressed',b);document.querySelectorAll('.lg').forEach(e=>e.classList.toggle('hid',!b));document.querySelectorAll('.sm').forEach(e=>e.classList.toggle('hid',b));calc()};
+$('mS').addEventListener('click',()=>setMode(false));$('mL').addEventListener('click',()=>setMode(true));
+document.querySelectorAll('.inp input').forEach(i=>i.addEventListener('input',calc));
+calc();
+}
+</script>
+<!-- toritech:foot -->
+<div id="tt-foot" role="contentinfo"><div class="tt-in"><h2>Cùng hạng mục: MCP &amp; AI Agent</h2><p class="tt-sub">Các dự án và hồ sơ khác của TORITECH trong hạng mục này.</p><ul><li><a href="van-thu-so-vi-pham-giao-thong.html"><img src="../assets/img/du-an/thumb/van-thu-so-vi-pham-giao-thong.webp" alt="" loading="lazy" width="112" height="59"><span><b>Văn thư số xử lý vi phạm giao thông</b><small>Mô phỏng 2.5D</small></span></a></li><li><a href="dvc-connector-ai.html"><img src="../assets/img/du-an/thumb/dvc-connector-ai.webp" alt="" loading="lazy" width="112" height="59"><span><b>DVC Connector – Tự động hoá dịch vụ công bằng AI</b><small>Trang sản phẩm</small></span></a></li><li><a href="claude-van-hanh-nhan-tin-cskh-mcp.html"><img src="../assets/img/du-an/thumb/claude-van-hanh-nhan-tin-cskh-mcp.webp" alt="" loading="lazy" width="112" height="59"><span><b>AI Agent vận hành hệ thống nhắn tin CSKH qua MCP</b><small>Mô phỏng 2.5D</small></span></a></li><li><a href="vmgportal-ai-sms.html"><img src="../assets/img/du-an/thumb/vmgportal-ai-sms.webp" alt="" loading="lazy" width="112" height="59"><span><b>VMGPortal – AI Agent vận hành Nền tảng nhắn tin SMS của VMG</b><small>Trang sản phẩm</small></span></a></li><li><a href="tu-dong-ban-bao-hiem-xe-qua-zalo.html"><img src="../assets/img/du-an/thumb/tu-dong-ban-bao-hiem-xe-qua-zalo.webp" alt="" loading="lazy" width="112" height="59"><span><b>Tự động bán bảo hiểm xe qua Zalo</b><small>Trang sản phẩm</small></span></a></li><li><a href="tro-ly-giao-thong-bao-hiem-tnds.html"><img src="../assets/img/du-an/thumb/tro-ly-giao-thong-bao-hiem-tnds.webp" alt="" loading="lazy" width="112" height="59"><span><b>Tặng gói trợ lý giao thông kèm bảo hiểm TNDS ô tô, xe máy</b><small>Mô hình tương tác</small></span></a></li><li><a href="ai-ho-tro-thu-tuc-hanh-chinh-cong.html"><img src="../assets/img/du-an/thumb/ai-ho-tro-thu-tuc-hanh-chinh-cong.webp" alt="" loading="lazy" width="112" height="59"><span><b>Mô hình AI hỗ trợ thủ tục hành chính công</b><small>Mô hình tương tác</small></span></a></li><li><a href="tro-ly-dong-hanh-tinh-than.html"><img src="../assets/img/du-an/thumb/tro-ly-dong-hanh-tinh-than.webp" alt="" loading="lazy" width="112" height="59"><span><b>Trợ lý AI đồng hành tinh thần cho người đi làm</b><small>Mô hình tương tác</small></span></a></li><li><a href="cong-chuyen-tiep-thong-bao-thue.html"><img src="../assets/img/du-an/thumb/cong-chuyen-tiep-thong-bao-thue.webp" alt="" loading="lazy" width="112" height="59"><span><b>Cổng chuyển tiếp thông báo thuế lên ứng dụng ngân hàng, ví điện tử</b><small>Mô hình tương tác</small></span></a></li><li><a href="tro-ly-ai-thue-ho-kinh-doanh.html"><img src="../assets/img/du-an/thumb/tro-ly-ai-thue-ho-kinh-doanh.webp" alt="" loading="lazy" width="112" height="59"><span><b>Trợ lý AI thuế cho hộ kinh doanh: nhắc hạn, tổng hợp doanh thu, chuẩn bị tờ khai</b><small>Mô hình tương tác</small></span></a></li><li><a href="dang-ky-kenh-nhan-thong-bao-dong-y-ky-so.html"><img src="../assets/img/du-an/thumb/dang-ky-kenh-nhan-thong-bao-dong-y-ky-so.webp" alt="" loading="lazy" width="112" height="59"><span><b>Đăng ký kênh nhận thông báo với sự đồng ý ký số, rút đồng ý trong 24 giờ</b><small>Mô hình tương tác</small></span></a></li><li><a href="dieu-phoi-lich-dang-kiem-khi-thai-xe-may.html"><img src="../assets/img/du-an/thumb/dieu-phoi-lich-dang-kiem-khi-thai-xe-may.webp" alt="" loading="lazy" width="112" height="59"><span><b>Điều phối lịch đăng kiểm ô tô và kiểm định khí thải xe máy, có AI Agent đặt lịch thay chủ xe</b><small>Mô hình tương tác</small></span></a></li><li><a href="doi-soat-hoa-don-dau-vao.html"><img src="../assets/img/du-an/thumb/doi-soat-hoa-don-dau-vao.webp" alt="" loading="lazy" width="112" height="59"><span><b>AI Agent đối soát hoá đơn điện tử đầu vào qua MCP</b><small>Mô hình tương tác</small></span></a></li></ul><a class="tt-more" href="../du-an-mcp-ai-agent.html">Xem toàn bộ hạng mục MCP &amp; AI Agent →</a><div class="tt-legal"><span>© CÔNG TY TNHH TORITECH · MST 0317545179</span><span>Hotline/Zalo <a href="tel:+84343902960">0343 902 960</a> · <a href="mailto:chau.nguyen@toritech.vn">chau.nguyen@toritech.vn</a></span><a href="../index.html">Trang chủ</a><a href="../du-an.html">Tất cả dự án</a><a href="../lien-he.html">Liên hệ</a><a href="../chinh-sach-bao-ve-du-lieu-ca-nhan.html">Bảo vệ dữ liệu cá nhân</a></div></div></div><script>(function(){function fit(){var W=document.documentElement.clientWidth;["tt-top","tt-foot"].forEach(function(id){var e=document.getElementById(id);if(!e)return;e.style.marginLeft="0";e.style.width="";var r=e.getBoundingClientRect();if(Math.abs(r.left)>.5||Math.abs(r.width-W)>.5){e.style.marginLeft=(-r.left)+"px";e.style.width=W+"px";e.style.maxWidth="none"}});var t=document.getElementById("tt-top");if(t){t.style.marginTop="0";var y=t.getBoundingClientRect().top+(window.scrollY||0);if(y>.5)t.style.marginTop=(-y)+"px"}}fit();addEventListener("resize",fit);addEventListener("load",fit)})();</script>
+<!-- /toritech:foot -->
+</body>
+</html>

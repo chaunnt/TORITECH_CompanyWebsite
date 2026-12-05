@@ -187,6 +187,14 @@
       "title": "AI Agent đối soát hoá đơn điện tử đầu vào qua MCP",
       "desc": "AI Agent dùng công cụ MCP chỉ đọc để đối chiếu hoá đơn đầu vào trên cổng hoá đơn điện tử với sổ mua hàng, phát hiện hoá đơn sót, bị thay thế, người bán ngừng hoạt động hay khoản lớn trả tiền mặt, rồi tạo chứng từ nháp chờ kế toán trưởng duyệt.",
       "kind": "Mô hình tương tác"
+    },
+    {
+      "artifact_slug": "280b3e45-4a12-43fd-bd73-f46f4c12bc0e",
+      "href": "du-an/ke-toan-ai-mcp.html",
+      "cat": "mcp",
+      "title": "Kế toán AI qua MCP: chủ doanh nghiệp duyệt sổ sách trên điện thoại",
+      "desc": "AI Agent kết nối phần mềm kế toán qua MCP để tự hạch toán hoá đơn, đối chiếu ngân hàng, nhắc công nợ, lập tờ khai nháp và báo dòng tiền mỗi ngày; mọi khoản chi vẫn cần người duyệt. Kèm mô phỏng thông báo và máy tính so sánh chi phí với thuê kế toán hoặc đại lý thuế.",
+      "kind": "Mô hình tương tác"
     }
   ],
   "docs": [],
