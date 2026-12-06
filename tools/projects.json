@@ -192,8 +192,8 @@
       "artifact_slug": "280b3e45-4a12-43fd-bd73-f46f4c12bc0e",
       "href": "du-an/ke-toan-ai-mcp.html",
       "cat": "mcp",
-      "title": "Kế toán AI qua MCP: chủ doanh nghiệp duyệt sổ sách trên điện thoại",
-      "desc": "AI Agent kết nối phần mềm kế toán qua MCP để tự hạch toán hoá đơn, đối chiếu ngân hàng, nhắc công nợ, lập tờ khai nháp và báo dòng tiền mỗi ngày; mọi khoản chi vẫn cần người duyệt. Kèm mô phỏng thông báo và máy tính so sánh chi phí với thuê kế toán hoặc đại lý thuế.",
+      "title": "Kế toán AI qua MCP trên phần mềm kế toán MISA: chủ doanh nghiệp duyệt sổ sách trên điện thoại",
+      "desc": "AI Agent kết nối phần mềm kế toán MISA qua MCP để tự hạch toán hoá đơn, đối chiếu ngân hàng, nhắc công nợ, lập tờ khai nháp và báo dòng tiền mỗi ngày; mọi khoản chi vẫn cần người duyệt. Kèm mô phỏng thông báo và máy tính so sánh chi phí với thuê kế toán hoặc đại lý thuế.",
       "kind": "Mô hình tương tác"
     }
   ],
