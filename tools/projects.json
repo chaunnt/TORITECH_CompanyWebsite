@@ -195,6 +195,14 @@
       "title": "Kế toán AI qua MCP trên phần mềm kế toán MISA: chủ doanh nghiệp duyệt sổ sách trên điện thoại",
       "desc": "AI Agent kết nối phần mềm kế toán MISA qua MCP để tự hạch toán hoá đơn, đối chiếu ngân hàng, nhắc công nợ, lập tờ khai nháp và báo dòng tiền mỗi ngày; mọi khoản chi vẫn cần người duyệt. Kèm mô phỏng thông báo và máy tính so sánh chi phí với thuê kế toán hoặc đại lý thuế.",
       "kind": "Mô hình tương tác"
+    },
+    {
+      "artifact_slug": "dvc-dvcbaohiemxahoi",
+      "href": "du-an/dvc-dvcbaohiemxahoi.html",
+      "cat": "mcp",
+      "title": "DVCBaoHiemXaHoi – AI tra cứu và tải thông báo C12 BHXH",
+      "desc": "Module của connector Dịch vụ công giúp trợ lý AI đăng nhập cổng BHXH (có ghi nhận đồng ý), tra cứu danh sách thông báo C12 theo năm và tải file PDF C12 theo kỳ. Dự án demo, miễn phí.",
+      "kind": "Trang sản phẩm"
     }
   ],
   "docs": [],
