@@ -1,3 +1,24 @@
+# robots.txt – TORITECH (sinh bởi tools/build.py)
+# Bản đồ năng lực cho AI: https://toritech.vn/llms.txt
+
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: Google-Extended
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Applebot
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: DuckDuckBot
+User-agent: coccocbot-web
+Allow: /
+
 User-agent: *
 Allow: /
 

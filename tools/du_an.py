@@ -81,10 +81,11 @@ CSS = """<style>
 </style>"""
 
 
-def _meta(w, cat_name, site_url):
+def _meta(w, cat_name, site_url, noindex=False):
     url, t, d = site_url + w["href"], escape(f'{w["title"]} – {cat_name} | TORITECH'), escape(w["desc"])
     img = site_url + img_rel(w)
-    return (f'<!-- toritech:meta -->\n<meta name="description" content="{d}"><link rel="canonical" href="{url}">\n'
+    robots = '<meta name="robots" content="noindex, follow">\n' if noindex else ""
+    return (f'<!-- toritech:meta -->\n<meta name="description" content="{d}"><link rel="canonical" href="{url}">\n{robots}'
             f'<link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml">\n'
             f'<meta property="og:type" content="article"><meta property="og:site_name" content="TORITECH"><meta property="og:locale" content="vi_VN">\n'
             f'<meta property="og:title" content="{t}"><meta property="og:description" content="{d}"><meta property="og:url" content="{url}">\n'
@@ -130,7 +131,7 @@ def inject_chrome(works, docs, cats, co, site_url, logo):
         cat_name, cat_page = cats[w["cat"]]["name"], cats[w["cat"]]["page"]
         m = re.search(r"<meta[^>]*charset[^>]*>\n?", html, flags=re.I) or re.search(r"<head[^>]*>\n?", html, flags=re.I)
         nl = "" if html[m.end() - 1] == "\n" else "\n"
-        html = html[:m.end()] + nl + _meta(w, cat_name, site_url) + html[m.end():]
+        html = html[:m.end()] + nl + _meta(w, cat_name, site_url, bool(cats[w["cat"]].get("noindex"))) + html[m.end():]
         m = re.search(r"<body[^>]*>\n?", html, flags=re.I)
         nl = "" if html[m.end() - 1] == "\n" else "\n"
         html = html[:m.end()] + nl + _top(w, cat_name, cat_page, logo) + html[m.end():]
