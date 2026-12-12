@@ -13,10 +13,10 @@ COMPANY = {
     "hotline": "0343 902 960",
     "hotline_tel": "+84343902960",
     "zalo": "0343902960",
-    # Điền email chính thức khi có tên miền riêng; để trống thì site hiển thị "Đang cập nhật"
+    # Một đầu mối email chính thức dùng thống nhất (HTML, JSON-LD, llms.txt). Khi có hộp thư riêng (vd. dpo@, security@) thì thay ở đây.
     "email_support": "chau.nguyen@toritech.vn",
-    "email_security": "",
-    "email_dpo": "",
+    "email_security": "chau.nguyen@toritech.vn",
+    "email_dpo": "chau.nguyen@toritech.vn",
     "industries": "Lập trình máy vi tính (6201), Tư vấn máy vi tính và quản trị hệ thống (6202), Hoạt động dịch vụ công nghệ thông tin khác (6209), Bán buôn máy vi tính và phần mềm (4651), Thiết kế chuyên dụng (7410)",
 }
 

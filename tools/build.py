@@ -63,6 +63,7 @@ CATS = {
             "lead": "AI Agent kết nối hệ thống qua Model Context Protocol (MCP): dịch vụ công, văn thư, vận hành doanh nghiệp."},
     "game": {"name": "Game & Giải trí", "cls": "g", "page": "du-an-game-giai-tri.html", "solution": None,
              "lead": "Game và ứng dụng giải trí chạy trực tiếp trên trình duyệt do TORITECH phát triển."},
+             # Muốn ẩn một hạng mục khỏi tìm kiếm: thêm "noindex": True (noindex, bỏ khỏi menu, sitemap, llms.txt). Game giữ hiển thị theo chủ sở hữu 12/12/2026.
 }
 
 NAV = [
@@ -71,7 +72,7 @@ NAV = [
         ("dat-lich.html", "Nền tảng Đặt lịch & Điều phối", "Chịu tải cao, đa kênh, chống nghẽn"),
         ("mcp.html", "Hệ sinh thái MCP & AI Agent", "Dịch vụ công · Doanh nghiệp · Nhân sự"),
     ]),
-    ("Dự án", [("du-an.html", "Tất cả dự án & mô hình", "Toàn bộ theo hạng mục")] + [(c["page"], c["name"], c["lead"].split(":")[0].split(",")[0]) for c in CATS.values()]),
+    ("Dự án", [("du-an.html", "Tất cả dự án & mô hình", "Toàn bộ theo hạng mục")] + [(c["page"], c["name"], c["lead"].split(":")[0].split(",")[0]) for c in CATS.values() if not c.get("noindex")]),
     ("trust-center.html", "Bảo mật & Tuân thủ"),
     ("tai-lieu.html", "Tài liệu kỹ thuật"),
     ("ve-chung-toi.html", "Về chúng tôi"),
@@ -168,10 +169,12 @@ def org_jsonld():
         "url": SITE_URL, "logo": SITE_URL + "assets/img/logo.svg", "taxID": CO["tax_id"], "telephone": CO["hotline_tel"],
         "address": {"@type": "PostalAddress", "streetAddress": "139/21/2A Thạnh Lộc 27, Khu phố 3C, Phường An Phú Đông", "addressLocality": "Thành phố Hồ Chí Minh", "addressCountry": "VN"},
         "founder": {"@type": "Person", "name": CO["rep"]},
+        "email": CO["email_support"],
+        "contactPoint": [{"@type": "ContactPoint", "contactType": "customer support", "telephone": CO["hotline_tel"], "email": CO["email_support"], "availableLanguage": ["vi"], "areaServed": "VN"}],
     }
 
 
-def layout(path, title, desc, body, active=None, jsonld=None, scenes=True, dark_hero=True, og_image=None):
+def layout(path, title, desc, body, active=None, jsonld=None, scenes=True, dark_hero=True, og_image=None, noindex=False):
     og = og_image or SITE_URL + "assets/img/og.png"
     url = SITE_URL + ("" if path == "index.html" else path)
     ld = [org_jsonld()] + (jsonld or [])
@@ -186,7 +189,7 @@ def layout(path, title, desc, body, active=None, jsonld=None, scenes=True, dark_
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(full_title)}</title>
 <meta name="description" content="{escape(desc)}">
-<link rel="canonical" href="{url}">
+<link rel="canonical" href="{url}">{'<meta name="robots" content="noindex, follow">' if noindex else ''}
 <meta name="theme-color" content="#0b1426">
 <meta property="og:type" content="website"><meta property="og:site_name" content="TORITECH">
 <meta property="og:title" content="{escape(full_title)}"><meta property="og:description" content="{escape(desc)}">
@@ -250,6 +253,8 @@ DOCS = []  # công văn/đề xuất là tài liệu cơ mật: KHÔNG đăng l�
 for _x in WORKS + DOCS:
     if _x.get("cat") not in CATS:
         raise SystemExit(f'projects.json: "{_x.get("title")}" thiếu hạng mục hợp lệ (cat ∈ {list(CATS)})')
+MAIN_CATS = {k: c for k, c in CATS.items() if not c.get("noindex")}  # hạng mục thuộc trục giải pháp, được lập chỉ mục
+PUBLIC = [w for w in WORKS if w["cat"] in MAIN_CATS]  # dự án đưa vào trang chủ, hồ sơ năng lực, sitemap, llms.txt
 
 
 def work_card(w):
@@ -346,7 +351,7 @@ def p_index():
         scene_block("notice", "giai-phap-van-thu", "Văn thư số: từ tập hồ sơ giấy đến điện thoại người dân", *SC["notice"], ["Scan cả tập, không cần sắp xếp trước", "Phân loại theo biển số, đối chiếu chủ phương tiện", "Gửi qua kênh người dân đang dùng hằng ngày"], flip=True),
     ])
 
-    featured = "".join(work_card(w) for w in WORKS[:3])
+    featured = "".join(work_card(w) for w in PUBLIC[:3])
     steps = "".join(f'<div class="card reveal"><div class="num">{i+1}</div><h3>{t}</h3><p>{d}</p></div>' for i, (t, d) in enumerate([
         ("Khảo sát", "Đánh giá hạ tầng camera, hệ thống nghiệp vụ, luồng dữ liệu và yêu cầu pháp lý của đơn vị."),
         ("Thiết kế & DPA", "Chốt kiến trúc (Cloud, Private Cloud hay On-Premise), phạm vi dữ liệu, ký thỏa thuận xử lý dữ liệu."),
@@ -386,7 +391,7 @@ def p_index():
 <section style="padding-top:0"><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">Ecosystem &amp; Integration</span><h2>Kết nối mượt với hạ tầng sẵn có</h2></div>{integrations_html()}</div></section>
 
 <section style="background:#eef3fa"><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">Dự án &amp; Mô hình</span><h2>Dự án và mô hình tiêu biểu</h2><p class="lead">Các mô phỏng, kiến trúc và đề xuất TORITECH đã xây dựng cho bài toán đăng kiểm, giao thông và dịch vụ công.</p></div>
-<div class="grid g3">{featured}</div><p style="margin-top:22px"><a class="btn btn-dark" href="du-an.html">Xem tất cả {len(WORKS)} dự án &amp; mô hình →</a></p></div></section>
+<div class="grid g3">{featured}</div><p style="margin-top:22px"><a class="btn btn-dark" href="du-an.html">Xem tất cả {len(PUBLIC)} dự án &amp; mô hình →</a></p></div></section>
 
 <section><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">Mô hình hợp tác</span><h2>Triển khai theo 4 bước, bắt đầu bằng thí điểm</h2></div><div class="grid g4">{steps}</div></div></section>
 
@@ -521,17 +526,18 @@ def p_trust():
 
 def p_projects():
     secs, table = [], []
-    for k, c in CATS.items():
+    for k, c in MAIN_CATS.items():
         w, d = cat_cards(k)
         n = sum(1 for x in WORKS + DOCS if x["cat"] == k)
         secs.append(f'''<section id="{k}"><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">Hạng mục · {n} mục</span><h2><a href="{c["page"]}">{c["name"]}</a></h2><p class="lead">{c["lead"]}</p></div>
 <div class="grid g3">{w}{d}</div><p style="margin-top:22px"><a class="btn btn-dark" href="{c["page"]}">Mở hạng mục {c["name"]} →</a></p></div></section>''')
         table += [f'<tr><td><a href="{c["page"]}">{c["name"]}</a></td><td>{x["title"]}</td><td>{x.get("kind", "Công văn / Đề xuất")}</td></tr>' for x in WORKS + DOCS if x["cat"] == k]
-    jump = '<div class="filters" role="navigation" aria-label="Hạng mục">' + "".join(f'<a class="tool" href="{c["page"]}">{c["name"]}</a>' for c in CATS.values()) + "</div>"
+    jump = '<div class="filters" role="navigation" aria-label="Hạng mục">' + "".join(f'<a class="tool" href="{c["page"]}">{c["name"]}</a>' for c in MAIN_CATS.values()) + "</div>"
+    side = "".join(f'<a href="{c["page"]}">{c["name"]}</a>' for c in CATS.values() if c.get("noindex"))
     body = page_hero("Dự án &amp; Mô hình", "Portfolio", "Dự án &amp; mô hình trình diễn",
-                     f"{len(WORKS)} dự án và mô hình trình diễn của TORITECH, chia theo {len(CATS)} hạng mục. Mở từng dự án để xem trực tiếp.", extra=jump, title="Dự án & Hồ sơ – TORITECH") + "".join(secs) + f'''
+                     f"{len(PUBLIC)} dự án và mô hình trình diễn của TORITECH, chia theo {len(MAIN_CATS)} hạng mục. Mở từng dự án để xem trực tiếp.", extra=jump, title="Dự án & Hồ sơ – TORITECH") + "".join(secs) + f'''
 <section><div class="wrap"><div class="prose reveal" style="max-width:none"><h2>Danh mục theo hạng mục</h2><table><thead><tr><th>Hạng mục</th><th>Tên</th><th>Loại</th></tr></thead><tbody>{"".join(table)}</tbody></table>
-<p class="meta-line">Dữ liệu trong các dự án trình diễn là dữ liệu mẫu hoặc dữ liệu công khai của cơ sở kinh doanh (địa chỉ, giờ làm việc, hotline); thông tin cá nhân đã được che hoặc thay bằng dữ liệu giả lập.</p></div></div></section>{cta_band()}'''
+<p class="meta-line">Dữ liệu trong các dự án trình diễn là dữ liệu mẫu hoặc dữ liệu công khai của cơ sở kinh doanh (địa chỉ, giờ làm việc, hotline); thông tin cá nhân đã được che hoặc thay bằng dữ liệu giả lập.</p>{f'<p class="meta-line">Ngoài các hạng mục giải pháp trên, TORITECH có khu trình diễn giải trí riêng, không thuộc danh mục giải pháp cho cơ quan và doanh nghiệp: {side}.</p>' if side else ''}</div></div></section>{cta_band()}'''
     return layout("du-an.html", "Dự án & Mô hình", "Dự án và mô hình trình diễn của TORITECH theo hạng mục: AI Vision & VMS, Đặt lịch & Điều phối, MCP & AI Agent, Game & Giải trí.", body, scenes=False)
 
 
@@ -540,14 +546,14 @@ def p_category(k):
     w, d = cat_cards(k)
     first = next((x for x in WORKS if x["cat"] == k), None)
     sol = f'<a class="btn btn-ghost btn-sm" style="color:#fff;border-color:rgba(255,255,255,.4)" href="{c["solution"]}">Giải pháp {c["name"]} →</a>' if c["solution"] else ""
-    others = '<div class="filters" role="navigation" aria-label="Hạng mục khác"><a class="tool" href="du-an.html">Tất cả</a>' + "".join(f'<a class="tool" href="{o["page"]}"{" aria-current=page" if o is c else ""}>{o["name"]}</a>' for o in CATS.values()) + "</div>"
+    others = '<div class="filters" role="navigation" aria-label="Hạng mục khác"><a class="tool" href="du-an.html">Tất cả</a>' + "".join(f'<a class="tool" href="{o["page"]}"{" aria-current=page" if o is c else ""}>{o["name"]}</a>' for o in CATS.values() if o is c or not o.get("noindex")) + "</div>"
     body = page_hero(f'<a href="du-an.html">Dự án</a> / {c["name"]}', "Hạng mục dự án", c["name"], c["lead"], extra=f'<div class="actions" style="margin:14px 0">{sol}</div>{others}', title=f'Dự án {c["name"]} – TORITECH')
     body += f'<section><div class="wrap"><div class="grid g3">{w}</div></div></section>' if w else ""
     body += f'<section id="ho-so" style="background:#eef3fa"><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">Hồ sơ đề xuất</span><h2>Công văn &amp; đề xuất</h2><p class="lead">Bản tóm tắt; bản đầy đủ cung cấp theo yêu cầu.</p></div><div class="grid g3">{d}</div></div></section>' if d else ""
     items = [{"@type": "ListItem", "position": i + 1, "url": SITE_URL + x["href"], "name": x["title"]} for i, x in enumerate(x for x in WORKS if x["cat"] == k)]
     ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": f'Dự án {c["name"]}', "url": SITE_URL + c["page"], "mainEntity": {"@type": "ItemList", "itemListElement": items}}]
     return layout(c["page"], f'Dự án {c["name"]}', f'{c["lead"]} Danh sách dự án và mô hình của TORITECH.', body + cta_band(), active="du-an.html", jsonld=ld, scenes=False,
-                  og_image=SITE_URL + du_an.img_rel(first) if first else None)
+                  og_image=SITE_URL + du_an.img_rel(first) if first else None, noindex=bool(c.get("noindex")))
 
 
 def p_docs():
@@ -641,7 +647,7 @@ def p_profile():
 <h2>3. Mô hình triển khai</h2><table><thead><tr><th>Mô hình</th><th>Phù hợp</th></tr></thead><tbody>
 <tr><td>SaaS – Cloud đặt tại Việt Nam</td><td>Doanh nghiệp cần triển khai nhanh</td></tr><tr><td>Private Cloud</td><td>Doanh nghiệp lớn, ngân hàng, ví điện tử</td></tr><tr><td>On-Premise</td><td>Cơ quan nhà nước, dữ liệu không rời hạ tầng nội bộ</td></tr></tbody></table>
 <h2>4. Tiêu chuẩn &amp; căn cứ áp dụng</h2><table><thead><tr><th>Văn bản / tiêu chuẩn</th><th>Phạm vi</th></tr></thead><tbody>{std}</tbody></table>
-<h2>5. Dự án &amp; mô hình trình diễn</h2><ul>{"".join(f"<li><b>{w['title']}</b> – {w['desc']}</li>" for w in WORKS + DOCS)}</ul>
+<h2>5. Dự án &amp; mô hình trình diễn</h2><ul>{"".join(f"<li><b>{w['title']}</b> – {w['desc']}</li>" for w in PUBLIC + DOCS)}</ul>
 <h2>6. Bộ tài liệu tuân thủ</h2><ul>{"".join(f'<li><a href="{h}">{t}</a></li>' for h, t in LEGAL_LINKS)}</ul>
 <div class="note">Hợp đồng, phụ lục SLA, DPA và hồ sơ pháp lý (giấy chứng nhận đăng ký doanh nghiệp…) được cung cấp bản chính thức khi có yêu cầu thẩm định.</div>
 </div></div></section>{cta_band("Cần trao đổi trực tiếp với kỹ sư giải pháp?", "Chúng tôi sẵn sàng trình bày kiến trúc và demo trên hạ tầng thử nghiệm của đơn vị.")}'''
@@ -687,6 +693,14 @@ def write(path, content):
     return path
 
 
+# Cho phép rõ ràng bot tìm kiếm và bot AI (tìm kiếm, trích dẫn). Lưu ý: tường lửa/CDN phải không chặn các bot này.
+AI_BOTS = ["Googlebot", "Bingbot", "Google-Extended", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot",
+           "Claude-User", "PerplexityBot", "Perplexity-User", "Applebot", "Applebot-Extended", "CCBot", "DuckDuckBot", "coccocbot-web"]
+ROBOTS = ("# robots.txt – TORITECH (sinh bởi tools/build.py)\n# Bản đồ năng lực cho AI: {site}llms.txt\n\n"
+          + "".join(f"User-agent: {b}\n" for b in AI_BOTS) + "Allow: /\n\n"
+          + "User-agent: *\nAllow: /\n\nSitemap: {site}sitemap.xml\n")
+
+
 def main():
     du_an.ensure_images(WORKS)
     pages = {
@@ -704,16 +718,21 @@ def main():
     du_an.write_redirects(WORKS, SITE_URL)
 
     # sitemap / robots / llms.txt
-    urls = [p for p in pages if p != "404.html"] + [w["href"] for w in WORKS]
+    hidden = {c["page"] for c in CATS.values() if c.get("noindex")}
+    urls = [p for p in pages if p != "404.html" and p not in hidden] + [w["href"] for w in PUBLIC]
+    # Không ghi <lastmod>: ngày cố định cho mọi trang là tín hiệu sai; Google bỏ qua lastmod không chính xác.
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
-        f"  <url><loc>{SITE_URL}{'' if u == 'index.html' else u}</loc><lastmod>2026-11-16</lastmod></url>\n" for u in urls) + "</urlset>\n"
+        f"  <url><loc>{SITE_URL}{'' if u == 'index.html' else u}</loc></url>\n" for u in urls) + "</urlset>\n"
     write("sitemap.xml", sm)
-    write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}sitemap.xml\n")
+    write("robots.txt", ROBOTS.format(site=SITE_URL))
     llms = f"""# TORITECH
 
 > {CO["legal_name"]} (MST {CO["tax_id"]}) cung cấp hạ tầng thị giác máy tính (AI Camera Vision & VMS), nền tảng đặt lịch hẹn & điều phối dịch vụ quy mô lớn, và hệ sinh thái AI Agent qua Model Context Protocol (MCP) cho cơ quan quản lý (B2G), doanh nghiệp (B2B) và người dân (B2C) tại Việt Nam.
 
-Liên hệ: hotline/Zalo {CO["hotline"]} · Trụ sở: {CO["address"]}
+Liên hệ: hotline/Zalo {CO["hotline"]} · Email: {CO["email_support"]} · Trụ sở: {CO["address"]}
+Đầu mối bảo vệ dữ liệu cá nhân: {CO["email_dpo"] or CO["email_support"]} · Báo cáo bảo mật: {CO["email_security"] or CO["email_support"]}
+
+Lưu ý phạm vi: danh mục tích hợp (ngân hàng, ví điện tử, cổng dịch vụ công…) thể hiện khả năng kỹ thuật, không phải danh sách đối tác đã ký kết. Các dự án dưới đây là mô hình trình diễn, dữ liệu mẫu hoặc giả lập.
 
 ## Giải pháp
 - [AI Camera Vision & VMS]({SITE_URL}ai-vision-vms.html): phân tích video thời gian thực, quản lý tập trung camera/đầu ghi (ONVIF/RTSP), cảnh báo, báo cáo.
@@ -727,7 +746,7 @@ Liên hệ: hotline/Zalo {CO["hotline"]} · Trụ sở: {CO["address"]}
 - [Tài liệu kỹ thuật]({SITE_URL}tai-lieu.html)
 - [Hồ sơ năng lực & tiêu chuẩn kỹ thuật]({SITE_URL}ho-so-nang-luc.html)
 - [Dự án & mô hình]({SITE_URL}du-an.html)
-""" + "".join(f"  - [{w['title']}]({SITE_URL}{w['href']}): {w['desc']}\n" for w in WORKS)
+""" + "".join(f"  - [{w['title']}]({SITE_URL}{w['href']}): {w['desc']}\n" for w in PUBLIC)
     write("llms.txt", llms)
     write(".nojekyll", "")
     print("Built", len(pages), "pages")

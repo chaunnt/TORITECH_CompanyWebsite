@@ -2,7 +2,10 @@
 
 > CÔNG TY TNHH TORITECH (MST 0317545179) cung cấp hạ tầng thị giác máy tính (AI Camera Vision & VMS), nền tảng đặt lịch hẹn & điều phối dịch vụ quy mô lớn, và hệ sinh thái AI Agent qua Model Context Protocol (MCP) cho cơ quan quản lý (B2G), doanh nghiệp (B2B) và người dân (B2C) tại Việt Nam.
 
-Liên hệ: hotline/Zalo 0343 902 960 · Trụ sở: 139/21/2A Thạnh Lộc 27, Khu phố 3C, Phường An Phú Đông, Thành phố Hồ Chí Minh, Việt Nam
+Liên hệ: hotline/Zalo 0343 902 960 · Email: chau.nguyen@toritech.vn · Trụ sở: 139/21/2A Thạnh Lộc 27, Khu phố 3C, Phường An Phú Đông, Thành phố Hồ Chí Minh, Việt Nam
+Đầu mối bảo vệ dữ liệu cá nhân: chau.nguyen@toritech.vn · Báo cáo bảo mật: chau.nguyen@toritech.vn
+
+Lưu ý phạm vi: danh mục tích hợp (ngân hàng, ví điện tử, cổng dịch vụ công…) thể hiện khả năng kỹ thuật, không phải danh sách đối tác đã ký kết. Các dự án dưới đây là mô hình trình diễn, dữ liệu mẫu hoặc giả lập.
 
 ## Giải pháp
 - [AI Camera Vision & VMS](https://toritech.vn/ai-vision-vms.html): phân tích video thời gian thực, quản lý tập trung camera/đầu ghi (ONVIF/RTSP), cảnh báo, báo cáo.
