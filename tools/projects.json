@@ -203,6 +203,14 @@
       "title": "DVCBaoHiemXaHoi – AI tra cứu và tải thông báo C12 BHXH",
       "desc": "Module của connector Dịch vụ công giúp trợ lý AI đăng nhập cổng BHXH (có ghi nhận đồng ý), tra cứu danh sách thông báo C12 theo năm và tải file PDF C12 theo kỳ. Dự án demo, miễn phí.",
       "kind": "Trang sản phẩm"
+    },
+    {
+      "artifact_slug": "dvc-misaketoan",
+      "href": "du-an/dvc-misaketoan.html",
+      "cat": "mcp",
+      "title": "MISAKETOAN – Hỏi trợ lý AI số liệu tổng quan tài chính trên MISA Kế toán",
+      "desc": "Module của connector Dịch vụ công giúp trợ lý AI đăng nhập MISA Kế toán (có ghi nhận đồng ý), chọn cơ sở dữ liệu kế toán và lấy thống kê tổng quan tài chính theo chi nhánh. Dự án demo, miễn phí.",
+      "kind": "Trang sản phẩm"
     }
   ],
   "docs": [],

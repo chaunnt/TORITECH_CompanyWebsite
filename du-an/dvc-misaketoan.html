@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<!-- toritech:meta -->
+<meta name="description" content="Module của connector Dịch vụ công giúp trợ lý AI đăng nhập MISA Kế toán (có ghi nhận đồng ý), chọn cơ sở dữ liệu kế toán và lấy thống kê tổng quan tài chính theo chi nhánh. Dự án demo, miễn phí."><link rel="canonical" href="https://toritech.vn/du-an/dvc-misaketoan.html">
+<link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml">
+<meta property="og:type" content="article"><meta property="og:site_name" content="TORITECH"><meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="MISAKETOAN – Hỏi trợ lý AI số liệu tổng quan tài chính trên MISA Kế toán – MCP &amp; AI Agent | TORITECH"><meta property="og:description" content="Module của connector Dịch vụ công giúp trợ lý AI đăng nhập MISA Kế toán (có ghi nhận đồng ý), chọn cơ sở dữ liệu kế toán và lấy thống kê tổng quan tài chính theo chi nhánh. Dự án demo, miễn phí."><meta property="og:url" content="https://toritech.vn/du-an/dvc-misaketoan.html">
+<meta property="og:image" content="https://toritech.vn/assets/img/du-an/dvc-misaketoan.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="MISAKETOAN – Hỏi trợ lý AI số liệu tổng quan tài chính trên MISA Kế toán – MCP &amp; AI Agent | TORITECH"><meta name="twitter:description" content="Module của connector Dịch vụ công giúp trợ lý AI đăng nhập MISA Kế toán (có ghi nhận đồng ý), chọn cơ sở dữ liệu kế toán và lấy thống kê tổng quan tài chính theo chi nhánh. Dự án demo, miễn phí."><meta name="twitter:image" content="https://toritech.vn/assets/img/du-an/dvc-misaketoan.jpg">
+<!-- /toritech:meta -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module MISAKETOAN – Hỏi trợ lý AI số liệu tổng quan tài chính trên MISA Kế toán</title>
+<meta name="description" content="Module MISAKETOAN của connector Dịch vụ công giúp trợ lý AI đăng nhập MISA Kế toán (có ghi nhận đồng ý), liệt kê và chọn cơ sở dữ liệu kế toán, lấy thống kê tổng quan tài chính theo chi nhánh. Dự án demo miễn phí của TORITECH.">
+<style>
+:root{--ink:#0f172a;--muted:#475569;--line:#e2e8f0;--bg:#f6f8fb;--brand:#0e7490;--brand2:#14b8a6;--warn:#b45309;--warnbg:#fffbeb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+.hero{background:linear-gradient(150deg,#0b1426,#12305a 60%,#0e7490);color:#e2e8f0;padding:48px 0 40px}
+.eyebrow{display:inline-block;font-size:13px;letter-spacing:.02em;background:rgba(255,255,255,.1);color:#67e8f9;padding:4px 12px;border-radius:99px}
+.hero h1{color:#fff;font-size:clamp(26px,4vw,40px);line-height:1.2;margin:14px 0 10px}
+.hero p{color:#cbd5e1;margin:0;max-width:760px}
+section{padding:40px 0}
+section.alt{background:#eef3fa}
+h2{font-size:clamp(22px,3vw,28px);line-height:1.3;margin:0 0 12px}
+h3{font-size:18px;margin:22px 0 6px}
+p{margin:0 0 14px}
+.steps{list-style:none;padding:0;margin:16px 0;display:grid;gap:10px}
+.steps li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.steps b{color:var(--brand)}
+.chat{background:#0b1426;border-radius:16px;padding:16px;display:grid;gap:10px;margin:18px 0}
+.bub{max-width:88%;padding:10px 13px;border-radius:14px;font-size:15px;line-height:1.5}
+.bub.u{justify-self:end;background:var(--brand2);color:#04201c}
+.bub.a{background:#1e2a44;color:#e2e8f0}
+.tool{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;color:#a5f3fc;background:#111c33;border:1px solid #1e2a44;border-radius:10px;padding:7px 10px;justify-self:start;max-width:100%;overflow:auto}
+.note{font-size:14px;color:var(--muted)}
+.tbl{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;font-size:15px}
+.tbl th,.tbl td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+.tbl th{background:#ecfeff;color:#134e4a}
+.tblwrap{overflow-x:auto;margin:14px 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.card.yes{border-left:5px solid var(--brand2)}
+.card.no{border-left:5px solid #f97316}
+.card.lim{border-left:5px solid #64748b}
+.card h3{margin-top:0}
+.card ul{margin:0;padding-left:20px}
+.disc{background:var(--warnbg);border:2px solid #f59e0b;border-radius:14px;padding:18px 20px;margin:0}
+.disc h2{color:var(--warn);font-size:20px}
+.disc ul{margin:0;padding-left:20px}
+.disc li{margin-bottom:6px}
+.cta{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.btn{display:inline-block;padding:10px 18px;border-radius:10px;text-decoration:none;font-weight:600}
+.btn.p{background:var(--brand);color:#fff}
+.btn.s{border:1px solid var(--brand);color:var(--brand);background:#fff}
+@media (max-width:560px){body{font-size:16px}.bub{max-width:96%}}
+</style>
+</head>
+<body>
+<!-- toritech:top -->
+<style>
+#tt-top,#tt-top :not(svg,svg *),#tt-foot,#tt-foot :not(svg,svg *){all:revert;box-sizing:border-box}
+#tt-top{display:block;width:100%;align-self:stretch;justify-self:stretch;grid-column:1/-1;margin:0;background:#0b1426;color:#e2e8f0;font:500 14px/1.4 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;border-bottom:1px solid #1e2a44;position:relative;z-index:2147483000}
+#tt-top .tt-in{max-width:1200px;margin:0 auto;padding:9px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#tt-top a{color:inherit;text-decoration:none}
+#tt-top .tt-brand{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.04em;color:#fff}
+#tt-top .tt-brand svg{width:26px;height:26px;display:block}
+#tt-top .tt-crumb{flex:1;min-width:0;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+#tt-top .tt-crumb a{color:#cbd5e1}#tt-top .tt-crumb a:hover{color:#22d3ee}
+#tt-top .tt-btn{display:inline-block;padding:6px 12px;border-radius:999px;border:1px solid #334155;font-size:13px;font-weight:600;white-space:nowrap}
+#tt-top .tt-btn:hover{border-color:#22d3ee;color:#22d3ee}
+#tt-top .tt-cta{background:#14b8a6;border-color:#14b8a6;color:#04201c}
+#tt-top .tt-cta:hover{background:#2dd4bf;color:#04201c}
+#tt-foot{display:block;width:100%;align-self:stretch;justify-self:stretch;grid-column:1/-1;margin:0;background:#0b1426;color:#cbd5e1;font:400 14px/1.55 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;position:relative;z-index:2}
+#tt-foot .tt-in{max-width:1200px;margin:0 auto;padding:32px 16px 22px}
+#tt-foot h2{margin:0 0 4px;font-size:20px;font-weight:700;color:#fff}
+#tt-foot .tt-sub{margin:0 0 18px;color:#94a3b8;font-size:13.5px}
+#tt-foot a{color:inherit;text-decoration:none}
+#tt-foot ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+#tt-foot li{margin:0;padding:0}
+#tt-foot li a{display:flex;gap:12px;align-items:flex-start;padding:10px;border:1px solid #1e2a44;border-radius:12px;background:#111c33;height:100%}
+#tt-foot li a:hover{border-color:#22d3ee}
+#tt-foot li img{width:112px;height:59px;object-fit:cover;border-radius:6px;flex:none;background:#1e2a44;display:block}
+#tt-foot li b{display:block;color:#fff;font-size:14px;font-weight:600;line-height:1.35}
+#tt-foot li small{display:block;color:#94a3b8;font-size:12px;margin-top:3px}
+#tt-foot .tt-more{display:inline-block;margin-top:16px;color:#22d3ee;font-weight:600}
+#tt-foot .tt-legal{margin-top:24px;padding-top:14px;border-top:1px solid #1e2a44;font-size:12.5px;color:#94a3b8;display:flex;gap:6px 16px;flex-wrap:wrap}
+#tt-foot .tt-legal a:hover{color:#22d3ee}
+@media print{#tt-top,#tt-foot{display:none}}
+</style>
+<div id="tt-top" role="banner"><div class="tt-in"><a class="tt-brand" href="../index.html" aria-label="TORITECH – Trang chủ"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="tt-lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#14b8a6"/></linearGradient></defs><path d="M20 3l15 8.5v17L20 37 5 28.5v-17z" fill="url(#tt-lg)"/><path d="M20 3l15 8.5L20 20 5 11.5z" fill="#a5f3fc" opacity=".55"/><path d="M13 15h14M20 15v13" stroke="#062029" stroke-width="3.2" stroke-linecap="round"/></svg>TORITECH</a><nav class="tt-crumb" aria-label="Vị trí"><a href="../du-an.html">Dự án</a> / <a href="../du-an-mcp-ai-agent.html">MCP &amp; AI Agent</a> / MISAKETOAN – Hỏi trợ lý AI số liệu tổng quan tài chính trên MISA Kế toán</nav><a class="tt-btn" href="../du-an-mcp-ai-agent.html">← Về hạng mục MCP &amp; AI Agent</a><a class="tt-btn tt-cta" href="../lien-he.html">Liên hệ</a></div></div>
+<!-- /toritech:top -->
+
+<header class="hero"><div class="wrap">
+  <span class="eyebrow">Connector Dịch vụ công · Module 2/17</span>
+  <h1>MISAKETOAN: hỏi trợ lý AI số liệu tổng quan tài chính trên MISA Kế toán</h1>
+  <p>Module MISAKETOAN cho phép trợ lý AI đăng nhập phần mềm MISA Kế toán bằng tài khoản của doanh nghiệp, liệt kê và chọn đúng cơ sở dữ liệu kế toán, rồi lấy thống kê tổng quan tài chính. Người quản lý hỏi bằng lời, không cần tự mở phần mềm hay chờ kế toán gửi báo cáo.</p>
+</div></header>
+
+<section><div class="wrap">
+  <h2>Tình huống: giám đốc cần con số ngay, kế toán đang bận</h2>
+  <p>Anh Minh điều hành một công ty thương mại có hai chi nhánh. Trước buổi họp với ngân hàng, anh cần nắm nhanh bức tranh tài chính tổng quan của từng chi nhánh. Anh không quen thao tác trên phần mềm kế toán, nên thường nhắn kế toán trưởng và chờ.</p>
+  <p>Phía kế toán, chị Hoa đang làm việc với nhiều cơ sở dữ liệu kế toán khác nhau: mỗi pháp nhân, mỗi năm tài chính có thể là một cơ sở dữ liệu riêng. Mỗi lần được hỏi, chị phải dừng việc đang làm, đăng nhập, chọn đúng cơ sở dữ liệu, mở màn hình tổng quan, chụp màn hình gửi lại. Câu hỏi nhỏ, nhưng lặp lại nhiều lần mỗi tuần.</p>
+  <p>MISAKETOAN được làm ra để những câu hỏi tổng quan như vậy đi thẳng tới trợ lý AI, còn kế toán giữ quyền cấp truy cập và tập trung vào nghiệp vụ.</p>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <h2>Module MISAKETOAN làm được gì?</h2>
+  <p>Module cung cấp cho trợ lý AI (qua MCP – Model Context Protocol, chuẩn kết nối giữa mô hình AI và hệ thống bên ngoài) sáu thao tác dưới đây. Danh sách bám đúng các chức năng connector hiện có; module chỉ đọc số liệu, không có thao tác ghi chứng từ.</p>
+  <ol class="steps">
+    <li><b>1. Mở biểu mẫu đăng nhập.</b> Hiển thị form đăng nhập MISA Kế toán để người dùng tự nhập thông tin của mình.</li>
+    <li><b>2. Ghi nhận đồng ý (consent).</b> Lưu xác nhận người dùng đồng ý uỷ quyền kết nối tới MISA Kế toán. Đây là bước bắt buộc trước khi đăng nhập.</li>
+    <li><b>3. Đăng nhập MISA Kế toán.</b> Đăng nhập bằng tài khoản người dùng kèm xác thực hai bước qua ứng dụng Authenticator: người dùng cung cấp mã bí mật (secret key) của Authenticator, máy chủ tự sinh mã OTP. Module không hỗ trợ xác thực qua email; nếu tài khoản đang dùng email, người dùng cần tự bật phương thức Authenticator trong phần bảo mật tài khoản MISA.</li>
+    <li><b>4. Lấy danh sách cơ sở dữ liệu kế toán.</b> Liệt kê các cơ sở dữ liệu mà tài khoản có quyền truy cập.</li>
+    <li><b>5. Chọn cơ sở dữ liệu.</b> Chuyển sang đúng cơ sở dữ liệu cần làm việc, tránh lấy nhầm số liệu của pháp nhân hoặc năm khác.</li>
+    <li><b>6. Lấy thống kê tổng quan tài chính.</b> Trả về số liệu tổng quan, có thể lọc theo chi nhánh và có tuỳ chọn yêu cầu tải lại số liệu mới thay vì dùng kết quả đã lấy trước đó.</li>
+  </ol>
+  <p>Khi phiên đăng nhập hết hạn, các thao tác 4–6 báo lỗi yêu cầu đăng nhập; hướng dẫn của module yêu cầu trợ lý đăng nhập lại bằng thông tin người dùng đã cung cấp trong phiên rồi gọi lại thao tác vừa lỗi.</p>
+
+  <h3>Ví dụ hội thoại</h3>
+  <div class="chat" aria-label="Ví dụ hội thoại minh hoạ">
+    <div class="bub u">Cho anh xem tổng quan tài chính của chi nhánh phía Nam, dữ liệu năm nay.</div>
+    <div class="bub a">Để kết nối MISA Kế toán, anh xác nhận đồng ý uỷ quyền cho trợ lý truy cập tài khoản nhé. Tài khoản của anh đã bật xác thực hai bước bằng ứng dụng Authenticator chưa?</div>
+    <div class="bub u">Anh đồng ý, đã bật Authenticator rồi.</div>
+    <div class="tool">consentMISAKETOAN → loginMISAKETOAN</div>
+    <div class="tool">getDatabaseListMISAKETOAN → selectDatabaseMISAKETOAN</div>
+    <div class="bub a">Tài khoản có 3 cơ sở dữ liệu. Em đã chọn cơ sở dữ liệu năm 2026 của công ty. Em lấy số liệu tổng quan cho chi nhánh phía Nam và tải mới số liệu nhé.</div>
+    <div class="tool">getDashboardMISAKETOAN (chi nhánh phía Nam, tải mới)</div>
+    <div class="bub a">Đây là các chỉ tiêu tổng quan của chi nhánh phía Nam lấy từ MISA Kế toán. Anh cần em so với chi nhánh còn lại không?</div>
+  </div>
+  <p class="note">Hội thoại minh hoạ, tên công ty, chi nhánh và số lượng cơ sở dữ liệu là giả lập. Tên thao tác hiển thị để người đọc thấy trợ lý gọi chức năng nào.</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Lợi ích khi sử dụng</h2>
+  <h3>Ai hưởng lợi</h3>
+  <p><b>Chủ doanh nghiệp, giám đốc tài chính</b> hỏi được bức tranh tổng quan bất cứ lúc nào, bằng câu hỏi thông thường. <b>Kế toán trưởng</b> bớt những lần bị gián đoạn chỉ để mở phần mềm và chụp màn hình. <b>Kế toán dịch vụ</b> phụ trách nhiều doanh nghiệp có thêm cách tra nhanh từng cơ sở dữ liệu mà không phải chuyển qua lại thủ công.</p>
+
+  <h3>Tiết kiệm ở bước nào</h3>
+  <p>Chuỗi thao tác đăng nhập, nhập mã xác thực hai bước, chọn cơ sở dữ liệu, mở màn hình tổng quan, lọc chi nhánh được gom lại thành một yêu cầu. Bước nhập OTP – vốn buộc người dùng phải cầm điện thoại mỗi lần đăng nhập – được máy chủ xử lý từ mã bí mật người dùng đã cấp.</p>
+
+  <h3>Giảm sai sót gì</h3>
+  <p>Khi có nhiều cơ sở dữ liệu, lỗi phổ biến là xem nhầm năm hoặc nhầm pháp nhân. Trợ lý liệt kê danh sách và chọn cơ sở dữ liệu một cách tường minh trước khi lấy số liệu, nên người hỏi biết con số thuộc về đâu. Tuỳ chọn tải lại giúp tránh dùng số liệu cũ khi vừa có chứng từ mới.</p>
+
+  <h3>Chạy định kỳ</h3>
+  <p>Kết hợp với tính năng lịch tự động của trợ lý AI (nếu nền tảng AI đang dùng hỗ trợ), có thể đặt lịch đầu tuần để trợ lý lấy số liệu tổng quan từng chi nhánh và gửi bản tóm tắt cho ban giám đốc. Việc đăng nhập vẫn dựa trên tài khoản hợp lệ và sự đồng ý trước của người dùng.</p>
+
+  <div class="tblwrap"><table class="tbl">
+    <thead><tr><th>Công việc</th><th>Làm tay</th><th>Dùng module</th></tr></thead>
+    <tbody>
+      <tr><td>Xem tổng quan tài chính một chi nhánh</td><td>Đăng nhập, nhập OTP, chọn cơ sở dữ liệu, mở tổng quan, lọc chi nhánh: khoảng 5–8 phút</td><td>Một câu hỏi, chờ trợ lý xử lý: khoảng 1–2 phút</td></tr>
+      <tr><td>Giám đốc hỏi kế toán</td><td>Nhắn, chờ kế toán rảnh, nhận ảnh chụp màn hình: có thể vài giờ</td><td>Giám đốc tự hỏi trợ lý trong phạm vi được cấp quyền</td></tr>
+      <tr><td>So sánh nhiều chi nhánh</td><td>Lặp lại thao tác lọc cho từng chi nhánh, ghép số liệu bằng tay</td><td>Trợ lý lấy lần lượt từng chi nhánh và tóm tắt</td></tr>
+      <tr><td>Phiên đăng nhập hết hạn</td><td>Đăng nhập lại, nhập OTP lại, tìm lại màn hình</td><td>Trợ lý đăng nhập lại và gọi lại thao tác</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Các con số thời gian trong bảng là ước lượng minh hoạ, phụ thuộc tốc độ hệ thống MISA và cách làm việc của từng đơn vị; không phải số đo thực tế.</p>
+</div></section>
+
+<section class="alt" id="phan-bien"><div class="wrap">
+  <h2>Phản biện: có thật sự cần module này?</h2>
+  <div class="grid2">
+    <div class="card yes">
+      <h3>Vì sao nên dùng</h3>
+      <ul>
+        <li>Quyết định kinh doanh cần số liệu đúng lúc; khoảng cách giữa câu hỏi của người quản lý và câu trả lời của kế toán thường là thời gian chờ, không phải thời gian tính toán.</li>
+        <li>Module chỉ đọc số liệu tổng quan, không ghi hay sửa chứng từ, nên phạm vi rủi ro vận hành hẹp hơn so với tự động hoá nghiệp vụ hạch toán.</li>
+        <li>Người dùng giữ quyền kiểm soát: phải đồng ý trước khi kết nối và có thể tự nhập thông tin trên form đăng nhập.</li>
+      </ul>
+    </div>
+    <div class="card no">
+      <h3>Nếu không dùng thì sao</h3>
+      <ul>
+        <li>Mỗi câu hỏi tổng quan vẫn đi qua một người; khi kế toán nghỉ phép hoặc đang chốt sổ, người quản lý phải chờ hoặc quyết định khi chưa có số.</li>
+        <li>Ảnh chụp màn hình gửi qua tin nhắn dễ bị dùng lại khi đã cũ, hoặc chụp nhầm cơ sở dữ liệu mà không ai nhận ra.</li>
+        <li>Chi phí ẩn là những lần gián đoạn nhỏ lặp lại của kế toán trưởng – người có chi phí thời gian cao nhất trong bộ phận – cộng lại thành nhiều giờ mỗi tháng.</li>
+      </ul>
+    </div>
+    <div class="card lim">
+      <h3>Giới hạn cần nói rõ</h3>
+      <ul>
+        <li>Phụ thuộc hoàn toàn vào hệ thống MISA Kế toán: hệ thống bảo trì, chậm hoặc thay đổi cách đăng nhập thì module có thể lỗi hoặc ngừng chạy.</li>
+        <li>Cần tài khoản hợp lệ đã bật xác thực Authenticator. Cung cấp mã bí mật Authenticator đồng nghĩa với cho phép máy chủ sinh mã OTP thay người dùng; doanh nghiệp cần cân nhắc kỹ, chỉ dùng với tài khoản phù hợp và thu hồi khi không dùng nữa.</li>
+        <li>Module chỉ lấy thống kê tổng quan; không xuất báo cáo tài chính, không hạch toán, không kê khai thuế.</li>
+        <li>Không thay chuyên môn: diễn giải số liệu, kiểm tra tính đúng của sổ sách vẫn là việc của kế toán và người có thẩm quyền.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="disc" role="note" aria-label="Tuyên bố miễn trừ trách nhiệm">
+    <h2>DISCLAIMER – Tuyên bố miễn trừ trách nhiệm</h2>
+    <ul>
+      <li>Đây là <b>DỰ ÁN DEMO</b>, cung cấp <b>MIỄN PHÍ</b>, chỉ nhằm minh hoạ khả năng kết nối trợ lý AI với phần mềm kế toán.</li>
+      <li>TORITECH không cam kết về tính sẵn sàng, tính chính xác hay tính liên tục của module.</li>
+      <li>TORITECH <b>không chịu trách nhiệm</b> về bất kỳ kết quả, thiệt hại hay hệ quả nào phát sinh khi sử dụng.</li>
+      <li>Người dùng tự chịu trách nhiệm với tài khoản, thông tin đăng nhập, mã xác thực và dữ liệu của mình.</li>
+      <li>Đây không phải sản phẩm hay dịch vụ chính thức của cơ quan nhà nước hay của nhà cung cấp nền tảng được kết nối (MISA).</li>
+      <li>Các tên gọi, nhãn hiệu được nhắc đến thuộc về chủ sở hữu tương ứng và chỉ dùng để mô tả chức năng.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <div class="cta">
+    <h2>Hợp tác triển khai</h2>
+    <p>Doanh nghiệp, đơn vị muốn hợp tác triển khai hoặc tuỳ biến, vui lòng liên hệ Công ty TORITECH.</p>
+    <div class="btns">
+      <a class="btn p" href="mailto:chau.nguyen@toritech.vn?subject=H%E1%BB%A3p%20t%C3%A1c%20module%20MISAKETOAN">Email chau.nguyen@toritech.vn</a>
+      <a class="btn s" href="../lien-he.html?topic=mcp">Trang liên hệ TORITECH</a>
+    </div>
+  </div>
+</div></section>
+
+<!-- toritech:foot -->
+<div id="tt-foot" role="contentinfo"><div class="tt-in"><h2>Cùng hạng mục: MCP &amp; AI Agent</h2><p class="tt-sub">Các dự án và hồ sơ khác của TORITECH trong hạng mục này.</p><ul><li><a href="van-thu-so-vi-pham-giao-thong.html"><img src="../assets/img/du-an/thumb/van-thu-so-vi-pham-giao-thong.webp" alt="" loading="lazy" width="112" height="59"><span><b>Văn thư số xử lý vi phạm giao thông</b><small>Mô phỏng 2.5D</small></span></a></li><li><a href="dvc-connector-ai.html"><img src="../assets/img/du-an/thumb/dvc-connector-ai.webp" alt="" loading="lazy" width="112" height="59"><span><b>DVC Connector – Tự động hoá dịch vụ công bằng AI</b><small>Trang sản phẩm</small></span></a></li><li><a href="claude-van-hanh-nhan-tin-cskh-mcp.html"><img src="../assets/img/du-an/thumb/claude-van-hanh-nhan-tin-cskh-mcp.webp" alt="" loading="lazy" width="112" height="59"><span><b>AI Agent vận hành hệ thống nhắn tin CSKH qua MCP</b><small>Mô phỏng 2.5D</small></span></a></li><li><a href="vmgportal-ai-sms.html"><img src="../assets/img/du-an/thumb/vmgportal-ai-sms.webp" alt="" loading="lazy" width="112" height="59"><span><b>VMGPortal – AI Agent vận hành Nền tảng nhắn tin SMS của VMG</b><small>Trang sản phẩm</small></span></a></li><li><a href="tu-dong-ban-bao-hiem-xe-qua-zalo.html"><img src="../assets/img/du-an/thumb/tu-dong-ban-bao-hiem-xe-qua-zalo.webp" alt="" loading="lazy" width="112" height="59"><span><b>Tự động bán bảo hiểm xe qua Zalo</b><small>Trang sản phẩm</small></span></a></li><li><a href="tro-ly-giao-thong-bao-hiem-tnds.html"><img src="../assets/img/du-an/thumb/tro-ly-giao-thong-bao-hiem-tnds.webp" alt="" loading="lazy" width="112" height="59"><span><b>Tặng gói trợ lý giao thông kèm bảo hiểm TNDS ô tô, xe máy</b><small>Mô hình tương tác</small></span></a></li><li><a href="ai-ho-tro-thu-tuc-hanh-chinh-cong.html"><img src="../assets/img/du-an/thumb/ai-ho-tro-thu-tuc-hanh-chinh-cong.webp" alt="" loading="lazy" width="112" height="59"><span><b>Mô hình AI hỗ trợ thủ tục hành chính công</b><small>Mô hình tương tác</small></span></a></li><li><a href="tro-ly-dong-hanh-tinh-than.html"><img src="../assets/img/du-an/thumb/tro-ly-dong-hanh-tinh-than.webp" alt="" loading="lazy" width="112" height="59"><span><b>Trợ lý AI đồng hành tinh thần cho người đi làm</b><small>Mô hình tương tác</small></span></a></li><li><a href="cong-chuyen-tiep-thong-bao-thue.html"><img src="../assets/img/du-an/thumb/cong-chuyen-tiep-thong-bao-thue.webp" alt="" loading="lazy" width="112" height="59"><span><b>Cổng chuyển tiếp thông báo thuế lên ứng dụng ngân hàng, ví điện tử</b><small>Mô hình tương tác</small></span></a></li><li><a href="tro-ly-ai-thue-ho-kinh-doanh.html"><img src="../assets/img/du-an/thumb/tro-ly-ai-thue-ho-kinh-doanh.webp" alt="" loading="lazy" width="112" height="59"><span><b>Trợ lý AI thuế cho hộ kinh doanh: nhắc hạn, tổng hợp doanh thu, chuẩn bị tờ khai</b><small>Mô hình tương tác</small></span></a></li><li><a href="dang-ky-kenh-nhan-thong-bao-dong-y-ky-so.html"><img src="../assets/img/du-an/thumb/dang-ky-kenh-nhan-thong-bao-dong-y-ky-so.webp" alt="" loading="lazy" width="112" height="59"><span><b>Đăng ký kênh nhận thông báo với sự đồng ý ký số, rút đồng ý trong 24 giờ</b><small>Mô hình tương tác</small></span></a></li><li><a href="dieu-phoi-lich-dang-kiem-khi-thai-xe-may.html"><img src="../assets/img/du-an/thumb/dieu-phoi-lich-dang-kiem-khi-thai-xe-may.webp" alt="" loading="lazy" width="112" height="59"><span><b>Điều phối lịch đăng kiểm ô tô và kiểm định khí thải xe máy, có AI Agent đặt lịch thay chủ xe</b><small>Mô hình tương tác</small></span></a></li><li><a href="doi-soat-hoa-don-dau-vao.html"><img src="../assets/img/du-an/thumb/doi-soat-hoa-don-dau-vao.webp" alt="" loading="lazy" width="112" height="59"><span><b>AI Agent đối soát hoá đơn điện tử đầu vào qua MCP</b><small>Mô hình tương tác</small></span></a></li><li><a href="ke-toan-ai-mcp.html"><img src="../assets/img/du-an/thumb/ke-toan-ai-mcp.webp" alt="" loading="lazy" width="112" height="59"><span><b>Kế toán AI qua MCP trên phần mềm kế toán MISA: chủ doanh nghiệp duyệt sổ sách trên điện thoại</b><small>Mô hình tương tác</small></span></a></li><li><a href="dvc-dvcbaohiemxahoi.html"><img src="../assets/img/du-an/thumb/dvc-dvcbaohiemxahoi.webp" alt="" loading="lazy" width="112" height="59"><span><b>DVCBaoHiemXaHoi – AI tra cứu và tải thông báo C12 BHXH</b><small>Trang sản phẩm</small></span></a></li></ul><a class="tt-more" href="../du-an-mcp-ai-agent.html">Xem toàn bộ hạng mục MCP &amp; AI Agent →</a><div class="tt-legal"><span>© CÔNG TY TNHH TORITECH · MST 0317545179</span><span>Hotline/Zalo <a href="tel:+84343902960">0343 902 960</a> · <a href="mailto:chau.nguyen@toritech.vn">chau.nguyen@toritech.vn</a></span><a href="../index.html">Trang chủ</a><a href="../du-an.html">Tất cả dự án</a><a href="../lien-he.html">Liên hệ</a><a href="../chinh-sach-bao-ve-du-lieu-ca-nhan.html">Bảo vệ dữ liệu cá nhân</a></div></div></div><script>(function(){function fit(){var W=document.documentElement.clientWidth;["tt-top","tt-foot"].forEach(function(id){var e=document.getElementById(id);if(!e)return;e.style.marginLeft="0";e.style.width="";var r=e.getBoundingClientRect();if(Math.abs(r.left)>.5||Math.abs(r.width-W)>.5){e.style.marginLeft=(-r.left)+"px";e.style.width=W+"px";e.style.maxWidth="none"}});var t=document.getElementById("tt-top");if(t){t.style.marginTop="0";var y=t.getBoundingClientRect().top+(window.scrollY||0);if(y>.5)t.style.marginTop=(-y)+"px"}}fit();addEventListener("resize",fit);addEventListener("load",fit)})();</script>
+<!-- /toritech:foot -->
+</body>
+</html>
