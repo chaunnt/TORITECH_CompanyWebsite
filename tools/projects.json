@@ -211,6 +211,14 @@
       "title": "MISAKETOAN – Hỏi trợ lý AI số liệu tổng quan tài chính trên MISA Kế toán",
       "desc": "Module của connector Dịch vụ công giúp trợ lý AI đăng nhập MISA Kế toán (có ghi nhận đồng ý), chọn cơ sở dữ liệu kế toán và lấy thống kê tổng quan tài chính theo chi nhánh. Dự án demo, miễn phí.",
       "kind": "Trang sản phẩm"
+    },
+    {
+      "artifact_slug": "site-phan-mem-tra-cuu-thong-tin",
+      "href": "du-an/phan-mem-tra-cuu-thong-tin.html",
+      "cat": "booking",
+      "title": "Phần mềm tra cứu thông tin TORIFIND",
+      "desc": "Sản phẩm phần mềm do Toritech tự phát triển: người dùng khai báo đối tượng cần theo dõi, phần mềm tự tra cứu theo lịch từ nguồn chính thức, lưu lịch sử và cảnh báo khi có thay đổi.",
+      "kind": "Trang sản phẩm"
     }
   ],
   "docs": [],

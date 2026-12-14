@@ -58,6 +58,7 @@ Tài liệu nội bộ (không deploy). Dùng khi cần thêm/sửa trang, và c
 | **Phản biện cuối bài** | Khi **soạn nội dung** (artifact, trang giải pháp, bài viết, đề xuất), người viết **tự viết** phần **Phản biện** ở cuối, nằm trong thân bài: "Vì sao nên làm" (giá trị, lý do làm ngay) và "Nếu không làm thì sao" (hậu quả, rủi ro, chi phí cơ hội) – lập luận riêng cho bài toán, có căn cứ, không bịa số liệu. **Không** sinh tự động bằng script/footer, không dùng câu mẫu lặp lại giữa các bài | Thiếu phản biện; phản biện chung chung, dán khuôn, doạ dẫm |
 | SEO/GEO | Từ khoá ở H1/100 chữ đầu/1 H2/meta; câu trả lời trực diện dưới tiêu đề dạng câu hỏi; alt ảnh | — |
 | Form | Ô đồng ý **không** tick sẵn | Tick sẵn |
+| **Đếm số dự án** (chủ sở hữu 14/12/2026) | Nút/đoạn dẫn ghi chung: "Xem tất cả dự án", "Các dự án … chia theo hạng mục"; nhãn hạng mục chỉ ghi "Hạng mục" | Ghi số lượng dự án/mục ("Xem tất cả 26 dự án", "Hạng mục · 4 mục", "26 dự án và mô hình…"), kể cả sinh tự động bằng `len(...)` trong `tools/build.py` |
 - Không công bố: chứng nhận (ISO, SOC 2…) chưa có; danh sách đối tác chưa ký (chỉ ghi "khả năng tích hợp").
 
 ## 5. Quy trình bổ sung artifact vào website (thủ công hoặc tác vụ hằng ngày)
