@@ -219,6 +219,14 @@
       "title": "Phần mềm tra cứu thông tin TORIFIND",
       "desc": "Sản phẩm phần mềm do Toritech tự phát triển: người dùng khai báo đối tượng cần theo dõi, phần mềm tự tra cứu theo lịch từ nguồn chính thức, lưu lịch sử và cảnh báo khi có thay đổi.",
       "kind": "Trang sản phẩm"
+    },
+    {
+      "artifact_slug": "dvc-office365email",
+      "href": "du-an/dvc-office365email.html",
+      "cat": "mcp",
+      "title": "Office365Email – Trợ lý AI đọc, lọc và gửi email Microsoft 365 doanh nghiệp",
+      "desc": "Module của connector Dịch vụ công giúp trợ lý AI xem thư mục, lọc và đọc email, soạn và gửi email HTML qua tài khoản Microsoft 365 đã uỷ quyền. Dự án demo miễn phí.",
+      "kind": "Trang sản phẩm"
     }
   ],
   "docs": [],
