@@ -96,7 +96,7 @@ def _meta(w, cat_name, site_url, noindex=False):
 
 def _top(w, cat_name, cat_page, logo):
     return (f'<!-- toritech:top -->\n{CSS}\n<div id="tt-top" role="banner"><div class="tt-in">'
-            f'<a class="tt-brand" href="../index.html" aria-label="TORITECH – Trang chủ">{logo}TORITECH</a>'
+            f'<a class="tt-brand" href="../" aria-label="TORITECH – Trang chủ">{logo}TORITECH</a>'
             f'<nav class="tt-crumb" aria-label="Vị trí"><a href="../du-an.html">Dự án</a> / <a href="../{cat_page}">{escape(cat_name)}</a> / {escape(w["title"])}</nav>'
             f'<a class="tt-btn" href="../{cat_page}">← Về hạng mục {escape(cat_name)}</a>'
             f'<a class="tt-btn tt-cta" href="../lien-he.html">Liên hệ</a></div></div>\n<!-- /toritech:top -->\n')
@@ -119,7 +119,7 @@ def _foot(w, cat_name, cat_page, works, docs, co):
             f'<a class="tt-more" href="../{cat_page}">Xem toàn bộ hạng mục {escape(cat_name)} →</a>'
             f'<div class="tt-legal"><span>© {co["legal_name"]} · MST {co["tax_id"]}</span>'
             f'<span>Hotline/Zalo <a href="tel:{co["hotline_tel"]}">{co["hotline"]}</a>{email}</span>'
-            f'<a href="../index.html">Trang chủ</a><a href="../du-an.html">Tất cả dự án</a><a href="../lien-he.html">Liên hệ</a>'
+            f'<a href="../">Trang chủ</a><a href="../du-an.html">Tất cả dự án</a><a href="../lien-he.html">Liên hệ</a>'
             f'<a href="../chinh-sach-bao-ve-du-lieu-ca-nhan.html">Bảo vệ dữ liệu cá nhân</a></div></div></div>{FIT_JS}\n<!-- /toritech:foot -->\n')
 
 
@@ -143,8 +143,10 @@ def inject_chrome(works, docs, cats, co, site_url, logo):
 
 def write_redirects(works, site_url):
     for w in works:
-        old = w.get("old_href")
-        if not old:
+        olds = w.get("old_href") or []
+        if isinstance(olds, str):
+            olds = [olds]  # old_href: một đường dẫn hoặc danh sách đường dẫn cũ (đổi tên nhiều lần)
+        if not olds:
             continue
         url, t, d = site_url + w["href"], escape(w["title"]), escape(w["desc"])
         img = site_url + img_rel(w)
@@ -154,7 +156,8 @@ def write_redirects(works, site_url):
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{img}">
 <script>location.replace("{url}"+location.hash)</script></head><body><p>Trang đã chuyển tới <a href="{url}">{t}</a>.</p></body></html>
 '''
-        fp = os.path.join(ROOT, old)
-        os.makedirs(os.path.dirname(fp), exist_ok=True)
-        with open(fp, "w", encoding="utf-8") as f:
-            f.write(page)
+        for old in olds:
+            fp = os.path.join(ROOT, old)
+            os.makedirs(os.path.dirname(fp), exist_ok=True)
+            with open(fp, "w", encoding="utf-8") as f:
+                f.write(page)
