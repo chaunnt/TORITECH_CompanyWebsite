@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<!-- toritech:meta -->
+<meta name="description" content="Mẫu quy chuẩn HTML5 để soạn bản phương án kỹ thuật dự án: khung 11 mục theo Nghị định 45/2026, khối nội dung A4, giọng văn và danh mục 20 văn bản căn cứ pháp lý có ghi mức độ đã kiểm tra."><link rel="canonical" href="https://toritech.vn/du-an/quy-chuan-trinh-bay-ban-phuong-an-ky-thuat-du-an.html">
+<link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml">
+<meta property="og:type" content="article"><meta property="og:site_name" content="TORITECH"><meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Quy chuẩn trình bày bản phương án kỹ thuật dự án (HTML5) và căn cứ pháp lý – MCP &amp; AI Agent | TORITECH"><meta property="og:description" content="Mẫu quy chuẩn HTML5 để soạn bản phương án kỹ thuật dự án: khung 11 mục theo Nghị định 45/2026, khối nội dung A4, giọng văn và danh mục 20 văn bản căn cứ pháp lý có ghi mức độ đã kiểm tra."><meta property="og:url" content="https://toritech.vn/du-an/quy-chuan-trinh-bay-ban-phuong-an-ky-thuat-du-an.html">
+<meta property="og:image" content="https://toritech.vn/assets/img/du-an/quy-chuan-trinh-bay-ban-phuong-an-ky-thuat-du-an.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Quy chuẩn trình bày bản phương án kỹ thuật dự án (HTML5) và căn cứ pháp lý – MCP &amp; AI Agent | TORITECH"><meta name="twitter:description" content="Mẫu quy chuẩn HTML5 để soạn bản phương án kỹ thuật dự án: khung 11 mục theo Nghị định 45/2026, khối nội dung A4, giọng văn và danh mục 20 văn bản căn cứ pháp lý có ghi mức độ đã kiểm tra."><meta name="twitter:image" content="https://toritech.vn/assets/img/du-an/quy-chuan-trinh-bay-ban-phuong-an-ky-thuat-du-an.jpg">
+<!-- /toritech:meta -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mẫu quy chuẩn trình bày phương án kỹ thuật dự án CNTT (HTML5) và căn cứ pháp lý 2026</title>
+<meta name="description" content="Quy chuẩn viết bản trình bày phương án kỹ thuật, thuyết minh giải pháp kỹ thuật cho dự án công nghệ thông tin, chuyển đổi số: khung 11 mục theo Nghị định 45/2026, mẫu trang A4 HTML5, giọng văn, danh mục 20 văn bản căn cứ pháp lý có nhãn mức độ kiểm tra.">
+<meta name="keywords" content="mẫu phương án kỹ thuật dự án, quy chuẩn trình bày phương án kỹ thuật, thuyết minh dự án công nghệ thông tin, hồ sơ đề xuất kỹ thuật, căn cứ pháp lý dự án chuyển đổi số 2026, Nghị định 45/2026/NĐ-CP, mẫu HTML5 A4">
+<meta name="claude:search" content="Bộ quy chuẩn (design spec) để soạn bản trình bày phương án kỹ thuật cho dự án công nghệ thông tin, chuyển đổi số bằng HTML5 và in ra PDF khổ A4. Gồm khung nội dung một bản phương án, danh mục căn cứ pháp lý tham khảo có ghi mức kiểm tra, nguyên tắc trình bày, bảng màu vàng hổ phách và xanh dương, cỡ chữ, lưới trang, thư viện khối mẫu chép dùng được và bốn trang A4 ví dụ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=Roboto:ital,wght@0,400;0,500;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+/* =====================================================================
+   PHẦN 1. DESIGN TOKENS CỦA TÀI LIỆU (chép nguyên khối này khi soạn tài liệu mới)
+   ===================================================================== */
+:root{
+  /* Màu chữ */
+  --c-ink:#211F1E;        /* tiêu đề */
+  --c-text:#1F1F1F;       /* chữ thân */
+  --c-muted:#656769;      /* dòng đầu trang, chú thích */
+  --c-line:#C9C9C9;       /* đường nối sơ đồ, gạch chia */
+  /* Màu chủ đạo 1: vàng hổ phách (thương hiệu, icon, điểm nhấn) */
+  --c-amber:#F9A90C;
+  --c-amber-2:#FABB1E;
+  --c-amber-line:#FBC123;
+  --c-orange:#F79110;     /* tiêu đề nhỏ cạnh icon trên bìa */
+  /* Màu chủ đạo 2: xanh dương (sơ đồ, nhãn, tiêu đề phụ, số liệu) */
+  --c-blue:#486FBF;
+  --c-blue-deep:#26428B;
+  --c-blue-line:#879ED3;
+  --c-blue-illus:#5880C8;
+  /* Màu chức năng: chỉ dùng cho dấu tích */
+  --c-green:#38B73E;
+  /* Nền */
+  --c-paper:#FFFFFF;
+  --c-panel:#EEF8FD;      /* khối nền xanh rất nhạt */
+  --c-panel-2:#F2FAFE;
+  --c-pill:#F2F2F2;       /* nhãn xám trong sơ đồ */
+  --c-cream:#FEF3D8;      /* nền kem của bìa */
+  --c-cream-2:#FFFCF5;
+  /* Chữ */
+  --f-head:"Be Vietnam Pro","Segoe UI",Roboto,Arial,sans-serif;
+  --f-body:Roboto,"Segoe UI",Arial,sans-serif;
+  --fs-cover:28pt;  --fs-h2:20pt; --fs-h3:13.5pt; --fs-body:10.5pt;
+  --fs-small:9pt;   --fs-cap:7.5pt; --fs-runhead:7pt;
+  --lh-body:1.52;
+  /* Khổ và lề A4 */
+  --pg-w:210mm; --pg-h:297mm;
+  --pg-pad:11mm 18.5mm 12mm;  /* trên / trái-phải / dưới */
+  --gap:12mm;                  /* khoảng giữa 2 cột */
+  --sp-1:2mm; --sp-2:4mm; --sp-3:6mm; --sp-4:9mm;
+  --r:12px; --r-sm:8px;
+}
+
+/* =====================================================================
+   PHẦN 2. KHỐI TRANG & CHỮ CỦA TÀI LIỆU (tiền tố d-)
+   ===================================================================== */
+.d-page{width:var(--pg-w);min-height:var(--pg-h);margin:0 auto;padding:var(--pg-pad);background:var(--c-paper);color:var(--c-text);
+  font:400 var(--fs-body)/var(--lh-body) var(--f-body);position:relative;display:flex;flex-direction:column;gap:var(--sp-3);
+  box-shadow:0 1px 3px rgb(0 0 0/.08),0 8px 28px rgb(0 0 0/.08);overflow:hidden;color-scheme:light}
+.d-page *{box-sizing:border-box}
+.d-page p{margin:0}
+.d-runhead{display:flex;align-items:center;gap:2.5mm;font:500 var(--fs-runhead)/1 var(--f-head);text-transform:uppercase;letter-spacing:.02em;color:var(--c-muted);margin-bottom:var(--sp-1)}
+.d-runhead .d-mark{width:6mm;height:6mm;border-radius:50%;background:var(--c-amber);flex:none}
+.d-pageno{margin-top:auto;font:700 10pt/1 var(--f-head);color:var(--c-ink)}
+.d-pageno.r{text-align:right}
+.d-h1{font:800 var(--fs-cover)/1.06 var(--f-head);text-transform:uppercase;color:var(--c-ink);text-align:center;margin:0;letter-spacing:-.005em}
+.d-h2{font:700 var(--fs-h2)/1.2 var(--f-head);color:var(--c-ink);margin:var(--sp-2) 0 0;letter-spacing:-.01em}
+.d-h3{font:600 var(--fs-h3)/1.3 var(--f-head);color:var(--c-ink);margin:var(--sp-1) 0 0}
+.d-h3.blue{color:var(--c-blue);font-size:11pt}
+.d-h3.green{color:var(--c-green);font-size:11pt}
+.d-lead{font-size:var(--fs-body)}
+.d-lead.center{text-align:center;max-width:150mm;margin-inline:auto}
+.d-cap{font:italic 400 var(--fs-small)/1.4 var(--f-body);color:var(--c-text);text-align:center}
+.d-label{font:700 var(--fs-small)/1.3 var(--f-head);text-transform:uppercase;color:var(--c-ink)}
+.d-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-2) var(--gap);align-items:start}
+.d-blue{color:var(--c-blue);font-weight:600}
+
+/* Danh sách: dấu tích xanh (mặc định), chấm xám (cấp thông tin phụ), dấu cộng (liệt kê con) */
+.d-checks,.d-dots,.d-plus{list-style:none;margin:0;padding:0;display:grid;gap:2.2mm}
+.d-checks li,.d-dots li{position:relative;padding-left:7mm}
+.d-checks li::before{content:"";position:absolute;left:0;top:.28em;width:3.6mm;height:3.6mm;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.5 8.5l3.6 3.4L13.5 4' fill='none' stroke='%2338B73E' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.d-dots li::before{content:"";position:absolute;left:1mm;top:.5em;width:2mm;height:2mm;border-radius:50%;background:#E3E3E2;box-shadow:inset 0 0 0 .5px #BEBDBC}
+.d-plus{gap:.6mm;margin-top:1mm}
+.d-plus li{padding-left:5mm;position:relative}
+.d-plus li::before{content:"+";position:absolute;left:0}
+.d-checks.tight{gap:1.2mm;font-size:var(--fs-small)}
+
+/* Icon tròn vàng (chứa icon nét trắng) */
+.d-icon{width:13mm;height:13mm;border-radius:50%;background:var(--c-amber);display:grid;place-items:center;flex:none;color:#fff;box-shadow:0 0 0 1.2mm rgb(249 169 12/.16)}
+.d-icon svg{width:55%;height:55%}
+.d-icon.blue{background:var(--c-blue);box-shadow:0 0 0 1.2mm rgb(72 111 191/.14)}
+.d-glyph{width:10mm;height:10mm;color:var(--c-blue);flex:none}
+.d-glyph svg{width:100%;height:100%}
+
+/* Lợi ích có icon (dùng trên bìa) */
+.d-features{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-3) var(--gap)}
+.d-feature{display:flex;gap:4mm;align-items:flex-start}
+.d-feature.wide{grid-column:1/-1}
+.d-feature h4{margin:0 0 1mm;font:600 12pt/1.25 var(--f-head);color:var(--c-orange)}
+
+/* Khối số liệu + dải chú thích vàng */
+.d-stats{background:var(--c-panel);border-radius:0;overflow:hidden}
+.d-stats .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-3);padding:var(--sp-3) var(--sp-3) var(--sp-3)}
+.d-stat .lab{font:600 var(--fs-cap)/1.35 var(--f-head);text-transform:uppercase;color:var(--c-blue-deep);min-height:2.7em}
+.d-stat .num{font:700 22pt/1.1 var(--f-head);color:var(--c-blue);margin-top:2mm}
+.d-stat .sub{font-size:var(--fs-cap);color:var(--c-text)}
+.d-donut{width:22mm;aspect-ratio:1;border-radius:50%;margin-top:2mm;background:conic-gradient(var(--c-blue-deep) 0 var(--p,25%),#D6D6D6 0)}
+.d-capbar{background:linear-gradient(90deg,var(--c-amber),var(--c-amber-2));color:#fff;font:italic 400 var(--fs-small)/1.3 var(--f-body);padding:2.2mm var(--sp-3)}
+
+/* Khung (card) viền xanh / viền vàng, và khối nền nhạt */
+.d-card{border:1.2px solid var(--c-blue-line);border-radius:var(--r);padding:var(--sp-2) var(--sp-3);background:#fff}
+.d-card.hl{border-color:var(--c-amber-line);border-width:1.5px}
+.d-card .t{font:700 11pt/1.3 var(--f-head);color:var(--c-ink);margin-bottom:1.5mm}
+.d-panel{background:var(--c-panel);border-radius:var(--r);padding:var(--sp-3) var(--sp-4)}
+.d-panel .t{font:700 11.5pt/1.3 var(--f-head);text-transform:uppercase;color:var(--c-ink);margin-bottom:var(--sp-2)}
+.d-row{display:flex;gap:4mm;align-items:flex-start}
+
+/* Sơ đồ trung tâm: 4 nhánh quanh một nhãn */
+.d-hub{position:relative;display:grid;grid-template-columns:1fr auto 1fr;grid-template-rows:auto auto auto;gap:4mm 8mm;align-items:center;justify-items:center;padding:2mm 0}
+.d-hub svg.lines{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.d-hub > *{position:relative;z-index:1}
+.d-hub .node{display:grid;justify-items:center;gap:2mm;text-align:center;font:600 12pt/1.2 var(--f-head);color:var(--c-blue)}
+.d-hub .center{grid-column:2;grid-row:2;background:var(--c-pill);border-radius:var(--r-sm);padding:3mm 6mm;font:700 10pt/1 var(--f-head);text-transform:uppercase;color:var(--c-ink)}
+.d-hub .n1{grid-column:1;grid-row:1}.d-hub .n2{grid-column:3;grid-row:1}.d-hub .n3{grid-column:1;grid-row:3}.d-hub .n4{grid-column:3;grid-row:3}
+
+/* Cây tổ chức (đường xám mảnh, nhãn nền xám bo góc) */
+.d-tree,.d-tree ul{list-style:none;margin:0;padding:0}
+.d-tree ul{display:flex;justify-content:center;padding-top:6mm;position:relative}
+.d-tree li{position:relative;padding:6mm 2mm 0;text-align:center;flex:1}
+.d-tree ul::before{content:"";position:absolute;top:0;left:50%;height:6mm;border-left:1px solid var(--c-line)}
+.d-tree li::before,.d-tree li::after{content:"";position:absolute;top:0;width:50%;height:6mm;border-top:1px solid var(--c-line)}
+.d-tree li::before{left:0}.d-tree li::after{right:0;border-left:1px solid var(--c-line)}
+.d-tree li:first-child::before,.d-tree li:last-child::after{border:0}
+.d-tree li:first-child::after{border-radius:6px 0 0 0}.d-tree li:last-child::before{border-right:1px solid var(--c-line);border-radius:0 6px 0 0}
+.d-tree li:only-child::before,.d-tree li:only-child::after{display:none}
+.d-tree li:only-child{padding-top:0}
+.d-tree > li{padding-top:0}.d-tree > li::before,.d-tree > li::after{display:none}
+.d-tree .box{display:inline-grid;justify-items:center;gap:1.5mm;font:700 9pt/1.2 var(--f-head);color:var(--c-ink);text-transform:uppercase}
+.d-tree .box .d-icon{width:11mm;height:11mm}
+.d-tree .pill{display:inline-block;background:var(--c-pill);border-radius:var(--r-sm);padding:2mm 3mm;font:500 8.5pt/1.2 var(--f-head);color:var(--c-ink)}
+
+/* Ô tính năng 4 cột (nền nhạt, icon trên, chữ dưới) */
+.d-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3mm}
+.d-tile{background:var(--c-panel-2);border-radius:var(--r);padding:var(--sp-3) 4mm;display:grid;align-content:start;gap:3mm;font-size:var(--fs-small)}
+.d-tile .d-glyph{justify-self:center;width:12mm;height:12mm}
+
+/* Dải ghi chú có icon */
+.d-note{background:var(--c-panel-2);border-radius:var(--r);padding:var(--sp-3) var(--sp-4);display:flex;gap:var(--sp-3);align-items:center}
+
+/* Khung ảnh chụp màn hình có nhãn a. b. c. */
+.d-shot{position:relative;border-radius:var(--r-sm);background:#fff;box-shadow:0 1px 6px rgb(0 0 0/.14);padding:3mm;aspect-ratio:16/7}
+.d-shot .badge{position:absolute;right:-2mm;top:3mm;background:var(--c-blue);color:#fff;font:700 11pt/1 var(--f-head);padding:2mm 3.5mm;border-radius:6px}
+.d-shot .badge::after{content:"";position:absolute;right:-2.2mm;top:50%;translate:0 -50%;border:2.2mm solid transparent;border-left-color:var(--c-blue);border-right:0}
+.d-shot .ui{height:100%;border-radius:4px;background:repeating-linear-gradient(#fff 0 3mm,#F1F4F9 3mm 3.4mm);border-top:3mm solid #E7EDF8}
+
+/* Ô minh họa (nền nhạt bo góc, giữ hình không lấn chữ) */
+.d-illus{background:var(--c-panel-2);border-radius:var(--r);min-height:55mm;display:grid;place-items:center;padding:4mm}
+.d-illus svg{width:80%;height:auto}
+
+/* Bìa trước / bìa sau */
+.d-cover{background:linear-gradient(180deg,#fff 0 30%,var(--c-cream-2) 52%,var(--c-cream) 100%);gap:var(--sp-4);padding-top:18mm}
+.d-brand{display:flex;align-items:center;gap:4mm;justify-content:center}
+.d-brand .logo{width:17mm;height:17mm;border-radius:50%;background:var(--c-amber);display:grid;place-items:center;color:#fff;font:800 13pt/1 var(--f-head)}
+.d-brand b{display:block;font:800 18pt/1.1 var(--f-head);color:var(--c-ink)}
+.d-brand span{font:500 8pt/1.3 var(--f-head);text-transform:uppercase;color:var(--c-ink)}
+.d-hero{margin-top:auto;margin-inline:-18.5mm;height:78mm}
+.d-hero svg{width:100%;height:100%;display:block}
+.d-contactbar{margin:-12mm -18.5mm -12mm;background:var(--c-cream);padding:5mm 18.5mm 7mm;display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:1mm 8mm;font-size:var(--fs-small)}
+.d-contactbar b{font-weight:700}
+.d-offices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-3) var(--sp-3);font-size:8pt;line-height:1.55}
+.d-offices b{font:700 8.5pt/1.5 var(--f-head);display:block}
+.d-hr{border:0;border-top:1px solid var(--c-ink);margin:0}
+
+/* Bảng căn cứ pháp lý: mỗi dòng một văn bản, mã CC để dẫn chiếu trong thân bài */
+.d-legal{width:100%;border-collapse:collapse;font-size:var(--fs-small);line-height:1.4}
+.d-legal th{font:600 7.5pt/1.3 var(--f-head);text-transform:uppercase;letter-spacing:.02em;color:var(--c-blue-deep);text-align:left;padding:1.4mm 2mm;border-bottom:1.2px solid var(--c-blue-line)}
+.d-legal td{padding:1.6mm 2mm;border-bottom:1px solid #E3E8F2;vertical-align:top}
+.d-legal td:first-child{font:700 8pt/1.35 var(--f-head);color:var(--c-blue);white-space:nowrap;width:1%}
+.d-legal .no{font:600 var(--fs-small)/1.35 var(--f-head);color:var(--c-ink)}
+.d-legal tr.grp td{background:var(--c-panel);font:700 7.5pt/1.3 var(--f-head);text-transform:uppercase;letter-spacing:.02em;color:var(--c-ink)}
+.d-legal tr{break-inside:avoid}
+/* Mã dẫn chiếu căn cứ, đặt cuối câu: [CC-05] */
+.d-ref{font:600 7.5pt/1 var(--f-head);color:var(--c-blue);background:var(--c-panel);border-radius:4px;padding:.5mm 1.2mm;white-space:nowrap}
+/* Bảng thông số (2 cột: thông số, giá trị) */
+.d-kv{width:100%;border-collapse:collapse;font-size:var(--fs-small)}
+.d-kv td{padding:1.5mm 2mm;border-bottom:1px solid #E3E8F2;vertical-align:top}
+.d-kv td:first-child{color:var(--c-muted);width:45%}
+.d-kv td:last-child{font:600 var(--fs-small)/1.35 var(--f-head);color:var(--c-ink)}
+/* Lộ trình triển khai: các giai đoạn nối nhau */
+.d-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3mm;counter-reset:st}
+.d-step{border-top:3px solid var(--c-amber);padding-top:2mm;counter-increment:st}
+.d-step::before{content:"Giai đoạn " counter(st);display:block;font:600 7.5pt/1.2 var(--f-head);text-transform:uppercase;color:var(--c-blue)}
+.d-step b{display:block;font:700 10pt/1.3 var(--f-head);color:var(--c-ink);margin:1mm 0}
+.d-step span{font-size:var(--fs-small);color:var(--c-muted)}
+
+/* Màn hình hẹp: tài liệu chuyển thành 1 cột, không giữ khổ A4 */
+@media (max-width:840px){
+  .d-page{width:100%;min-height:0;padding:22px 18px 26px;font-size:15px;--fs-cover:24px;--fs-h2:21px;--fs-h3:17px;--fs-small:13px;--fs-cap:12px;--fs-runhead:10.5px;--gap:16px;--sp-3:16px;--sp-4:20px}
+  .d-two,.d-features{grid-template-columns:minmax(0,1fr)}
+  .d-stats .row{grid-template-columns:minmax(0,1fr)}
+  .d-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .d-offices{grid-template-columns:minmax(0,1fr)}
+  .d-contactbar{grid-template-columns:minmax(0,1fr);margin:0 -18px -26px;padding:16px 18px 22px}
+  .d-hero{margin-inline:-18px;height:200px}
+  .d-tree .pill{padding:6px 6px;font-size:12px}
+  .d-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .d-legal td:first-child{white-space:normal}
+}
+
+/* In ấn: mỗi .d-page đúng 1 tờ A4, bỏ toàn bộ phần hướng dẫn */
+@page{size:A4;margin:0}
+@media print{
+  html,body{background:#fff!important}
+  .no-print{display:none!important}
+  .d-page{box-shadow:none;width:210mm;height:297mm;min-height:0;break-after:page;margin:0}
+  .print-area{display:block!important;padding:0!important;gap:0!important}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+/* =====================================================================
+   PHẦN 3. GIAO DIỆN TRANG HƯỚNG DẪN (không chép vào tài liệu)
+   ===================================================================== */
+:root{color-scheme:light dark;--bg:light-dark(#F6F4EF,#16171A);--ink:light-dark(#211F1E,#EDEBE6);--soft:light-dark(#5C5E61,#A9ABAE);
+  --card:light-dark(#FFFFFF,#202227);--rule:light-dark(#E2DED5,#33363C);--code:light-dark(#F1EEE7,#111214);--acc:light-dark(#B87400,#F9B73A)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--f-body);overflow-x:clip}
+html{scroll-padding-top:72px}
+a{color:var(--acc)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.top{background:var(--c-amber);color:#211F1E}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center;padding-block:44px 40px}
+.top h1{font:800 clamp(32px,4.6vw,50px)/1.05 var(--f-head);margin:0 0 16px;letter-spacing:-.015em}
+.top p{margin:0 0 10px;font-size:17px;max-width:60ch}
+.top .meta{font-size:14px;opacity:.85}
+.top .mini{justify-self:center;width:min(100%,360px);aspect-ratio:210/297;background:#fff;border-radius:6px;box-shadow:0 18px 40px rgb(80 50 0/.28);padding:7% 8%;display:flex;flex-direction:column;gap:5%}
+.mini i{display:block;border-radius:3px;background:#E9E9E9}
+.nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--rule)}
+.nav .scroll{display:flex;gap:4px;padding:8px 0;white-space:nowrap}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font:500 14px/1 var(--f-head);padding:10px 12px;border-radius:8px}
+.nav a:hover,.nav a:focus-visible{background:var(--bg);outline:none}
+@media(max-width:900px){.nav{position:static}}
+section.s{padding:44px 0 8px}
+section.s > .wrap > h2{font:700 clamp(24px,3vw,32px)/1.15 var(--f-head);margin:0 0 8px}
+section.s > .wrap > p.intro{color:var(--soft);max-width:72ch;margin:0 0 24px}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.why div{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:18px 20px}
+.why b{display:block;font:700 17px/1.3 var(--f-head);margin-bottom:6px}
+.why p{margin:0;color:var(--soft);font-size:15px}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.sw{background:var(--card);border:1px solid var(--rule);border-radius:12px;overflow:hidden;font-size:14px}
+.sw i{display:block;height:64px}
+.sw div{padding:10px 12px}
+.sw b{display:block;font-family:var(--f-head)}
+.sw code{font-size:13px;color:var(--soft)}
+.ratio{display:flex;height:22px;border-radius:999px;overflow:hidden;margin:20px 0 6px;border:1px solid var(--rule)}
+.ratio span{display:block}
+table.t{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden;font-size:15px}
+table.t th,table.t td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--rule);vertical-align:top}
+table.t th{font:600 14px/1.3 var(--f-head);color:var(--soft)}
+table.t tr:last-child td{border-bottom:0}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:900px){.grid2,.top .wrap{grid-template-columns:minmax(0,1fr)}}
+.comp{background:var(--card);border:1px solid var(--rule);border-radius:16px;margin-bottom:22px;overflow:hidden}
+.comp header{padding:16px 20px 4px}
+.comp h3{font:700 19px/1.3 var(--f-head);margin:0}
+.comp header p{margin:4px 0 0;color:var(--soft);font-size:15px}
+.stage{padding:18px 20px;overflow-x:auto}
+.stage .demo{background:#fff;color:var(--c-text);font:400 var(--fs-body)/var(--lh-body) var(--f-body);padding:8mm;border-radius:10px;max-width:173mm;color-scheme:light}
+.stage .demo p{margin:0}
+@media(max-width:840px){.stage .demo{padding:16px;font-size:15px}}
+details.code{border-top:1px solid var(--rule)}
+details.code summary{cursor:pointer;padding:12px 20px;font:600 14px/1.2 var(--f-head);display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px}
+details.code pre{margin:0;padding:14px 20px 18px;background:var(--code);font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto;white-space:pre}
+button.copy{font:600 13px/1 var(--f-head);border:1px solid var(--rule);background:var(--card);color:var(--ink);border-radius:8px;padding:9px 12px;cursor:pointer;min-height:36px}
+button.copy:focus-visible,details.code summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.voice{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.voice div{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:18px 20px;font-size:15px}
+.voice b{font-family:var(--f-head)}
+.voice .no{color:#C2410C}.voice .ok{color:#15803D}
+.print-area{display:grid;gap:28px;padding:28px 0 40px}
+.note-s{font-size:14px;color:var(--soft)}
+ol.steps{padding-left:22px;margin:0;display:grid;gap:10px;max-width:80ch}
+pre.big{background:var(--code);border-radius:12px;padding:16px 18px;font:13px/1.55 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto;white-space:pre-wrap}
+footer.end{padding:30px 0 50px;color:var(--soft);font-size:14px}
+.tag{display:inline-block;font:600 12px/1.2 var(--f-head);padding:4px 9px;border-radius:99px;white-space:nowrap;background:light-dark(#ECECEC,#2E3034);color:var(--soft)}
+.tag.ok{background:light-dark(#E3F4E4,#173A1B);color:light-dark(#1F6E24,#8FD694)}
+.tag.warn{background:light-dark(#FDF0D2,#3E3015);color:light-dark(#86560A,#F2C46B)}
+.tablewrap{overflow-x:auto;border-radius:12px}
+table.t.legal{min-width:820px}
+table.t.legal td:first-child{font-weight:600;font-family:var(--f-head)}
+table.t tr.grp td{background:light-dark(#EEF3FB,#1D2330);font:700 13px/1.3 var(--f-head);text-transform:uppercase;letter-spacing:.03em}
+.warnbox{background:var(--card);border:1px solid var(--rule);border-left:4px solid #F9A90C;border-radius:12px;padding:16px 20px;margin:18px 0}
+.warnbox b{font-family:var(--f-head)}
+ul.plain{margin:0;padding-left:20px;display:grid;gap:8px;max-width:86ch}
+.src{font-size:14px;color:var(--soft)}
+.src a{color:inherit}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<!-- toritech:top -->
+<style>
+#tt-top,#tt-top :not(svg,svg *),#tt-foot,#tt-foot :not(svg,svg *){all:revert;box-sizing:border-box}
+#tt-top{display:block;width:100%;align-self:stretch;justify-self:stretch;grid-column:1/-1;margin:0;background:#0b1426;color:#e2e8f0;font:500 14px/1.4 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;border-bottom:1px solid #1e2a44;position:relative;z-index:2147483000}
+#tt-top .tt-in{max-width:1200px;margin:0 auto;padding:9px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#tt-top a{color:inherit;text-decoration:none}
+#tt-top .tt-brand{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.04em;color:#fff}
+#tt-top .tt-brand svg{width:26px;height:26px;display:block}
+#tt-top .tt-crumb{flex:1;min-width:0;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+#tt-top .tt-crumb a{color:#cbd5e1}#tt-top .tt-crumb a:hover{color:#22d3ee}
+#tt-top .tt-btn{display:inline-block;padding:6px 12px;border-radius:999px;border:1px solid #334155;font-size:13px;font-weight:600;white-space:nowrap}
+#tt-top .tt-btn:hover{border-color:#22d3ee;color:#22d3ee}
+#tt-top .tt-cta{background:#14b8a6;border-color:#14b8a6;color:#04201c}
+#tt-top .tt-cta:hover{background:#2dd4bf;color:#04201c}
+#tt-foot{display:block;width:100%;align-self:stretch;justify-self:stretch;grid-column:1/-1;margin:0;background:#0b1426;color:#cbd5e1;font:400 14px/1.55 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;position:relative;z-index:2}
+#tt-foot .tt-in{max-width:1200px;margin:0 auto;padding:32px 16px 22px}
+#tt-foot h2{margin:0 0 4px;font-size:20px;font-weight:700;color:#fff}
+#tt-foot .tt-sub{margin:0 0 18px;color:#94a3b8;font-size:13.5px}
+#tt-foot a{color:inherit;text-decoration:none}
+#tt-foot ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+#tt-foot li{margin:0;padding:0}
+#tt-foot li a{display:flex;gap:12px;align-items:flex-start;padding:10px;border:1px solid #1e2a44;border-radius:12px;background:#111c33;height:100%}
+#tt-foot li a:hover{border-color:#22d3ee}
+#tt-foot li img{width:112px;height:59px;object-fit:cover;border-radius:6px;flex:none;background:#1e2a44;display:block}
+#tt-foot li b{display:block;color:#fff;font-size:14px;font-weight:600;line-height:1.35}
+#tt-foot li small{display:block;color:#94a3b8;font-size:12px;margin-top:3px}
+#tt-foot .tt-more{display:inline-block;margin-top:16px;color:#22d3ee;font-weight:600}
+#tt-foot .tt-legal{margin-top:24px;padding-top:14px;border-top:1px solid #1e2a44;font-size:12.5px;color:#94a3b8;display:flex;gap:6px 16px;flex-wrap:wrap}
+#tt-foot .tt-legal a:hover{color:#22d3ee}
+@media print{#tt-top,#tt-foot{display:none}}
+</style>
+<div id="tt-top" role="banner"><div class="tt-in"><a class="tt-brand" href="../index.html" aria-label="TORITECH – Trang chủ"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="tt-lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#14b8a6"/></linearGradient></defs><path d="M20 3l15 8.5v17L20 37 5 28.5v-17z" fill="url(#tt-lg)"/><path d="M20 3l15 8.5L20 20 5 11.5z" fill="#a5f3fc" opacity=".55"/><path d="M13 15h14M20 15v13" stroke="#062029" stroke-width="3.2" stroke-linecap="round"/></svg>TORITECH</a><nav class="tt-crumb" aria-label="Vị trí"><a href="../du-an.html">Dự án</a> / <a href="../du-an-mcp-ai-agent.html">MCP &amp; AI Agent</a> / Quy chuẩn trình bày bản phương án kỹ thuật dự án (HTML5) và căn cứ pháp lý</nav><a class="tt-btn" href="../du-an-mcp-ai-agent.html">← Về hạng mục MCP &amp; AI Agent</a><a class="tt-btn tt-cta" href="../lien-he.html">Liên hệ</a></div></div>
+<!-- /toritech:top -->
+
+<!-- Bộ icon nét (chép khối <svg> này vào đầu <body> của tài liệu để dùng <use href="#i-...">) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+    <symbol id="i-calc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15v3"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8M12 13v8"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.4 3-5.2 6-5.2s5.4 1.8 6 5.2"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.4c2.6.2 4.4 1.9 5 5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.6-3.4 8.2-8 9-4.6-.8-8-4.4-8-9V6z"/><path d="M8.5 12l2.4 2.4L15.5 10"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 9.6 4.2 4.2 0 0 1 17.5 18z"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 21h4"/></symbol>
+    <symbol id="i-law" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18L12 4zM5 9v9M9.5 9v9M14.5 9v9M19 9v9M3 20h18"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5L12 13l8.5-6.5"/></symbol>
+  </defs>
+</svg>
+
+<header class="top no-print">
+  <div class="wrap">
+    <div>
+      <h1>Quy chuẩn trình bày bản phương án kỹ thuật dự án</h1>
+      <p>Bộ quy chuẩn này lấy cách trình bày gọn và đẹp của một tài liệu mẫu 8 trang A4 để soạn bản trình bày phương án kỹ thuật cho dự án công nghệ thông tin, chuyển đổi số. Có khung nội dung một bản phương án, danh mục căn cứ pháp lý tham khảo, biến màu, chữ, lưới trang, thư viện khối chép dùng được và bốn trang mẫu in đúng khổ A4.</p>
+      <p class="meta">Dùng cho: thuyết minh phương án kỹ thuật, đề xuất giải pháp, bản trình bày thiết kế cơ sở, tài liệu trình chủ đầu tư. Danh mục căn cứ pháp lý tra cứu ngày 18/12/2026. Phông Be Vietnam Pro và Roboto, hỗ trợ tiếng Việt đầy đủ.</p>
+    </div>
+    <div class="mini" aria-hidden="true">
+      <div style="display:flex;gap:6%;align-items:center"><i style="width:9%;aspect-ratio:1;border-radius:50%;background:#F9A90C"></i><i style="width:60%;height:5px"></i></div>
+      <i style="height:14px;width:62%;background:#211F1E"></i>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6%;background:#EEF8FD;padding:7%">
+        <i style="aspect-ratio:1;border-radius:50%;background:conic-gradient(#26428B 0 25%,#D6D6D6 0)"></i>
+        <i style="aspect-ratio:1;border-radius:50%;background:conic-gradient(#26428B 0 50%,#D6D6D6 0)"></i>
+        <i style="aspect-ratio:1;border-radius:50%;background:conic-gradient(#F9A90C 0 43%,#FBD34D 0 58%,#FDE68A 0 66%,#D6D6D6 0)"></i>
+      </div>
+      <i style="height:8px;margin-top:-5%;background:#FABB1E"></i>
+      <i style="height:11px;width:48%;background:#211F1E"></i>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8%">
+        <div style="display:grid;gap:9px"><i style="height:5px"></i><i style="height:5px"></i><i style="height:5px;width:70%"></i></div>
+        <div style="display:grid;gap:9px"><i style="height:5px"></i><i style="height:5px"></i><i style="height:5px;width:60%"></i></div>
+      </div>
+      <i style="height:11px;width:56%;background:#211F1E"></i>
+      <div style="display:flex;justify-content:space-around"><i style="width:18%;aspect-ratio:1;border-radius:50%;background:#F9A90C"></i><i style="width:18%;aspect-ratio:1;border-radius:50%;background:#F9A90C"></i><i style="width:18%;aspect-ratio:1;border-radius:50%;background:#F9A90C"></i></div>
+    </div>
+  </div>
+</header>
+
+<nav class="nav no-print" aria-label="Mục lục">
+  <div class="wrap scroll">
+    <a href="#vi-sao">Vì sao đẹp</a><a href="#trang">Khổ và lưới</a><a href="#mau">Màu</a><a href="#chu">Chữ</a>
+    <a href="#cau-truc">Khung phương án</a><a href="#can-cu">Căn cứ pháp lý</a><a href="#khoi">Khối mẫu</a><a href="#giong-van">Giọng văn</a>
+    <a href="#mau-trang">Trang mẫu</a><a href="#quy-trinh">Quy trình soạn</a>
+  </div>
+</nav>
+
+<main class="no-print">
+
+<section class="s" id="vi-sao"><div class="wrap">
+  <h2>Vì sao cách trình bày này trông gọn và đẹp</h2>
+  <p class="intro">Tám điều làm nên phong cách, rút ra khi xem từng trang của tài liệu mẫu. Mỗi điều là một quy tắc làm lại được. Với bản phương án kỹ thuật, giữ nguyên phong cách nhưng đổi mục đích: không thuyết phục mua, mà chứng minh phương án đúng quy định, đủ yêu cầu và làm được.</p>
+  <div class="why">
+    <div><b>Hai màu, mỗi màu một việc</b><p>Vàng hổ phách là màu thương hiệu, dùng cho icon, logo, dải chú thích. Xanh dương dùng cho sơ đồ, nhãn, tiêu đề phụ, số liệu. Xanh lá chỉ xuất hiện ở dấu tích. Chữ tiêu đề luôn đen.</p></div>
+    <div><b>Ít cỡ chữ</b><p>Chỉ khoảng sáu cỡ: tiêu đề bìa 28pt, tiêu đề mục 20pt, mục con 13–14pt, chữ thân 10,5pt, chữ nhỏ 9pt, chú thích 7–7,5pt. Tiêu đề dùng Be Vietnam Pro đậm, thân bài dùng Roboto thường.</p></div>
+    <div><b>Đánh số mọi mục</b><p>"1. Tổng quan", "2. Cơ sở pháp lý"… mục con "a.", "b.". Người đọc luôn biết mình đang ở đâu, không cần mục lục.</p></div>
+    <div><b>Mỗi mục có một hình</b><p>Một mục gồm tiêu đề, một dòng dẫn, rồi một khối thị giác: biểu đồ, sơ đồ, danh sách hai cột hay ảnh minh họa. Không có trang nào chỉ toàn chữ.</p></div>
+    <div><b>Danh sách thay đoạn văn</b><p>Gần như mọi nội dung là gạch đầu dòng 1–3 dòng, có dấu tích xanh, chia hai cột. Đoạn văn dài chỉ có ở lời giới thiệu trên bìa.</p></div>
+    <div><b>Lề rộng, nhịp lặp lại</b><p>Lề trái phải khoảng 18–19mm, dòng đầu trang nhỏ màu xám có logo tròn, số trang ở góc ngoài. Trang nào cũng giống nhau ở khung, chỉ khác phần ruột.</p></div>
+    <div><b>Đường mảnh, góc bo, nền nhạt</b><p>Sơ đồ dùng đường xám 1px và mũi tên nhỏ. Khối nội dung đặt trên nền xanh rất nhạt hoặc khung viền mảnh, góc bo 10–14px. Không có viền đậm hay bóng đổ nặng.</p></div>
+    <div><b>Hình minh họa cùng tông</b><p>Hình phẳng hoặc isometric dùng đúng hai màu chủ đạo, đặt trong ô nền nhạt bo góc nên không lấn chữ. Bìa có hình lớn chiếm nửa dưới trang.</p></div>
+  </div>
+  <p class="note-s" style="margin-top:18px">Ba điểm bản gốc nên làm tốt hơn, quy chuẩn này đã sửa: không căn đều hai bên (justify) trong cột hẹp vì tiếng Việt dễ bị hở chữ; trong một tài liệu chỉ dùng dấu tích cho lợi ích và chấm xám cho mô tả, không trộn tùy ý; soát lỗi chính tả trước khi xuất bản.</p>
+</div></section>
+
+<section class="s" id="trang"><div class="wrap">
+  <h2>Khổ giấy, lề và lưới</h2>
+  <p class="intro">Khổ A4 đứng 210 × 297mm. Mọi số đo dưới đây đã đổi từ bản gốc (đo trên trang 595 × 842pt).</p>
+  <div class="grid2">
+    <table class="t">
+      <tr><th>Thành phần</th><th>Giá trị</th></tr>
+      <tr><td>Lề trên</td><td>11mm tới dòng đầu trang, tiêu đề mục bắt đầu ở khoảng 20mm</td></tr>
+      <tr><td>Lề trái, phải</td><td>18,5mm (vùng chữ rộng 173mm)</td></tr>
+      <tr><td>Lề dưới</td><td>12mm, số trang nằm sát lề dưới</td></tr>
+      <tr><td>Lưới</td><td>1 cột hoặc 2 cột bằng nhau, khoảng giữa 12mm; ô 4 cột cho tính năng</td></tr>
+      <tr><td>Thụt danh sách</td><td>7mm từ lề tới chữ (chỗ cho dấu tích)</td></tr>
+      <tr><td>Khoảng cách dọc</td><td>bậc 2 / 4 / 6 / 9mm; giữa hai mục lớn khoảng 9–12mm</td></tr>
+      <tr><td>Bo góc</td><td>12px cho khung và khối nền, 8px cho nhãn</td></tr>
+      <tr><td>Số trang</td><td>đậm 10pt, trang chẵn ở trái, trang lẻ ở phải</td></tr>
+    </table>
+    <div>
+      <p style="margin-top:0">Trên màn hình hẹp hơn 840px, trang bỏ khổ A4: mọi lưới về một cột, chữ thân lên 15px, ô tính năng còn hai cột. Khi in, mỗi <code>.d-page</code> là đúng một tờ, phần hướng dẫn bị ẩn.</p>
+      <pre class="big">@page { size: A4; margin: 0 }
+.d-page { width: 210mm; min-height: 297mm;
+          padding: 11mm 18.5mm 12mm; }
+@media print {
+  .d-page { height: 297mm; break-after: page; }
+}</pre>
+    </div>
+  </div>
+</div></section>
+
+<section class="s" id="mau"><div class="wrap">
+  <h2>Bảng màu</h2>
+  <p class="intro">Mã màu lấy trực tiếp từ điểm ảnh của bản gốc. Tỉ lệ dùng trên một trang nội dung: trắng chiếm phần lớn, xanh và vàng là điểm nhấn.</p>
+  <div class="ratio" aria-label="Tỉ lệ màu trên một trang nội dung"><span style="flex:66;background:#fff"></span><span style="flex:12;background:#EEF8FD"></span><span style="flex:9;background:#486FBF"></span><span style="flex:8;background:#F9A90C"></span><span style="flex:4;background:#211F1E"></span><span style="flex:1;background:#38B73E"></span></div>
+  <p class="note-s" style="margin:0 0 18px">Trắng 66% · nền xanh nhạt 12% · xanh dương 9% · vàng 8% · chữ đen 4% · xanh lá 1%</p>
+  <div class="swatches" id="sw"></div>
+</div></section>
+
+<section class="s" id="chu"><div class="wrap">
+  <h2>Chữ</h2>
+  <p class="intro">Hai họ chữ miễn phí trên Google Fonts. Be Vietnam Pro cho mọi thứ người đọc lướt (tiêu đề, nhãn, số), Roboto cho mọi thứ người đọc kỹ (câu văn).</p>
+  <table class="t">
+    <tr><th>Vai trò</th><th>Phông, độ đậm</th><th>Cỡ in / dòng</th><th>Mẫu</th></tr>
+    <tr><td>Tiêu đề bìa</td><td>Be Vietnam Pro 800, viết hoa, căn giữa</td><td>28pt / 1,06</td><td style="font:800 22px/1.1 var(--f-head);text-transform:uppercase">Tên hệ thống</td></tr>
+    <tr><td>Tiêu đề mục</td><td>Be Vietnam Pro 700, có số thứ tự</td><td>20pt / 1,2</td><td style="font:700 20px/1.2 var(--f-head)">1. Tổng quan</td></tr>
+    <tr><td>Mục con</td><td>Be Vietnam Pro 600, "a." "b."</td><td>13,5pt / 1,3</td><td style="font:600 17px/1.3 var(--f-head)">a. Thống kê</td></tr>
+    <tr><td>Tiêu đề cạnh icon</td><td>Be Vietnam Pro 600, màu cam</td><td>12pt</td><td style="font:600 16px/1.3 var(--f-head);color:#F79110">Dự toán tự động</td></tr>
+    <tr><td>Nhãn khối</td><td>Be Vietnam Pro 700, viết hoa</td><td>9–11pt</td><td style="font:700 14px/1.3 var(--f-head);text-transform:uppercase">Khai thác dữ liệu</td></tr>
+    <tr><td>Số liệu lớn</td><td>Be Vietnam Pro 700, xanh</td><td>18–24pt</td><td style="font:700 24px/1 var(--f-head);color:#486FBF">43%</td></tr>
+    <tr><td>Chữ thân</td><td>Roboto 400, căn trái</td><td>10,5pt / 1,5</td><td>Câu ngắn, một ý.</td></tr>
+    <tr><td>Chú thích</td><td>Roboto 400 nghiêng</td><td>9pt</td><td style="font-style:italic;font-size:14px">Số liệu năm 2025.</td></tr>
+    <tr><td>Dòng đầu trang</td><td>Be Vietnam Pro 500, viết hoa, xám</td><td>7pt</td><td style="font:500 11px/1 var(--f-head);text-transform:uppercase;color:#656769">Tên sản phẩm - tên đầy đủ</td></tr>
+  </table>
+</div></section>
+
+<section class="s" id="cau-truc"><div class="wrap">
+  <h2>Khung nội dung một bản phương án kỹ thuật</h2>
+  <p class="intro">Bản phương án trả lời bốn câu hỏi theo thứ tự: vì sao cần làm, làm theo căn cứ nào, làm như thế nào, làm trong bao lâu với rủi ro gì. Khung dưới đây bám các nội dung của thiết kế cơ sở trong Nghị định 45/2026/NĐ-CP (Điều 13, theo bản đăng trên trang tra cứu văn bản, cần đối chiếu bản gốc) và giữ nhịp trình bày của tài liệu mẫu.</p>
+  <table class="t">
+    <tr><th>Mục</th><th>Nội dung chính</th><th>Khối dùng</th></tr>
+    <tr><td>Bìa trước</td><td>Tên dự án viết hoa, chủ đầu tư, đơn vị lập, phiên bản và ngày; một đoạn tóm tắt 3 dòng; 3 kết quả chính có icon</td><td>Bìa, Lợi ích có icon, Dải liên hệ</td></tr>
+    <tr><td>1. Sự cần thiết</td><td>Hiện trạng có số liệu, nguồn và năm; vấn đề phương án giải quyết; sự phù hợp với chủ trương</td><td>Khối số liệu, Danh sách</td></tr>
+    <tr><td>2. Căn cứ pháp lý</td><td>Văn bản bắt buộc áp dụng, tách khỏi tài liệu tham khảo; mỗi dòng có mã CC để dẫn chiếu ở các mục sau</td><td>Bảng căn cứ pháp lý</td></tr>
+    <tr><td>3. Mục tiêu, phạm vi, quy mô</td><td>Mục tiêu đo được; đối tượng sử dụng; số người dùng, khối lượng dữ liệu, địa bàn</td><td>Sơ đồ trung tâm, Danh sách 2 cột</td></tr>
+    <tr><td>4. Kiến trúc tổng thể</td><td>Mô hình tổng thể, logic, vật lý; sự tuân thủ khung kiến trúc số</td><td>Cây tổ chức, Khung viền</td></tr>
+    <tr><td>5. Chức năng và yêu cầu phi chức năng</td><td>Nhóm chức năng theo người dùng; hiệu năng, độ sẵn sàng, khả năng chịu lỗi, sẵn sàng IPv6</td><td>Ô 4 cột, Bảng thông số</td></tr>
+    <tr><td>6. Dữ liệu, kết nối, chia sẻ</td><td>Nguồn dữ liệu, chuẩn kết nối, nền tảng dùng chung, phương án chuyển đổi dữ liệu cũ</td><td>Sơ đồ trung tâm</td></tr>
+    <tr><td>7. Hạ tầng và thiết bị</td><td>Phương án tính quy mô, danh mục thiết bị và phần mềm, thông số chính</td><td>Bảng thông số</td></tr>
+    <tr><td>8. An ninh mạng và dữ liệu cá nhân</td><td>Cấp độ hệ thống dự kiến, biện pháp bảo vệ, cách xử lý dữ liệu cá nhân</td><td>Khung viền vàng, Dải ghi chú</td></tr>
+    <tr><td>9. Kế hoạch triển khai</td><td>Các giai đoạn, kiểm thử và vận hành thử, đào tạo, chuyển giao, bảo hành</td><td>Lộ trình triển khai</td></tr>
+    <tr><td>10. Rủi ro và cách xử lý</td><td>Rủi ro chính, mức ảnh hưởng, việc làm để giảm</td><td>Khối nền</td></tr>
+    <tr><td>11. Khái toán (nếu cần)</td><td>Phương pháp xác định chi phí, tổng hợp theo hạng mục; chi tiết để ở phụ lục</td><td>Bảng thông số</td></tr>
+    <tr><td>Bìa sau</td><td>Đơn vị lập, đầu mối liên hệ, phiên bản tài liệu, ngày kiểm danh mục căn cứ</td><td>Văn phòng, Gạch chia</td></tr>
+  </table>
+  <p class="note-s">Độ dài nên ở mức 8–16 trang A4. Bản trình bày chỉ tóm tắt và dẫn chiếu; thuyết minh chi tiết, bản vẽ và dự toán đầy đủ để ở phụ lục hoặc hồ sơ riêng. Mỗi trang nội dung có 1–3 mục.</p>
+</div></section>
+
+<section class="s" id="can-cu"><div class="wrap">
+  <h2>Căn cứ pháp lý tham khảo</h2>
+  <p class="intro">Đây là phần quan trọng nhất về nội dung: một bản phương án trình bày đẹp nhưng dẫn văn bản đã hết hiệu lực sẽ bị trả lại. Danh mục dưới đây được tra cứu ngày 18/12/2026, là điểm bắt đầu để lập mục Căn cứ pháp lý. Trước khi phát hành mỗi bản phương án, kiểm lại từng dòng trên nguồn chính thức.</p>
+
+  <div class="grid2">
+    <div class="warnbox" style="margin:0">
+      <b>Nguồn tra cứu chính thức</b>
+      <ul class="plain" style="margin-top:8px">
+        <li>Cơ sở dữ liệu quốc gia về văn bản pháp luật: vbpl.vn</li>
+        <li>Hệ thống văn bản của Chính phủ: vanban.chinhphu.vn</li>
+        <li>Công báo nước Cộng hòa xã hội chủ nghĩa Việt Nam: congbao.chinhphu.vn</li>
+      </ul>
+      <p class="note-s" style="margin:10px 0 0">Trang thư viện pháp luật của doanh nghiệp, bài phân tích của công ty luật chỉ dùng để tìm nhanh, không dùng làm nguồn dẫn chứng trong phương án.</p>
+    </div>
+    <div class="warnbox" style="margin:0;border-left-color:#486FBF">
+      <b>Ý nghĩa nhãn kiểm tra</b>
+      <ul class="plain" style="margin-top:8px">
+        <li><span class="tag ok">Đã đối chiếu</span> số hiệu, ngày và hiệu lực đọc trên Công báo hoặc văn bản hợp nhất đăng tại cổng Chính phủ.</li>
+        <li><span class="tag warn">Nguồn thứ cấp</span> lấy từ trang tra cứu, bài phân tích hoặc trang tuyên truyền; cần mở bản gốc trước khi dẫn.</li>
+        <li><span class="tag">Chưa kiểm được</span> chưa xác định được còn hiệu lực hay đã bị thay thế.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tablewrap" style="margin-top:22px">
+  <table class="t legal">
+    <tr><th>Văn bản</th><th>Cơ quan, ngày ban hành</th><th>Hiệu lực, quan hệ</th><th>Dùng cho mục</th><th>Kiểm tra</th></tr>
+    <tr class="grp"><td colspan="5">Luật của Quốc hội</td></tr>
+    <tr><td>Luật Chuyển đổi số số 148/2025/QH15</td><td>Quốc hội, 11/12/2025</td><td>Từ 01/7/2026. Luật Công nghệ thông tin số 67/2006/QH11 hết hiệu lực từ ngày này (Điều 47, trừ chuyển tiếp tại Điều 48)</td><td>Căn cứ chung; 1, 4</td><td><span class="tag ok">Đã đối chiếu</span></td></tr>
+    <tr><td>Luật An ninh mạng số 116/2025/QH15</td><td>Quốc hội, 10/12/2025</td><td>Từ 01/7/2026. Thay Luật An ninh mạng 2018 và Luật An toàn thông tin mạng 2015; hệ thống thông tin chia 5 cấp độ</td><td>8</td><td><span class="tag ok">Đã đối chiếu</span></td></tr>
+    <tr><td>Luật Dữ liệu số 60/2024/QH15</td><td>Quốc hội, 30/11/2024</td><td>Từ 01/7/2025</td><td>6</td><td><span class="tag ok">Đã đối chiếu</span></td></tr>
+    <tr><td>Luật Giao dịch điện tử số 20/2023/QH15</td><td>Quốc hội, 22/6/2023</td><td>Từ 01/7/2024. Đã sửa đổi bởi Luật 60/2024/QH15, 116/2025/QH15, 148/2025/QH15; Luật 20/2026/QH16 sửa tiếp, có hiệu lực từ 01/3/2027</td><td>5, 6 (chữ ký số, chứng từ điện tử)</td><td><span class="tag ok">Đã đối chiếu</span></td></tr>
+    <tr><td>Luật Đấu thầu số 22/2023/QH15</td><td>Quốc hội, 23/6/2023</td><td>Từ 01/01/2024. Đã sửa đổi bởi Luật 57/2024/QH15, 90/2025/QH15, 116/2025/QH15, 133/2025/QH15, 142/2025/QH15</td><td>9, 11 (gói thầu, lựa chọn nhà thầu)</td><td><span class="tag ok">Đã đối chiếu</span></td></tr>
+    <tr><td>Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15</td><td>Quốc hội, 2025 (ngày thông qua chưa đối chiếu)</td><td>Từ 01/01/2026</td><td>8</td><td><span class="tag warn">Nguồn thứ cấp</span></td></tr>
+    <tr><td>Luật Trí tuệ nhân tạo số 134/2025/QH15</td><td>Quốc hội, 10/12/2025</td><td>Từ 01/3/2026</td><td>4, 5, 8 khi phương án có thành phần AI</td><td><span class="tag warn">Nguồn thứ cấp</span></td></tr>
+    <tr><td>Luật Công nghiệp công nghệ số số 71/2025/QH15</td><td>Quốc hội, 14/6/2025</td><td>Từ 01/01/2026, một số điều từ 01/7/2025</td><td>4, 7 (sản phẩm, dịch vụ công nghệ số)</td><td><span class="tag warn">Nguồn thứ cấp</span></td></tr>
+    <tr><td>Luật Đầu tư công số 58/2024/QH15</td><td>Quốc hội, 29/11/2024</td><td>Đã sửa đổi bởi Luật 90/2025/QH15 (từ 01/7/2025); ngày hiệu lực của luật gốc chưa đối chiếu</td><td>Dự án dùng vốn đầu tư công</td><td><span class="tag warn">Nguồn thứ cấp</span></td></tr>
+    <tr><td>Luật Tiêu chuẩn và Quy chuẩn kỹ thuật số 68/2006/QH11, sửa đổi bởi Luật 70/2025/QH15</td><td>Quốc hội</td><td>Ngày hiệu lực của bản sửa đổi chưa đối chiếu</td><td>5, 7 (viện dẫn TCVN, QCVN)</td><td><span class="tag warn">Nguồn thứ cấp</span></td></tr>
+    <tr><td>Luật Sở hữu trí tuệ, sửa đổi bởi Luật 131/2025/QH15</td><td>Quốc hội, 2025</td><td>Bản sửa đổi từ 01/4/2026</td><td>9 (quyền với phần mềm, mã nguồn bàn giao)</td><td><span class="tag warn">Nguồn thứ cấp</span></td></tr>
+    <tr class="grp"><td colspan="5">Nghị định, quyết định</td></tr>
+    <tr><td>Nghị định 45/2026/NĐ-CP quy định quản lý đầu tư ứng dụng công nghệ thông tin sử dụng nguồn vốn ngân sách nhà nước</td><td>Chính phủ, 26/01/2026</td><td>Từ 01/3/2026. Theo bài phân tích, thay Nghị định 73/2019/NĐ-CP. Thiết kế một bước đến 20 tỷ đồng; yêu cầu sẵn sàng IPv6 và tuân thủ khung kiến trúc số</td><td>Bố cục 4–8 (thiết kế cơ sở Điều 13, thiết kế chi tiết Điều 14, phần mềm nội bộ Điều 15)</td><td><span class="tag warn">Nguồn thứ cấp</span></td></tr>
+    <tr><td>Nghị định 331/2026/NĐ-CP về bảo vệ hệ thống thông tin (tiêu chí hệ thống quan trọng, cấp độ)</td><td>Chính phủ, 19/8/2026</td><td>Từ 19/8/2026. Quan hệ với Nghị định 85/2016/NĐ-CP chưa kiểm được</td><td>8 (hồ sơ cấp độ)</td><td><span class="tag warn">Nguồn thứ cấp</span></td></tr>
+    <tr><td>Nghị định 333/2026/NĐ-CP quy định chi tiết Luật An ninh mạng</td><td>Chính phủ, 19/8/2026</td><td>Từ 19/8/2026</td><td>8 (đánh giá an ninh mạng, ứng phó sự cố)</td><td><span class="tag warn">Nguồn thứ cấp</span></td></tr>
+    <tr><td>Nghị định 356/2025/NĐ-CP quy định chi tiết Luật Bảo vệ dữ liệu cá nhân</td><td>Chính phủ, 2025</td><td>Từ 01/01/2026, thay Nghị định 13/2023/NĐ-CP</td><td>8</td><td><span class="tag warn">Nguồn thứ cấp</span></td></tr>
+    <tr><td>Quyết định 1266/QĐ-TTg về danh mục nhiệm vụ, giải pháp ưu tiên chuyển đổi số giai đoạn 2026–2030</td><td>Thủ tướng Chính phủ, 14/7/2026</td><td>Mới đọc được phụ lục; tên đầy đủ chưa đối chiếu</td><td>1 (sự phù hợp chủ trương)</td><td><span class="tag warn">Nguồn thứ cấp</span></td></tr>
+    <tr><td>Nghị định 30/2020/NĐ-CP về công tác văn thư</td><td>Chính phủ, 05/3/2020</td><td>Chưa thấy văn bản thay thế</td><td>Thể thức tờ trình, công văn gửi kèm phương án</td><td><span class="tag">Chưa kiểm được</span></td></tr>
+    <tr class="grp"><td colspan="5">Tài liệu tham khảo kỹ thuật</td></tr>
+    <tr><td>Khung kiến trúc tổng thể quốc gia số</td><td>Bộ Khoa học và Công nghệ, 2025; số quyết định chưa xác định</td><td>Có hiệu lực từ ngày ký; thay phiên bản 1.0 ban hành kèm văn bản 1736/BKHCN-CĐSQG ngày 21/5/2025</td><td>4</td><td><span class="tag">Chưa kiểm được</span></td></tr>
+    <tr><td>Thông tư 04/2020/TT-BTTTT về lập và quản lý chi phí dự án đầu tư ứng dụng công nghệ thông tin</td><td>Bộ Thông tin và Truyền thông, 24/02/2020</td><td>Chưa kiểm được còn hiệu lực sau Nghị định 45/2026/NĐ-CP</td><td>11</td><td><span class="tag">Chưa kiểm được</span></td></tr>
+    <tr><td>TCVN 11930:2017 về yêu cầu cơ bản bảo đảm an toàn hệ thống thông tin theo cấp độ</td><td>Bộ Khoa học và Công nghệ công bố</td><td>Chưa kiểm được còn được viện dẫn theo Luật An ninh mạng 2025</td><td>8</td><td><span class="tag">Chưa kiểm được</span></td></tr>
+  </table>
+  </div>
+
+  <h3 style="font:700 21px/1.3 var(--f-head);margin:30px 0 10px">Những thay đổi lớn cần biết khi lập phương án từ năm 2026</h3>
+  <ul class="plain">
+    <li>Luật Công nghệ thông tin 2006 hết hiệu lực từ 01/7/2026, trừ các trường hợp chuyển tiếp. Phương án lập từ ngày đó dẫn Luật Chuyển đổi số thay cho luật này.</li>
+    <li>Luật An toàn thông tin mạng 2015 và Luật An ninh mạng 2018 được thay bằng Luật An ninh mạng 2025 từ 01/7/2026. Theo tóm tắt của Công an tỉnh Hưng Yên, hệ thống cấp độ 3 và 4 phải có 6 nhóm biện pháp: quy định nội bộ, áp dụng tiêu chuẩn và quy chuẩn, lưu trữ và sao lưu, kiểm tra tuân thủ, giám sát an ninh mạng, ứng phó sự cố.</li>
+    <li>Nghị định 73/2019/NĐ-CP được thay bằng Nghị định 45/2026/NĐ-CP từ 01/3/2026, theo bài phân tích trên DauThau.info. Phương án dùng vốn ngân sách cần đối chiếu Điều 13–15 của nghị định mới.</li>
+    <li>Nghị định 13/2023/NĐ-CP về bảo vệ dữ liệu cá nhân được thay bằng Nghị định 356/2025/NĐ-CP từ 01/01/2026.</li>
+    <li>Luật Giao dịch điện tử có lần sửa đổi mới tại Luật 20/2026/QH16, có hiệu lực từ 01/3/2027. Phương án lập trước mốc này mà triển khai sau mốc này nên ghi chú điểm chuyển tiếp.</li>
+    <li>Các thông tư mang ký hiệu BTTTT do Bộ Thông tin và Truyền thông trước đây ban hành; đầu mối quản lý nay là Bộ Khoa học và Công nghệ. Kiểm tra từng thông tư còn hiệu lực trước khi dẫn.</li>
+  </ul>
+
+  <h3 style="font:700 21px/1.3 var(--f-head);margin:30px 0 10px">Cách viết mục Căn cứ pháp lý trong bản phương án</h3>
+  <ol class="steps">
+    <li>Xếp theo hiệu lực giảm dần: luật, nghị quyết của Quốc hội; nghị định; quyết định của Thủ tướng; thông tư; văn bản của bộ, tỉnh; văn bản của chủ đầu tư (chủ trương, nhiệm vụ).</li>
+    <li>Mỗi dòng ghi đủ loại văn bản, số hiệu, ngày ban hành, cơ quan ban hành, trích yếu, kết thúc bằng dấu chấm phẩy. Ví dụ: Luật Chuyển đổi số số 148/2025/QH15 ngày 11/12/2025 của Quốc hội;</li>
+    <li>Chỉ ghi văn bản còn hiệu lực tại ngày lập phương án. Văn bản đã ban hành nhưng chưa có hiệu lực thì ghi rõ "có hiệu lực từ ngày …".</li>
+    <li>Tách hai nhóm: Căn cứ pháp lý (bắt buộc áp dụng) và Tài liệu tham khảo (tiêu chuẩn tự nguyện, khung kiến trúc, hướng dẫn).</li>
+    <li>Gắn mã CC-01, CC-02… cho căn cứ và TK-01… cho tài liệu tham khảo, rồi dẫn mã ở cuối câu trong các mục kỹ thuật, ví dụ "Mọi thành phần sẵn sàng IPv6 <code>[CC-05]</code>".</li>
+    <li>Chỉ dẫn đến điều, khoản khi đã đọc điều, khoản đó trong bản gốc.</li>
+    <li>Ghi ở cuối mục: "Danh mục kiểm tra trên vbpl.vn ngày …". Mỗi lần phát hành phiên bản mới thì kiểm lại.</li>
+  </ol>
+  <div class="warnbox"><b>Lưu ý.</b> Danh mục này là tài liệu tham khảo để soạn văn bản, không phải ý kiến tư vấn pháp lý. Với dự án dùng vốn nhà nước, nên để bộ phận pháp chế của chủ đầu tư xác nhận danh mục căn cứ trước khi trình.</div>
+
+  <p class="src"><b>Nguồn đã dùng khi tra cứu ngày 18/12/2026.</b> Nguồn nhà nước: <a href="https://congbao.chinhphu.vn/van-ban/luat-so-148-2025-qh15-468708.htm">Công báo, Luật số 148/2025/QH15</a>; <a href="https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/3/36-vbhn-vpqh.pdf">văn bản hợp nhất 36/VBHN-VPQH (Luật Giao dịch điện tử)</a>; <a href="https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/10/154-vbhn-vpqh.signed.pdf">văn bản hợp nhất 154/VBHN-VPQH (Luật Giao dịch điện tử)</a>; <a href="https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/3/74-vbhn-vpqh.pdf">văn bản hợp nhất 74/VBHN-VPQH (Luật Đấu thầu)</a>; <a href="https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/7/1266_qd-ttg_14072026_9-signed.pdf">Quyết định 1266/QĐ-TTg, phụ lục</a>; <a href="https://congan.hungyen.gov.vn/mot-so-noi-dung-can-biet-cua-luat-an-ninh-mang-2025-c238655.html">Công an tỉnh Hưng Yên về Luật An ninh mạng 2025</a>; <a href="https://hatinh.gov.vn/vi/bai-viet/bo-khoa-hoc-va-cong-nghe-ban-hanh-khung-kien-truc-tong-the-quoc-gia-so">Cổng thông tin Hà Tĩnh về Khung kiến trúc tổng thể quốc gia số</a>. Nguồn thứ cấp: <a href="https://thuvienphapluat.vn/van-ban/cong-nghe-thong-tin/Nghi-dinh-45-2026-ND-CP-quan-ly-dau-tu-ung-dung-cong-nghe-thong-tin-su-dung-nguon-von-nha-nuoc-616621.aspx">Thư viện Pháp luật, Nghị định 45/2026/NĐ-CP</a>; <a href="https://dauthau.asia/news/tin-tuc/so-sanh-nghi-dinh-so-45-2026-nd-cp-va-nghi-dinh-73-2019-nd-cp-1853.html">DauThau.info so sánh Nghị định 45/2026 và 73/2019</a>; <a href="https://mva.vn/van-ban-huong-dan-luat-an-ninh-mang/">MVA, danh sách nghị định hướng dẫn Luật An ninh mạng</a>; <a href="https://www.pwc.com/vn/vn/publications/legal-news-brief/20260128-new-rules-personal-data-protection.html">PwC Việt Nam về Nghị định 356/2025/NĐ-CP</a>; <a href="https://luatvietnam.vn/cong-nghiep/luat-cong-nghiep-cong-nghe-so-2025-so-71-2025-qh15-405695-d1.html">LuatVietnam, Luật Công nghiệp công nghệ số</a>.</p>
+</div></section>
+
+<section class="s" id="khoi"><div class="wrap">
+  <h2>Thư viện khối mẫu</h2>
+  <p class="intro">Mỗi khối có bản xem trước và mã HTML chép dùng được. Khối nào dùng icon thì cần chép cả bộ icon (khối <code>&lt;svg&gt;</code> đầu trang này). CSS nằm trong Phần 1 và Phần 2 của thẻ <code>&lt;style&gt;</code>.</p>
+
+  <article class="comp"><header><h3>Dòng đầu trang và tiêu đề mục</h3><p>Lặp lại trên mọi trang nội dung. Tiêu đề mục luôn có số.</p></header>
+  <div class="stage"><div class="demo">
+<div class="d-runhead"><span class="d-mark"></span>Tên sản phẩm - tên đầy đủ của sản phẩm</div>
+<h2 class="d-h2">1. Tổng quan hệ thống</h2>
+<h3 class="d-h3">a. Thống kê</h3>
+<p class="d-lead">Một dòng dẫn nói mục này giúp người đọc điều gì.</p>
+  </div></div></article>
+
+  <article class="comp"><header><h3>Danh sách</h3><p>Dấu tích xanh cho lợi ích và tính năng. Chấm xám cho mô tả. Dấu cộng cho liệt kê con. Hai cột khi mỗi ý ngắn.</p></header>
+  <div class="stage"><div class="demo">
+<div class="d-two">
+  <ul class="d-checks">
+    <li>Truy cập từ máy tính, máy tính bảng hay điện thoại.</li>
+    <li>Báo cáo có ngay khi có kết nối Internet.</li>
+  </ul>
+  <ul class="d-dots">
+    <li>Lập dự toán theo các mốc:
+      <ul class="d-plus"><li>Hàng năm</li><li>2 năm</li><li>5 năm</li></ul>
+    </li>
+  </ul>
+</div>
+  </div></div></article>
+
+  <article class="comp"><header><h3>Lợi ích có icon</h3><p>Dùng trên bìa: icon tròn vàng, tiêu đề cam, 1–2 dòng mô tả. Ý dài thì chiếm cả hàng.</p></header>
+  <div class="stage"><div class="demo">
+<div class="d-features">
+  <div class="d-feature"><span class="d-icon"><svg><use href="#i-law"/></svg></span>
+    <div><h4>Đúng quy định</h4><p>Cập nhật đầy đủ văn bản pháp lý hiện hành.</p></div></div>
+  <div class="d-feature"><span class="d-icon"><svg><use href="#i-calc"/></svg></span>
+    <div><h4>Dự toán tự động</h4><p>Tính trước chi phí theo số liệu thực.</p></div></div>
+  <div class="d-feature wide"><span class="d-icon"><svg><use href="#i-chart"/></svg></span>
+    <div><h4>Tổng hợp nhiều cấp</h4><p>Gom số liệu từ đơn vị cơ sở lên đơn vị chủ quản, có báo cáo theo từng cấp.</p></div></div>
+</div>
+  </div></div></article>
+
+  <article class="comp"><header><h3>Khối số liệu và dải chú thích</h3><p>Nền xanh nhạt tràn ngang vùng chữ, ba cột số liệu, dải vàng ghi nguồn ở dưới. Biểu đồ tròn vẽ bằng <code>conic-gradient</code>, đổi tỉ lệ qua biến <code>--p</code>.</p></header>
+  <div class="stage"><div class="demo">
+<div class="d-stats">
+  <div class="row">
+    <div class="d-stat"><div class="lab">Đơn vị đang dùng</div><div class="num">1.240</div><div class="sub">trên toàn quốc</div></div>
+    <div class="d-stat"><div class="lab">Thời gian lập báo cáo</div><div class="d-donut" style="--p:30%"></div><div class="sub"><b class="d-blue">-70%</b> so với làm tay</div></div>
+    <div class="d-stat"><div class="lab">Mức hài lòng</div><div class="num">96%</div><div class="sub">khảo sát người dùng</div></div>
+  </div>
+  <div class="d-capbar">Số liệu mẫu, minh họa cách trình bày.</div>
+</div>
+  </div></div></article>
+
+  <article class="comp"><header><h3>Sơ đồ trung tâm</h3><p>Bốn nhánh quanh một nhãn xám bo góc, nối bằng đường xám mảnh. Hợp với căn cứ, thành phần, nguồn dữ liệu.</p></header>
+  <div class="stage"><div class="demo">
+<div class="d-hub">
+  <svg class="lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M28 22H44V44M72 22H56V44M28 78H44V56M72 78H56V56" fill="none" stroke="#C9C9C9" stroke-width=".5" vector-effect="non-scaling-stroke"/></svg>
+  <div class="node n1"><span class="d-icon"><svg><use href="#i-law"/></svg></span>Luật</div>
+  <div class="node n2"><span class="d-icon"><svg><use href="#i-doc"/></svg></span>Nghị định</div>
+  <div class="center">Cơ sở pháp lý</div>
+  <div class="node n3"><span class="d-icon"><svg><use href="#i-doc"/></svg></span>Thông tư</div>
+  <div class="node n4"><span class="d-icon"><svg><use href="#i-shield"/></svg></span>Quyết định</div>
+</div>
+<p class="d-cap">Chi tiết văn bản xem tại phụ lục đính kèm</p>
+  </div></div></article>
+
+  <article class="comp"><header><h3>Cây tổ chức</h3><p>Viết bằng danh sách lồng nhau, đường nối tự vẽ bằng CSS. Cấp trên có icon tròn, cấp dưới là nhãn xám.</p></header>
+  <div class="stage"><div class="demo">
+<ul class="d-tree">
+  <li><span class="box"><span class="d-icon"><svg><use href="#i-box"/></svg></span>Trụ sở chính</span>
+    <ul>
+      <li><span class="box"><span class="d-icon"><svg><use href="#i-users"/></svg></span>Chi nhánh A</span>
+        <ul><li><span class="pill">Kho 1</span></li><li><span class="pill">Kho 2</span></li></ul></li>
+      <li><span class="box"><span class="d-icon"><svg><use href="#i-users"/></svg></span>Chi nhánh B</span>
+        <ul><li><span class="pill">Kho 3</span></li></ul></li>
+      <li><span class="box"><span class="d-icon blue"><svg><use href="#i-shield"/></svg></span>Kiểm soát</span></li>
+    </ul>
+  </li>
+</ul>
+  </div></div></article>
+
+  <article class="comp"><header><h3>Khung viền và khối nền</h3><p>Khung viền xanh cho bước hay đối tượng, viền vàng cho điểm trung tâm. Khối nền xanh nhạt có nhãn viết hoa cho phần tổng kết.</p></header>
+  <div class="stage"><div class="demo">
+<div class="d-two">
+  <div class="d-card"><div class="d-row"><span class="d-glyph"><svg><use href="#i-doc"/></svg></span><p>Duyệt dự toán của các đơn vị trực thuộc.</p></div></div>
+  <div class="d-card hl"><div class="t">Kho dữ liệu chung</div><p>Mọi thay đổi được ghi lại theo thời gian.</p></div>
+</div>
+<div class="d-panel" style="margin-top:5mm">
+  <div class="t">Khai thác theo đơn vị</div>
+  <ul class="d-checks tight">
+    <li>Chủ động nguồn ngân sách.</li>
+    <li>Giảm các khoản chi phát sinh do trễ hạn.</li>
+  </ul>
+</div>
+  </div></div></article>
+
+  <article class="comp"><header><h3>Bảng căn cứ pháp lý</h3><p>Mỗi dòng một văn bản, chia nhóm Căn cứ và Tham khảo. Mã CC nằm ở cột đầu để dẫn chiếu trong thân bài bằng nhãn nhỏ <code>.d-ref</code>. Dòng cuối ghi ngày kiểm danh mục.</p></header>
+  <div class="stage"><div class="demo">
+<table class="d-legal">
+  <tr><th>Mã</th><th>Văn bản</th><th>Dùng cho</th></tr>
+  <tr class="grp"><td colspan="3">Căn cứ pháp lý</td></tr>
+  <tr><td>CC-01</td><td><span class="no">Luật Chuyển đổi số số 148/2025/QH15</span> ngày 11/12/2025 của Quốc hội</td><td>Căn cứ chung</td></tr>
+  <tr><td>CC-02</td><td><span class="no">Luật An ninh mạng số 116/2025/QH15</span> ngày 10/12/2025 của Quốc hội</td><td>Mục 8</td></tr>
+  <tr class="grp"><td colspan="3">Tài liệu tham khảo</td></tr>
+  <tr><td>TK-01</td><td><span class="no">Khung kiến trúc tổng thể quốc gia số</span> của Bộ Khoa học và Công nghệ</td><td>Mục 4</td></tr>
+</table>
+<p class="d-cap" style="text-align:left;margin-top:2mm">Danh mục kiểm tra trên vbpl.vn ngày [dd/mm/yyyy].</p>
+<p style="margin-top:3mm">Hệ thống chia theo cấp độ và áp dụng biện pháp bảo vệ tương ứng <span class="d-ref">CC-02</span>.</p>
+  </div></div></article>
+
+  <article class="comp"><header><h3>Bảng thông số và lộ trình triển khai</h3><p>Bảng hai cột cho yêu cầu phi chức năng, hạ tầng, khái toán: mỗi giá trị đo được. Lộ trình gồm các giai đoạn nối nhau, vạch vàng ở trên, tên giai đoạn tự đánh số.</p></header>
+  <div class="stage"><div class="demo">
+<table class="d-kv">
+  <tr><td>Người dùng đồng thời</td><td>500</td></tr>
+  <tr><td>Thời gian phản hồi khi tra cứu</td><td>không quá 3 giây</td></tr>
+  <tr><td>Sao lưu</td><td>hằng ngày, giữ 30 bản gần nhất</td></tr>
+</table>
+<div class="d-steps" style="margin-top:5mm">
+  <div class="d-step"><b>Khảo sát, thiết kế</b><span>Tháng 1–2</span></div>
+  <div class="d-step"><b>Xây dựng, kiểm thử</b><span>Tháng 3–6</span></div>
+  <div class="d-step"><b>Vận hành thử, đào tạo</b><span>Tháng 7–8</span></div>
+  <div class="d-step"><b>Nghiệm thu, bàn giao</b><span>Tháng 9</span></div>
+</div>
+  </div></div></article>
+
+  <article class="comp"><header><h3>Ô tính năng 4 cột và dải ghi chú</h3><p>Ô nền nhạt, icon xanh ở trên, chữ nhỏ ở dưới. Dải ghi chú gom một ý quan trọng cuối mục.</p></header>
+  <div class="stage"><div class="demo">
+<div class="d-tiles">
+  <div class="d-tile"><span class="d-glyph"><svg><use href="#i-users"/></svg></span><p>Quản lý danh mục người dùng và quyền.</p></div>
+  <div class="d-tile"><span class="d-glyph"><svg><use href="#i-chart"/></svg></span><p>Tạo báo cáo và gửi lên cấp trên.</p></div>
+  <div class="d-tile"><span class="d-glyph"><svg><use href="#i-bell"/></svg></span><p>Cảnh báo trước các mốc đến hạn.</p></div>
+  <div class="d-tile"><span class="d-glyph"><svg><use href="#i-doc"/></svg></span><p>Lưu hồ sơ dạng ảnh hoặc PDF.</p></div>
+</div>
+<div class="d-note" style="margin-top:4mm"><span class="d-glyph"><svg><use href="#i-doc"/></svg></span><p>Ghi lại toàn bộ lịch sử thay đổi theo quy định hiện hành.</p></div>
+  </div></div></article>
+
+  <article class="comp"><header><h3>Ảnh chụp màn hình có nhãn</h3><p>Ảnh giao diện có bóng nhẹ, nhãn "a." xanh hình mũi tên chỉ sang phần chữ. Ảnh và chữ so le trái phải theo từng bước.</p></header>
+  <div class="stage"><div class="demo">
+<div class="d-two" style="align-items:center">
+  <div class="d-shot"><span class="badge">a.</span><div class="ui"></div></div>
+  <div><h3 class="d-h3 blue">a. Đơn vị cơ sở lập dự toán</h3>
+    <ul class="d-dots"><li>Chọn kỳ, nhập số liệu, hệ thống tự tính và gửi lên cấp trên.</li></ul></div>
+</div>
+  </div></div></article>
+
+</div></section>
+
+<section class="s" id="giong-van"><div class="wrap">
+  <h2>Giọng văn</h2>
+  <p class="intro">Người đọc bản phương án là người thẩm định và người ra quyết định. Họ cần thấy phương án đúng quy định, đo được và làm được, đọc lướt vẫn nắm được.</p>
+  <div class="voice">
+    <div><b>Câu khẳng định, có chủ thể</b><br>"Hệ thống lưu…", "Đơn vị lập đề xuất…". Tránh "sẽ", "có thể", "nhằm góp phần" khi đang mô tả phương án.</div>
+    <div><b>Mỗi yêu cầu đo được</b><br>Ghi con số: số người dùng đồng thời, thời gian phản hồi, thời gian khôi phục, dung lượng. "Nhanh", "an toàn cao" không phải yêu cầu.</div>
+    <div><b>Mỗi yêu cầu có căn cứ</b><br>Dẫn mã căn cứ <code>[CC-05]</code> hoặc nguồn khảo sát ở cuối câu. Yêu cầu không có căn cứ thì ghi rõ là đề xuất của đơn vị lập.</div>
+    <div><b>Tiêu đề là cụm danh từ, có số</b><br>"4. Kiến trúc tổng thể", "8. An ninh mạng và dữ liệu cá nhân". Không đặt câu hỏi, không khẩu hiệu.</div>
+    <div><b>Số liệu có nguồn và năm</b><br>Mọi con số hiện trạng đi kèm nhãn nói nó là gì, và dải chú thích nói lấy từ đâu, năm nào.</div>
+    <div><b>Ví dụ</b><br><span class="no">Không nên:</span> "Hệ thống sẽ đảm bảo an toàn thông tin ở mức cao nhất."<br><span class="ok">Nên:</span> "Đề xuất cấp độ 3 <code>[CC-02]</code>; sao lưu hằng ngày, khôi phục trong 4 giờ."</div>
+  </div>
+</div></section>
+
+<section class="s" id="mau-trang"><div class="wrap">
+  <h2>Bốn trang mẫu A4</h2>
+  <p class="intro">Bìa trước, hai trang nội dung và bìa sau của một bản phương án kỹ thuật, dựng hoàn toàn từ các khối ở trên. Nội dung là dữ liệu mẫu: tên dự án, chủ đầu tư và đơn vị lập đều không có thật, số liệu chỉ để minh họa. Mở file trong trình duyệt rồi in ra PDF (khổ A4, lề 0, bật in nền) để thấy đúng 4 tờ.</p>
+</div></section>
+</main>
+
+<div class="wrap print-area">
+
+<!-- ======================= TRANG MẪU 1: BÌA TRƯỚC ======================= -->
+<section class="d-page d-cover">
+  <div class="d-brand"><span class="logo">H</span><div><b>HSS</b><span>Phương án kỹ thuật</span></div></div>
+  <h1 class="d-h1">Phương án kỹ thuật<br>Hệ thống quản lý<br>hồ sơ số tập trung</h1>
+  <p class="d-lead center">Bản trình bày phương án kỹ thuật của dự án mẫu: gom hồ sơ giấy và hồ sơ điện tử của 12 đơn vị về một kho dữ liệu, tra cứu trong vài giây, đáp ứng quy định về an ninh mạng và bảo vệ dữ liệu cá nhân:</p>
+  <div class="d-features">
+    <div class="d-feature"><span class="d-icon"><svg><use href="#i-cloud"/></svg></span><div><h4>Một kho dữ liệu chung</h4><p>Mọi đơn vị lưu và tra cứu tại một nơi.</p></div></div>
+    <div class="d-feature"><span class="d-icon"><svg><use href="#i-law"/></svg></span><div><h4>Đủ căn cứ pháp lý</h4><p>Mỗi yêu cầu dẫn văn bản còn hiệu lực.</p></div></div>
+    <div class="d-feature wide"><span class="d-icon"><svg><use href="#i-shield"/></svg></span><div><h4>Bảo vệ theo cấp độ</h4><p>Đề xuất cấp độ 3, phân quyền theo vai trò, sao lưu hằng ngày và ghi nhật ký mọi lượt truy cập.</p></div></div>
+  </div>
+  <div class="d-hero" aria-hidden="true">
+    <svg viewBox="0 0 800 300" preserveAspectRatio="xMidYMax slice">
+      <g fill="#fff" opacity=".7"><path d="M80 250 L330 70 l-10 30 M330 70 l-32 2" stroke="#fff" stroke-width="14" fill="none" stroke-linecap="round"/><path d="M520 260 L760 60" stroke="#fff" stroke-width="18" fill="none" stroke-linecap="round"/></g>
+      <g><rect x="40" y="170" width="90" height="130" fill="#5880C8"/><rect x="130" y="170" width="40" height="130" fill="#486FBF"/>
+      <rect x="190" y="110" width="80" height="190" fill="#6898D8"/><rect x="270" y="110" width="36" height="190" fill="#5078C0"/>
+      <rect x="330" y="40" width="110" height="260" fill="#5880C8"/><rect x="440" y="40" width="50" height="260" fill="#4068B8"/>
+      <rect x="510" y="130" width="90" height="170" fill="#6898D8"/><rect x="600" y="130" width="40" height="170" fill="#5078C0"/>
+      <rect x="660" y="90" width="90" height="210" fill="#5880C8"/><rect x="750" y="90" width="50" height="210" fill="#486FBF"/></g>
+      <g fill="#F9A90C" stroke="#fff" stroke-width="3"><circle cx="230" cy="100" r="17"/><circle cx="385" cy="30" r="20"/><circle cx="700" cy="80" r="18"/><circle cx="90" cy="160" r="16"/></g>
+      <path d="M120 300 C 260 260 330 230 420 170" stroke="#9CC0EE" stroke-width="16" fill="none" stroke-linecap="round" opacity=".9"/>
+    </svg>
+  </div>
+  <div class="d-contactbar">
+    <span>Chủ đầu tư: <b>Đơn vị Mẫu X</b></span><span>Đơn vị lập: <b>Công ty Mẫu ABC</b></span><span>Phiên bản: <b>1.0</b></span>
+    <span>Ngày lập: <b>dd/mm/yyyy</b></span><span>Mail: lienhe@example.vn</span><span>Hotline: <b>0900 000 000</b></span>
+  </div>
+</section>
+
+<!-- ======================= TRANG MẪU 2: SỰ CẦN THIẾT, CĂN CỨ ======================= -->
+<section class="d-page">
+  <div class="d-runhead"><span class="d-mark"></span>HSS - Phương án kỹ thuật hệ thống quản lý hồ sơ số tập trung</div>
+  <h2 class="d-h2">1. Sự cần thiết</h2>
+  <div class="d-stats">
+    <div class="row">
+      <div class="d-stat"><div class="lab">Hồ sơ giấy đang lưu</div><div class="num">186.000</div><div class="sub">bộ, tại 12 đơn vị</div></div>
+      <div class="d-stat"><div class="lab">Hồ sơ đã số hóa</div><div class="d-donut" style="--p:22%"></div><div class="sub"><b class="d-blue">22%</b> tổng số hồ sơ</div></div>
+      <div class="d-stat"><div class="lab">Thời gian tìm một hồ sơ</div><div class="num">35 phút</div><div class="sub">trung bình</div></div>
+    </div>
+    <div class="d-capbar">Số liệu mẫu để minh họa. Bản thật ghi nguồn khảo sát và năm.</div>
+  </div>
+
+  <h2 class="d-h2">2. Căn cứ pháp lý</h2>
+  <table class="d-legal">
+    <tr><th>Mã</th><th>Văn bản</th><th>Dùng cho</th></tr>
+    <tr class="grp"><td colspan="3">Căn cứ pháp lý</td></tr>
+    <tr><td>CC-01</td><td><span class="no">Luật Chuyển đổi số số 148/2025/QH15</span> ngày 11/12/2025 của Quốc hội</td><td>Căn cứ chung</td></tr>
+    <tr><td>CC-02</td><td><span class="no">Luật An ninh mạng số 116/2025/QH15</span> ngày 10/12/2025 của Quốc hội</td><td>Mục 4</td></tr>
+    <tr><td>CC-03</td><td><span class="no">Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15</span> của Quốc hội</td><td>Mục 4</td></tr>
+    <tr><td>CC-04</td><td><span class="no">Luật Dữ liệu số 60/2024/QH15</span> ngày 30/11/2024 của Quốc hội</td><td>Mục 3</td></tr>
+    <tr><td>CC-05</td><td><span class="no">Nghị định 45/2026/NĐ-CP</span> ngày 26/01/2026 của Chính phủ quy định quản lý đầu tư ứng dụng công nghệ thông tin sử dụng nguồn vốn ngân sách nhà nước</td><td>Mục 3, 5</td></tr>
+    <tr><td>CC-06</td><td><span class="no">Nghị định 356/2025/NĐ-CP</span> của Chính phủ quy định chi tiết Luật Bảo vệ dữ liệu cá nhân</td><td>Mục 4</td></tr>
+    <tr class="grp"><td colspan="3">Tài liệu tham khảo</td></tr>
+    <tr><td>TK-01</td><td><span class="no">Khung kiến trúc tổng thể quốc gia số</span> của Bộ Khoa học và Công nghệ</td><td>Mục 3</td></tr>
+  </table>
+  <p class="d-cap" style="text-align:left">Danh mục kiểm tra trên vbpl.vn ngày [dd/mm/yyyy]. Ví dụ trình bày; điền ngày ban hành còn thiếu sau khi đối chiếu bản gốc.</p>
+  <div class="d-pageno">2</div>
+</section>
+
+<!-- ======================= TRANG MẪU 3: KIẾN TRÚC, AN NINH ======================= -->
+<section class="d-page">
+  <div class="d-runhead"><span class="d-mark"></span>HSS - Phương án kỹ thuật hệ thống quản lý hồ sơ số tập trung</div>
+  <h2 class="d-h2">3. Kiến trúc tổng thể</h2>
+  <ul class="d-checks"><li>Tuân thủ khung kiến trúc số <span class="d-ref">TK-01</span>; mọi thành phần sẵn sàng IPv6 <span class="d-ref">CC-05</span>; dữ liệu kết nối qua trục tích hợp <span class="d-ref">CC-04</span>.</li></ul>
+  <ul class="d-tree">
+    <li><span class="box"><span class="d-icon"><svg><use href="#i-cloud"/></svg></span>Kho hồ sơ số</span>
+      <ul>
+        <li><span class="box"><span class="d-icon"><svg><use href="#i-users"/></svg></span>Người dùng</span><ul><li><span class="pill">Cán bộ</span></li><li><span class="pill">Lãnh đạo</span></li></ul></li>
+        <li><span class="box"><span class="d-icon"><svg><use href="#i-doc"/></svg></span>Ứng dụng</span><ul><li><span class="pill">Số hóa</span></li><li><span class="pill">Tra cứu</span></li></ul></li>
+        <li><span class="box"><span class="d-icon blue"><svg><use href="#i-shield"/></svg></span>Tích hợp</span><ul><li><span class="pill">Nền tảng chung</span></li></ul></li>
+      </ul>
+    </li>
+  </ul>
+
+  <h2 class="d-h2">4. An ninh mạng và dữ liệu cá nhân</h2>
+  <div class="d-two">
+    <div class="d-card hl"><div class="t">Cấp độ đề xuất: 3</div><p>Phân loại theo tiêu chí tại <span class="d-ref">CC-02</span>. Hồ sơ đề xuất cấp độ lập cùng thiết kế chi tiết.</p></div>
+    <div class="d-card"><div class="t">Dữ liệu cá nhân</div>
+      <ul class="d-checks tight"><li>Chỉ thu thập trường cần cho nghiệp vụ <span class="d-ref">CC-03</span>.</li><li>Ghi nhật ký truy cập, lưu 12 tháng.</li></ul></div>
+  </div>
+
+  <h2 class="d-h2">5. Yêu cầu phi chức năng</h2>
+  <table class="d-kv">
+    <tr><td>Người dùng đồng thời</td><td>500</td></tr>
+    <tr><td>Thời gian phản hồi khi tra cứu</td><td>không quá 3 giây</td></tr>
+    <tr><td>Độ sẵn sàng</td><td>99,5% mỗi tháng</td></tr>
+    <tr><td>Sao lưu và khôi phục</td><td>hằng ngày, giữ 30 bản; khôi phục trong 4 giờ</td></tr>
+  </table>
+  <div class="d-pageno r">3</div>
+</section>
+
+<!-- ======================= TRANG MẪU 4: BÌA SAU ======================= -->
+<section class="d-page d-cover" style="padding-top:14mm">
+  <div class="d-card" style="border:0;box-shadow:0 1px 10px rgb(0 0 0/.06)">
+    <h2 class="d-h2" style="margin-top:0">6. Kế hoạch triển khai</h2>
+    <div class="d-steps" style="margin-top:4mm">
+      <div class="d-step"><b>Khảo sát, thiết kế chi tiết</b><span>Tháng 1–2</span></div>
+      <div class="d-step"><b>Xây dựng, kiểm thử</b><span>Tháng 3–6</span></div>
+      <div class="d-step"><b>Vận hành thử, đào tạo</b><span>Tháng 7–8</span></div>
+      <div class="d-step"><b>Nghiệm thu, bảo hành 12 tháng</b><span>Tháng 9</span></div>
+    </div>
+    <h2 class="d-h2">7. Rủi ro và cách xử lý</h2>
+    <ul class="d-dots" style="margin-top:3mm">
+      <li>Hồ sơ giấy chất lượng thấp: số hóa thử tại 2 đơn vị trước, chốt quy trình rồi mới làm đại trà.</li>
+      <li>Văn bản pháp luật thay đổi trong khi triển khai: rà soát danh mục căn cứ ở đầu mỗi giai đoạn.</li>
+    </ul>
+  </div>
+  <div style="margin-top:auto;display:grid;gap:5mm">
+    <div class="d-row" style="align-items:center"><span class="d-icon"><svg><use href="#i-mail"/></svg></span><div><div class="d-cap" style="text-align:left">Đầu mối liên hệ của đơn vị lập</div><b style="font:700 11pt var(--f-head)">Mail: lienhe@example.vn</b></div></div>
+    <hr class="d-hr">
+    <div class="d-cap" style="text-align:left">Đơn vị lập phương án</div>
+    <div class="d-offices">
+      <div><b>Trụ sở chính</b>Số 1 đường Mẫu, Phường Mẫu, Thành phố A<br><b style="display:inline">Tel:</b> 0200 000 000</div>
+      <div><b>Phiên bản tài liệu</b>1.0, lập ngày dd/mm/yyyy<br>Thay thế: không</div>
+      <div><b>Danh mục căn cứ</b>Kiểm tra trên vbpl.vn ngày dd/mm/yyyy</div>
+    </div>
+    <div style="font-size:8pt;line-height:1.55;margin-top:4mm"><b style="font:700 9pt var(--f-head);text-transform:uppercase">Công ty Mẫu ABC</b><br>Mã số thuế: 0301234567<br>Thông tin pháp nhân ghi tại đây.</div>
+  </div>
+</section>
+
+</div>
+
+<main class="no-print">
+<section class="s" id="quy-trinh"><div class="wrap">
+  <h2>Quy trình soạn một bản phương án mới</h2>
+  <ol class="steps">
+    <li>Thu thập đầu vào: chủ trương, nhiệm vụ được giao, hiện trạng có số liệu và nguồn, yêu cầu của chủ đầu tư, nguồn vốn.</li>
+    <li>Lập danh mục căn cứ pháp lý từ bảng ở trên: kiểm từng văn bản trên vbpl.vn, bỏ văn bản hết hiệu lực, ghi ngày kiểm.</li>
+    <li>Viết dàn ý theo khung 11 mục; với mỗi mục chọn đúng một khối thị giác trong thư viện.</li>
+    <li>Viết nội dung theo giọng văn ở trên: yêu cầu đo được, dẫn mã căn cứ ở cuối câu.</li>
+    <li>Chép Phần 1 và Phần 2 của CSS cùng bộ icon, rồi xếp mỗi trang trong một <code>&lt;section class="d-page"&gt;</code>. Đổi màu của đơn vị lập bằng cách sửa biến <code>--c-amber</code> và <code>--c-blue</code>.</li>
+    <li>Mở bằng Chrome, chọn In, khổ A4, lề Không, bật Đồ họa nền, rồi lưu PDF. Kiểm tra không trang nào tràn sang tờ sau.</li>
+    <li>Soát lần cuối: mọi mã CC trong thân bài đều có trong bảng căn cứ, văn bản dẫn còn hiệu lực, số liệu có nguồn, số trang đúng.</li>
+  </ol>
+  <h3 style="font:700 19px/1.3 var(--f-head);margin:28px 0 8px">Mẫu yêu cầu gửi Claude</h3>
+  <pre class="big">Soạn bản trình bày phương án kỹ thuật dự án [tên dự án] theo "Quy chuẩn trình bày bản phương án kỹ thuật dự án (HTML5)".
+Chủ đầu tư: [..]. Đơn vị lập: [..]. Nguồn vốn: [ngân sách nhà nước / khác]. Số trang: [8–16].
+Đầu vào: [hiện trạng, số liệu có nguồn, yêu cầu, quy mô, thời gian].
+Lập mục Căn cứ pháp lý: kiểm từng văn bản còn hiệu lực trên vbpl.vn tại ngày lập, ghi rõ văn bản nào chưa kiểm được.
+Xuất 1 file HTML tự chứa, mỗi trang một .d-page, in được A4.</pre>
+</div></section>
+<section class="s" id="dung-qua-mcp"><div class="wrap">
+  <h2>Dùng quy chuẩn này qua MCP cho AI Agent</h2>
+  <p>Quy chuẩn này có sẵn cho trợ lý AI qua connector Dịch vụ công (module ContentGenerator). AI Agent tự tìm thấy, đọc nguyên văn quy chuẩn và soạn bản phương án kỹ thuật theo đúng khung, mẫu trang và cách dẫn căn cứ pháp lý ở trên. Xem giới thiệu tại trang <a href="dvc-contentgenerator-phuong-an-ky-thuat.html">MCP hỗ trợ AI Agent viết tài liệu trình bày phương án kỹ thuật dự án</a>.</p>
+</div></section>
+
+<section class="s" id="phan-bien"><div class="wrap">
+  <h2>Phản biện</h2>
+  <div class="grid2">
+    <div class="comp" style="padding:18px 20px"><h3 style="font:700 19px/1.3 var(--f-head);margin:0 0 8px">Vì sao nên làm</h3>
+      <ul class="d-checks" style="font-size:15px">
+        <li>Bản phương án kỹ thuật thường bị trả lại vì dẫn văn bản đã hết hiệu lực, nhất là năm 2026 khi Luật Công nghệ thông tin, Luật An toàn thông tin mạng và Nghị định 73/2019 lần lượt được thay. Một danh mục có ghi mức kiểm tra giúp người soạn biết dòng nào còn phải đối chiếu.</li>
+        <li>Mã căn cứ dẫn chiếu trong thân bài giúp người thẩm định thấy ngay mỗi yêu cầu kỹ thuật dựa trên văn bản nào.</li>
+        <li>Một khung 11 mục cùng phong cách trình bày giúp mọi phương án của đơn vị đọc giống nhau, người soạn chỉ còn lo nội dung; trợ lý AI cũng soạn được bản nháp đúng khung ngay lần đầu.</li>
+      </ul></div>
+    <div class="comp" style="padding:18px 20px"><h3 style="font:700 19px/1.3 var(--f-head);margin:0 0 8px">Nếu không làm thì sao</h3>
+      <ul class="d-dots" style="font-size:15px">
+        <li>Mỗi người tự tìm căn cứ pháp lý, dễ chép lại danh mục của dự án cũ có văn bản đã hết hiệu lực.</li>
+        <li>Yêu cầu kỹ thuật không có căn cứ và con số đo được thì khó bảo vệ khi thẩm định, khó nghiệm thu.</li>
+        <li>Danh mục căn cứ cũng có thể lỗi thời: quy chuẩn này chỉ hữu ích nếu mỗi phương án đều kiểm lại danh mục tại ngày lập.</li>
+      </ul></div>
+  </div>
+</div></section>
+<footer class="end"><div class="wrap">Quy chuẩn rút ra từ việc phân tích một tài liệu mẫu 8 trang A4, áp dụng cho bản trình bày phương án kỹ thuật dự án. Không dùng lại logo, tên hay hình ảnh của tài liệu gốc; mọi ví dụ là dữ liệu mẫu. Danh mục căn cứ pháp lý tra cứu ngày 18/12/2026, không phải ý kiến tư vấn pháp lý.</div></footer>
+
+</main>
+
+<script>
+{
+  const colors=[
+    ['--c-ink','#211F1E','Chữ tiêu đề'],['--c-text','#1F1F1F','Chữ thân'],['--c-muted','#656769','Dòng đầu trang'],
+    ['--c-amber','#F9A90C','Vàng chủ đạo, icon'],['--c-amber-2','#FABB1E','Dải chú thích'],['--c-amber-line','#FBC123','Viền khung nhấn'],
+    ['--c-orange','#F79110','Tiêu đề cạnh icon'],['--c-blue','#486FBF','Xanh chủ đạo, nhãn'],['--c-blue-deep','#26428B','Số liệu, biểu đồ'],
+    ['--c-blue-line','#879ED3','Viền khung'],['--c-blue-illus','#5880C8','Hình minh họa'],['--c-green','#38B73E','Chỉ cho dấu tích'],
+    ['--c-panel','#EEF8FD','Nền khối xanh nhạt'],['--c-pill','#F2F2F2','Nhãn sơ đồ'],['--c-cream','#FEF3D8','Nền bìa'],['--c-line','#C9C9C9','Đường nối']
+  ];
+  document.getElementById('sw').innerHTML=colors.map(([v,h,n])=>`<div class="sw"><i style="background:${h}"></i><div><b>${n}</b><code>${v} ${h}</code></div></div>`).join('');
+
+  // Sinh khối mã từ chính bản xem trước để mã và hình luôn khớp
+  for(const art of document.querySelectorAll('article.comp')){
+    const demo=art.querySelector('.demo');
+    const lines=demo.innerHTML.replace(/^\n+|\s+$/g,'').split('\n');
+    const ind=Math.min(...lines.filter(l=>l.trim()).map(l=>l.match(/^ */)[0].length));
+    const src=lines.map(l=>l.slice(ind)).join('\n');
+    const d=document.createElement('details');d.className='code';
+    d.innerHTML='<summary><span>Xem mã HTML</span><button class="copy" type="button">Chép mã</button></summary><pre></pre>';
+    d.querySelector('pre').textContent=src;
+    d.querySelector('button').addEventListener('click',async e=>{
+      e.preventDefault();const b=e.currentTarget;
+      try{await navigator.clipboard.writeText(src);b.textContent='Đã chép'}catch{b.textContent='Không chép được'}
+      setTimeout(()=>b.textContent='Chép mã',1600);
+    });
+    art.appendChild(d);
+  }
+}
+</script>
+<!-- toritech:foot -->
+<div id="tt-foot" role="contentinfo"><div class="tt-in"><h2>Cùng hạng mục: MCP &amp; AI Agent</h2><p class="tt-sub">Các dự án và hồ sơ khác của TORITECH trong hạng mục này.</p><ul><li><a href="van-thu-so-vi-pham-giao-thong.html"><img src="../assets/img/du-an/thumb/van-thu-so-vi-pham-giao-thong.webp" alt="" loading="lazy" width="112" height="59"><span><b>Văn thư số xử lý vi phạm giao thông</b><small>Mô phỏng 2.5D</small></span></a></li><li><a href="dvc-connector-ai.html"><img src="../assets/img/du-an/thumb/dvc-connector-ai.webp" alt="" loading="lazy" width="112" height="59"><span><b>DVC Connector – Tự động hoá dịch vụ công bằng AI</b><small>Trang sản phẩm</small></span></a></li><li><a href="claude-van-hanh-nhan-tin-cskh-mcp.html"><img src="../assets/img/du-an/thumb/claude-van-hanh-nhan-tin-cskh-mcp.webp" alt="" loading="lazy" width="112" height="59"><span><b>AI Agent vận hành hệ thống nhắn tin CSKH qua MCP</b><small>Mô phỏng 2.5D</small></span></a></li><li><a href="vmgportal-ai-sms.html"><img src="../assets/img/du-an/thumb/vmgportal-ai-sms.webp" alt="" loading="lazy" width="112" height="59"><span><b>VMGPortal – AI Agent vận hành Nền tảng nhắn tin SMS của VMG</b><small>Trang sản phẩm</small></span></a></li><li><a href="tu-dong-ban-bao-hiem-xe-qua-zalo.html"><img src="../assets/img/du-an/thumb/tu-dong-ban-bao-hiem-xe-qua-zalo.webp" alt="" loading="lazy" width="112" height="59"><span><b>Tự động bán bảo hiểm xe qua Zalo</b><small>Trang sản phẩm</small></span></a></li><li><a href="tro-ly-giao-thong-bao-hiem-tnds.html"><img src="../assets/img/du-an/thumb/tro-ly-giao-thong-bao-hiem-tnds.webp" alt="" loading="lazy" width="112" height="59"><span><b>Tặng gói trợ lý giao thông kèm bảo hiểm TNDS ô tô, xe máy</b><small>Mô hình tương tác</small></span></a></li><li><a href="ai-ho-tro-thu-tuc-hanh-chinh-cong.html"><img src="../assets/img/du-an/thumb/ai-ho-tro-thu-tuc-hanh-chinh-cong.webp" alt="" loading="lazy" width="112" height="59"><span><b>Mô hình AI hỗ trợ thủ tục hành chính công</b><small>Mô hình tương tác</small></span></a></li><li><a href="tro-ly-dong-hanh-tinh-than.html"><img src="../assets/img/du-an/thumb/tro-ly-dong-hanh-tinh-than.webp" alt="" loading="lazy" width="112" height="59"><span><b>Trợ lý AI đồng hành tinh thần cho người đi làm</b><small>Mô hình tương tác</small></span></a></li><li><a href="cong-chuyen-tiep-thong-bao-thue.html"><img src="../assets/img/du-an/thumb/cong-chuyen-tiep-thong-bao-thue.webp" alt="" loading="lazy" width="112" height="59"><span><b>Cổng chuyển tiếp thông báo thuế lên ứng dụng ngân hàng, ví điện tử</b><small>Mô hình tương tác</small></span></a></li><li><a href="tro-ly-ai-thue-ho-kinh-doanh.html"><img src="../assets/img/du-an/thumb/tro-ly-ai-thue-ho-kinh-doanh.webp" alt="" loading="lazy" width="112" height="59"><span><b>Trợ lý AI thuế cho hộ kinh doanh: nhắc hạn, tổng hợp doanh thu, chuẩn bị tờ khai</b><small>Mô hình tương tác</small></span></a></li><li><a href="dang-ky-kenh-nhan-thong-bao-dong-y-ky-so.html"><img src="../assets/img/du-an/thumb/dang-ky-kenh-nhan-thong-bao-dong-y-ky-so.webp" alt="" loading="lazy" width="112" height="59"><span><b>Đăng ký kênh nhận thông báo với sự đồng ý ký số, rút đồng ý trong 24 giờ</b><small>Mô hình tương tác</small></span></a></li><li><a href="dieu-phoi-lich-dang-kiem-khi-thai-xe-may.html"><img src="../assets/img/du-an/thumb/dieu-phoi-lich-dang-kiem-khi-thai-xe-may.webp" alt="" loading="lazy" width="112" height="59"><span><b>Điều phối lịch đăng kiểm ô tô và kiểm định khí thải xe máy, có AI Agent đặt lịch thay chủ xe</b><small>Mô hình tương tác</small></span></a></li><li><a href="doi-soat-hoa-don-dau-vao.html"><img src="../assets/img/du-an/thumb/doi-soat-hoa-don-dau-vao.webp" alt="" loading="lazy" width="112" height="59"><span><b>AI Agent đối soát hoá đơn điện tử đầu vào qua MCP</b><small>Mô hình tương tác</small></span></a></li><li><a href="ke-toan-ai-mcp.html"><img src="../assets/img/du-an/thumb/ke-toan-ai-mcp.webp" alt="" loading="lazy" width="112" height="59"><span><b>Kế toán AI qua MCP trên phần mềm kế toán MISA: chủ doanh nghiệp duyệt sổ sách trên điện thoại</b><small>Mô hình tương tác</small></span></a></li><li><a href="dvc-dvcbaohiemxahoi.html"><img src="../assets/img/du-an/thumb/dvc-dvcbaohiemxahoi.webp" alt="" loading="lazy" width="112" height="59"><span><b>DVCBaoHiemXaHoi – AI tra cứu và tải thông báo C12 BHXH</b><small>Trang sản phẩm</small></span></a></li><li><a href="dvc-misaketoan.html"><img src="../assets/img/du-an/thumb/dvc-misaketoan.webp" alt="" loading="lazy" width="112" height="59"><span><b>MISAKETOAN – Hỏi trợ lý AI số liệu tổng quan tài chính trên MISA Kế toán</b><small>Trang sản phẩm</small></span></a></li><li><a href="dvc-office365email.html"><img src="../assets/img/du-an/thumb/dvc-office365email.webp" alt="" loading="lazy" width="112" height="59"><span><b>Office365Email – Trợ lý AI đọc, lọc và gửi email Microsoft 365 doanh nghiệp</b><small>Trang sản phẩm</small></span></a></li><li><a href="dvc-contentgenerator-phuong-an-ky-thuat.html"><img src="../assets/img/du-an/thumb/dvc-contentgenerator-phuong-an-ky-thuat.webp" alt="" loading="lazy" width="112" height="59"><span><b>MCP hỗ trợ AI Agent viết tài liệu trình bày phương án kỹ thuật dự án</b><small>Trang sản phẩm</small></span></a></li></ul><a class="tt-more" href="../du-an-mcp-ai-agent.html">Xem toàn bộ hạng mục MCP &amp; AI Agent →</a><div class="tt-legal"><span>© CÔNG TY TNHH TORITECH · MST 0317545179</span><span>Hotline/Zalo <a href="tel:+84343902960">0343 902 960</a> · <a href="mailto:chau.nguyen@toritech.vn">chau.nguyen@toritech.vn</a></span><a href="../index.html">Trang chủ</a><a href="../du-an.html">Tất cả dự án</a><a href="../lien-he.html">Liên hệ</a><a href="../chinh-sach-bao-ve-du-lieu-ca-nhan.html">Bảo vệ dữ liệu cá nhân</a></div></div></div><script>(function(){function fit(){var W=document.documentElement.clientWidth;["tt-top","tt-foot"].forEach(function(id){var e=document.getElementById(id);if(!e)return;e.style.marginLeft="0";e.style.width="";var r=e.getBoundingClientRect();if(Math.abs(r.left)>.5||Math.abs(r.width-W)>.5){e.style.marginLeft=(-r.left)+"px";e.style.width=W+"px";e.style.maxWidth="none"}});var t=document.getElementById("tt-top");if(t){t.style.marginTop="0";var y=t.getBoundingClientRect().top+(window.scrollY||0);if(y>.5)t.style.marginTop=(-y)+"px"}}fit();addEventListener("resize",fit);addEventListener("load",fit)})();</script>
+<!-- /toritech:foot -->
+</body>
+</html>
