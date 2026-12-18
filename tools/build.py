@@ -101,7 +101,7 @@ def header(active):
             items.append(f'<li><a href="{it[0]}"{cur}>{it[1]}</a></li>')
     return f'''<a class="skip" href="#main">Bỏ qua điều hướng</a>
 <header class="site-header"><div class="wrap hdr">
-<a class="brand" href="index.html" aria-label="TORITECH – Trang chủ">{LOGO}<span>TORITECH<small>AI VISION · BOOKING · MCP</small></span></a>
+<a class="brand" href="./" aria-label="TORITECH – Trang chủ">{LOGO}<span>TORITECH<small>AI VISION · BOOKING · MCP</small></span></a>
 <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">☰</button>
 <nav class="site-nav" id="nav" aria-label="Điều hướng chính"><ul>{"".join(items)}</ul>
 <a class="btn btn-primary btn-sm nav-cta" href="lien-he.html">Liên hệ tư vấn</a></nav>
@@ -112,7 +112,7 @@ def footer():
     legal_li = "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in LEGAL_LINKS)
     return f'''<footer class="site-footer"><div class="wrap">
 <div class="foot">
- <div class="entity"><a class="brand" href="index.html">{LOGO}<span>TORITECH</span></a><br>
+ <div class="entity"><a class="brand" href="./">{LOGO}<span>TORITECH</span></a><br>
   <p><b>{CO["legal_name"]}</b></p>
   <p>MST: {CO["tax_id"]} · cấp ngày {CO["tax_date"]}</p>
   <p>Người đại diện theo pháp luật: {CO["rep"]}</p>
@@ -174,7 +174,7 @@ def org_jsonld():
     }
 
 
-def layout(path, title, desc, body, active=None, jsonld=None, scenes=True, dark_hero=True, og_image=None, noindex=False):
+def layout(path, title, desc, body, active=None, jsonld=None, scenes=True, dark_hero=True, og_image=None, noindex=False, canonical=True):
     og = og_image or SITE_URL + "assets/img/og.png"
     url = SITE_URL + ("" if path == "index.html" else path)
     ld = [org_jsonld()] + (jsonld or [])
@@ -189,7 +189,7 @@ def layout(path, title, desc, body, active=None, jsonld=None, scenes=True, dark_
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(full_title)}</title>
 <meta name="description" content="{escape(desc)}">
-<link rel="canonical" href="{url}">{'<meta name="robots" content="noindex, follow">' if noindex else ''}
+{f'<link rel="canonical" href="{url}">' if canonical else ''}{'<meta name="robots" content="noindex, follow">' if noindex else ''}
 <meta name="theme-color" content="#0b1426">
 <meta property="og:type" content="website"><meta property="og:site_name" content="TORITECH">
 <meta property="og:title" content="{escape(full_title)}"><meta property="og:description" content="{escape(desc)}">
@@ -219,13 +219,13 @@ def layout(path, title, desc, body, active=None, jsonld=None, scenes=True, dark_
 
 def page_hero(crumb, eyebrow, h1, lead, extra="", video=None, title=None):
     return f'''<section class="dark page-hero"><div class="wrap">
-<div class="crumbs"><a href="index.html">Trang chủ</a> / {crumb}</div>
+<div class="crumbs"><a href="./">Trang chủ</a> / {crumb}</div>
 <span class="eyebrow">{eyebrow}</span><h1>{h1}</h1><p class="lead">{lead}</p>{extra}
 {tools_bar(video=video, title=title or h1)}
 </div></section>'''
 
 
-def scene_block(key, anchor, title, problem, solution, bullets=None, flip=False, page="index.html", auto=False):
+def scene_block(key, anchor, title, problem, solution, bullets=None, flip=False, page="./", auto=False):
     bl = "".join(f"<li>{b}</li>" for b in (bullets or []))
     bl = f'<ul class="check" style="margin-bottom:16px">{bl}</ul>' if bl else ""
     return f'''<article class="scene{" flip" if flip else ""} reveal" id="{anchor}" data-scene-root data-state="solution">
@@ -385,7 +385,7 @@ def p_index():
 <ul class="check"><li><b>Mã hoá đầu cuối</b> – dữ liệu được mã hoá khi truyền (TLS) và khi lưu trữ.</li><li><b>RBAC cho người và AI Agent</b> – mỗi MCP Server chỉ thấy đúng phạm vi được cấp.</li><li><b>Lưu trữ tại Việt Nam</b> – Data Residency theo Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15.</li><li><b>On-Premise / Private Cloud</b> – dữ liệu không rời hạ tầng của cơ quan.</li><li><b>Audit Log &amp; Human-in-the-loop</b> – mọi hành động của AI đều truy vết được.</li></ul>
 <p style="margin-top:18px"><a class="btn btn-dark" href="trust-center.html">Vào Trust Center</a></p></div>
 <div class="scene reveal" data-scene-root data-state="solution" style="grid-template-columns:1fr"><div class="scene-stage"><canvas data-scene="trust" data-auto role="img" aria-label="Minh hoạ 2.5D các lớp bảo mật dữ liệu"></canvas></div>
-{tools_bar(video="trust", video_name="toritech-bao-mat", share_url="index.html#trust", title="Kiến trúc bảo mật TORITECH", print_btn=False)}</div>
+{tools_bar(video="trust", video_name="toritech-bao-mat", share_url="./#trust", title="Kiến trúc bảo mật TORITECH", print_btn=False)}</div>
 </div></section>
 
 <section style="padding-top:0"><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">Ecosystem &amp; Integration</span><h2>Kết nối mượt với hạ tầng sẵn có</h2></div>{integrations_html()}</div></section>
@@ -679,8 +679,9 @@ def p_legal(path, title, desc, sections, intro):
 
 
 def p_404():
-    body = '<section class="dark page-hero" style="min-height:50vh"><div class="wrap"><span class="eyebrow">404</span><h1>Không tìm thấy trang</h1><p class="lead">Đường dẫn có thể đã thay đổi. Quay lại trang chủ hoặc xem các giải pháp.</p><div class="actions"><a class="btn btn-primary" href="index.html">Về trang chủ</a><a class="btn btn-ghost" href="du-an.html">Dự án &amp; Hồ sơ</a></div></div></section>'
-    html = layout("404.html", "Không tìm thấy trang", "Trang không tồn tại.", body, scenes=False)
+    body = '<section class="dark page-hero" style="min-height:50vh"><div class="wrap"><span class="eyebrow">404</span><h1>Không tìm thấy trang</h1><p class="lead">Đường dẫn có thể đã thay đổi. Quay lại trang chủ hoặc xem các giải pháp.</p><div class="actions"><a class="btn btn-primary" href="./">Về trang chủ</a><a class="btn btn-ghost" href="du-an.html">Dự án &amp; Hồ sơ</a></div></div></section>'
+    # Trang 404 không lập chỉ mục, không canonical (được phục vụ ở mọi đường dẫn không tồn tại)
+    html = layout("404.html", "Không tìm thấy trang", "Trang không tồn tại.", body, scenes=False, noindex=True, canonical=False)
     # 404 có thể được phục vụ ở đường dẫn con → dùng base tuyệt đối
     return html.replace("<head>\n", f'<head>\n<base href="{SITE_URL}">\n', 1)
 
@@ -696,9 +697,11 @@ def write(path, content):
 # Cho phép rõ ràng bot tìm kiếm và bot AI (tìm kiếm, trích dẫn). Lưu ý: tường lửa/CDN phải không chặn các bot này.
 AI_BOTS = ["Googlebot", "Bingbot", "Google-Extended", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot",
            "Claude-User", "PerplexityBot", "Perplexity-User", "Applebot", "Applebot-Extended", "CCBot", "DuckDuckBot", "coccocbot-web"]
+# /cdn-cgi/: đường dẫn do Cloudflare tự sinh (vd. /cdn-cgi/l/email-protection khi bật Email Obfuscation) – không phải trang
+# của site; để bot thu thập sẽ thành lỗi "Duplicate without user-selected canonical" trên Search Console.
 ROBOTS = ("# robots.txt – TORITECH (sinh bởi tools/build.py)\n# Bản đồ năng lực cho AI: {site}llms.txt\n\n"
-          + "".join(f"User-agent: {b}\n" for b in AI_BOTS) + "Allow: /\n\n"
-          + "User-agent: *\nAllow: /\n\nSitemap: {site}sitemap.xml\n")
+          + "".join(f"User-agent: {b}\n" for b in AI_BOTS) + "Allow: /\nDisallow: /cdn-cgi/\n\n"
+          + "User-agent: *\nAllow: /\nDisallow: /cdn-cgi/\n\nSitemap: {site}sitemap.xml\n")
 
 
 def main():
