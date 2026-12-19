@@ -243,6 +243,14 @@
       "title": "Quy chuẩn trình bày bản phương án kỹ thuật dự án (HTML5) và căn cứ pháp lý",
       "desc": "Mẫu quy chuẩn HTML5 để soạn bản phương án kỹ thuật dự án: khung 11 mục theo Nghị định 45/2026, khối nội dung A4, giọng văn và danh mục 20 văn bản căn cứ pháp lý có ghi mức độ đã kiểm tra.",
       "kind": "Trang sản phẩm"
+    },
+    {
+      "artifact_slug": "dvc-portalvmg",
+      "href": "du-an/dvc-portalvmg.html",
+      "cat": "mcp",
+      "title": "Module PortalVMG – Trợ lý AI tra cứu số dư, lịch sử tin nhắn và nhà mạng trên Nền tảng nhắn tin SMS của VMG",
+      "desc": "Trợ lý AI tra cứu tài khoản, phân quyền, số dư, lịch sử tin nhắn đã gửi và nhà mạng theo số điện thoại trên Nền tảng nhắn tin SMS của VMG – chỉ đọc, không gửi tin. Dự án demo miễn phí thuộc connector Dịch vụ công.",
+      "kind": "Trang sản phẩm"
     }
   ],
   "docs": [],
