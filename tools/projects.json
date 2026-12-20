@@ -115,7 +115,10 @@
       "title": "Review đơn vị dịch vụ – ví dụ: Review trạm đăng kiểm",
       "desc": "Mô hình trang review đơn vị dịch vụ, minh hoạ bằng trạm đăng kiểm: danh bạ toàn quốc lấy từ API, bản đồ, giờ làm việc, đánh giá của khách hàng và đặt lịch trực tuyến. Áp dụng được cho garage, cứu hộ, bảo hiểm và các loại cơ sở dịch vụ khác.",
       "kind": "Mô hình tương tác",
-      "old_href": ["showcase/danh-ba-dang-kiem-ttdk.html", "du-an/danh-ba-dang-kiem-ttdk.html"]
+      "old_href": [
+        "showcase/danh-ba-dang-kiem-ttdk.html",
+        "du-an/danh-ba-dang-kiem-ttdk.html"
+      ]
     },
     {
       "artifact_slug": "5fb07d09-0c0e-48ae-8279-456526268702",
@@ -301,6 +304,31 @@
       "artifact_slug": "f59ceacb-31cb-49a5-9a33-a6ed5d6a6778",
       "title": "Chỉ mục ý tưởng hệ thống và căn cứ pháp lý",
       "reason": "tài liệu làm việc nội bộ: chỉ mục tài liệu, bảng giá của đơn vị khác, nhu cầu của một trường đại học cụ thể, có nhắc thông báo C12 BHXH của đơn vị – không phải mô hình/dự án công ty"
+    },
+    {
+      "artifact_slug": "821384ab-eed0-401d-a7df-2ed116e74a9f",
+      "title": "Hệ sinh thái Đại học số · bản rút gọn",
+      "reason": "cần chủ sở hữu duyệt: phương án trình một trường đại học cụ thể (tên trường ở trang bìa/nội dung, nhắc buổi trao đổi với lãnh đạo trường) – tên riêng gắn liền nội dung"
+    },
+    {
+      "artifact_slug": "d8c4f3a3-d188-4052-aff9-b1f1ff79a725",
+      "title": "Hệ sinh thái Đại học số · bản sửa theo góp ý",
+      "reason": "cần chủ sở hữu duyệt: phương án trình một trường đại học cụ thể (tên trường ở trang bìa/nội dung, nhắc buổi trao đổi với lãnh đạo trường, sản phẩm của đơn vị khác EduLink, DTSoft) – tên riêng gắn liền nội dung"
+    },
+    {
+      "artifact_slug": "3361d066-6179-4581-9209-fde3c9b712a6",
+      "title": "Hệ sinh thái Đại học số · Phương án kiến trúc và giải pháp",
+      "reason": "cần chủ sở hữu duyệt: phương án trình một trường đại học cụ thể (tên trường ở trang bìa/nội dung, nhắc buổi trao đổi với lãnh đạo trường, sản phẩm của đơn vị khác EduLink, DTSoft) – tên riêng gắn liền nội dung"
+    },
+    {
+      "artifact_slug": "42ff4097-4e7a-487e-8f43-3151ee70019b",
+      "title": "Danh mục yêu cầu và tính năng nền tảng đại học số",
+      "reason": "cần chủ sở hữu duyệt: phương án trình một trường đại học cụ thể (tên trường ở trang bìa/nội dung, nhắc buổi trao đổi với lãnh đạo trường; ghi rõ yêu cầu do trường nêu) – tên riêng gắn liền nội dung, là tài liệu dự thảo trao đổi với khách"
+    },
+    {
+      "artifact_slug": "cbf97a77-0eac-434b-a0c7-a3bc66e956fe",
+      "title": "Hàng chờ đẩy lên repo ZWorld",
+      "reason": "công cụ nội bộ (hàng chờ file đẩy lên repo GitHub), không phải mô hình/dự án công ty"
     }
   ]
 }
