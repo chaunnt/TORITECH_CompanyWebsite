@@ -626,19 +626,23 @@ def p_docs():
 <tr><td>AI Vision &amp; VMS</td><td>Bộ thu luồng RTSP/ONVIF, dịch vụ suy luận AI, lưu trữ video/sự kiện, bản đồ giám sát</td><td>Edge tại cơ sở + trung tâm (Cloud VN / On-Premise)</td></tr>
 <tr><td>Đặt lịch &amp; Điều phối</td><td>Core (bộ đếm slot, sổ sự kiện ký số, đối soát), Edge node tại đối tác, dịch vụ thông báo</td><td>Core tại Việt Nam; Edge trên hạ tầng đối tác</td></tr>
 <tr><td>MCP &amp; AI Agent</td><td>MCP Server theo lĩnh vực, cổng xác thực OAuth/API key, Audit Log, hàng đợi phê duyệt</td><td>SaaS hoặc Private Cloud của khách hàng</td></tr></tbody></table>
-<h2 id="api">2. Kết nối MCP Server</h2>
-<p>MCP Server của TORITECH dùng giao thức Model Context Protocol qua HTTP (Streamable HTTP). Các trợ lý hỗ trợ MCP như Claude, ChatGPT, Gemini, Copilot có thể thêm connector bằng URL do TORITECH cấp.</p>
+<h2 id="api">2. Kết nối MCP Server và API chung</h2>
+<p>MCP Server NOVARIACE × TORITECH dùng endpoint https://novariace.toritech.vn/MCP. Các trợ lý AI hỗ trợ MCP có thể kết nối theo hướng dẫn và thông tin xác thực được cấp cho từng khách hàng. TORITECH đồng thời cung cấp API chung (REST) cho ứng dụng, backend và đối tác; MCP và REST API là hai giao diện bổ trợ, không thay thế lẫn nhau.</p>
 <ol><li>Nhận URL MCP và API key (hoặc thực hiện đăng nhập OAuth) sau khi kích hoạt dịch vụ.</li><li>Trong trợ lý AI, mở phần cài đặt connector / tích hợp, thêm connector tuỳ chỉnh với URL được cấp.</li><li>Khai báo key theo hướng dẫn kèm theo; không chia sẻ key qua kênh công khai.</li><li>Thử một lệnh chỉ đọc, ví dụ: “Liệt kê các công cụ có sẵn”.</li></ol>
 <div class="note">Key là thông tin bí mật của từng khách hàng. Khi nghi bị lộ, liên hệ TORITECH để thu hồi key và xoá thông tin đã lưu.</div>
 <h3>Ví dụ cấu hình (giá trị giả lập)</h3>
 <pre style="background:#0b1426;color:#e2e8f0;padding:16px;border-radius:12px;overflow:auto;font-size:.85rem">{{
   "mcpServers": {{
     "toritech-dvc": {{
-      "url": "https://mcp.example.vn/dvc",
+      "url": "https://novariace.toritech.vn/MCP",
       "headers": {{ "Authorization": "Bearer ••••••••••••" }}
     }}
   }}
 }}</pre>
+<h3>Ví dụ API chung – TaskBoard</h3><p>API REST có thể được gọi trực tiếp từ ứng dụng hoặc backend. Ví dụ route gửi yêu cầu lên hàng đợi điều phối:</p><pre style="background:#0b1426;color:#e2e8f0;padding:16px;border-radius:12px;overflow:auto;font-size:.85rem">POST https://novariace.toritech.vn/TaskBoard/user/submitNewTaskRequestForCoordinatorReview
+Content-Type: application/json
+
+{ "requestTitle": "Yêu cầu kiểm tra mẫu", "requesterName": "Demo Agent", "requestCategory": "OTHER" }</pre><p class="note">Đây là route TaskBoard cụ thể; không đại diện toàn bộ danh mục API. Payload đầy đủ, xác thực và response phải theo tài liệu API được cấp. Không gửi API key, OTP hoặc dữ liệu cá nhân trong ví dụ công khai.</p>
 <h2 id="dat-lich-api">3. API đặt lịch (tóm tắt)</h2>
 <table><thead><tr><th>Luồng</th><th>Mô tả</th></tr></thead><tbody>
 <tr><td>Lấy giờ trống</td><td>Đọc snapshot khung giờ theo cơ sở/ngày (cache 30–60 giây)</td></tr>
