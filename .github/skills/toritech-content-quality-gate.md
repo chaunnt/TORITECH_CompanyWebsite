@@ -19,7 +19,15 @@ Use this gate for every TORITECH website page. **Every page must be scored befor
 4. List unresolved defects, assumptions, blockers and checks not performed.
 5. Link the PR and final scorecard in the GitHub Issue.
 
-## 2. Scoring rubric (100 points)
+## 2. Strategic alignment and evidence gate
+
+Before assigning the seven-dimension score, the Baseline and Final review must also document the page's strategic fit using `.github/skills/toritech-ai-first-strategy.md`: Public Services, ERP, SME, enabling capability or legacy case study. Record existing verified capabilities, AI-connectivity opportunities, required integrations, conventional functions that must not be mislabeled as AI, and proposed narrative. Do not force a page into a market domain.
+
+Apply `.github/skills/toritech-evidence-metrics-benchmark.md` to every quantitative claim. Every number must be labeled by evidence type and include source/method/date/scope/limitations. Unsupported performance, savings, security or adoption metrics are critical failures. Where evidence is absent, specify a benchmark plan rather than inventing a number.
+
+Every legacy page must be reframed around how existing systems can be connected to AI where technically plausible. Preserve historical facts and distinguish current, tested, proposed and roadmap capabilities. Do not rename ordinary rules, dashboards, notifications or CRUD functions as AI without an actual AI component.
+
+## 3. Scoring rubric (100 points)
 
 | Dimension | Max | What earns the points |
 |---|---:|---|
@@ -40,7 +48,7 @@ Use this gate for every TORITECH website page. **Every page must be scored befor
 
 Do not award points for content that merely exists if it is inaccurate, unclear or unsupported. If a check cannot be performed, mark it **Not verified**, explain why, and do not silently award full points.
 
-## 3. Release gates
+## 4. Release gates
 - **90–100:** ready for independent review/merge if all critical checks pass.
 - **80–89:** minor revisions required.
 - **70–79:** substantial revision required.
@@ -48,8 +56,12 @@ Do not award points for content that merely exists if it is inaccurate, unclear 
 - Any critical failure blocks release regardless of score.
 - A low baseline score is not a reason to rush or rewrite everything; prioritize issues by user impact, evidence and risk.
 
-## 4. Critical failures
+## 5. Critical failures
 - Fabricated facts, clients, metrics, certifications, integrations or deployment status.
+- Unsupported numerical claims, unfair comparisons, missing benchmark method or presenting estimates/targets as measured outcomes.
+- Strategic positioning contradicts the AI-First / AI Connectivity direction without an explicit approved exception.
+- Legacy conventional features are falsely represented as AI capabilities.
+- Data-residency, provider no-training, privacy, security or “no installation” guarantees exceed verified architecture, plan terms or deployment scope.
 - Demo/illustrative values presented as production results.
 - Unsupported legal, security, privacy, performance or commercial guarantees.
 - AI capability overstated; human approval or permissions omitted where material.
@@ -58,13 +70,17 @@ Do not award points for content that merely exists if it is inaccurate, unclear 
 - Personal, confidential or credential data exposed in page content or source.
 - Page title/description materially misrepresent the page.
 
-## 5. Page-specific checklist
+## 6. Page-specific checklist
 ### Customer communication
 - [ ] The title says what the customer can accomplish, not merely the technology name.
 - [ ] The H1 and first screen explain the target user, task and value.
 - [ ] Acronyms are expanded or explained in plain language.
 - [ ] Named AI platforms and third-party systems are listed only when compatibility is verified.
 - [ ] Claims distinguish support/assistance from autonomous execution.
+- [ ] Page is mapped to Public Services, ERP, SME, enabling capability or legacy case study.
+- [ ] Legacy capabilities are accurately reframed as AI-connectable only where technically plausible.
+- [ ] Quantitative claims follow the Evidence & Metrics skill and include source, date, method, scope and limitations.
+- [ ] Manual vs browser/UI AI vs MCP comparisons use equivalent tasks and fair test conditions.
 
 ### Content and evidence
 - [ ] Scope, actors, workflow, inputs, outputs and exceptions are clear.
@@ -85,7 +101,7 @@ Do not award points for content that merely exists if it is inaccurate, unclear 
 - [ ] Links, CTAs, forms, images and scripts work.
 - [ ] No console errors or unintended regressions.
 
-## 6. Required scorecard format
+## 7. Required scorecard format
 Post this in the GitHub Issue twice: once before edits (Baseline), once after edits (Final).
 
 ```text
@@ -115,5 +131,5 @@ NOT VERIFIED / BLOCKERS:
 
 For the Final scorecard, replace the proposed title/H1/meta with the actual values and add PR link, test results and a concise before/after score delta.
 
-## 7. Review output
+## 8. Review output
 The independent reviewer must verify the scorecard against the actual page and PR. Record the review score, critical failures, evidence inspected and remaining blockers. Do not mark a page passed if its scorecard is missing or behavior/claims could not be verified.
