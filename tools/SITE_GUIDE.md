@@ -15,6 +15,7 @@ Tài liệu nội bộ (không deploy). Dùng khi cần thêm/sửa trang, và c
 - Thêm dự án: `python3 tools/add_work.py ...` (xem docstring) → `python3 tools/build.py`. Không cần mở `projects.json`.
 - Kiểm tra nhanh sau build: script playwright mở trang `du-an*.html`, `lien-he.html` và từng `du-an/*.html` (không lỗi JS; `#tt-top` ở y=0 không bị che; cuộn hết trang thấy `#tt-foot`).
 - Không dùng chữ "showcase" ở URL/tên/nội dung mới. Thư mục `showcase/` chỉ còn trang chuyển hướng cho link cũ đã chia sẻ (sinh tự động từ `old_href`).
+- Mô tả meta/OG của trang dự án (20/12/2026): build lấy `meta_desc` trong `projects.json` nếu có, nếu không thì rút gọn `desc` còn ≤ 160 ký tự (giữ các câu đầu, hoặc cắt ở ranh giới từ + "…"). Thẻ `<meta name="description">` riêng của artifact bị bỏ để không trùng. Cần mô tả chính xác hơn bản rút gọn → thêm `meta_desc`.
 - Lập chỉ mục Google (18/12/2026):
   - Đổi tên/đường dẫn trang dự án đã đăng → thêm đường dẫn cũ vào `old_href` (một chuỗi hoặc danh sách) để build sinh trang chuyển hướng, tránh lỗi 404 trên Search Console. Trang gỡ vì cơ mật thì để 404, không chuyển hướng.
   - Link về trang chủ dùng `./` (trang gốc) hoặc `../` (trang trong `du-an/`), không dùng `index.html` (tránh URL trùng `/index.html`).

@@ -256,3 +256,4 @@ a.contact-ch{display:flex;flex-direction:column;gap:6px;color:inherit;text-decor
 a.contact-ch h3{margin:2px 0;word-break:break-word}a.contact-ch p{color:var(--muted);margin:0 0 8px;flex:1}
 a.contact-ch .btn{align-self:flex-start}a.contact-ch:hover{border-color:#14b8a6}
 .filters a.tool{text-decoration:none}.filters a.tool[aria-current]{background:#14b8a6;color:#04201c;border-color:#14b8a6}
+:focus-visible{outline:3px solid #22d3ee;outline-offset:2px;border-radius:4px}
