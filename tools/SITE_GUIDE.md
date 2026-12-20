@@ -13,9 +13,9 @@ Tài liệu nội bộ (không deploy). Dùng khi cần thêm/sửa trang, và c
 ## 0b. Quy tắc trình bày bắt buộc (chủ sở hữu 20/12/2026)
 - **Tên URL tối thiểu 5 từ**, không dấu, nối bằng gạch ngang, khớp tiêu đề trang (vd. `ket-noi-ai-voi-phan-mem-va-du-lieu-mcp.html` cho "Kết nối AI với phần mềm và dữ liệu (MCP)"). Đổi URL trang đã đăng: trang site thêm vào `SITE_REDIRECTS` trong `tools/build.py`, trang dự án thêm `old_href`; build sinh trang chuyển hướng (noindex, canonical về URL mới) và sitemap chỉ ghi URL mới. URL ngắn hiện có (`dat-lich.html`, `ai-vision-vms.html`, `lien-he.html`…) chỉ đổi khi có yêu cầu.
 - **Không tạo nút "Xuất MP4"** hay công cụ dựng video trên trang. Mỗi trang chỉ một thanh công cụ (Chia sẻ, In/PDF) ở đầu trang, không lặp ở từng khối.
-- **Không dùng JavaScript animation để hiển thị dữ liệu/nội dung**: không canvas minh hoạ động, không hiệu ứng hiện dần khi cuộn, không số đếm chạy. Mọi nội dung và số liệu phải có sẵn trong HTML tĩnh để LLM và công cụ tìm kiếm đọc được; minh hoạ dùng bảng, danh sách, ảnh tĩnh có alt. (`scenes.js` đã gỡ; `scene_block()` sinh khối Vấn đề/Giải pháp tĩnh.)
+- **Ưu tiên paragraph, không bảng và không cuộn ngang**: bài viết công khai dùng tiêu đề rõ và các đoạn văn ngắn; không dùng bảng dữ liệu, bảng so sánh hoặc khối nội dung cần cuộn ngang. Thay bảng bằng các đoạn có tiêu đề hoặc thẻ giải thích. Nội dung và số liệu phải có sẵn trong HTML tĩnh; minh họa dùng HTML/CSS hoặc SVG tĩnh co giãn theo màn hình, có mô tả bằng chữ. Không dùng JavaScript animation để hiển thị dữ liệu/nội dung.
 - **Không dùng chữ "phạt nguội"** trên website (nhạy cảm); dùng cách nói chung như "tiện ích giao thông", "tra cứu thông tin phương tiện".
-- **Số liệu ước tính/giả định** (so sánh thời gian, token, giờ công…) phải ghi rõ "kịch bản ước tính, không phải số đo thực tế" và liệt kê giả định tính toán ngay cạnh bảng.
+- **Tách nội dung giới thiệu và tài liệu chuyên sâu**: bài giải pháp chỉ dẫn tới trang benchmark riêng benchmark-danh-gia-hieu-qua-mcp.html; chỉ dẫn tới tai-lieu.html#thu-nghiem-mcp cho code sample, cấu hình và ví dụ API. Không đưa bảng benchmark, log chạy thử hoặc code sample vào bài giải pháp. Số liệu ước tính phải được gắn nhãn và lưu trong trang benchmark hoặc tài liệu tương ứng.
 - Được phép nêu (chủ sở hữu 20/12/2026): TTDK – Đặt lịch đăng kiểm (ttdk.com.vn), TAMOVE (tamove.vn), "Đối tác chiến lược mảng giao thông và dịch vụ công của MoMo và ZaloPay".
 
 ## 0. Quy tắc làm việc tiết kiệm (đọc trước)
@@ -49,13 +49,13 @@ Tài liệu nội bộ (không deploy). Dùng khi cần thêm/sửa trang, và c
 - Phần **Phản biện** trong trang dự án là nội dung viết tay (khối `<section id="phan-bien">` ngay trước `<!-- toritech:foot -->`), không nằm trong marker của build → build giữ nguyên. Khi thay bản HTML mới của artifact, phải giữ/viết lại phần này.
 - Trang dự án viết trực tiếp cho website (không có artifact): `artifact_slug` dạng `site-<ten>` (ví dụ `site-vmgportal`, `site-bao-hiem-zns`), dùng `../assets/css/site.css`.
 - Trang Liên hệ: **không có form**; chỉ nút bấm trực tiếp Email (mailto, tiêu đề theo `?topic=`), Gọi, Zalo.
-- Mỗi giải pháp: cảnh 2.5D (Vấn đề ↔ Giải pháp), năng lực, lợi ích theo vai trò (quản lý vs kỹ thuật), bảng thông số, dự án liên quan, CTA.
+- Mỗi giải pháp: nêu vấn đề và giải pháp trước; tiếp theo là khả năng, lợi ích theo vai trò, quy trình, căn cứ pháp lý, rồi mới đến chi tiết kỹ thuật và dự án liên quan. Dùng paragraph ngắn và hình minh họa tĩnh; không dùng bảng hoặc cuộn ngang.
 - Footer 4 cột (Pháp nhân · Sản phẩm · Tài nguyên · Pháp lý) + dải pháp lý.
 - Mọi trang: một thanh công cụ ở đầu trang gồm Chia sẻ (FB, Zalo, LinkedIn, X, Telegram, Email, copy, Web Share) và In/PDF; **không** có nút Xuất MP4; OG image, JSON-LD, canonical; cập nhật `sitemap.xml`, `llms.txt` (build.py tự làm).
 
 ## 3. Trang pháp lý bắt buộc (đã có – giữ đồng bộ)
 Điều khoản sử dụng · Bảo vệ dữ liệu cá nhân & sinh trắc học · Bảo mật & quản trị AI/MCP · Miễn trừ trách nhiệm dữ liệu dịch vụ công · DPA · SLA & quy chuẩn kỹ thuật · Thanh toán/hoàn huỷ/gia hạn · Cookie. Thông tin pháp nhân ở footer + Về chúng tôi.
-- Căn cứ hiện hành: Luật BVDLCN 91/2025/QH15 + NĐ 356/2025/NĐ-CP (thay NĐ 13/2023 từ 01/01/2026); Luật Dữ liệu 60/2024/QH15; Luật GDĐT 20/2023/QH15; Luật TMĐT 122/2025/QH15; Luật BVQLNTD 19/2023/QH15; QCVN 103:2024/BGTVT.
+- Căn cứ pháp lý cần sàng lọc cho bài viết phần mềm/dữ liệu: Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15 và Nghị định 356/2025/NĐ-CP (cùng hiệu lực 01/01/2026; NĐ 356 thay NĐ 13/2023); Luật An ninh mạng 116/2025/QH15 (hiệu lực 01/07/2026); Luật Dữ liệu 60/2024/QH15 (hiệu lực 01/07/2025); Luật An ninh dữ liệu 39/2026/QH16 (hiệu lực 01/07/2027, chưa có hiệu lực tại 20/12/2026). Bổ sung luật chuyên ngành khi quy trình thực tế yêu cầu. Mọi bài cần có đoạn căn cứ pháp lý phù hợp và link văn bản chính thức; không khẳng định mọi điều khoản áp dụng giống nhau cho mọi phần mềm.
 - Trước khi trích dẫn văn bản pháp luật mới: tra cứu xác minh số hiệu, năm, hiệu lực.
 - Còn treo: luật sư rà soát trang pháp lý & con số SLA; email support/security/dpo; logo Bộ Công Thương nếu bật thanh toán trực tuyến.
 
@@ -64,7 +64,7 @@ Tài liệu nội bộ (không deploy). Dùng khi cần thêm/sửa trang, và c
 |---|---|---|
 | Mở bài | Nêu vấn đề & giá trị trong 3 câu đầu | Vòng vo, định nghĩa sách giáo khoa |
 | Nội dung | Ví dụ thực tế, cơ chế kỹ thuật, số liệu có nguồn | Hứa hẹn chung chung, số liệu bịa |
-| Trình bày | H1 duy nhất, H2/H3 cụ thể, đoạn ≤ 3–4 dòng, bảng/bullet | Khối chữ đặc |
+| Trình bày | H1 duy nhất, H2/H3 cụ thể, đoạn ngắn, paragraph có tiêu đề, ảnh/diagram tĩnh co giãn | Bảng, danh sách dày, khối chữ đặc, cuộn ngang |
 | Văn phong | Chuyên gia, điềm tĩnh; giải thích viết tắt lần đầu (MCP, VMS, RBAC, SLA…) | "Siêu phẩm", "số 1", "duy nhất" |
 | An toàn dữ liệu | Che khuôn mặt, biển số, SĐT cá nhân, CCCD, API key/token; dùng dữ liệu giả lập | Lộ thông tin thật |
 | Chuyển đổi | CTA đúng ngữ cảnh (giữa bài + cuối bài) | Kết thúc cụt |
@@ -95,3 +95,11 @@ Thêm hàm `p_<ten>()` trong `tools/build.py` (hoặc trang pháp lý trong `too
 - After adding or editing an article, run the build and inspect generated links for local path/anchor validity. Confirm same-category and cross-category links are relevant, not merely present.
 - Every new or materially revised page must score at least 90/100 under `.github/skills/toritech-content-quality-gate.md`; portfolio mean target is greater than 90/100. No score inflation and no release with critical failures.
 - Agent-specific instruction files must point to the shared skills; do not create parallel SEO/editorial standards in CLAUDE.md, GEMINI.md or other agent-specific files.
+
+## 10. Thứ tự nội dung và cách trình bày bài giải pháp (chủ sở hữu 20/12/2026)
+- Ưu tiên người đọc: Vấn đề → Giải pháp → Tính năng/công việc có thể thực hiện → Cách hoạt động → Lợi ích → Bảo mật và căn cứ pháp lý → Triển khai → Chi tiết kỹ thuật → Benchmark tham khảo → FAQ/CTA.
+- Các phần kỹ thuật, kiến trúc chi tiết và số liệu benchmark đặt sau nội dung giải pháp. Bài giải pháp chỉ có một đoạn giới thiệu và link sang trang benchmark riêng benchmark-danh-gia-hieu-qua-mcp.html; không chép lại phương pháp, nhóm đối chứng hoặc kết quả vào bài.
+- Code sample, payload, endpoint thử nghiệm và hướng dẫn cấu hình đặt trong tai-lieu.html#thu-nghiem-mcp, không đặt trong bài giới thiệu.
+- Nội dung bài viết trình bày bằng heading và paragraph ngắn; không dùng bảng, không tạo khối cuộn ngang hoặc nội dung bắt người đọc cuộn ngang trên mobile. Thay bảng bằng các đoạn có tiêu đề hoặc card có đoạn mô tả.
+- Mọi bài viết phần mềm, dữ liệu, AI hoặc dịch vụ số phải có đoạn Tuân thủ pháp luật và bảo vệ dữ liệu, nêu văn bản phù hợp với phạm vi thực tế, ngày hiệu lực và link nguồn chính thức. Không dùng danh sách luật như một tuyên bố chứng nhận tuân thủ.
+- Tên luật cần được cập nhật theo ngày viết. Tại 20/12/2026, sàng lọc Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15, NĐ 356/2025/NĐ-CP, Luật An ninh mạng 116/2025/QH15, Luật Dữ liệu 60/2024/QH15; Luật An ninh dữ liệu 39/2026/QH16 sẽ có hiệu lực 01/07/2027.
