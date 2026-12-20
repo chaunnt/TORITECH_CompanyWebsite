@@ -1,6 +1,7 @@
 # Gemini instructions
 
-Before editing this repository, read `AGENTS.md` and the shared skills under `.github/skills/`. Follow the claimed issue, use customer-outcome-first language, verify integrations and claims, and complete the shared quality gate. Do not create a separate editorial standard.
+Mọi quy tắc của website nằm trong `.github/skills/` (nguồn duy nhất, chủ sở hữu 20/12/2026). Trước khi làm, đọc `.github/skills/README.md` rồi các skill trong đó, kể cả `toritech-quy-tac-dang-mau-thuan-cho-chu-so-huu-chon.md`.
 
+File này chỉ là ghi chú tham khảo, không chứa quy tắc riêng. Muốn thêm hay đổi quy tắc: sửa skill tương ứng theo hướng dẫn trong `.github/skills/README.md`.
 
-Follow `.github/skills/toritech-ai-first-strategy.md` and `.github/skills/toritech-evidence-metrics-benchmark.md` as mandatory shared rules. The repository is AI-First and currently focuses on AI connectivity/MCP for Public Services, ERP and SME. Reframe legacy pages accurately; never invent AI capability or numerical evidence.
+All website rules live in `.github/skills/` (single source of truth). Read `.github/skills/README.md` and every skill it lists before working. This file is only a pointer; do not add rules here.

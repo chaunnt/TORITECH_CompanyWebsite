@@ -1,6 +1,13 @@
 # TORITECH Shared Website Skills
 
+**Nguồn quy tắc duy nhất của website (chủ sở hữu 20/12/2026).** Mọi quy tắc nằm trong thư mục `.github/skills/`. `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, `tools/SITE_GUIDE.md` và file của agent khác chỉ ghi chú trỏ về đây, không chứa quy tắc riêng.
+
 All agents working on this repository must read the shared skills before creating or editing website pages.
+
+## Cách thêm hoặc đổi một quy tắc
+1. Ghi quy tắc vào đúng skill theo chủ đề (danh sách bên dưới); không ghi vào AGENTS.md, SITE_GUIDE hay file của từng agent.
+2. Tìm trong toàn bộ `.github/skills/` các dòng cũ nói khác đi (`grep -rn` theo từ khoá) và sửa luôn trong cùng PR. Không chắc bên nào đúng thì ghi vào `toritech-quy-tac-dang-mau-thuan-cho-chu-so-huu-chon.md` và hỏi chủ sở hữu.
+3. Kiểm lại các trang đang có theo quy tắc mới (đếm số trang vi phạm) và ghi kết quả trong PR.
 
 ## Skills
 - [AI-First Strategy & Editorial Direction](./toritech-ai-first-strategy.md) — strategic positioning, three target domains, legacy-product reframing and AI-connectivity narrative.
@@ -9,6 +16,12 @@ All agents working on this repository must read the shared skills before creatin
 - [Digital Presentation & Page Authoring](./toritech-digital-presentation.md) — content strategy, page structure, visual storytelling, SEO/GEO/AIO and implementation.
 - [Content Quality Gate](./toritech-content-quality-gate.md) — review rubric, release gates and final QA checklist.
 - [URL, trang tĩnh, không animation](./toritech-url-tinh-khong-animation.md) — URL ≥ 5 từ, không nút Xuất MP4, không JavaScript animation hiển thị nội dung, không dùng chữ "phạt nguội".
+- [Quy trình sửa trang theo issue, scorecard và merge](./toritech-quy-trinh-sua-trang-theo-issue-scorecard-va-merge.md) — Baseline/Final scorecard, phạm vi PR, thứ tự ưu tiên (gom từ AGENTS.md).
+- [Bảo mật nội dung, tên đối tác và từ ngữ cấm](./toritech-bao-mat-noi-dung-ten-doi-tac-va-tu-ngu-cam.md) — công văn không đăng, tên được phép nêu, không "phạt nguội", không đếm số dự án (gom từ SITE_GUIDE 0a).
+- [Cấu trúc trang và tiêu chuẩn biên tập](./toritech-cau-truc-trang-va-tieu-chuan-bien-tap-bai-viet.md) — kiến trúc nội dung, checklist biên tập, thứ tự bài giải pháp, trang MCP (gom từ SITE_GUIDE 0b, 2, 4, 9, 10 và AGENTS.md mục 7).
+- [Build bằng script, thêm dự án/artifact và deploy](./toritech-build-script-them-du-an-artifact-va-deploy.md) — `tools/build.py`, `add_work.py`, đổi URL, đồng bộ artifact hằng ngày (gom từ SITE_GUIDE 0, 1, 5, 6).
+- [Trang pháp lý và căn cứ pháp luật](./toritech-trang-phap-ly-va-can-cu-phap-luat-bai-viet.md) — trang pháp lý bắt buộc, đoạn tuân thủ trong bài (gom từ SITE_GUIDE 3, 10).
+- [Quy tắc đang mâu thuẫn, chờ chủ sở hữu chọn](./toritech-quy-tac-dang-mau-thuan-cho-chu-so-huu-chon.md) — đọc trước khi làm; chỗ có ký hiệu ⚠ trong các skill trỏ về đây.
 
 ## Shared editorial principle
 Write for the customer, not for the technology. Lead with the real-world task or outcome. Explain technical terms such as MCP only after the reader understands what the solution helps them do.

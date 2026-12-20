@@ -1,0 +1,47 @@
+# Skill: TORITECH – Build bằng script, thêm dự án/artifact và deploy
+
+Gom từ `tools/SITE_GUIDE.md` mục 0, 1, 5, 6 (20/12/2026). Dùng khi thêm/sửa trang, đổi URL, chạy build, và cho tác vụ đồng bộ artifact hằng ngày.
+
+> Chỗ có ký hiệu ⚠ đang mâu thuẫn với quy tắc khác, chờ chủ sở hữu chọn: xem `toritech-quy-tac-dang-mau-thuan-cho-chu-so-huu-chon.md`.
+
+## 0. Quy tắc làm việc tiết kiệm (đọc trước)  _(chuyển từ SITE_GUIDE mục 0)_
+- **Mọi phần chung đều do script làm.** Header/chân trang site, header + chân trang + "Cùng hạng mục" + thẻ SEO/OG của trang dự án, ảnh đại diện, thumbnail, trang hạng mục, sitemap, llms.txt, trang chuyển hướng → `python3 tools/build.py`. **Không** sửa tay file `.html` đã sinh, **không** đọc/ghi từng dòng danh sách; sửa ở `tools/` rồi build.
+- Thêm dự án: `python3 tools/add_work.py ...` (xem docstring) → `python3 tools/build.py`. Không cần mở `projects.json`.
+- Kiểm tra nhanh sau build: script playwright mở trang `du-an*.html`, `lien-he.html` và từng `du-an/*.html` (không lỗi JS; `#tt-top` ở y=0 không bị che; cuộn hết trang thấy `#tt-foot`).
+- Không dùng chữ "showcase" ở URL/tên/nội dung mới. Thư mục `showcase/` chỉ còn trang chuyển hướng cho link cũ đã chia sẻ (sinh tự động từ `old_href`).
+- Mô tả meta/OG của trang dự án (20/12/2026): build lấy `meta_desc` trong `projects.json` nếu có, nếu không thì rút gọn `desc` còn ≤ 160 ký tự (giữ các câu đầu, hoặc cắt ở ranh giới từ + "…"). Thẻ `<meta name="description">` riêng của artifact bị bỏ để không trùng. Cần mô tả chính xác hơn bản rút gọn → thêm `meta_desc`.
+- Lập chỉ mục Google (18/12/2026):
+  - Đổi tên/đường dẫn trang dự án đã đăng → thêm đường dẫn cũ vào `old_href` (một chuỗi hoặc danh sách) để build sinh trang chuyển hướng, tránh lỗi 404 trên Search Console. Trang gỡ vì cơ mật thì để 404, không chuyển hướng.
+  - Link về trang chủ dùng `./` (trang gốc) hoặc `../` (trang trong `du-an/`), không dùng `index.html` (tránh URL trùng `/index.html`).
+  - `robots.txt` chặn `/cdn-cgi/` (Cloudflare Email Obfuscation sinh link `/cdn-cgi/l/email-protection`). Trang `404.html` có `noindex`, không canonical.
+
+
+⚠ Hiện HTML trên `main` đã có chỗ sửa tay không nằm trong `tools/` – xem mục D trong file mâu thuẫn trước khi chạy build toàn site.
+
+## 1. Thông tin cố định  _(chuyển từ SITE_GUIDE mục 1)_
+- Production: https://toritech.vn/ · Bản GitHub Pages: https://chaunnt.github.io/TORITECH_CompanyWebsite/
+- Repo: `chaunnt/TORITECH_CompanyWebsite`, nhánh `main`. Push `main` → GitHub Actions deploy (không chạy build).
+- **Không bao giờ deploy** `tools/`, `.github/`, `README.md` (đã loại trừ trong `.github/workflows/pages.yml` – giữ nguyên dòng `rsync --exclude`).
+- Site là HTML tĩnh. `tools/build.py` sinh lại toàn bộ `.html` từ `tools/build.py` + `tools/legal.py` + `tools/site_config.py` + `tools/projects.json` + `tools/du_an.py` và **ghi đè** HTML sửa tay → trước khi chạy, kiểm tra `git log` xem có ai sửa tay file HTML không; nếu có thì chuyển phần sửa đó vào tools trước.
+- Pháp nhân: CÔNG TY TNHH TORITECH · MST 0317545179 · Hotline/Zalo 0343 902 960 · Email liên hệ: chau.nguyen@toritech.vn (`email_support`; email security/DPO chưa có).
+
+
+⚠ "Push `main`" ở trên khác quy tắc 11/12/2026 (tác vụ tự động mở PR, chủ sở hữu duyệt rồi merge) – xem mục E trong file mâu thuẫn.
+
+## 5. Quy trình bổ sung artifact vào website (thủ công hoặc tác vụ hằng ngày)  _(chuyển từ SITE_GUIDE mục 5)_
+1. Liệt kê artifact của chủ tài khoản (`list_artifacts`, chỉ `rel = mine`, bỏ `soft_deleted`). So với `artifact_slug` trong `tools/projects.json` (`works`, `docs`, `skipped`) – lấy nhanh bằng `python3 -c "import json;d=json.load(open('tools/projects.json'));print([x['artifact_slug'] for k in d if isinstance(d[k],list) for x in d[k]])"`.
+2. Với mỗi artifact mới, quyết định:
+   - Chủ sở hữu (20/11/2026): artifact là showcase dự án của công ty → mặc định đưa lên. Liên quan 1 trong 3 trụ cột → `vision`/`booking`/`mcp`; game/giải trí → `game`. Chỉ `skipped` khi là việc cá nhân, đối soát, nội dung quảng bá thuần cho bên thứ ba, hoặc vướng an toàn dữ liệu ở bước 3.
+   - Trang HTML trình diễn/sản phẩm/kiến trúc → `works`: tải HTML (Artifact read `path: index.html` → file trong scratchpad) rồi `tools/add_work.py --src <file> --name <ten-khong-dau> ...` (artifact nhiều file: tải đủ file phụ vào `du-an/`; thư viện `/_runtime/...` → vendor vào `du-an/vendor/`).
+   - Docs / công văn / đề xuất gửi cơ quan → **không đăng** (`add_work.py --doc` chỉ ghi vào `skipped`).
+3. Kiểm tra an toàn trước khi đăng: không chứa SĐT/email cá nhân, CCCD, token/API key thật, dữ liệu khách hàng thật, mật khẩu; không mạo danh cơ quan; nếu có → `skipped` với lý do "cần người duyệt" (không tự sửa nội dung artifact).
+4. Viết `title` (giữ tên artifact, chỉnh cho rõ), `desc` 1–2 câu theo checklist mục 4, `kind` (Mô hình tương tác / Mô phỏng 2.5D / Trang sản phẩm / Đề xuất dự án / Đề xuất kiến trúc / Ứng dụng web). Phản biện thuộc nội dung artifact (người làm artifact tự viết); tác vụ đồng bộ không tự thêm vào trang.
+5. `python3 tools/build.py` (tự chụp ảnh còn thiếu qua `tools/og_shots.js`, tạo thumbnail, chèn khối `<!-- toritech:meta|top|foot -->` – chạy lại không nhân bản, nội dung artifact giữ nguyên), kiểm tra nhanh (mục 0), rồi commit & push `main`.
+6. Ghi tóm tắt: đã thêm gì, vào hạng mục nào, đã bỏ qua gì và vì sao.
+
+
+⚠ Bước 4 còn loại "Mô phỏng 2.5D" – xem mục C trong file mâu thuẫn.
+
+## 6. Khi được yêu cầu "bổ sung trang"  _(chuyển từ SITE_GUIDE mục 6)_
+Thêm hàm `p_<ten>()` trong `tools/build.py` (hoặc trang pháp lý trong `tools/legal.py`), thêm vào `pages` trong `main()`, thêm link ở `NAV`/footer nếu cần, build, kiểm tra, push. Giữ đúng mục 2–4.
+
