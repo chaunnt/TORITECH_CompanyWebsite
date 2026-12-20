@@ -93,10 +93,11 @@
     },
     {
       "artifact_slug": "site-vmgportal",
-      "href": "du-an/vmgportal-ai-sms.html",
+      "href": "du-an/tro-ly-ai-van-hanh-nen-tang-nhan-tin-sms-vmg.html",
+      "old_href": "du-an/vmgportal-ai-sms.html",
       "cat": "mcp",
-      "title": "VMGPortal – AI Agent vận hành Nền tảng nhắn tin SMS của VMG",
-      "desc": "Connector MCP cho phép AI Agent thao tác thay người dùng trên Nền tảng nhắn tin SMS của VMG: soạn mẫu, lọc khách hàng, gửi tin hằng ngày, kiểm tra số dư, xem kết quả, báo cáo và đối soát; gửi tin luôn chờ người duyệt.",
+      "title": "Trợ lý AI hỗ trợ vận hành Nền tảng nhắn tin SMS của VMG",
+      "desc": "Trợ lý AI tra cứu số dư, lịch sử tin đã gửi, nhà mạng trên Nền tảng nhắn tin SMS của VMG và hỗ trợ soạn tin, lọc tệp, lập báo cáo; gửi tin vẫn làm trên nền tảng VMG. Bản demo.",
       "kind": "Trang sản phẩm"
     },
     {
