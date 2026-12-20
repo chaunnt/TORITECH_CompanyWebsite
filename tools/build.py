@@ -397,8 +397,8 @@ def p_index():
 
 <section style="padding-top:0"><div class="wrap" style="max-width:880px"><div class="sec-head reveal"><span class="eyebrow">Câu hỏi thường gặp</span><h2>Giải đáp trước khi ra quyết định</h2></div>{faq_html(FAQ_HOME)}</div></section>
 {cta_band()}'''
-    return layout("index.html", "TORITECH – Hạ tầng thị giác máy tính & hệ sinh thái AI Agent (MCP)",
-                  "TORITECH cung cấp AI Camera Vision & VMS, nền tảng đặt lịch quy mô lớn và hệ sinh thái AI Agent (MCP) cho doanh nghiệp và dịch vụ công, chuẩn Enterprise & Government-grade.",
+    return layout("index.html", "Giải pháp AI, camera thông minh & nền tảng đặt lịch | TORITECH",
+                  "TORITECH phát triển giải pháp camera AI & VMS, nền tảng đặt lịch quy mô lớn và công cụ kết nối AI với phần mềm, dữ liệu để hỗ trợ doanh nghiệp và dịch vụ công xử lý công việc thực tế.",
                   body, jsonld=[faq_ld(FAQ_HOME)])
 
 
