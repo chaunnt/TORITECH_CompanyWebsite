@@ -141,3 +141,16 @@ The independent reviewer must verify the scorecard against the actual page and P
 - Scorecards must state what was actually inspected. Mark Lighthouse, live rendering, structured-data validation, crawl/index status, link crawl and mobile testing as Not verified unless run.
 - A 90+ score requires evidence-backed claims, useful internal links, complete page metadata, truthful structured data, a clear entity/author relationship, and accessible visual explanations where relevant.
 - For project articles, verify that the generated footer contains both same-category recommendations and useful cross-category recommendations. The build must regenerate these links when a new article is added.
+
+
+## 10. Public evidence and bounded automation claims
+
+Every article with no internal benchmark must apply `.github/skills/toritech-public-evidence-claims.md`. It must use primary public sources where possible, cite the exact claim, label evidence class, state source scope/date/limitations, and omit unsupported claims. External provider documents, standards and SLAs are context—not TORITECH performance evidence.
+
+The following wording gates are mandatory:
+- “100% thay thế thao tác thủ công” is allowed only for a clearly enumerated workflow where every routine human action in scope is automated and verified. Disclose OTP/MFA, CAPTCHA, approvals, exceptions, recovery and audit responsibilities. Never imply 100% replacement of people or universal autonomy.
+- “Sẵn sàng 24/7” must mean design intent or configured scheduling unless continuous availability has been monitored and measured. Do not claim 100% uptime or an SLA from the existence of a scheduler/cloud account.
+- Separate fixed infrastructure charges, recurring AI subscription fees, plan limits, API usage billing, overages, variable third-party fees and one-time integration costs. Never describe all AI cost as fixed merely because a subscription exists.
+- Verify whether the exact AI subscription permits the intended integration/automation. Do not assume a consumer subscription includes API calls or unattended server-side use.
+
+A critical failure is any unqualified 100% automation, 24/7 uptime, fixed-total-cost or unlimited-subscription claim without evidence. A high page score cannot waive this gate.
