@@ -2,7 +2,6 @@
 
 Gom từ `tools/SITE_GUIDE.md` mục 0, 1, 5, 6 (20/12/2026). Dùng khi thêm/sửa trang, đổi URL, chạy build, và cho tác vụ đồng bộ artifact hằng ngày.
 
-> Chỗ có ký hiệu ⚠ đang mâu thuẫn với quy tắc khác, chờ chủ sở hữu chọn: xem `toritech-quy-tac-dang-mau-thuan-cho-chu-so-huu-chon.md`.
 
 ## 0. Quy tắc làm việc tiết kiệm (đọc trước)  _(chuyển từ SITE_GUIDE mục 0)_
 - **Mọi phần chung đều do script làm.** Header/chân trang site, header + chân trang + "Cùng hạng mục" + thẻ SEO/OG của trang dự án, ảnh đại diện, thumbnail, trang hạng mục, sitemap, llms.txt, trang chuyển hướng → `python3 tools/build.py`. **Không** sửa tay file `.html` đã sinh, **không** đọc/ghi từng dòng danh sách; sửa ở `tools/` rồi build.
@@ -16,7 +15,7 @@ Gom từ `tools/SITE_GUIDE.md` mục 0, 1, 5, 6 (20/12/2026). Dùng khi thêm/s�
   - `robots.txt` chặn `/cdn-cgi/` (Cloudflare Email Obfuscation sinh link `/cdn-cgi/l/email-protection`). Trang `404.html` có `noindex`, không canonical.
 
 
-⚠ Hiện HTML trên `main` đã có chỗ sửa tay không nằm trong `tools/` – xem mục D trong file mâu thuẫn trước khi chạy build toàn site.
+**Việc còn mở (chủ sở hữu chốt 20/12/2026, làm riêng):** HTML trên `main` đã có chỗ sửa không nằm trong `tools/`; chạy build toàn site làm đổi khoảng 37 trang và sinh `benchmark-danh-gia-hieu-qua-mcp.html` chưa đăng. Cần đồng bộ `tools/` theo HTML hiện tại trước khi commit kết quả build toàn site. Trong lúc chờ: chạy build để kiểm tra nhưng chỉ commit các file thuộc phạm vi việc đang làm.
 
 ## 1. Thông tin cố định  _(chuyển từ SITE_GUIDE mục 1)_
 - Production: https://toritech.vn/ · Bản GitHub Pages: https://chaunnt.github.io/TORITECH_CompanyWebsite/
@@ -26,7 +25,7 @@ Gom từ `tools/SITE_GUIDE.md` mục 0, 1, 5, 6 (20/12/2026). Dùng khi thêm/s�
 - Pháp nhân: CÔNG TY TNHH TORITECH · MST 0317545179 · Hotline/Zalo 0343 902 960 · Email liên hệ: chau.nguyen@toritech.vn (`email_support`; email security/DPO chưa có).
 
 
-⚠ "Push `main`" ở trên khác quy tắc 11/12/2026 (tác vụ tự động mở PR, chủ sở hữu duyệt rồi merge) – xem mục E trong file mâu thuẫn.
+Tác vụ đồng bộ artifact hằng ngày chạy ở nơi khác và giữ cách đẩy thẳng `main` (chủ sở hữu chốt 20/12/2026); việc sửa trang theo issue đi qua PR.
 
 ## 5. Quy trình bổ sung artifact vào website (thủ công hoặc tác vụ hằng ngày)  _(chuyển từ SITE_GUIDE mục 5)_
 1. Liệt kê artifact của chủ tài khoản (`list_artifacts`, chỉ `rel = mine`, bỏ `soft_deleted`). So với `artifact_slug` trong `tools/projects.json` (`works`, `docs`, `skipped`) – lấy nhanh bằng `python3 -c "import json;d=json.load(open('tools/projects.json'));print([x['artifact_slug'] for k in d if isinstance(d[k],list) for x in d[k]])"`.
@@ -40,7 +39,7 @@ Gom từ `tools/SITE_GUIDE.md` mục 0, 1, 5, 6 (20/12/2026). Dùng khi thêm/s�
 6. Ghi tóm tắt: đã thêm gì, vào hạng mục nào, đã bỏ qua gì và vì sao.
 
 
-⚠ Bước 4 còn loại "Mô phỏng 2.5D" – xem mục C trong file mâu thuẫn.
+Loại "Mô phỏng 2.5D" được giữ (chủ sở hữu chốt 20/12/2026): canvas chỉ minh hoạ thêm, chữ và số liệu vẫn phải có trong HTML tĩnh.
 
 ## 6. Khi được yêu cầu "bổ sung trang"  _(chuyển từ SITE_GUIDE mục 6)_
 Thêm hàm `p_<ten>()` trong `tools/build.py` (hoặc trang pháp lý trong `tools/legal.py`), thêm vào `pages` trong `main()`, thêm link ở `NAV`/footer nếu cần, build, kiểm tra, push. Giữ đúng mục 2–4.

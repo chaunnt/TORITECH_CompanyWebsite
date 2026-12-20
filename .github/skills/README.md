@@ -15,13 +15,13 @@ All agents working on this repository must read the shared skills before creatin
 - [Public Evidence & Honest Claim Framing](./toritech-public-evidence-claims.md) — how to use credible public sources when internal results are unavailable; bounded claims for automation, 24/7 operation and subscription/infrastructure costs.
 - [Digital Presentation & Page Authoring](./toritech-digital-presentation.md) — content strategy, page structure, visual storytelling, SEO/GEO/AIO and implementation.
 - [Content Quality Gate](./toritech-content-quality-gate.md) — review rubric, release gates and final QA checklist.
-- [URL, trang tĩnh, không animation](./toritech-url-tinh-khong-animation.md) — URL ≥ 5 từ, không nút Xuất MP4, không JavaScript animation hiển thị nội dung, không dùng chữ "phạt nguội".
+- [URL, nội dung tĩnh, minh hoạ 2.5D](./toritech-url-du-nghia-noi-dung-tinh-minh-hoa-2-5d-khong-xuat-mp4.md) — URL ≥ 5 từ, không nút Xuất MP4, chữ/số liệu có sẵn trong HTML tĩnh, nên có cảnh 2.5D ở trang giải pháp, không dùng chữ "phạt nguội".
 - [Quy trình sửa trang theo issue, scorecard và merge](./toritech-quy-trinh-sua-trang-theo-issue-scorecard-va-merge.md) — Baseline/Final scorecard, phạm vi PR, thứ tự ưu tiên (gom từ AGENTS.md).
 - [Bảo mật nội dung, tên đối tác và từ ngữ cấm](./toritech-bao-mat-noi-dung-ten-doi-tac-va-tu-ngu-cam.md) — công văn không đăng, tên được phép nêu, không "phạt nguội", không đếm số dự án (gom từ SITE_GUIDE 0a).
 - [Cấu trúc trang và tiêu chuẩn biên tập](./toritech-cau-truc-trang-va-tieu-chuan-bien-tap-bai-viet.md) — kiến trúc nội dung, checklist biên tập, thứ tự bài giải pháp, trang MCP (gom từ SITE_GUIDE 0b, 2, 4, 9, 10 và AGENTS.md mục 7).
 - [Build bằng script, thêm dự án/artifact và deploy](./toritech-build-script-them-du-an-artifact-va-deploy.md) — `tools/build.py`, `add_work.py`, đổi URL, đồng bộ artifact hằng ngày (gom từ SITE_GUIDE 0, 1, 5, 6).
 - [Trang pháp lý và căn cứ pháp luật](./toritech-trang-phap-ly-va-can-cu-phap-luat-bai-viet.md) — trang pháp lý bắt buộc, đoạn tuân thủ trong bài (gom từ SITE_GUIDE 3, 10).
-- [Quy tắc đang mâu thuẫn, chờ chủ sở hữu chọn](./toritech-quy-tac-dang-mau-thuan-cho-chu-so-huu-chon.md) — đọc trước khi làm; chỗ có ký hiệu ⚠ trong các skill trỏ về đây.
+- [Quy tắc mâu thuẫn và quyết định của chủ sở hữu](./toritech-quy-tac-dang-mau-thuan-cho-chu-so-huu-chon.md) — các quyết định đã chốt và mục đang chờ; đọc trước khi làm.
 
 ## Shared editorial principle
 Write for the customer, not for the technology. Lead with the real-world task or outcome. Explain technical terms such as MCP only after the reader understands what the solution helps them do.

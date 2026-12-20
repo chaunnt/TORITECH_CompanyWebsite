@@ -12,7 +12,7 @@ Landing page HTML5 đa trang của **CÔNG TY TNHH TORITECH** – AI Camera Visi
 - SEO/GEO: Open Graph, JSON-LD (Organization, FAQPage), `sitemap.xml`, `robots.txt`, `llms.txt`
 
 ## Chỉnh sửa
-Site là HTML tĩnh. Cách sửa (qua `tools/` rồi build, hay sửa trực tiếp `.html`) theo `.github/skills/toritech-build-script-them-du-an-artifact-va-deploy.md`; hiện đang có mâu thuẫn, xem mục D trong `.github/skills/toritech-quy-tac-dang-mau-thuan-cho-chu-so-huu-chon.md`.
+Site là HTML tĩnh. Cách sửa (qua `tools/` rồi build, hay sửa trực tiếp `.html`) theo `.github/skills/toritech-build-script-them-du-an-artifact-va-deploy.md`; đồng bộ `tools/` với HTML hiện tại là việc riêng chưa làm, xem mục D trong `.github/skills/toritech-quy-tac-dang-mau-thuan-cho-chu-so-huu-chon.md`.
 
 `tools/` là công cụ sinh trang (tuỳ chọn, chạy trên máy): `tools/build.py` (trang), `tools/legal.py` (chính sách), `tools/site_config.py` (pháp nhân, email, URL).
 
