@@ -550,7 +550,7 @@ def p_mcp():
 @media(max-width:680px){{.mcp-architecture .arch-top,.mcp-architecture .arch-data{{grid-template-columns:1fr;max-width:100%}}.mcp-architecture .arch-top .arch-arrow,.mcp-architecture .arch-data .arch-arrow{{transform:rotate(90deg)}}.mcp-architecture .arch-paths{{grid-template-columns:1fr}}.mcp-architecture .arch-chain{{grid-template-columns:1fr}}.mcp-architecture .arch-chain .arch-arrow{{transform:rotate(90deg)}}.mcp-architecture .arch-node{{width:100%;box-sizing:border-box}}}}
 </style>
 <div class="wrap"><div class="sec-head"><span class="eyebrow">Kiến trúc kết nối</span><h2>Một hệ thống nghiệp vụ, hai cách để AI kết nối</h2><p class="lead">Người dùng giao việc cho trợ lý AI. Tùy kiến trúc tích hợp, AI có thể sử dụng MCP để gọi công cụ hoặc ứng dụng có thể gọi API trực tiếp. Cả hai cách đều đi tới hệ thống nghiệp vụ — nơi tiếp tục quản lý dữ liệu riêng và quyền truy cập.</p></div>
-<div class="arch-board" role="img" aria-label="Sơ đồ hai luồng kết nối AI: qua MCP hoặc gọi API trực tiếp; cả hai đều truy cập hệ thống nghiệp vụ và dữ liệu riêng theo quyền được cấp.">
+<div class="arch-board" role="group" aria-label="Sơ đồ hai luồng kết nối AI: qua MCP hoặc gọi API trực tiếp; cả hai đều truy cập hệ thống nghiệp vụ và dữ liệu riêng theo quyền được cấp.">
 <div class="arch-top"><div class="arch-node"><strong>Người dùng</strong><small>Giao yêu cầu bằng ngôn ngữ thông thường</small></div><div class="arch-arrow" aria-hidden="true">↔</div><div class="arch-node ai"><strong>Trợ lý AI</strong><small>Hiểu yêu cầu, chọn công cụ phù hợp</small></div></div>
 <div class="arch-branch-title">Hai phương thức tích hợp</div>
 <div class="arch-paths">
