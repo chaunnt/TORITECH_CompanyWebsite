@@ -87,3 +87,11 @@ Tài liệu nội bộ (không deploy). Dùng khi cần thêm/sửa trang, và c
 
 ## 6. Khi được yêu cầu "bổ sung trang"
 Thêm hàm `p_<ten>()` trong `tools/build.py` (hoặc trang pháp lý trong `tools/legal.py`), thêm vào `pages` trong `main()`, thêm link ở `NAV`/footer nếu cần, build, kiểm tra, push. Giữ đúng mục 2–4.
+
+## 9. MCP/API pages, internal links and release score
+- MCP and common REST API are complementary integration surfaces. When available, publish the verified MCP endpoint path (current NOVARIACE × TORITECH endpoint: `/MCP`) and link to the technical docs. Show only verified API routes and sanitized examples.
+- MCP solution pages should include a static, accessible architecture/data-flow diagram; request/response examples; connector status labels; and a benchmark protocol. Never present illustrative values as measured.
+- Project article pages receive related links from `tools/du_an.py`: same-category works plus a small sample from other public categories. `tools/add_work.py` updates the catalog; `python3 tools/build.py` regenerates pages, links, sitemap, robots and llms.txt.
+- After adding or editing an article, run the build and inspect generated links for local path/anchor validity. Confirm same-category and cross-category links are relevant, not merely present.
+- Every new or materially revised page must score at least 90/100 under `.github/skills/toritech-content-quality-gate.md`; portfolio mean target is greater than 90/100. No score inflation and no release with critical failures.
+- Agent-specific instruction files must point to the shared skills; do not create parallel SEO/editorial standards in CLAUDE.md, GEMINI.md or other agent-specific files.

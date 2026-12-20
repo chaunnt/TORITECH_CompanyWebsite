@@ -83,3 +83,13 @@ For each completed page, report:
 - Assets/diagrams added or changed.
 - Responsive, accessibility and functional QA performed.
 - Remaining assumptions, limitations and follow-up work.
+
+## 9. MCP and API product pages (mandatory when relevant)
+- If TORITECH has both MCP and a common REST API, explain them as complementary interfaces: MCP for AI clients/agents and REST API for applications, services and conventional integrations. Do not describe MCP as the only integration path.
+- Publish only verified public endpoint/base-path information. For the current NOVARIACE/TORITECH MCP service, use the exact path `/MCP` on the verified service host; link to the technical documentation for setup and authentication. Never publish secrets, real API keys, customer identifiers or unredacted payloads.
+- Include a protocol-level request/response example and a REST API example when available. Clearly label sanitized/sample values; examples must be syntactically valid and must not imply an endpoint or method that has not been verified.
+- Name NOVARIACE and TORITECH as authors/developers where this is the actual collaboration. Describe roles only when confirmed; do not imply a legal partnership, certification or customer endorsement.
+- For live connectors, link to the specific implementation/use-case page and distinguish live, demo, tested, proposed and reference architecture.
+- Include a static HTML5/SVG architecture/data-flow visual with an accessible text equivalent; include user/AI client, MCP/API boundary, connector/service layer, source systems/data stores, identity/permissions, approvals and audit where applicable.
+- Link to at least one relevant page in the same category and one useful page in another category. Prefer contextually relevant pages, not generic link stuffing.
+- After editing a page, run the repository build and internal-link audit; verify generated related links, sitemap, llms.txt and broken local anchors/paths.

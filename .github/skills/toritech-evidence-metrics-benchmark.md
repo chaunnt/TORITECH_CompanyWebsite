@@ -134,3 +134,10 @@ Bad:
 Every published metric must include value and unit, method label, date, sample size/scope, baseline/comparator, source or calculation assumptions, and limitations.
 
 If these details cannot fit the page, show a concise methodology note and link to a fuller benchmark report. The Content Quality Gate treats unsupported metrics as a critical failure.
+
+## 7. When a live connector/API exists
+- Prefer a reproducible benchmark on the actual implemented workflow over a hypothetical comparison, but only run it with authorized test accounts, synthetic or approved data, and explicit scope.
+- Capture real MCP tool calls and corresponding REST/API calls where both interfaces support equivalent operations. Record endpoint version, MCP protocol/server version, tool name, request/response shape, timestamps, status, retries, payload size, tokens (if available), human approvals and independently verified business outcome.
+- Keep credentials, bearer tokens, cookies, personal data and customer identifiers out of published logs. Publish sanitized examples and a reproducibility note.
+- If no authorized environment, test account or comparable baseline is available, publish the benchmark protocol and mark results “Chưa đo kiểm”; never substitute estimates and call them measured.
+- Do not compare an API/MCP path that has broader permissions or preloaded data against a manual/browser path with narrower permissions. Keep scope and success criteria equivalent.

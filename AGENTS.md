@@ -19,6 +19,7 @@ Work only within the scope of the claimed GitHub Issue. Inspect the current page
 4. Keep each PR limited to its assigned page unless the Coordinator approves a cross-page change.
 5. After implementation, post the Final scorecard using the same rubric, including the PR link, test evidence, unresolved issues and before/after score delta.
 6. An independent Reviewer verifies the page and scorecard before merge.
+7. After editing a project article or its catalog entry, run `python3 tools/build.py` before handoff so same-category and cross-category links, category pages, sitemap, robots.txt and llms.txt are regenerated. Inspect generated HTML and verify local links/anchors. Do not claim the build passed unless it was actually run.
 
 The page issues are work requests, not pre-existing audit reports. No page should be described as audited or scored until its Baseline scorecard has actually been completed and posted.
 
