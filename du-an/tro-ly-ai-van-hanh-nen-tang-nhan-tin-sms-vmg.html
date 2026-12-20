@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<!-- toritech:meta -->
+<meta name="description" content="Trợ lý AI tra cứu số dư, lịch sử tin đã gửi, nhà mạng trên Nền tảng nhắn tin SMS của VMG và hỗ trợ soạn tin, lọc tệp, lập báo cáo."><link rel="canonical" href="https://toritech.vn/du-an/tro-ly-ai-van-hanh-nen-tang-nhan-tin-sms-vmg.html">
+<link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml">
+<meta property="og:type" content="article"><meta property="og:site_name" content="TORITECH"><meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Trợ lý AI hỗ trợ vận hành Nền tảng nhắn tin SMS của VMG – MCP &amp; AI Agent | TORITECH"><meta property="og:description" content="Trợ lý AI tra cứu số dư, lịch sử tin đã gửi, nhà mạng trên Nền tảng nhắn tin SMS của VMG và hỗ trợ soạn tin, lọc tệp, lập báo cáo."><meta property="og:url" content="https://toritech.vn/du-an/tro-ly-ai-van-hanh-nen-tang-nhan-tin-sms-vmg.html">
+<meta property="og:image" content="https://toritech.vn/assets/img/du-an/tro-ly-ai-van-hanh-nen-tang-nhan-tin-sms-vmg.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Trợ lý AI hỗ trợ vận hành Nền tảng nhắn tin SMS của VMG – MCP &amp; AI Agent | TORITECH"><meta name="twitter:description" content="Trợ lý AI tra cứu số dư, lịch sử tin đã gửi, nhà mạng trên Nền tảng nhắn tin SMS của VMG và hỗ trợ soạn tin, lọc tệp, lập báo cáo."><meta name="twitter:image" content="https://toritech.vn/assets/img/du-an/tro-ly-ai-van-hanh-nen-tang-nhan-tin-sms-vmg.jpg">
+<!-- /toritech:meta -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trợ lý AI tra cứu số dư, lịch sử tin và hỗ trợ vận hành SMS của VMG</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<style>
+body{background:#f6f8fb}
+.hero-p{background:linear-gradient(150deg,#0b1426,#12305a 60%,#0e7490);color:#e2e8f0;padding:56px 0 48px}
+.hero-p h1{color:#fff;font-size:clamp(28px,4.2vw,44px);line-height:1.15;margin:12px 0}
+.hero-p .lead{color:#cbd5e1;max-width:760px}
+.hero-p .eyebrow{background:rgba(255,255,255,.1);color:#67e8f9}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.chips span{border:1px solid rgba(255,255,255,.2);border-radius:99px;padding:5px 12px;font-size:13px;color:#e2e8f0}
+.sec{padding:52px 0}.sec h2{margin:0 0 8px}.sec .lead{margin-bottom:22px}
+.fn{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.fn .card h3{font-size:16px;margin:6px 0 4px}.fn .card p{margin:0;color:var(--muted);font-size:14.5px}
+.fn .num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#ecfeff;color:#0e7490;font-weight:700;font-size:13px}
+.timeline{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.timeline li{display:grid;grid-template-columns:86px 1fr;gap:14px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.timeline b.t{color:#0e7490;font-variant-numeric:tabular-nums}
+.timeline .who{font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;margin-left:6px}
+.who.ai{background:#ecfeff;color:#0e7490}.who.hu{background:#fff7ed;color:#9a3412}
+.chat{background:#0b1426;border-radius:16px;padding:16px;display:grid;gap:10px;max-width:820px}
+.bub{max-width:88%;padding:10px 13px;border-radius:14px;font-size:14.5px;line-height:1.5}
+.bub.u{justify-self:end;background:#14b8a6;color:#04201c}.bub.a{background:#1e2a44;color:#e2e8f0}
+.tool{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;color:#a5f3fc;background:#111c33;border:1px solid #1e2a44;border-radius:10px;padding:7px 10px;justify-self:start;max-width:100%;overflow:auto}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+.pb{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.pb .card{border-left:5px solid #14b8a6}.pb .card.no{border-left-color:#f97316}
+.pb h3{margin:0 0 10px}.pb ul{margin:0;padding-left:20px}.pb li{margin-bottom:8px}
+table.t{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14.5px}
+table.t th,table.t td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}table.t th{background:#f1f5f9}
+table.t code{font-size:12.5px}
+@media(max-width:600px){.timeline li{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<!-- toritech:top -->
+<style>
+#tt-top,#tt-top :not(svg,svg *),#tt-foot,#tt-foot :not(svg,svg *){all:revert;box-sizing:border-box}
+#tt-top{display:block;width:100%;align-self:stretch;justify-self:stretch;grid-column:1/-1;margin:0;background:#0b1426;color:#e2e8f0;font:500 14px/1.4 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;border-bottom:1px solid #1e2a44;position:relative;z-index:2147483000}
+#tt-top .tt-in{max-width:1200px;margin:0 auto;padding:9px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#tt-top a{color:inherit;text-decoration:none}
+#tt-top .tt-brand{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.04em;color:#fff}
+#tt-top .tt-brand svg{width:26px;height:26px;display:block}
+#tt-top .tt-crumb{flex:1;min-width:0;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+#tt-top .tt-crumb a{color:#cbd5e1}#tt-top .tt-crumb a:hover{color:#22d3ee}
+#tt-top .tt-btn{display:inline-block;padding:6px 12px;border-radius:999px;border:1px solid #334155;font-size:13px;font-weight:600;white-space:nowrap}
+#tt-top .tt-btn:hover{border-color:#22d3ee;color:#22d3ee}
+#tt-top .tt-cta{background:#14b8a6;border-color:#14b8a6;color:#04201c}
+#tt-top .tt-cta:hover{background:#2dd4bf;color:#04201c}
+#tt-foot{display:block;width:100%;align-self:stretch;justify-self:stretch;grid-column:1/-1;margin:0;background:#0b1426;color:#cbd5e1;font:400 14px/1.55 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;position:relative;z-index:2}
+#tt-foot .tt-in{max-width:1200px;margin:0 auto;padding:32px 16px 22px}
+#tt-foot h2{margin:0 0 4px;font-size:20px;font-weight:700;color:#fff}
+#tt-foot .tt-sub{margin:0 0 18px;color:#94a3b8;font-size:13.5px}
+#tt-foot a{color:inherit;text-decoration:none}
+#tt-foot ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+#tt-foot li{margin:0;padding:0}
+#tt-foot li a{display:flex;gap:12px;align-items:flex-start;padding:10px;border:1px solid #1e2a44;border-radius:12px;background:#111c33;height:100%}
+#tt-foot li a:hover{border-color:#22d3ee}
+#tt-foot li img{width:112px;height:59px;object-fit:cover;border-radius:6px;flex:none;background:#1e2a44;display:block}
+#tt-foot li b{display:block;color:#fff;font-size:14px;font-weight:600;line-height:1.35}
+#tt-foot li small{display:block;color:#94a3b8;font-size:12px;margin-top:3px}
+#tt-foot .tt-more{display:inline-block;margin-top:16px;color:#22d3ee;font-weight:600}
+#tt-foot .tt-legal{margin-top:24px;padding-top:14px;border-top:1px solid #1e2a44;font-size:12.5px;color:#94a3b8;display:flex;gap:6px 16px;flex-wrap:wrap}
+#tt-foot .tt-legal a:hover{color:#22d3ee}
+@media print{#tt-top,#tt-foot{display:none}}
+</style>
+<div id="tt-top" role="banner"><div class="tt-in"><a class="tt-brand" href="../" aria-label="TORITECH – Trang chủ"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="tt-lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#14b8a6"/></linearGradient></defs><path d="M20 3l15 8.5v17L20 37 5 28.5v-17z" fill="url(#tt-lg)"/><path d="M20 3l15 8.5L20 20 5 11.5z" fill="#a5f3fc" opacity=".55"/><path d="M13 15h14M20 15v13" stroke="#062029" stroke-width="3.2" stroke-linecap="round"/></svg>TORITECH</a><nav class="tt-crumb" aria-label="Vị trí"><a href="../du-an.html">Dự án</a> / <a href="../du-an-mcp-ai-agent.html">MCP &amp; AI Agent</a> / Trợ lý AI hỗ trợ vận hành Nền tảng nhắn tin SMS của VMG</nav><a class="tt-btn" href="../du-an-mcp-ai-agent.html">← Về hạng mục MCP &amp; AI Agent</a><a class="tt-btn tt-cta" href="../lien-he.html">Liên hệ</a></div></div>
+<!-- /toritech:top -->
+<main>
+<header class="hero-p"><div class="wrap">
+<span class="eyebrow">Vận hành SME · Connector Dịch vụ công · Bản demo</span>
+<h1>Trợ lý AI hỗ trợ vận hành Nền tảng nhắn tin SMS của VMG</h1>
+<p class="lead">Dành cho nhân viên CSKH, marketing và kế toán đang gửi SMS brandname qua Nền tảng nhắn tin SMS của VMG. Bạn hỏi bằng câu nói thường, trợ lý AI tra cứu số dư, lịch sử tin đã gửi và nhà mạng ngay trên tài khoản của bạn, rồi giúp soạn tin, lọc tệp, tổng hợp báo cáo. Việc gửi tin vẫn do bạn thực hiện trên nền tảng VMG.</p>
+<div class="chips"><span>Tra cứu số dư</span><span>Lịch sử tin đã gửi</span><span>Tra cứu nhà mạng</span><span>Soạn tin, lọc tệp</span><span>Báo cáo từ lịch sử gửi</span></div>
+<p style="margin-top:18px"><a class="btn btn-primary btn-sm" href="../lien-he.html?topic=mcp">Trao đổi triển khai</a> <a class="btn btn-ghost btn-sm" href="dvc-portalvmg.html">Xem chi tiết kỹ thuật module PortalVMG</a></p>
+</div></header>
+
+<section class="sec"><div class="wrap">
+<h2>Trạng thái hiện tại</h2>
+<div style="overflow-x:auto"><table class="t"><thead><tr><th>Nhóm việc</th><th>Trạng thái</th><th>Ghi chú</th></tr></thead><tbody>
+<tr><td>Tra cứu số dư, lịch sử tin đã gửi, nhà mạng, thông tin tài khoản và phân quyền</td><td><b>Có trong connector – bản demo miễn phí</b></td><td>Trợ lý AI gọi công cụ của connector Dịch vụ công, module PortalVMG</td></tr>
+<tr><td>Soạn nội dung tin, lọc tệp số điện thoại, tổng hợp báo cáo, so sánh với số liệu đối soát</td><td><b>Trợ lý AI làm trong cuộc trò chuyện</b></td><td>Dựa trên dữ liệu tra cứu được và tệp bạn đưa vào; kết quả cần người kiểm tra</td></tr>
+<tr><td>Gửi tin, tạo chiến dịch, nạp tiền</td><td><b>Chưa hỗ trợ</b></td><td>Thực hiện trên Nền tảng nhắn tin SMS của VMG như hiện nay; là hướng phát triển, khi có sẽ luôn cần người duyệt</td></tr>
+</tbody></table></div>
+<p class="note" style="margin-top:12px">MCP giúp AI kết nối với phần mềm, dữ liệu và công cụ bên ngoài để thực hiện các tác vụ theo quyền được cấp. Ở đây, trợ lý AI chỉ dùng được những công cụ mà connector cung cấp và trong phạm vi tài khoản VMG của bạn.</p>
+</div></section>
+
+<section class="sec" style="background:#eef3fa"><div class="wrap">
+<h2>Vận hành SMS thủ công tốn thời gian ở đâu?</h2>
+<ul class="check"><li>Đăng nhập cổng, chọn brandname, dán nội dung, tải tệp số điện thoại cho từng đợt gửi.</li><li>Lọc tệp bằng Excel: bỏ số trùng, sai định dạng, khách đã từ chối nhận tin; dễ sót hoặc gửi nhầm.</li><li>Không ai để ý số dư cho tới khi chiến dịch dừng giữa chừng vì hết tiền.</li><li>Kết quả gửi, tỷ lệ lỗi phải xem và tổng hợp tay; cuối tháng đối soát với hoá đơn mất nhiều giờ.</li></ul>
+</div></section>
+
+<section class="sec"><div class="wrap">
+<h2>Trợ lý AI giúp được gì?</h2><p class="lead">Nhóm 1 dùng công cụ của connector để lấy dữ liệu thật từ tài khoản của bạn. Nhóm 2 là việc trợ lý AI tự làm trong cuộc trò chuyện với dữ liệu đó hoặc tệp bạn đưa vào.</p>
+<h3 style="margin:8px 0 10px">Nhóm 1 – Tra cứu qua connector (đã có)</h3>
+<div class="fn"><div class="card"><span class="num">01</span><h3>Kiểm tra số dư</h3><p>Xem số dư tài khoản trước mỗi đợt gửi để biết có đủ cho số tin dự kiến không.</p></div><div class="card"><span class="num">02</span><h3>Xem lịch sử tin đã gửi</h3><p>Đọc danh sách tin đã gửi và trạng thái để biết đợt gửi nào có lỗi.</p></div><div class="card"><span class="num">03</span><h3>Tra cứu nhà mạng</h3><p>Tra nhà mạng của một số điện thoại khi cần kiểm tra số trong tệp.</p></div><div class="card"><span class="num">04</span><h3>Tài khoản và phân quyền</h3><p>Xem tài khoản đang đăng nhập và các quyền được cấp trên nền tảng.</p></div></div>
+<h3 style="margin:22px 0 10px">Nhóm 2 – Trợ lý AI xử lý trong cuộc trò chuyện</h3>
+<div class="fn"><div class="card"><span class="num">05</span><h3>Soạn nội dung tin</h3><p>Viết nháp theo mục tiêu, kiểm tra độ dài và ký tự đặc biệt; bạn duyệt rồi tự gửi trên nền tảng.</p></div><div class="card"><span class="num">06</span><h3>Lọc tệp khách hàng</h3><p>Chuẩn hoá số, bỏ trùng, bỏ số sai định dạng trong tệp bạn đưa vào; tra cứu nhà mạng khi cần.</p></div><div class="card"><span class="num">07</span><h3>Báo cáo từ lịch sử gửi</h3><p>Tổng hợp số tin, tỷ lệ thành công theo ngày, tuần, tháng từ lịch sử tra cứu được.</p></div><div class="card"><span class="num">08</span><h3>Hỗ trợ đối soát</h3><p>Đặt số tin thành công cạnh số liệu tính cước bạn cung cấp, chỉ ra chênh lệch cần làm rõ.</p></div></div>
+</div></section>
+
+<section class="sec" style="background:#eef3fa"><div class="wrap">
+<h2>Một ngày vận hành mẫu</h2><p class="lead">Trợ lý AI tra cứu và chuẩn bị; người vận hành quyết định và tự gửi tin.</p>
+<ol class="timeline"><li><b class="t">07:30</b><div>Kiểm tra số dư và tin lỗi của hôm trước, gửi tóm tắt cho người vận hành.<span class="who ai">AI</span></div></li><li><b class="t">08:00</b><div>Lọc tệp khách cho đợt gửi trong ngày, soạn nháp nội dung tin.<span class="who ai">AI</span></div></li><li><b class="t">08:15</b><div>Xem lại nội dung và tệp, chỉnh nếu cần, gửi tin trên Nền tảng nhắn tin SMS của VMG.<span class="who hu">Người</span></div></li><li><b class="t">10:00</b><div>Đọc lịch sử gửi, báo tỷ lệ thành công và các số lỗi để loại ở lần sau.<span class="who ai">AI</span></div></li><li><b class="t">Cuối tháng</b><div>Tổng hợp số tin thành công, đặt cạnh số liệu tính cước để kế toán đối soát.<span class="who hu">AI + Người</span></div></li></ol>
+</div></section>
+
+<section class="sec"><div class="wrap">
+<h2>Ví dụ trò chuyện với trợ lý AI</h2><p class="lead">Người vận hành hỏi bằng câu nói thường; trợ lý AI gọi công cụ của connector rồi trả lời. Nội dung và số liệu dưới đây là minh hoạ.</p>
+<div class="chat"><div class="bub u">Số dư còn bao nhiêu? Đủ gửi 2.000 tin nhắc lịch sáng nay không?</div><div class="tool">▸ PortalVMG getBalance → số dư tài khoản (minh hoạ)</div><div class="bub a">Số dư hiện đủ cho khoảng 2.000 tin theo đơn giá bạn cung cấp. Em đã soạn nháp nội dung nhắc lịch, anh xem rồi gửi trên nền tảng VMG nhé.</div><div class="bub u">Hôm qua gửi lỗi bao nhiêu, vì sao?</div><div class="tool">▸ PortalVMG listSentMessages → danh sách tin và trạng thái</div><div class="bub a">Hôm qua một phần nhỏ tin bị lỗi, chủ yếu do số thuê bao không tồn tại. Em lập danh sách các số này để anh loại khỏi tệp lần sau.</div></div>
+</div></section>
+
+<section class="sec" style="background:#eef3fa"><div class="wrap">
+<h2>Công cụ của connector và kiểm soát</h2>
+<div style="overflow-x:auto"><table class="t"><thead><tr><th>Công cụ (module PortalVMG)</th><th>Chức năng</th><th>Quyền</th></tr></thead><tbody>
+<tr><td><code>consent</code></td><td>Ghi nhận người dùng đồng ý uỷ quyền truy cập tài khoản, bắt buộc trước khi đăng nhập</td><td>Ghi nhận đồng ý</td></tr>
+<tr><td><code>login</code></td><td>Đăng nhập bằng tài khoản VMG người dùng cung cấp</td><td>Phiên đăng nhập</td></tr>
+<tr><td><code>getAccountInfo</code> / <code>getRoles</code></td><td>Xem thông tin tài khoản, phân quyền</td><td>Chỉ đọc</td></tr>
+<tr><td><code>getBalance</code></td><td>Tra cứu số dư</td><td>Chỉ đọc</td></tr>
+<tr><td><code>listSentMessages</code></td><td>Tra cứu lịch sử tin đã gửi và trạng thái</td><td>Chỉ đọc</td></tr>
+<tr><td><code>lookupPhoneNumber</code></td><td>Tra cứu nhà mạng theo số điện thoại</td><td>Chỉ đọc</td></tr>
+</tbody></table></div>
+<ul class="check" style="margin-top:16px"><li><b>Không có công cụ gửi tin:</b> trợ lý AI không thể tự gửi tin hay tiêu tiền trong tài khoản qua connector này.</li><li><b>Mật khẩu:</b> theo mô tả của connector, máy chủ chỉ lưu tạm phiên đăng nhập theo khoá API và tên đăng nhập, không lưu mật khẩu.</li><li><b>Phạm vi:</b> trợ lý AI chỉ thấy những gì tài khoản VMG của bạn được phép xem.</li><li><b>Đường đi dữ liệu:</b> kết quả tra cứu (số dư, danh sách tin, số điện thoại) được gửi tới nhà cung cấp mô hình AI mà bạn đang dùng để trợ lý trả lời. Việc dữ liệu đó có được dùng để huấn luyện hay không tuỳ điều khoản và gói dịch vụ AI của bạn; hãy kiểm tra trước khi đưa dữ liệu khách hàng vào.</li><li><b>Tin quảng cáo:</b> chỉ gửi cho khách đã đồng ý nhận, dùng brandname đã đăng ký, theo quy định hiện hành về chống tin nhắn rác.</li></ul>
+</div></section>
+
+<section class="sec"><div class="wrap" style="max-width:880px">
+<h2>Hỏi – đáp</h2>
+<details><summary>Trợ lý AI có tự gửi tin SMS được không?</summary><p>Chưa. Connector hiện chỉ có công cụ tra cứu. Trợ lý AI soạn nội dung và chuẩn bị tệp, còn việc gửi tin bạn vẫn làm trên Nền tảng nhắn tin SMS của VMG.</p></details>
+<details><summary>Dùng với trợ lý AI nào?</summary><p>Với trợ lý AI cho phép thêm connector MCP tuỳ chỉnh, ví dụ Claude. Cách thêm connector có trong Tài liệu kỹ thuật; khả năng dùng với từng nền tảng khác phụ thuộc vào gói dịch vụ của nền tảng đó.</p></details>
+<details><summary>Có tốn phí không?</summary><p>Module PortalVMG đang ở bản demo miễn phí của TORITECH. Chi phí gửi tin SMS vẫn tính theo hợp đồng giữa doanh nghiệp và VMG; chi phí dùng trợ lý AI tính theo gói dịch vụ AI bạn dùng.</p></details>
+<details><summary>Có số liệu tiết kiệm thời gian không?</summary><p>Chưa có số liệu đo kiểm cho quy trình này. Khi đo, TORITECH sẽ so sánh cùng một việc theo ba cách: người làm thủ công, AI tự thao tác trên giao diện web, và AI gọi công cụ qua connector.</p></details>
+</div></section>
+
+<section class="sec" style="background:#eef3fa" id="phan-bien"><div class="wrap">
+<h2>Phản biện: có nên triển khai?</h2><p class="lead">Không phải doanh nghiệp nào cũng cần trợ lý AI cho SMS. Dưới đây là lý do nên làm và cái giá của việc tiếp tục làm tay.</p>
+<div class="pb"><div class="card"><h3>Vì sao nên làm</h3><ul><li>Các câu hỏi hằng ngày (còn bao nhiêu tiền, hôm qua lỗi bao nhiêu tin) được trả lời ngay trong cuộc trò chuyện, không cần đăng nhập cổng và lục báo cáo.</li><li>Kiểm tra số dư và lọc tệp trước khi gửi giúp tránh hai lỗi tốn tiền: chiến dịch dừng giữa chừng và gửi tin cho số sai.</li><li>Bắt đầu an toàn: connector chỉ tra cứu, nên thử được mà không có nguy cơ AI tự gửi tin hay tiêu tiền.</li><li>Không phải xây hệ thống mới: trợ lý AI dùng chính tài khoản trên Nền tảng nhắn tin SMS của VMG mà doanh nghiệp đang có.</li></ul></div><div class="card no"><h3>Nếu không làm thì sao</h3><ul><li>Một nhân sự vẫn mất thời gian mỗi tuần cho tra cứu và tổng hợp lặp lại; người đó nghỉ thì không ai nắm tình hình.</li><li>Gửi tin cho số sai, số trùng hoặc khách đã từ chối làm tăng chi phí và rủi ro bị phản ánh tin nhắn rác, ảnh hưởng tới brandname.</li><li>Không có số liệu so sánh giữa các đợt nên khó biết mẫu tin, khung giờ nào hiệu quả.</li><li>Đối soát cuối tháng dựa vào file tay, chênh lệch phát hiện muộn.</li></ul></div></div>
+<p style="margin-top:22px"><a class="btn btn-primary" href="../lien-he.html?topic=mcp">Trao đổi triển khai</a> <a class="btn btn-ghost" href="dvc-portalvmg.html" style="color:inherit;border-color:#94a3b8">Chi tiết module PortalVMG</a></p>
+</div></section>
+</main>
+<!-- toritech:foot -->
+<div id="tt-foot" role="contentinfo"><div class="tt-in"><h2>Cùng hạng mục: MCP &amp; AI Agent</h2><p class="tt-sub">Các dự án và hồ sơ khác của TORITECH trong hạng mục này.</p><ul><li><a href="van-thu-so-vi-pham-giao-thong.html"><img src="../assets/img/du-an/thumb/van-thu-so-vi-pham-giao-thong.webp" alt="" loading="lazy" width="112" height="59"><span><b>Văn thư số xử lý vi phạm giao thông</b><small>Mô phỏng 2.5D</small></span></a></li><li><a href="dvc-connector-ai.html"><img src="../assets/img/du-an/thumb/dvc-connector-ai.webp" alt="" loading="lazy" width="112" height="59"><span><b>DVC Connector – Tự động hoá dịch vụ công bằng AI</b><small>Trang sản phẩm</small></span></a></li><li><a href="claude-van-hanh-nhan-tin-cskh-mcp.html"><img src="../assets/img/du-an/thumb/claude-van-hanh-nhan-tin-cskh-mcp.webp" alt="" loading="lazy" width="112" height="59"><span><b>AI Agent vận hành hệ thống nhắn tin CSKH: Zalo OA, SMS, Email</b><small>Mô phỏng 2.5D</small></span></a></li><li><a href="tu-dong-ban-bao-hiem-xe-qua-zalo.html"><img src="../assets/img/du-an/thumb/tu-dong-ban-bao-hiem-xe-qua-zalo.webp" alt="" loading="lazy" width="112" height="59"><span><b>Tự động bán bảo hiểm xe qua Zalo</b><small>Trang sản phẩm</small></span></a></li><li><a href="tro-ly-giao-thong-bao-hiem-tnds.html"><img src="../assets/img/du-an/thumb/tro-ly-giao-thong-bao-hiem-tnds.webp" alt="" loading="lazy" width="112" height="59"><span><b>Tặng gói trợ lý giao thông kèm bảo hiểm TNDS ô tô, xe máy</b><small>Mô hình tương tác</small></span></a></li><li><a href="ai-ho-tro-thu-tuc-hanh-chinh-cong.html"><img src="../assets/img/du-an/thumb/ai-ho-tro-thu-tuc-hanh-chinh-cong.webp" alt="" loading="lazy" width="112" height="59"><span><b>Mô hình AI hỗ trợ thủ tục hành chính công</b><small>Mô hình tương tác</small></span></a></li><li><a href="tro-ly-dong-hanh-tinh-than.html"><img src="../assets/img/du-an/thumb/tro-ly-dong-hanh-tinh-than.webp" alt="" loading="lazy" width="112" height="59"><span><b>Trợ lý AI đồng hành tinh thần cho người đi làm</b><small>Mô hình tương tác</small></span></a></li><li><a href="cong-chuyen-tiep-thong-bao-thue.html"><img src="../assets/img/du-an/thumb/cong-chuyen-tiep-thong-bao-thue.webp" alt="" loading="lazy" width="112" height="59"><span><b>Cổng chuyển tiếp thông báo thuế lên ứng dụng ngân hàng, ví điện tử</b><small>Mô hình tương tác</small></span></a></li><li><a href="tro-ly-ai-thue-ho-kinh-doanh.html"><img src="../assets/img/du-an/thumb/tro-ly-ai-thue-ho-kinh-doanh.webp" alt="" loading="lazy" width="112" height="59"><span><b>Trợ lý AI thuế cho hộ kinh doanh: nhắc hạn, tổng hợp doanh thu, chuẩn bị tờ khai</b><small>Mô hình tương tác</small></span></a></li><li><a href="dang-ky-kenh-nhan-thong-bao-dong-y-ky-so.html"><img src="../assets/img/du-an/thumb/dang-ky-kenh-nhan-thong-bao-dong-y-ky-so.webp" alt="" loading="lazy" width="112" height="59"><span><b>Đăng ký kênh nhận thông báo với sự đồng ý ký số, rút đồng ý trong 24 giờ</b><small>Mô hình tương tác</small></span></a></li><li><a href="dieu-phoi-lich-dang-kiem-khi-thai-xe-may.html"><img src="../assets/img/du-an/thumb/dieu-phoi-lich-dang-kiem-khi-thai-xe-may.webp" alt="" loading="lazy" width="112" height="59"><span><b>Điều phối lịch đăng kiểm ô tô và kiểm định khí thải xe máy, có AI Agent đặt lịch thay chủ xe</b><small>Mô hình tương tác</small></span></a></li><li><a href="doi-soat-hoa-don-dau-vao.html"><img src="../assets/img/du-an/thumb/doi-soat-hoa-don-dau-vao.webp" alt="" loading="lazy" width="112" height="59"><span><b>Trợ lý AI đối soát hoá đơn điện tử đầu vào với sổ mua hàng</b><small>Mô hình tương tác</small></span></a></li><li><a href="ke-toan-ai-mcp.html"><img src="../assets/img/du-an/thumb/ke-toan-ai-mcp.webp" alt="" loading="lazy" width="112" height="59"><span><b>Kế toán AI trên phần mềm MISA: chủ doanh nghiệp duyệt sổ sách trên điện thoại</b><small>Mô hình tương tác</small></span></a></li><li><a href="dvc-dvcbaohiemxahoi.html"><img src="../assets/img/du-an/thumb/dvc-dvcbaohiemxahoi.webp" alt="" loading="lazy" width="112" height="59"><span><b>DVCBaoHiemXaHoi – AI tra cứu và tải thông báo C12 BHXH</b><small>Trang sản phẩm</small></span></a></li><li><a href="dvc-misaketoan.html"><img src="../assets/img/du-an/thumb/dvc-misaketoan.webp" alt="" loading="lazy" width="112" height="59"><span><b>MISAKETOAN – Hỏi trợ lý AI số liệu tổng quan tài chính trên MISA Kế toán</b><small>Trang sản phẩm</small></span></a></li><li><a href="dvc-office365email.html"><img src="../assets/img/du-an/thumb/dvc-office365email.webp" alt="" loading="lazy" width="112" height="59"><span><b>Đọc, lọc và soạn email Microsoft 365 bằng trợ lý AI</b><small>Trang sản phẩm</small></span></a></li><li><a href="dvc-contentgenerator-phuong-an-ky-thuat.html"><img src="../assets/img/du-an/thumb/dvc-contentgenerator-phuong-an-ky-thuat.webp" alt="" loading="lazy" width="112" height="59"><span><b>Trợ lý AI hỗ trợ viết tài liệu trình bày phương án kỹ thuật dự án</b><small>Trang sản phẩm</small></span></a></li><li><a href="quy-chuan-trinh-bay-ban-phuong-an-ky-thuat-du-an.html"><img src="../assets/img/du-an/thumb/quy-chuan-trinh-bay-ban-phuong-an-ky-thuat-du-an.webp" alt="" loading="lazy" width="112" height="59"><span><b>Quy chuẩn trình bày bản phương án kỹ thuật dự án (HTML5) và căn cứ pháp lý</b><small>Trang sản phẩm</small></span></a></li><li><a href="dvc-portalvmg.html"><img src="../assets/img/du-an/thumb/dvc-portalvmg.webp" alt="" loading="lazy" width="112" height="59"><span><b>Tra cứu số dư, lịch sử tin nhắn SMS và nhà mạng bằng trợ lý AI</b><small>Trang sản phẩm</small></span></a></li></ul><h2 style="margin-top:28px">Khám phá hạng mục liên quan</h2><p class="tt-sub">Một số dự án ở lĩnh vực khác có thể bổ trợ cho bài toán này.</p><ul><li><a href="kien-truc-du-lieu-dang-kiem.html"><img src="../assets/img/du-an/thumb/kien-truc-du-lieu-dang-kiem.webp" alt="" loading="lazy" width="112" height="59"><span><b>Kiến trúc dữ liệu đăng kiểm cho Đô thị thông minh</b><small>AI Vision &amp; VMS · Mô hình tương tác</small></span></a></li><li><a href="dat-lich-da-kenh-phan-tan.html"><img src="../assets/img/du-an/thumb/dat-lich-da-kenh-phan-tan.webp" alt="" loading="lazy" width="112" height="59"><span><b>Đặt lịch &amp; đơn hàng đa kênh, dữ liệu phân tán</b><small>Đặt lịch &amp; Điều phối · Đề xuất kiến trúc</small></span></a></li><li><a href="tran-bong-ngau-nhien.html"><img src="../assets/img/du-an/thumb/tran-bong-ngau-nhien.webp" alt="" loading="lazy" width="112" height="59"><span><b>Trận bóng ngẫu nhiên</b><small>Game &amp; Giải trí · Ứng dụng web</small></span></a></li></ul><a class="tt-more" href="../du-an-mcp-ai-agent.html">Xem toàn bộ hạng mục MCP &amp; AI Agent →</a><div class="tt-legal"><span>© CÔNG TY TNHH TORITECH · MST 0317545179</span><span>Hotline/Zalo <a href="tel:+84343902960">0343 902 960</a> · <a href="mailto:chau.nguyen@toritech.vn">chau.nguyen@toritech.vn</a></span><a href="../">Trang chủ</a><a href="../du-an.html">Tất cả dự án</a><a href="../lien-he.html">Liên hệ</a><a href="../chinh-sach-bao-ve-du-lieu-ca-nhan.html">Bảo vệ dữ liệu cá nhân</a></div></div></div><script>(function(){function fit(){var W=document.documentElement.clientWidth;["tt-top","tt-foot"].forEach(function(id){var e=document.getElementById(id);if(!e)return;e.style.marginLeft="0";e.style.width="";var r=e.getBoundingClientRect();if(Math.abs(r.left)>.5||Math.abs(r.width-W)>.5){e.style.marginLeft=(-r.left)+"px";e.style.width=W+"px";e.style.maxWidth="none"}});var t=document.getElementById("tt-top");if(t){t.style.marginTop="0";var y=t.getBoundingClientRect().top+(window.scrollY||0);if(y>.5)t.style.marginTop=(-y)+"px"}}fit();addEventListener("resize",fit);addEventListener("load",fit)})();</script>
+<!-- /toritech:foot -->
+</body>
+</html>
