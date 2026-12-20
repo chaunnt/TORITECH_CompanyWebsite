@@ -80,7 +80,7 @@ Do not award points for content that merely exists if it is inaccurate, unclear 
 - [ ] Page is mapped to Public Services, ERP, SME, enabling capability or legacy case study.
 - [ ] Legacy capabilities are accurately reframed as AI-connectable only where technically plausible.
 - [ ] Quantitative claims follow the Evidence & Metrics skill and include source, date, method, scope and limitations.
-- [ ] Manual vs browser/UI AI vs MCP comparisons use equivalent tasks and fair test conditions.
+- [ ] MCP/API benchmarks separate protocol value from platform value: when feasible compare A manual, B AI GUI/Browser, C direct REST API, D MCP over the same backend/connector as C, and E the delivered platform/orchestration layer. C vs D must hold task, data, model, permissions and backend constant; D vs E must itemize added platform capabilities. Include failure cases, frozen timeout/retry rules and transparent cost allocation.
 
 ### Content and evidence
 - [ ] Scope, actors, workflow, inputs, outputs and exceptions are clear.
