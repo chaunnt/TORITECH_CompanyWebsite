@@ -81,8 +81,25 @@ CSS = """<style>
 </style>"""
 
 
+def meta_desc(d, limit=160):
+    """Mô tả cho thẻ meta/OG: giữ nguyên nếu ≤ limit ký tự; dài hơn thì lấy các câu đầu vừa limit,
+    nếu câu đầu vẫn dài thì cắt ở ranh giới từ và thêm "…". Trường "meta_desc" trong projects.json (nếu có) được ưu tiên."""
+    d = " ".join(d.split())
+    if len(d) <= limit + 5:
+        return d
+    out = ""
+    for sent in re.split(r"(?<=[.!?;])\s+", d):
+        if len(out) + len(sent) + (1 if out else 0) > limit:
+            break
+        out = f"{out} {sent}".strip()
+    if len(out) >= 70:
+        return out[:-1] + "." if out.endswith(";") else out
+    cut = d[:limit - 1].rsplit(" ", 1)[0].rstrip(" ,;:–-")
+    return cut + "…"
+
+
 def _meta(w, cat_name, site_url, noindex=False):
-    url, t, d = site_url + w["href"], escape(f'{w["title"]} – {cat_name} | TORITECH'), escape(w["desc"])
+    url, t, d = site_url + w["href"], escape(f'{w["title"]} – {cat_name} | TORITECH'), escape(w.get("meta_desc") or meta_desc(w["desc"]))
     img = site_url + img_rel(w)
     robots = '<meta name="robots" content="noindex, follow">\n' if noindex else ""
     return (f'<!-- toritech:meta -->\n<meta name="description" content="{d}"><link rel="canonical" href="{url}">\n{robots}'
@@ -128,6 +145,8 @@ def inject_chrome(works, docs, cats, co, site_url, logo):
     for w in works:
         fp = os.path.join(ROOT, w["href"])
         html = _strip(open(fp, encoding="utf-8").read())
+        # Mô tả trang do build quản lý (khối toritech:meta); bỏ thẻ description riêng của artifact để không bị trùng.
+        html = re.sub(r'[ \t]*<meta\s+name=["\']description["\'][^>]*>[ \t]*\n?', "", html, flags=re.I)
         cat_name, cat_page = cats[w["cat"]]["name"], cats[w["cat"]]["page"]
         m = re.search(r"<meta[^>]*charset[^>]*>\n?", html, flags=re.I) or re.search(r"<head[^>]*>\n?", html, flags=re.I)
         nl = "" if html[m.end() - 1] == "\n" else "\n"

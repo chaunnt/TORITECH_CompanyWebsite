@@ -59,7 +59,7 @@
       "artifact_slug": "80e89c26-304a-4bc1-ae49-d0aa06bb63d8",
       "href": "du-an/claude-van-hanh-nhan-tin-cskh-mcp.html",
       "cat": "mcp",
-      "title": "AI Agent vận hành hệ thống nhắn tin CSKH qua MCP",
+      "title": "AI Agent vận hành hệ thống nhắn tin CSKH: Zalo OA, SMS, Email",
       "desc": "So sánh vận hành thủ công với AI Agent qua MCP (Model Context Protocol): Claude lọc tệp, soạn nội dung và tạo chiến dịch Zalo OA, SMS, Email trong khi dữ liệu khách hàng vẫn nằm trên CRM.",
       "kind": "Mô phỏng 2.5D",
       "old_href": "showcase/claude-van-hanh-nhan-tin-cskh-mcp.html"
@@ -184,7 +184,7 @@
       "artifact_slug": "site-doi-soat-hoa-don-dau-vao",
       "href": "du-an/doi-soat-hoa-don-dau-vao.html",
       "cat": "mcp",
-      "title": "AI Agent đối soát hoá đơn điện tử đầu vào qua MCP",
+      "title": "Trợ lý AI đối soát hoá đơn điện tử đầu vào với sổ mua hàng",
       "desc": "AI Agent dùng công cụ MCP chỉ đọc để đối chiếu hoá đơn đầu vào trên cổng hoá đơn điện tử với sổ mua hàng, phát hiện hoá đơn sót, bị thay thế, người bán ngừng hoạt động hay khoản lớn trả tiền mặt, rồi tạo chứng từ nháp chờ kế toán trưởng duyệt.",
       "kind": "Mô hình tương tác"
     },
@@ -192,8 +192,8 @@
       "artifact_slug": "280b3e45-4a12-43fd-bd73-f46f4c12bc0e",
       "href": "du-an/ke-toan-ai-mcp.html",
       "cat": "mcp",
-      "title": "Kế toán AI qua MCP trên phần mềm kế toán MISA: chủ doanh nghiệp duyệt sổ sách trên điện thoại",
-      "desc": "AI Agent kết nối phần mềm kế toán MISA qua MCP để tự hạch toán hoá đơn, đối chiếu ngân hàng, nhắc công nợ, lập tờ khai nháp và báo dòng tiền mỗi ngày; mọi khoản chi vẫn cần người duyệt. Kèm mô phỏng thông báo và máy tính so sánh chi phí với thuê kế toán hoặc đại lý thuế.",
+      "title": "Kế toán AI trên phần mềm MISA: chủ doanh nghiệp duyệt sổ sách trên điện thoại",
+      "desc": "AI Agent kết nối phần mềm kế toán MISA qua MCP để hỗ trợ hạch toán hoá đơn, đối chiếu ngân hàng, nhắc công nợ, lập tờ khai nháp và báo dòng tiền mỗi ngày; mọi khoản chi vẫn cần người duyệt. Kèm mô phỏng thông báo và máy tính so sánh chi phí với thuê kế toán hoặc đại lý thuế.",
       "kind": "Mô hình tương tác"
     },
     {
@@ -210,6 +210,7 @@
       "cat": "mcp",
       "title": "MISAKETOAN – Hỏi trợ lý AI số liệu tổng quan tài chính trên MISA Kế toán",
       "desc": "Module của connector Dịch vụ công giúp trợ lý AI đăng nhập MISA Kế toán (có ghi nhận đồng ý), chọn cơ sở dữ liệu kế toán và lấy thống kê tổng quan tài chính theo chi nhánh. Dự án demo, miễn phí.",
+      "meta_desc": "Trợ lý AI đăng nhập MISA Kế toán (có ghi nhận đồng ý), chọn cơ sở dữ liệu kế toán và lấy thống kê tổng quan tài chính theo chi nhánh. Dự án demo, miễn phí.",
       "kind": "Trang sản phẩm"
     },
     {
@@ -232,7 +233,7 @@
       "artifact_slug": "site-dvc-contentgenerator-phuong-an-ky-thuat",
       "href": "du-an/dvc-contentgenerator-phuong-an-ky-thuat.html",
       "cat": "mcp",
-      "title": "MCP hỗ trợ AI Agent viết tài liệu trình bày phương án kỹ thuật dự án",
+      "title": "Trợ lý AI hỗ trợ viết tài liệu trình bày phương án kỹ thuật dự án",
       "desc": "Module ContentGenerator của connector Dịch vụ công đưa cho trợ lý AI quy chuẩn viết phương án kỹ thuật, thuyết minh giải pháp kỹ thuật cho dự án CNTT, chuyển đổi số: khung 11 mục, mẫu trang A4, căn cứ pháp lý 2026. Dự án demo miễn phí.",
       "kind": "Trang sản phẩm"
     },

@@ -60,7 +60,7 @@ CATS = {
     "booking": {"name": "Đặt lịch & Điều phối", "cls": "b", "page": "du-an-dat-lich.html", "solution": "dat-lich.html",
                 "lead": "Đặt lịch hẹn quy mô lớn, điều phối dịch vụ, kiểm định, thanh toán và danh bạ cơ sở dịch vụ."},
     "mcp": {"name": "MCP & AI Agent", "cls": "m", "page": "du-an-mcp-ai-agent.html", "solution": "mcp.html",
-            "lead": "AI Agent kết nối hệ thống qua Model Context Protocol (MCP): dịch vụ công, văn thư, vận hành doanh nghiệp."},
+            "lead": "Kết nối trợ lý AI với phần mềm và dữ liệu: dịch vụ công, văn thư, vận hành doanh nghiệp, theo quyền được cấp (MCP)."},
     "game": {"name": "Game & Giải trí", "cls": "g", "page": "du-an-game-giai-tri.html", "solution": None,
              "lead": "Game và ứng dụng giải trí chạy trực tiếp trên trình duyệt do TORITECH phát triển."},
              # Muốn ẩn một hạng mục khỏi tìm kiếm: thêm "noindex": True (noindex, bỏ khỏi menu, sitemap, llms.txt). Game giữ hiển thị theo chủ sở hữu 12/12/2026.
@@ -70,7 +70,7 @@ NAV = [
     ("Giải pháp", [
         ("ai-vision-vms.html", "AI Camera Vision & VMS", "Thị giác máy tính, giám sát tập trung"),
         ("dat-lich.html", "Nền tảng Đặt lịch & Điều phối", "Chịu tải cao, đa kênh, chống nghẽn"),
-        ("mcp.html", "Hệ sinh thái MCP & AI Agent", "Dịch vụ công · Doanh nghiệp · Nhân sự"),
+        ("mcp.html", "Kết nối AI với phần mềm (MCP)", "Dịch vụ công · Doanh nghiệp · Nhân sự"),
     ]),
     ("Dự án", [("du-an.html", "Tất cả dự án & mô hình", "Toàn bộ theo hạng mục")] + [(c["page"], c["name"], c["lead"].split(":")[0].split(",")[0]) for c in CATS.values() if not c.get("noindex")]),
     ("trust-center.html", "Bảo mật & Tuân thủ"),
@@ -123,7 +123,7 @@ def footer():
  </div>
  <div><h4>Sản phẩm</h4><ul>
   <li><a href="ai-vision-vms.html">AI Camera &amp; VMS</a></li><li><a href="dat-lich.html">Hệ thống Đặt lịch</a></li>
-  <li><a href="mcp.html#dvc">MCP Dịch vụ công</a></li><li><a href="mcp.html#doanh-nghiep">MCP Doanh nghiệp</a></li><li><a href="mcp.html#nhan-su">MCP Nhân sự</a></li>
+  <li><a href="mcp.html#dvc">AI cho dịch vụ công</a></li><li><a href="mcp.html#doanh-nghiep">AI cho phần mềm doanh nghiệp</a></li><li><a href="mcp.html#nhan-su">Trợ lý AI cho nhân viên</a></li>
   <li><a href="du-an.html">Dự án &amp; Mô hình</a></li></ul></div>
  <div><h4>Tài nguyên</h4><ul>
   <li><a href="tai-lieu.html#api">Tài liệu API / MCP</a></li><li><a href="tai-lieu.html#kien-truc">Kiến trúc hệ thống</a></li>
@@ -335,9 +335,10 @@ def p_index():
 <article class="pillar reveal" style="--acc:#0d9488"><div class="ico">{I["cal"]}</div><span class="eyebrow">Trụ cột 2</span><h3>Nền tảng Đặt lịch hẹn &amp; Điều phối dịch vụ quy mô lớn</h3>
 <ul><li>Chịu tải cao (High Concurrency), chống nghẽn cổ chai bằng bộ đếm slot chung</li><li>Thông báo đa kênh: Zalo, SMS, Email, app ngân hàng, ví điện tử</li><li>Tích hợp thanh toán, xác thực, đối soát cuối ngày</li></ul>
 <a class="more" href="dat-lich.html">Tìm hiểu nền tảng đặt lịch →</a></article>
-<article class="pillar reveal" style="--acc:#7c3aed"><div class="ico">{I["ai"]}</div><span class="eyebrow">Trụ cột 3</span><h3>Hệ sinh thái MCP (Model Context Protocol) &amp; AI Agent</h3>
-<ul><li><b>MCP Dịch vụ công:</b> tra cứu thủ tục, trạng thái hồ sơ, nhắc lịch tuân thủ</li><li><b>MCP Doanh nghiệp:</b> kết nối AI vào ERP, CRM, kế toán, thuế, kho vận</li><li><b>MCP Trợ lý nhân viên:</b> tự động hoá tác vụ lặp lại, tra quy trình nội bộ</li></ul>
-<a class="more" href="mcp.html">Khám phá hệ sinh thái MCP →</a></article></div>'''
+<article class="pillar reveal" style="--acc:#7c3aed"><div class="ico">{I["ai"]}</div><span class="eyebrow">Trụ cột 3</span><h3>Kết nối AI với phần mềm, dữ liệu và công cụ (MCP)</h3>
+<p style="margin:0 0 10px">Để AI thực hiện công việc thực tế: MCP giúp AI kết nối với phần mềm, dữ liệu và công cụ bên ngoài để thực hiện các tác vụ theo quyền được cấp.</p>
+<ul><li><b>Dịch vụ công:</b> tra cứu thủ tục, trạng thái hồ sơ, nhắc lịch tuân thủ</li><li><b>Doanh nghiệp:</b> kết nối AI với ERP, CRM, kế toán, thuế, kho vận</li><li><b>Trợ lý nhân viên:</b> làm thay tác vụ lặp lại, tra quy trình nội bộ</li></ul>
+<a class="more" href="mcp.html">Xem giải pháp kết nối AI →</a></article></div>'''
 
     audience = '''<div class="grid g3">
 <div class="card reveal"><div class="num">G</div><h3>Cơ quan quản lý · B2G</h3><p>Sở, ngành, đơn vị hạ tầng cần giám sát tập trung, số hoá văn thư, điều phối dịch vụ công và dữ liệu phục vụ điều hành.</p></div>
@@ -361,10 +362,10 @@ def p_index():
 
     body = f'''<section class="dark hero"><div class="wrap hero-grid">
 <div><span class="eyebrow">Enterprise &amp; Government-grade · B2G · B2B · B2C</span>
-<h1>Hạ tầng <span class="hl">thị giác máy tính thông minh</span> &amp; hệ sinh thái AI Agent (MCP)</h1>
+<h1>Giải pháp <span class="hl">camera AI</span>, nền tảng đặt lịch và kết nối AI với phần mềm</h1>
 <p class="lead">Tự động hoá vận hành cho doanh nghiệp và dịch vụ công: camera AI giám sát tập trung, nền tảng đặt lịch chịu tải lớn, và AI Agent kết nối an toàn vào dữ liệu thực tế của đơn vị.</p>
 <div class="cta-split">
- <div class="cta-box"><small>Doanh nghiệp · Đối tác tích hợp</small><div class="actions"><a class="btn btn-primary btn-sm" href="lien-he.html?topic=demo">Đặt lịch Demo</a><a class="btn btn-ghost btn-sm" href="mcp.html">Khám phá MCP</a></div></div>
+ <div class="cta-box"><small>Doanh nghiệp · Đối tác tích hợp</small><div class="actions"><a class="btn btn-primary btn-sm" href="lien-he.html?topic=demo">Đặt lịch Demo</a><a class="btn btn-ghost btn-sm" href="mcp.html">Kết nối AI với phần mềm</a></div></div>
  <div class="cta-box"><small>Cơ quan quản lý · Hạ tầng</small><div class="actions"><a class="btn btn-primary btn-sm" href="ho-so-nang-luc.html">Hồ sơ năng lực &amp; Tiêu chuẩn kỹ thuật</a></div></div>
 </div>
 {tools_bar(video="hero,vision,booking,mcp,notice,trust", video_name="toritech-gioi-thieu", title="TORITECH – Giới thiệu nền tảng")}
@@ -398,7 +399,7 @@ def p_index():
 <section style="padding-top:0"><div class="wrap" style="max-width:880px"><div class="sec-head reveal"><span class="eyebrow">Câu hỏi thường gặp</span><h2>Giải đáp trước khi ra quyết định</h2></div>{faq_html(FAQ_HOME)}</div></section>
 {cta_band()}'''
     return layout("index.html", "Giải pháp AI, camera thông minh & nền tảng đặt lịch | TORITECH",
-                  "TORITECH phát triển giải pháp camera AI & VMS, nền tảng đặt lịch quy mô lớn và công cụ kết nối AI với phần mềm, dữ liệu để hỗ trợ doanh nghiệp và dịch vụ công xử lý công việc thực tế.",
+                  "TORITECH phát triển camera AI & VMS, nền tảng đặt lịch quy mô lớn và công cụ kết nối AI với phần mềm, dữ liệu, hỗ trợ doanh nghiệp và dịch vụ công xử lý việc thực tế.",
                   body, jsonld=[faq_ld(FAQ_HOME)])
 
 
@@ -471,25 +472,25 @@ def p_mcp():
         li = "".join(f"<li>{x}</li>" for x in items)
         return f'<div class="card reveal" id="{anchor}"><span class="eyebrow">{eyebrow}</span><h3>{title}</h3><p style="margin-bottom:12px">{lead}</p><ul class="check">{li}</ul></div>'
     blocks = "".join([
-        block("dvc", "MCP Dịch vụ công", "Kết nối AI với cổng dịch vụ công để tra cứu và nhắc việc, thay cho thao tác đăng nhập từng cổng.",
+        block("dvc", "AI cho dịch vụ công", "Kết nối AI với cổng dịch vụ công để tra cứu và nhắc việc, thay cho thao tác đăng nhập từng cổng.",
               ["Tra cứu thủ tục, trạng thái hồ sơ", "Tải C12 BHXH theo lịch cho nhiều mã đơn vị", "Nhắc lịch tuân thủ: kê khai, nộp, gia hạn", "Lưu Google Drive/OneDrive, ghi Excel, gửi email tổng hợp", '<a href="du-an/vmgportal-ai-sms.html">VMGPortal</a>: AI vận hành Nền tảng nhắn tin SMS của VMG – soạn mẫu, gửi tin hằng ngày, kiểm tra số dư, báo cáo, đối soát'], "Dành cho kế toán, đại lý, doanh nghiệp"),
-        block("doanh-nghiep", "MCP Công cụ Doanh nghiệp", "Đưa AI vào thẳng dữ liệu vận hành, với quyền đọc mặc định và quyền ghi có phê duyệt.",
+        block("doanh-nghiep", "AI cho phần mềm doanh nghiệp", "Đưa AI vào thẳng dữ liệu vận hành, với quyền đọc mặc định và quyền ghi có phê duyệt.",
               ["ERP, CRM, kế toán, thuế, kho vận", "Báo cáo tổng hợp bằng câu lệnh tự nhiên", "Phát hiện bất thường (số phải đóng tăng, tồn kho lệch)", "Lệnh ghi/xoá đi qua Human-in-the-loop"], "Dành cho ban điều hành, tài chính, vận hành"),
-        block("nhan-su", "MCP Trợ lý Nhân viên", "Trợ lý làm thay việc lặp lại và trả lời theo đúng quy trình nội bộ của đơn vị.",
+        block("nhan-su", "Trợ lý AI cho nhân viên", "Trợ lý làm thay việc lặp lại và trả lời theo đúng quy trình nội bộ của đơn vị.",
               ["Tự động hoá tác vụ lặp lại theo lịch", "Tra cứu quy trình, biểu mẫu nội bộ tức thì", "Văn thư số: scan, phân loại, gửi thông báo", "Chạy trên Claude, ChatGPT, Gemini, Copilot"], "Dành cho nhân sự, văn thư, hành chính"),
     ])
-    body = page_hero("Giải pháp / Hệ sinh thái MCP", "Trụ cột 3", "Hệ sinh thái MCP &amp; AI Agent",
-                     "Model Context Protocol (MCP) là chuẩn mở để mô hình AI (LLM) gọi công cụ và truy xuất dữ liệu bên ngoài. TORITECH xây MCP Server có phân quyền, nhật ký và phê duyệt – để AI làm việc thật trên dữ liệu thật, một cách an toàn.", video="mcp,notice", title="Hệ sinh thái MCP & AI Agent") + f'''
+    body = page_hero("Giải pháp / Kết nối AI với phần mềm (MCP)", "MCP – Kết nối AI với công cụ, dữ liệu và ứng dụng", "Kết nối AI với phần mềm và dữ liệu để <span class=\"hl\">làm việc thực tế</span>",
+                     "MCP giúp AI kết nối với phần mềm, dữ liệu và công cụ bên ngoài để thực hiện các tác vụ theo quyền được cấp. TORITECH xây MCP Server có phân quyền, nhật ký và bước phê duyệt của con người cho dịch vụ công, phần mềm doanh nghiệp và trợ lý nhân viên. <small style=\"display:block;margin-top:8px;opacity:.85\">MCP (Model Context Protocol) là giao thức kết nối AI với công cụ, dữ liệu và ứng dụng bên ngoài.</small>", video="mcp,notice", title="Kết nối AI với phần mềm và dữ liệu (MCP)") + f'''
 <section><div class="wrap stack">{scene_block("mcp", "minh-hoa", "Từ copy-paste thủ công đến AI Agent có kiểm soát", *SC["mcp"], page="mcp.html")}
 {scene_block("notice", "van-thu-so", "AI Agent văn thư số cho thông báo vi phạm giao thông", *SC["notice"], flip=True, page="mcp.html")}</div></section>
-<section style="padding-top:0"><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">Ba dòng sản phẩm MCP</span><h2>Dịch vụ công · Doanh nghiệp · Nhân sự</h2></div><div class="grid g3">{blocks}</div></div></section>
-<section style="padding-top:0"><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">Mô hình kiểm soát</span><h2>MCP an toàn theo thiết kế</h2></div>
+<section style="padding-top:0"><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">Ba dòng sản phẩm MCP</span><h2>AI làm việc gì cho dịch vụ công, doanh nghiệp và nhân viên</h2></div><div class="grid g3">{blocks}</div></div></section>
+<section style="padding-top:0"><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">Mô hình kiểm soát</span><h2>AI chỉ làm trong phạm vi quyền được cấp</h2></div>
 {spec_table([("Xác thực", "OAuth 2.0 hoặc API key riêng cho từng khách hàng, thu hồi được ngay khi nghi lộ"), ("Phân quyền", "RBAC theo công cụ (tool) và phạm vi dữ liệu; mặc định chỉ đọc"),
              ("Phê duyệt", "Human-in-the-loop với lệnh ghi, sửa, xoá, gửi ra ngoài"), ("Nhật ký", "Audit Log cho mọi lệnh gọi: ai, công cụ nào, tham số, kết quả, thời điểm"),
              ("Dữ liệu huấn luyện", "Zero Data Training – không dùng dữ liệu khách hàng để huấn luyện/tinh chỉnh mô hình"), ("Thông tin đăng nhập", "Không lưu mật khẩu cổng dịch vụ công dạng đọc được; ưu tiên phiên đăng nhập do người dùng cấp"),
              ("Vai trò pháp lý", "TORITECH là trung gian kết nối kỹ thuật, không đại diện cơ quan nhà nước – xem Miễn trừ trách nhiệm dữ liệu dịch vụ công")])}</div></section>
 {related("mcp")}{cta_band("Kết nối AI vào hệ thống của bạn – an toàn ngay từ ngày đầu", "Nhận tư vấn kiến trúc MCP miễn phí: phạm vi quyền, luồng phê duyệt, mô hình triển khai.")}'''
-    return layout("mcp.html", "Hệ sinh thái MCP & AI Agent", "MCP Server cho dịch vụ công, ERP/CRM/kế toán/thuế và trợ lý nhân viên: phân quyền RBAC, OAuth, Audit Log, Human-in-the-loop, Zero Data Training.", body)
+    return layout("mcp.html", "Kết nối AI với phần mềm và dữ liệu (MCP)", "Kết nối trợ lý AI với cổng dịch vụ công, phần mềm kế toán, ERP, CRM và công cụ văn phòng để tra cứu, tổng hợp, soạn việc theo quyền được cấp; lệnh ghi cần người duyệt.", body)
 
 
 def p_trust():
@@ -603,31 +604,62 @@ def entity_table():
     return "<table><tbody>" + "".join(f"<tr><th style='width:34%'>{a}</th><td>{b}</td></tr>" for a, b in rows) + "</tbody></table>"
 
 
+FAQ_ABOUT = [
+    ("TORITECH là công ty gì?", "CÔNG TY TNHH TORITECH (MST 0317545179, trụ sở tại Thành phố Hồ Chí Minh) là công ty công nghệ phát triển ba nhóm giải pháp: camera AI và quản lý video tập trung (VMS), nền tảng đặt lịch hẹn quy mô lớn, và công cụ kết nối AI với phần mềm, dữ liệu của đơn vị."),
+    ("TORITECH phục vụ những ai?", "Cơ quan quản lý và đơn vị hạ tầng cần giám sát, điều phối dịch vụ công; doanh nghiệp và trung tâm vận hành như trung tâm đăng kiểm, chuỗi dịch vụ, kế toán dịch vụ; và người dân dùng dịch vụ đặt lịch, nhận thông báo."),
+    ("MCP là gì và TORITECH dùng MCP để làm gì?", "MCP (Model Context Protocol) là giao thức kết nối AI với công cụ, dữ liệu và ứng dụng bên ngoài. TORITECH dùng MCP để trợ lý AI tra cứu, tổng hợp, soạn việc trên cổng dịch vụ công, phần mềm kế toán, công cụ văn phòng theo quyền được cấp; lệnh ghi, gửi ra ngoài cần người có thẩm quyền duyệt."),
+    ("TORITECH có đại diện cơ quan nhà nước không?", "Không. Với dịch vụ công, TORITECH là bên trung gian kết nối kỹ thuật, không đại diện cơ quan nhà nước và không thay đổi kết quả thủ tục. Chi tiết tại trang Miễn trừ trách nhiệm dữ liệu dịch vụ công."),
+    ("Làm sao nhận hồ sơ năng lực hoặc đặt lịch demo?", "Gọi hoặc nhắn Zalo 0343 902 960, gửi email chau.nguyen@toritech.vn, hoặc xem bản tóm tắt tại trang Hồ sơ năng lực (có nút In / PDF)."),
+]
+
+
 def p_about():
+    what = "".join(f'<a class="card reveal" href="{h}" style="display:block;text-decoration:none;color:inherit"><span class="eyebrow">{e}</span><h3>{t}</h3><p>{d}</p><p style="margin-top:10px;color:var(--acc,#0e7490);font-weight:600">{c} →</p></a>' for h, e, t, d, c in [
+        ("ai-vision-vms.html", "Camera AI &amp; VMS", "Giám sát bằng camera AI, quản lý video tập trung",
+         "Cho sở, ngành, cơ sở đăng kiểm, trung tâm vận hành: kết nối camera IP và đầu ghi sẵn có, phát hiện sự kiện theo quy tắc nghiệp vụ, tìm lại theo biển số, thời gian, vị trí.", "Xem giải pháp camera AI"),
+        ("dat-lich.html", "Đặt lịch &amp; Điều phối", "Đặt lịch hẹn số lượng lớn, không nghẽn",
+         "Cho trung tâm đăng kiểm, kiểm định khí thải, dịch vụ công: đặt lịch đa kênh trên một bộ đếm chỗ chung, nhắc hẹn, thanh toán và đối soát.", "Xem nền tảng đặt lịch"),
+        ("mcp.html", "MCP – Kết nối AI với công cụ, dữ liệu và ứng dụng", "Để AI thực hiện công việc thực tế",
+         "Cho doanh nghiệp, kế toán dịch vụ, văn thư: trợ lý AI tra cứu, tổng hợp, soạn việc trên cổng dịch vụ công, phần mềm kế toán, công cụ văn phòng theo quyền được cấp; lệnh ghi cần người duyệt.", "Xem giải pháp kết nối AI"),
+    ])
     vals = "".join(f'<div class="card reveal"><h3>{a}</h3><p>{b}</p></div>' for a, b in [
         ("Thực chiến", "Giải pháp xuất phát từ bài toán vận hành thật: ùn tắc đăng kiểm, văn thư xử phạt, thao tác dịch vụ công lặp lại."),
         ("An toàn theo thiết kế", "Bảo vệ dữ liệu, phân quyền và nhật ký được thiết kế từ đầu, không phải bổ sung sau."),
-        ("Mở và tương thích", "Dùng chuẩn mở (ONVIF, RTSP, MCP, REST) để khách hàng không bị khoá chặt vào một nhà cung cấp."),
+        ("Mở và tương thích", "Dùng chuẩn mở (ONVIF, RTSP, MCP, REST) để khách hàng không bị khoá chặt vào một nhà cung cấp. MCP (Model Context Protocol) là giao thức kết nối AI với công cụ, dữ liệu và ứng dụng bên ngoài."),
     ])
-    body = page_hero("Về chúng tôi", "Về TORITECH", "Công nghệ để vận hành công và doanh nghiệp tốt hơn mỗi ngày",
-                     "TORITECH phát triển hạ tầng thị giác máy tính, nền tảng đặt lịch quy mô lớn và hệ sinh thái AI Agent (MCP) cho cơ quan quản lý, doanh nghiệp và người dân tại Việt Nam.", title="Về TORITECH") + f'''
-<section><div class="wrap"><div class="grid g3">{vals}</div></div></section>
-<section style="padding-top:0"><div class="wrap legal"><aside><b>Nội dung</b><a href="#phap-nhan">Thông tin pháp nhân</a><a href="#nang-luc">Năng lực</a><a href="#lien-he">Liên hệ</a></aside>
+    body = page_hero("Về chúng tôi", "Về TORITECH", 'TORITECH phát triển <span class="hl">camera AI</span>, nền tảng đặt lịch và công cụ kết nối AI với phần mềm',
+                     "Chúng tôi giúp cơ quan quản lý và doanh nghiệp tại Việt Nam giám sát bằng camera AI, tổ chức đặt lịch dịch vụ số lượng lớn, và để trợ lý AI xử lý việc thực tế trên phần mềm, dữ liệu của đơn vị theo quyền được cấp.",
+                     extra='<div class="actions" style="margin-top:18px"><a class="btn btn-primary btn-sm" href="lien-he.html?topic=demo">Liên hệ tư vấn</a> <a class="btn btn-ghost btn-sm" href="ho-so-nang-luc.html">Xem hồ sơ năng lực</a></div>',
+                     title="Về TORITECH") + f'''
+<section><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">TORITECH làm gì, cho ai</span><h2>Ba nhóm giải pháp, mỗi nhóm dùng được độc lập</h2></div><div class="grid g3">{what}</div></div></section>
+<section style="padding-top:0"><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">Nguyên tắc</span><h2>Cách chúng tôi làm việc</h2></div><div class="grid g3">{vals}</div></div></section>
+<section style="padding-top:0"><div class="wrap legal"><aside><b>Nội dung</b><a href="#phap-nhan">Thông tin pháp nhân</a><a href="#nang-luc">Năng lực</a><a href="#vai-tro">Vai trò và giới hạn</a><a href="#hoi-dap">Hỏi – đáp</a><a href="#lien-he">Liên hệ</a></aside>
 <div class="prose"><h2 id="phap-nhan">Thông tin pháp nhân</h2>{entity_table()}
 <p class="meta-line">Thông tin công bố theo quy định về thương mại điện tử (Luật Thương mại điện tử số 122/2025/QH15 và văn bản hướng dẫn).</p>
-<h2 id="nang-luc">Năng lực</h2><ul><li>Vận hành nền tảng đặt lịch đăng kiểm ô tô kết nối nhiều trung tâm đăng kiểm trên cả nước.</li><li>Xây dựng MCP connector cho dịch vụ công (BHXH) và công cụ văn phòng.</li><li>Thiết kế kiến trúc dữ liệu đăng kiểm, giám sát camera cho cơ quan quản lý cấp tỉnh/thành.</li></ul>
+<h2 id="nang-luc">Năng lực</h2><ul>
+<li><b>Đang vận hành:</b> nền tảng đặt lịch đăng kiểm ô tô kết nối nhiều trung tâm đăng kiểm trên cả nước – xem <a href="du-an-dat-lich.html">các dự án đặt lịch &amp; điều phối</a>.</li>
+<li><b>Đã xây dựng:</b> connector kết nối AI với dịch vụ công (BHXH) và công cụ văn phòng – xem <a href="du-an/dvc-connector-ai.html">DVC Connector</a>.</li>
+<li><b>Mô hình đề xuất:</b> kiến trúc dữ liệu đăng kiểm và giám sát camera cho cấp tỉnh/thành – xem <a href="du-an/kien-truc-du-lieu-dang-kiem.html">mô hình kiến trúc dữ liệu đăng kiểm</a>.</li></ul>
+<p class="meta-line">Các trang dự án là mô hình trình diễn, dữ liệu mẫu hoặc giả lập, trừ khi ghi rõ khác.</p>
 <p><a class="btn btn-dark" href="ho-so-nang-luc.html">Xem hồ sơ năng lực</a></p>
+<h2 id="vai-tro">Vai trò và giới hạn</h2><ul>
+<li>Với dịch vụ công, TORITECH là bên trung gian kết nối kỹ thuật, không đại diện cơ quan nhà nước – xem <a href="mien-tru-trach-nhiem-dich-vu-cong.html">Miễn trừ trách nhiệm dữ liệu dịch vụ công</a>.</li>
+<li>Trợ lý AI chỉ thao tác trong phạm vi quyền được cấp; lệnh ghi, sửa, xoá, gửi ra ngoài cần người có thẩm quyền duyệt – xem <a href="chinh-sach-bao-mat-ai-mcp.html">Chính sách bảo mật AI &amp; MCP</a>.</li>
+<li>Danh mục tích hợp trên website thể hiện khả năng kỹ thuật, không phải danh sách đối tác đã ký kết.</li></ul>
+<h2 id="hoi-dap">Hỏi – đáp</h2>{faq_html(FAQ_ABOUT)}
 <h2 id="lien-he">Liên hệ</h2><p>Hotline/Zalo: <a href="tel:{CO["hotline_tel"]}">{CO["hotline"]}</a> · Trụ sở: {CO["address"]}</p><p><a class="btn btn-primary" href="lien-he.html">Gửi yêu cầu tư vấn</a></p></div></div></section>'''
-    return layout("ve-chung-toi.html", "Về chúng tôi", "Thông tin pháp nhân CÔNG TY TNHH TORITECH (MST 0317545179), năng lực và liên hệ.", body, scenes=False)
+    return layout("ve-chung-toi.html", "Về chúng tôi – camera AI, đặt lịch và kết nối AI",
+                  "CÔNG TY TNHH TORITECH (MST 0317545179) phát triển camera AI, nền tảng đặt lịch và công cụ kết nối AI với phần mềm cho cơ quan quản lý, doanh nghiệp.",
+                  body, scenes=False, jsonld=[faq_ld(FAQ_ABOUT)])
 
 
 def p_profile():
     prod = "".join(f"<tr><td><b>{a}</b></td><td>{b}</td><td>{c}</td></tr>" for a, b, c in [
         ("AI Camera Vision & VMS", "Phân tích video thời gian thực, quản lý tập trung camera/đầu ghi, cảnh báo, báo cáo", "Sở/ngành, cơ sở đăng kiểm, trung tâm vận hành"),
         ("Nền tảng Đặt lịch & Điều phối", "Đặt lịch đa kênh chịu tải cao, thông báo, thanh toán, đối soát", "Trung tâm đăng kiểm, kiểm định khí thải, dịch vụ công"),
-        ("MCP Dịch vụ công", "Tra cứu, tải hồ sơ theo lịch, nhắc hạn tuân thủ", "Doanh nghiệp, kế toán dịch vụ, đại lý"),
-        ("MCP Doanh nghiệp", "Kết nối AI với ERP, CRM, kế toán, thuế, kho vận", "Doanh nghiệp vừa và lớn"),
-        ("MCP Trợ lý nhân viên / Văn thư số", "Tự động hoá tác vụ lặp lại, số hoá và gửi thông báo", "Cơ quan, đơn vị hành chính"),
+        ("Kết nối AI với dịch vụ công (MCP)", "Tra cứu, tải hồ sơ theo lịch, nhắc hạn tuân thủ", "Doanh nghiệp, kế toán dịch vụ, đại lý"),
+        ("Kết nối AI với phần mềm doanh nghiệp (MCP)", "Kết nối AI với ERP, CRM, kế toán, thuế, kho vận", "Doanh nghiệp vừa và lớn"),
+        ("Trợ lý AI cho nhân viên / Văn thư số", "Làm thay tác vụ lặp lại, số hoá và gửi thông báo", "Cơ quan, đơn vị hành chính"),
     ])
     std = "".join(f"<tr><td>{a}</td><td>{b}</td></tr>" for a, b in [
         ("Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15; Nghị định 356/2025/NĐ-CP", "Xử lý dữ liệu cá nhân, dữ liệu nhạy cảm (hình ảnh, CCCD, biển số)"),
@@ -636,7 +668,7 @@ def p_profile():
         ("Luật Thương mại điện tử số 122/2025/QH15", "Công bố thông tin trên website, giao dịch trực tuyến"),
         ("QCVN 103:2024/BGTVT", "Cơ sở vật chất kỹ thuật, vị trí cơ sở đăng kiểm (hình ảnh giám sát)"),
         ("ONVIF Profile S/T, RTSP", "Kết nối camera IP, đầu ghi NVR đa hãng"),
-        ("Model Context Protocol (MCP)", "Kết nối mô hình AI với công cụ và dữ liệu"),
+        ("Model Context Protocol (MCP)", "Giao thức kết nối AI với công cụ, dữ liệu và ứng dụng bên ngoài"),
         ("OAuth 2.0, TLS", "Xác thực, mã hoá kênh truyền"),
     ])
     body = page_hero("Hồ sơ năng lực", "Dành cho cơ quan quản lý &amp; đối tác hạ tầng", "Hồ sơ năng lực &amp; Tiêu chuẩn kỹ thuật",
@@ -664,8 +696,8 @@ def p_contact():
 <a class="card contact-ch reveal" href="https://zalo.me/{CO["zalo"]}" rel="noopener" target="_blank"><span class="eyebrow">Zalo</span><h3>{CO["hotline"]}</h3><p>Nhắn Zalo để gửi hình ảnh, tài liệu hoặc hẹn lịch gọi video.</p><span class="btn btn-ghost btn-sm">Nhắn Zalo →</span></a>
 </div></section>
 <section style="padding-top:0"><div class="wrap"><div class="card"><h3>Thông tin pháp nhân</h3><div class="prose" style="padding:0;border:0">{entity_table()}</div></div></div></section>
-<script>(function(){{var T={{demo:"Đặt lịch Demo giải pháp",vision:"Tư vấn AI Camera Vision & VMS",booking:"Tư vấn nền tảng đặt lịch",mcp:"Tư vấn hệ sinh thái MCP / AI Agent",hoso:"Yêu cầu hồ sơ năng lực",dulieu:"Yêu cầu về dữ liệu cá nhân"}};var t=new URLSearchParams(location.search).get("topic");if(t&&T[t]){{var a=document.getElementById("ct-email");a.href="mailto:{em}?subject="+encodeURIComponent(T[t]+" – TORITECH");}}}})();</script>'''
-    return layout("lien-he.html", "Liên hệ tư vấn & Đặt lịch Demo", f"Liên hệ TORITECH qua email {em} hoặc hotline/Zalo {CO['hotline']} để đặt lịch demo AI Camera Vision & VMS, nền tảng đặt lịch, hệ sinh thái MCP, hoặc nhận hồ sơ năng lực.", body, scenes=False)
+<script>(function(){{var T={{demo:"Đặt lịch Demo giải pháp",vision:"Tư vấn AI Camera Vision & VMS",booking:"Tư vấn nền tảng đặt lịch",mcp:"Tư vấn kết nối AI với phần mềm (MCP)",hoso:"Yêu cầu hồ sơ năng lực",dulieu:"Yêu cầu về dữ liệu cá nhân"}};var t=new URLSearchParams(location.search).get("topic");if(t&&T[t]){{var a=document.getElementById("ct-email");a.href="mailto:{em}?subject="+encodeURIComponent(T[t]+" – TORITECH");}}}})();</script>'''
+    return layout("lien-he.html", "Liên hệ tư vấn & Đặt lịch Demo", f"Liên hệ TORITECH qua email {em} hoặc hotline/Zalo {CO['hotline']} để đặt lịch demo camera AI, nền tảng đặt lịch, kết nối AI với phần mềm.", body, scenes=False)
 
 
 def p_legal(path, title, desc, sections, intro):
@@ -730,7 +762,7 @@ def main():
     write("robots.txt", ROBOTS.format(site=SITE_URL))
     llms = f"""# TORITECH
 
-> {CO["legal_name"]} (MST {CO["tax_id"]}) cung cấp hạ tầng thị giác máy tính (AI Camera Vision & VMS), nền tảng đặt lịch hẹn & điều phối dịch vụ quy mô lớn, và hệ sinh thái AI Agent qua Model Context Protocol (MCP) cho cơ quan quản lý (B2G), doanh nghiệp (B2B) và người dân (B2C) tại Việt Nam.
+> {CO["legal_name"]} (MST {CO["tax_id"]}) cung cấp hạ tầng thị giác máy tính (AI Camera Vision & VMS), nền tảng đặt lịch hẹn & điều phối dịch vụ quy mô lớn, và công cụ kết nối AI với phần mềm, dữ liệu (MCP – Model Context Protocol, giao thức kết nối AI với công cụ, dữ liệu và ứng dụng bên ngoài) cho cơ quan quản lý (B2G), doanh nghiệp (B2B) và người dân (B2C) tại Việt Nam.
 
 Liên hệ: hotline/Zalo {CO["hotline"]} · Email: {CO["email_support"]} · Trụ sở: {CO["address"]}
 Đầu mối bảo vệ dữ liệu cá nhân: {CO["email_dpo"] or CO["email_support"]} · Báo cáo bảo mật: {CO["email_security"] or CO["email_support"]}
@@ -740,7 +772,7 @@ Lưu ý phạm vi: danh mục tích hợp (ngân hàng, ví điện tử, cổng
 ## Giải pháp
 - [AI Camera Vision & VMS]({SITE_URL}ai-vision-vms.html): phân tích video thời gian thực, quản lý tập trung camera/đầu ghi (ONVIF/RTSP), cảnh báo, báo cáo.
 - [Nền tảng Đặt lịch & Điều phối]({SITE_URL}dat-lich.html): bộ đếm slot chung chịu tải cao, đa kênh qua ngân hàng/ví điện tử, thông báo, thanh toán, đối soát ký số.
-- [Hệ sinh thái MCP & AI Agent]({SITE_URL}mcp.html): MCP Dịch vụ công, MCP Doanh nghiệp (ERP/CRM/kế toán/thuế), MCP Trợ lý nhân viên; RBAC, OAuth, Audit Log, Human-in-the-loop, Zero Data Training.
+- [Kết nối AI với phần mềm và dữ liệu (MCP)]({SITE_URL}mcp.html): AI cho dịch vụ công, AI cho phần mềm doanh nghiệp (ERP/CRM/kế toán/thuế), trợ lý AI cho nhân viên – thực hiện tác vụ theo quyền được cấp; RBAC, OAuth, Audit Log, Human-in-the-loop, Zero Data Training.
 
 ## Tin cậy & pháp lý
 - [Trust Center]({SITE_URL}trust-center.html)
