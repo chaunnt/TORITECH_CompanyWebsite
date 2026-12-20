@@ -49,7 +49,7 @@ Tài liệu nội bộ (không deploy). Dùng khi cần thêm/sửa trang, và c
 - Phần **Phản biện** trong trang dự án là nội dung viết tay (khối `<section id="phan-bien">` ngay trước `<!-- toritech:foot -->`), không nằm trong marker của build → build giữ nguyên. Khi thay bản HTML mới của artifact, phải giữ/viết lại phần này.
 - Trang dự án viết trực tiếp cho website (không có artifact): `artifact_slug` dạng `site-<ten>` (ví dụ `site-vmgportal`, `site-bao-hiem-zns`), dùng `../assets/css/site.css`.
 - Trang Liên hệ: **không có form**; chỉ nút bấm trực tiếp Email (mailto, tiêu đề theo `?topic=`), Gọi, Zalo.
-- Mỗi giải pháp: cảnh 2.5D (Vấn đề ↔ Giải pháp), năng lực, lợi ích theo vai trò (quản lý vs kỹ thuật), bảng thông số, dự án liên quan, CTA.
+- Mỗi giải pháp: nêu vấn đề và giải pháp trước; tiếp theo là khả năng, lợi ích theo vai trò, quy trình, căn cứ pháp lý, rồi mới đến chi tiết kỹ thuật và dự án liên quan. Dùng paragraph ngắn và hình minh họa tĩnh; không dùng bảng hoặc cuộn ngang.
 - Footer 4 cột (Pháp nhân · Sản phẩm · Tài nguyên · Pháp lý) + dải pháp lý.
 - Mọi trang: một thanh công cụ ở đầu trang gồm Chia sẻ (FB, Zalo, LinkedIn, X, Telegram, Email, copy, Web Share) và In/PDF; **không** có nút Xuất MP4; OG image, JSON-LD, canonical; cập nhật `sitemap.xml`, `llms.txt` (build.py tự làm).
 
