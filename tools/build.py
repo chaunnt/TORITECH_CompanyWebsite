@@ -461,13 +461,13 @@ def p_booking():
 
 
 FAQ_MCP = [
-    ("MCP khác gì so với để AI tự bấm trên màn hình?", "Khi không có MCP, AI phải nhìn ảnh chụp màn hình rồi bấm, gõ như người: chậm, tốn nhiều token và dễ hỏng khi giao diện đổi. Với MCP, AI gọi thẳng công cụ đã được định nghĩa (đăng nhập, tra cứu, tải file) và nhận lại dữ liệu có cấu trúc, nên nhanh hơn, ít sai hơn và mọi lệnh đều có nhật ký."),
-    ("Thông tin đăng nhập cổng dịch vụ công được xử lý thế nào?", "Connector yêu cầu ghi nhận sự đồng ý của người dùng trước khi đăng nhập; người dùng có thể tự nhập thông tin trên form đăng nhập thay vì gửi mật khẩu trong cuộc trò chuyện. TORITECH không lưu mật khẩu cổng dịch vụ công dạng đọc được."),
-    ("Khi cổng dịch vụ công đổi giao diện thì sao?", "Thay đổi được xử lý một lần ở phía connector, trợ lý AI không phải học lại thao tác. Trong lúc chưa cập nhật, công cụ trả lỗi rõ ràng kèm hướng dẫn bước tiếp theo, thay vì đoán và trả dữ liệu sai."),
-    ("Có cần để máy tính bật cho AI làm việc không?", "Không. Trợ lý AI gọi connector qua Internet, nên bạn có thể giao việc từ điện thoại hoặc trình duyệt web; không cần một máy tính mở sẵn trình duyệt cho AI điều khiển."),
-    ("Dùng được với trợ lý AI nào?", "Các trợ lý hỗ trợ thêm connector MCP tuỳ chỉnh bằng URL, ví dụ Claude, ChatGPT, Gemini, Copilot. Cách thêm connector có trong Tài liệu kỹ thuật."),
-    ("Đây có phải kênh chính thức của cơ quan nhà nước không?", "Không. TORITECH là bên trung gian kết nối kỹ thuật, không đại diện cơ quan nhà nước; kết quả thủ tục vẫn do cơ quan có thẩm quyền quyết định. Xem Miễn trừ trách nhiệm dữ liệu dịch vụ công."),
-]
+    ("MCP khác gì so với AI thao tác trên màn hình?", "AI thao tác trên màn hình tương tác với giao diện như người dùng. MCP cung cấp các công cụ đã được định nghĩa để AI sử dụng trực tiếp. Cách nào phù hợp phụ thuộc hệ thống, phạm vi tích hợp, quyền truy cập và yêu cầu công việc; MCP không mặc nhiên nhanh hơn hoặc chính xác hơn trong mọi trường hợp."),
+    ("Thông tin đăng nhập được bảo vệ thế nào?", "Thông tin đăng nhập cần được cung cấp qua cơ chế xác thực được phê duyệt, không gửi mật khẩu hoặc mã xác minh trong cuộc trò chuyện. Cách lưu, thời hạn phiên và khả năng thu hồi phụ thuộc cấu hình của từng connector."),
+    ("Nếu hệ thống nguồn thay đổi thì sao?", "Connector cần được kiểm tra và cập nhật tương ứng. Trong thời gian chưa tương thích, hệ thống nên thông báo lỗi và dừng thao tác có rủi ro thay vì tự suy đoán kết quả."),
+    ("Có cần bật máy tính để AI làm việc không?", "Nếu connector và lịch chạy được triển khai trên hạ tầng luôn hoạt động, người dùng không cần để máy tính cá nhân mở. Việc thực thi vẫn phụ thuộc kết nối, dịch vụ nguồn, giới hạn tài khoản và giám sát vận hành."),
+    ("Dùng được với trợ lý AI nào?", "Có thể kết nối với trợ lý AI hỗ trợ MCP và cho phép cấu hình máy chủ bên ngoài. Khả năng cụ thể phụ thuộc phiên bản, gói dịch vụ và chính sách của nhà cung cấp; xem hướng dẫn tại trang Tài liệu kỹ thuật."),
+    ("Đây có phải kênh chính thức của cơ quan nhà nước không?", "Không. TORITECH cung cấp giải pháp kết nối kỹ thuật, không đại diện cơ quan nhà nước và không thay đổi kết quả thủ tục. Kết quả chính thức vẫn do cơ quan có thẩm quyền quyết định.")
+];
 
 MCP_FEATURED = [  # (href, nhãn trạng thái) – 4–6 mục tiêu biểu; phần còn lại xem ở trang hạng mục
     ("du-an/dvc-connector-ai.html", "Tổng quan connector"),
@@ -480,108 +480,99 @@ MCP_FEATURED = [  # (href, nhãn trạng thái) – 4–6 mục tiêu biểu; ph
 
 
 def p_mcp():
-    def block(anchor, title, lead, items, eyebrow):
-        li = "".join(f"<li>{x}</li>" for x in items)
-        return f'<div class="card reveal" id="{anchor}"><span class="eyebrow">{eyebrow}</span><h3>{title}</h3><p style="margin-bottom:12px">{lead}</p><ul class="check">{li}</ul></div>'
+    def block(anchor, title, lead, details, eyebrow):
+        paragraphs = "".join(f"<p>{x}</p>" for x in details)
+        return f'<article class="card reveal" id="{anchor}"><span class="eyebrow">{eyebrow}</span><h3>{title}</h3><p>{lead}</p>{paragraphs}</article>'
+
     blocks = "".join([
-        block("dvc", "AI cho dịch vụ công", "Kết nối AI với cổng dịch vụ công để tra cứu và nhắc việc, thay cho thao tác đăng nhập từng cổng.",
-              ["Tra cứu thủ tục, trạng thái hồ sơ", "Tải C12 BHXH theo lịch cho nhiều mã đơn vị", "Nhắc lịch tuân thủ: kê khai, nộp, gia hạn", "Lưu Google Drive/OneDrive, ghi Excel, gửi email tổng hợp", '<a href="du-an/vmgportal-ai-sms.html">VMGPortal</a>: AI vận hành Nền tảng nhắn tin SMS của VMG – soạn mẫu, gửi tin hằng ngày, kiểm tra số dư, báo cáo, đối soát'], "Dành cho kế toán, đại lý, doanh nghiệp"),
-        block("doanh-nghiep", "AI cho phần mềm doanh nghiệp", "Đưa AI vào thẳng dữ liệu vận hành, với quyền đọc mặc định và quyền ghi có phê duyệt.",
-              ["ERP, CRM, kế toán, thuế, kho vận", "Báo cáo tổng hợp bằng câu lệnh tự nhiên", "Phát hiện bất thường (số phải đóng tăng, tồn kho lệch)", "Lệnh ghi/xoá đi qua Human-in-the-loop"], "Dành cho ban điều hành, tài chính, vận hành"),
-        block("nhan-su", "Trợ lý AI cho nhân viên", "Trợ lý làm thay việc lặp lại và trả lời theo đúng quy trình nội bộ của đơn vị.",
-              ["Tự động hoá tác vụ lặp lại theo lịch", "Tra cứu quy trình, biểu mẫu nội bộ tức thì", "Văn thư số: scan, phân loại, gửi thông báo", "Chạy trên Claude, ChatGPT, Gemini, Copilot"], "Dành cho nhân sự, văn thư, hành chính"),
+        block("dvc", "AI hỗ trợ dịch vụ công", "Giảm việc đăng nhập nhiều cổng, tra cứu lặp lại và tải hồ sơ theo từng kỳ.",
+              ["Có thể kết nối cổng dịch vụ công để tra cứu thông tin, trạng thái hồ sơ và tải tài liệu theo quyền được cấp.",
+               "Có thể phối hợp công cụ văn phòng để lưu trữ, tổng hợp và chuẩn bị báo cáo. Việc gửi email hoặc thao tác ghi chỉ bật khi đã được cấu hình và cho phép."], "Dành cho kế toán, đại lý và doanh nghiệp"),
+        block("doanh-nghiep", "AI làm việc cùng phần mềm doanh nghiệp", "Khai thác dữ liệu vận hành từ những phần mềm đơn vị đang sử dụng.",
+              ["Kết nối hệ thống kế toán, quản trị, bán hàng, nhân sự, kho và chăm sóc khách hàng để tra cứu, tổng hợp và giải thích dữ liệu.",
+               "Các thao tác tạo mới, sửa, xoá hoặc gửi thông tin ra ngoài được giới hạn theo quyền và có thể yêu cầu người có thẩm quyền xác nhận."], "Dành cho ban điều hành và bộ phận vận hành"),
+        block("nhan-su", "Trợ lý AI cho nhân viên", "Giúp nhân viên xử lý công việc lặp lại và tìm thông tin nội bộ nhanh hơn.",
+              ["Nhân viên có thể yêu cầu tra cứu quy trình, biểu mẫu, hồ sơ và thông tin nghiệp vụ bằng ngôn ngữ thông thường.",
+               "Công việc đã tích hợp có thể chạy theo lịch, kể cả ngoài giờ. Trường hợp cần xác minh, phê duyệt hoặc xử lý ngoại lệ vẫn được chuyển cho người phụ trách."], "Dành cho nhân sự, văn thư và hành chính"),
     ])
     by_href = {w["href"]: w for w in PUBLIC}
     featured = "".join(work_card(by_href[h]).replace('<span class="tag d" style="align-self:flex-start">', f'<span class="tag d" style="align-self:flex-start">{escape(st)}</span> <span class="tag d" style="align-self:flex-start">', 1)
                        for h, st in MCP_FEATURED if h in by_href)
-    benchmark_html = """
-<section id="so-sanh"><div class="wrap">
-<div class="sec-head reveal"><span class="eyebrow">Benchmark có thể tái lập</span><h2>Tách riêng hiệu quả của GUI, REST API, MCP và nền tảng tích hợp</h2>
-<p class="lead">Bài kiểm thử đại diện: tra cứu, tải và đối chiếu thông báo C12 BHXH qua DVC Connector. Mục tiêu không phải chứng minh MCP luôn tốt hơn, mà xác định lợi ích của từng lớp trong cùng một quy trình, với cùng dữ liệu, quyền và tiêu chí hoàn thành.</p></div>
-<div class="note"><b>Trạng thái hiện tại: CHƯA ĐO KIỂM.</b> Chưa có bộ kết quả thực nghiệm được xác minh để công bố. Bảng dưới đây mô tả thiết kế thử nghiệm và các nhóm đối chứng, không phải kết quả hoặc cam kết hiệu năng.</div>
-<h3 style="margin-top:26px">Năm nhóm đối chứng</h3>
-<div class="prose" style="max-width:none;padding:0;border:0;background:none"><table><thead><tr><th>Nhóm</th><th>Phương pháp</th><th>Câu hỏi cần trả lời</th><th>Điều kiện so sánh</th></tr></thead><tbody>
-<tr><td><b>A</b></td><td>Con người thao tác thủ công</td><td>Baseline nghiệp vụ hiện tại mất bao lâu và cần bao nhiêu công?</td><td>Cùng quy trình, dữ liệu và tiêu chí kiểm tra cuối.</td></tr>
-<tr><td><b>B</b></td><td>AI thao tác giao diện (GUI/Browser)</td><td>AI hỗ trợ thao tác trên giao diện tiết kiệm được gì, phát sinh lỗi nào?</td><td>Cùng tài khoản/quyền; tính cả thời gian chờ giao diện, OTP và người can thiệp.</td></tr>
-<tr><td><b>C</b></td><td>AI gọi REST API trực tiếp</td><td>Tích hợp API thông thường đem lại hiệu quả gì?</td><td>Cùng backend, connector, nghiệp vụ và quyền như nhóm D nếu API hỗ trợ tương đương.</td></tr>
-<tr><td><b>D</b></td><td>AI gọi MCP qua cùng connector/API</td><td>MCP bổ sung giá trị gì so với gọi REST API trực tiếp?</td><td>Giữ nguyên backend, connector, quyền và dữ liệu của C; chỉ thay lớp giao tiếp/khám phá công cụ.</td></tr>
-<tr><td><b>E</b></td><td>AI qua nền tảng NOVARIACE × TORITECH</td><td>Điều phối, chuẩn hóa connector và governance đóng góp thêm gì?</td><td>Cùng nghiệp vụ và quyền; ghi riêng phần orchestration, approval, audit và vận hành thực sự được bật.</td></tr>
-</tbody></table></div>
-<p class="meta-line">C so với D là phép đối chứng quan trọng để cô lập giá trị của MCP. D so với E chỉ có ý nghĩa khi ghi rõ phần chức năng nền tảng được bổ sung; không được quy toàn bộ chênh lệch cho giao thức MCP. Nếu API trực tiếp không thể thực hiện một bước nghiệp vụ tương đương, đánh dấu N/A và giải thích, không tạo đối chứng giả.</p>
-<h3 style="margin-top:26px">Ma trận tình huống kiểm thử</h3>
-<div class="prose" style="max-width:none;padding:0;border:0;background:none"><table><thead><tr><th>Tình huống</th><th>Điều kiện</th><th>Kết quả cần ghi nhận</th></tr></thead><tbody>
-<tr><td>Normal</td><td>Phiên hợp lệ, dữ liệu đầy đủ</td><td>Thời gian, độ chính xác, số bước/call và chi phí.</td></tr>
-<tr><td>Session expired</td><td>Phiên đăng nhập hết hạn</td><td>Phát hiện, yêu cầu đăng nhập lại, thời gian con người xử lý.</td></tr>
-<tr><td>OTP required</td><td>Cổng yêu cầu OTP</td><td>Handoff đúng người dùng; không tự thu thập hoặc ghi log OTP.</td></tr>
-<tr><td>CAPTCHA</td><td>Cổng hiển thị CAPTCHA</td><td>Dừng hoặc chuyển người xử lý; không tìm cách vượt CAPTCHA.</td></tr>
-<tr><td>Schema changed</td><td>Trường dữ liệu/HTML/API thay đổi</td><td>Phát hiện lỗi, không ghi sai; thời gian khôi phục connector.</td></tr>
-<tr><td>Timeout / rate limit</td><td>Hệ thống nguồn chậm hoặc giới hạn truy cập</td><td>Timeout, backoff, retry, tổng thời gian và tải phát sinh.</td></tr>
-<tr><td>Partial failure</td><td>Một phần mã đơn vị thành công</td><td>Phân loại từng đơn vị, không báo cả lô thành công sai lệch.</td></tr>
-<tr><td>Duplicate request</td><td>Yêu cầu được gửi lặp</td><td>Idempotency, phát hiện trùng và tránh tác động kép.</td></tr>
-</tbody></table></div>
-<h3 style="margin-top:26px">KPI và quy tắc đo</h3>
-<ul class="check"><li><b>Thời gian:</b> end-to-end, queue/wait, thời gian AI thực thi và thời gian người thao tác; báo cáo median (p50), p95 và số mẫu n.</li>
-<li><b>Độ chính xác:</b> tỷ lệ kết quả được đối chiếu độc lập với nguồn; một tool call thành công không đồng nghĩa nghiệp vụ thành công.</li>
-<li><b>Độ tin cậy:</b> success rate, lỗi theo mức độ, retry/recovery, partial/duplicate và human intervention rate.</li>
-<li><b>Chi phí:</b> VND/tác vụ thành công, tách nhân công, model/token, connector/API, hạ tầng, review/khắc phục và phần setup phân bổ.</li>
-<li><b>Governance:</b> quyền thực tế, dữ liệu gửi tới model, approval, audit, lưu giữ và xử lý sự cố; không quy đổi thành một điểm bảo mật chung thiếu căn cứ.</li></ul>
-<div class="card" style="margin-top:18px"><h3>Công thức chi phí trên mỗi tác vụ thành công</h3>
-<p><code>Hourly labor rate = gross salary / productive paid hours</code></p>
-<p><code>Total cost / success = (labor + model + connector/API + infrastructure + review/recovery + amortized setup) / verified successful tasks</code></p>
-<p class="meta-line">Công bố giả định lương VND/tháng, giờ làm việc hữu ích, đơn giá model/API và ngày lấy giá, kỳ phân bổ chi phí tích hợp. Tách chi phí thiết lập một lần khỏi chi phí vận hành định kỳ; không so sánh khác kỳ hạn hoặc khác phạm vi.</p></div>
-<h3 style="margin-top:26px">Điều kiện dừng và xử lý lỗi</h3>
-<p>Trước pilot, xác định timeout theo từng bước nghiệp vụ và ngưỡng retry tối đa. Có thể dùng cấu hình khởi điểm 2 lần retry có backoff và timeout tổng theo SLA của cổng; hiệu chỉnh bằng pilot rồi khóa cấu hình trước validation. Mọi lần vượt ngưỡng được tính là failed/needs-human, không cộng dồn thời gian vô hạn. OTP/CAPTCHA luôn là điểm handoff, không phải mục tiêu tự động vượt qua.</p>
-<h3 style="margin-top:26px">Kế hoạch lấy mẫu và công bố</h3>
-<ul class="check"><li><b>Pilot đề xuất:</b> 30 lần chạy mỗi nhóm để phát hiện lỗi thiết kế và ước lượng độ biến thiên.</li><li><b>Validation đề xuất:</b> 100 lần chạy mỗi nhóm sau khi khóa phiên bản, dữ liệu, quyền, model và cấu hình. Quy mô cuối cùng cần điều chỉnh theo biến thiên pilot và nguồn lực.</li><li>Luân phiên/ngẫu nhiên thứ tự chạy khi khả thi; lưu cả lần chạy lỗi, loại trừ và lý do.</li><li>Chỉ dùng môi trường staging hoặc tài khoản kiểm thử được ủy quyền, dữ liệu giả lập/được phép. Nếu cổng không có staging, phải có phê duyệt và biện pháp kiểm soát phù hợp trước khi thử trên môi trường thật.</li><li>Kết quả công bố gồm ngày đo, môi trường, n, phiên bản, p50/p95, success rate, human intervention, chi phí, khoảng bất định và giới hạn áp dụng.</li></ul>
-<div class="note" style="margin-top:18px"><b>Không suy diễn kết quả:</b> hiện chưa có số liệu pilot/validation. DVC Connector là bài toán tham chiếu; trạng thái demo/production của từng connector phải được ghi riêng. Không công bố “nhanh hơn X lần”, “tiết kiệm Y%” hay “chính xác Z%” trước khi có dữ liệu được reviewer kiểm tra độc lập. Xem <a href="du-an/dvc-connector-ai.html">DVC Connector</a> và <a href="tai-lieu.html#api">tài liệu MCP/API</a>.</div>
-</div></section>
-"""
-    body = page_hero("Giải pháp / Kết nối AI với phần mềm (MCP)", "MCP – Kết nối AI với công cụ, dữ liệu và ứng dụng", 'Kết nối AI với phần mềm và dữ liệu để <span class="hl">làm việc thực tế</span>',
-                     "MCP giúp AI kết nối với phần mềm, dữ liệu và công cụ bên ngoài để thực hiện các tác vụ theo quyền được cấp. NOVARIACE và TORITECH cùng phát triển MCP Server và API chung, có lớp phân quyền, nhật ký và bước phê duyệt của con người cho dịch vụ công, phần mềm doanh nghiệp và trợ lý nhân viên. <small style=\"display:block;margin-top:8px;opacity:.85\">MCP (Model Context Protocol) là giao thức kết nối AI với công cụ, dữ liệu và ứng dụng bên ngoài.</small>",
-                     extra='<p class="meta-line" style="margin-top:12px;color:#cbd5e1"><b>Kết nối:</b> MCP Server NOVARIACE × TORITECH tại <a href="https://novariace.toritech.vn/MCP" rel="noopener">https://novariace.toritech.vn/MCP</a>; đồng thời cung cấp API chung cho ứng dụng và hệ thống nghiệp vụ. Tính năng cụ thể phụ thuộc connector, quyền và cấu hình được cấp.</p><div class="actions" style="margin-top:14px"><a class="btn btn-primary btn-sm" href="https://novariace.toritech.vn/MCP" rel="noopener">Mở MCP endpoint</a> <a class="btn btn-ghost btn-sm" href="tai-lieu.html#api">Tài liệu MCP / API</a> <a class="btn btn-ghost btn-sm" href="#so-sanh">Benchmark</a></div>',
-                     title="Kết nối AI với phần mềm và dữ liệu (MCP)") + f'''
-<section id="so-sanh"><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">Benchmark có thể tái lập</span><h2>Đo hiệu quả trên cùng một quy trình nghiệp vụ</h2>
-<p class="lead">Dùng quy trình DVC Connector – tra cứu và tải thông báo C12 BHXH – làm bài kiểm thử đại diện. So sánh cùng dữ liệu kiểm thử, quyền truy cập, phiên bản hệ thống và tiêu chí hoàn thành giữa thao tác thủ công, AI thao tác giao diện và AI gọi công cụ qua MCP/API.</p></div>
-{benchmark_html}
-<div class="note" style="margin-top:16px"><b>Trạng thái công bố: chưa có bộ số liệu benchmark được xác minh để công bố.</b> Bảng trên là khung đo, không phải kết quả. Khi chạy kiểm thử sẽ ghi nhận số lần chạy, median/p90, tỷ lệ hoàn tất đúng sau đối chiếu độc lập, lỗi/retry, thời gian người can thiệp, token/runtime và tổng chi phí trên mỗi tác vụ thành công. Chỉ dùng tài khoản kiểm thử được uỷ quyền và dữ liệu giả lập/được phép; không đưa OTP, cookie, API key hay dữ liệu cá nhân vào báo cáo công khai. Xem <a href="du-an/dvc-connector-ai.html">DVC Connector</a> và <a href="tai-lieu.html#api">tài liệu kỹ thuật</a>.</div></div></section>
-<section style="padding-top:0"><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">Ba dòng sản phẩm MCP</span><h2>AI làm việc gì cho dịch vụ công, doanh nghiệp và nhân viên</h2></div><div class="grid g3">{blocks}</div></div></section>
-<section style="padding-top:0"><div class="wrap stack">{scene_block("mcp", "minh-hoa", "Từ copy-paste thủ công đến AI Agent có kiểm soát", *SC["mcp"], page="ket-noi-ai-voi-phan-mem-va-du-lieu-mcp.html")}</div></section>
-<section style="padding-top:0"><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">Mô hình kiểm soát</span><h2>AI chỉ làm trong phạm vi quyền được cấp</h2></div>
-{spec_table([("Xác thực", "OAuth 2.0 hoặc API key riêng cho từng khách hàng, thu hồi được ngay khi nghi lộ"), ("Phân quyền", "RBAC theo công cụ (tool) và phạm vi dữ liệu; mặc định chỉ đọc"),
-             ("Phê duyệt", "Human-in-the-loop với lệnh ghi, sửa, xoá, gửi ra ngoài"), ("Nhật ký", "Audit Log cho mọi lệnh gọi: ai, công cụ nào, tham số, kết quả, thời điểm"),
-             ("Dữ liệu huấn luyện", "Zero Data Training – không dùng dữ liệu khách hàng để huấn luyện/tinh chỉnh mô hình"), ("Thông tin đăng nhập", "Không lưu mật khẩu cổng dịch vụ công dạng đọc được; ưu tiên phiên đăng nhập do người dùng cấp"),
-             ("Vai trò pháp lý", "TORITECH là trung gian kết nối kỹ thuật, không đại diện cơ quan nhà nước – xem Miễn trừ trách nhiệm dữ liệu dịch vụ công")])}</div></section>
-<section id="kien-truc"><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">Kiến trúc kết nối</span><h2>Một lớp kết nối cho AI và các ứng dụng truyền thống</h2><p class="lead">MCP và API là hai giao diện bổ trợ nhau: AI client/agent dùng MCP để khám phá và gọi công cụ; ứng dụng, backend và hệ thống đối tác dùng REST API theo hợp đồng giao tiếp. Cả hai đi qua lớp xác thực, phân quyền và connector trước khi truy cập hệ thống nguồn.</p></div>
-<div class="card" style="padding:18px;overflow:auto"><svg viewBox="0 0 1000 430" role="img" aria-labelledby="mcp-arch-title mcp-arch-desc" style="width:100%;height:auto;min-width:680px"><title id="mcp-arch-title">Kiến trúc AI kết nối qua MCP và API chung</title><desc id="mcp-arch-desc">Người dùng giao việc cho AI client qua MCP hoặc ứng dụng nghiệp vụ gọi REST API. Hai luồng đi qua gateway xác thực, phân quyền, kiểm soát phê duyệt và nhật ký, sau đó tới connector và hệ thống dữ liệu riêng.</desc>
-<defs><marker id="mcp-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="#64748b"/></marker></defs>
-<rect x="25" y="35" width="220" height="95" rx="14" fill="#e0f2fe" stroke="#0284c7"/><text x="135" y="70" text-anchor="middle" font-size="18" font-weight="700" fill="#0c4a6e">Người dùng / AI</text><text x="135" y="98" text-anchor="middle" font-size="14" fill="#0c4a6e">ChatGPT · Claude · Gemini</text>
-<rect x="25" y="285" width="220" height="95" rx="14" fill="#f1f5f9" stroke="#64748b"/><text x="135" y="322" text-anchor="middle" font-size="18" font-weight="700" fill="#1e293b">Ứng dụng / Backend</text><text x="135" y="350" text-anchor="middle" font-size="14" fill="#475569">Web · Mobile · Đối tác</text>
-<rect x="330" y="35" width="190" height="95" rx="14" fill="#dbeafe" stroke="#2563eb"/><text x="425" y="73" text-anchor="middle" font-size="20" font-weight="700" fill="#1e40af">MCP Server</text><text x="425" y="100" text-anchor="middle" font-size="14" fill="#1e40af">/MCP · Tools</text>
-<rect x="330" y="285" width="190" height="95" rx="14" fill="#f1f5f9" stroke="#64748b"/><text x="425" y="323" text-anchor="middle" font-size="20" font-weight="700" fill="#334155">REST API</text><text x="425" y="350" text-anchor="middle" font-size="14" fill="#475569">API chung</text>
-<rect x="610" y="125" width="180" height="170" rx="14" fill="#ecfdf5" stroke="#059669"/><text x="700" y="157" text-anchor="middle" font-size="17" font-weight="700" fill="#065f46">Gateway / Control</text><text x="700" y="190" text-anchor="middle" font-size="14" fill="#065f46">Authentication</text><text x="700" y="216" text-anchor="middle" font-size="14" fill="#065f46">RBAC · Scope</text><text x="700" y="242" text-anchor="middle" font-size="14" fill="#065f46">Approval · Audit</text><text x="700" y="268" text-anchor="middle" font-size="14" fill="#065f46">Rate limit / Policy</text>
-<rect x="850" y="125" width="125" height="170" rx="14" fill="#fef3c7" stroke="#d97706"/><text x="912" y="160" text-anchor="middle" font-size="17" font-weight="700" fill="#92400e">Connector</text><text x="912" y="191" text-anchor="middle" font-size="13" fill="#92400e">DVC</text><text x="912" y="215" text-anchor="middle" font-size="13" fill="#92400e">ERP</text><text x="912" y="239" text-anchor="middle" font-size="13" fill="#92400e">SME</text><text x="912" y="263" text-anchor="middle" font-size="13" fill="#92400e">...</text>
-<path d="M245 82H325" stroke="#64748b" stroke-width="2.5" marker-end="url(#mcp-arrow)"/><path d="M245 332H325" stroke="#64748b" stroke-width="2.5" marker-end="url(#mcp-arrow)"/><path d="M520 82H565V165H605" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#mcp-arrow)"/><path d="M520 332H565V255H605" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#mcp-arrow)"/><path d="M790 210H845" stroke="#059669" stroke-width="2.5" marker-end="url(#mcp-arrow)"/>
-<rect x="850" y="330" width="125" height="65" rx="12" fill="#f1f5f9" stroke="#64748b"/><text x="912" y="357" text-anchor="middle" font-size="14" font-weight="700" fill="#334155">Hệ thống</text><text x="912" y="378" text-anchor="middle" font-size="13" fill="#475569">Dữ liệu riêng</text><path d="M912 295V325" stroke="#64748b" stroke-width="2.5" marker-end="url(#mcp-arrow)"/>
-<text x="500" y="415" text-anchor="middle" font-size="13" fill="#64748b">Dữ liệu gốc vẫn thuộc hệ thống nguồn; chỉ truy cập phần được cấp quyền.</text></svg></div>
-<div class="grid g3" style="margin-top:18px"><div class="card"><h3>Luồng MCP</h3><p>AI client kết nối endpoint <code>https://novariace.toritech.vn/MCP</code>, khám phá công cụ và gọi tool theo quyền đã cấu hình.</p></div><div class="card"><h3>Luồng API chung</h3><p>Ứng dụng hoặc backend gọi REST endpoint, gửi payload theo hợp đồng API và nhận phản hồi có cấu trúc.</p></div><div class="card"><h3>Lớp kiểm soát</h3><p>Xác thực, phạm vi quyền, phê duyệt thao tác nhạy cảm, giới hạn truy cập và nhật ký được áp dụng theo cấu hình dịch vụ.</p></div></div></div></section>
-<section id="vi-du-giao-tiep"><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">Ví dụ giao tiếp</span><h2>Request / response minh họa</h2><p class="lead">Ví dụ giao thức MCP và API TaskBoard đã lược bỏ dữ liệu định danh. Payload minh họa giúp đội kỹ thuật hình dung hợp đồng giao tiếp; hãy đối chiếu tài liệu endpoint và quyền thực tế trước khi tích hợp.</p></div>
-<div class="grid g2"><div class="card"><h3>MCP – khám phá công cụ</h3><pre style="white-space:pre-wrap;overflow:auto;background:#0b1426;color:#e2e8f0;padding:16px;border-radius:10px;font-size:13px">POST /MCP
-Content-Type: application/json
+    body = page_hero("Giải pháp / Kết nối AI với phần mềm", "AI Connectivity – Kết nối AI với công việc", 'Kết nối AI với phần mềm để <span class="hl">giải quyết công việc thực tế</span>',
+                     "TORITECH kết nối trợ lý AI với phần mềm, dữ liệu và quy trình hiện có. Người dùng giao việc bằng ngôn ngữ thông thường; AI tra cứu, tổng hợp hoặc thực hiện các bước đã được cho phép, thay vì tự thao tác lặp lại trên nhiều màn hình.",
+                     extra='<p class="meta-line" style="margin-top:12px;color:#cbd5e1"><b>Dịch vụ kết nối:</b> NOVARIACE × TORITECH · <a href="https://novariace.toritech.vn/MCP" rel="noopener">MCP Server</a> · API cho ứng dụng và hệ thống nghiệp vụ.</p><div class="actions" style="margin-top:14px"><a class="btn btn-primary btn-sm" href="lien-he.html?topic=mcp">Trao đổi giải pháp</a> <a class="btn btn-ghost btn-sm" href="#giai-phap">Khám phá khả năng</a></div>',
+                     title="Kết nối AI với phần mềm và dữ liệu") + f'''
+<section id="van-de"><div class="wrap"><div class="sec-head"><span class="eyebrow">Vấn đề</span><h2>Phần mềm có dữ liệu, nhưng nhân viên vẫn phải tự làm từng bước</h2><p class="lead">Nhiều công việc hằng ngày đòi hỏi nhân viên mở nhiều hệ thống, đăng nhập, tìm hồ sơ, tải tệp, đối chiếu thông tin rồi tổng hợp kết quả. Công việc lặp lại tốn thời gian và dễ phát sinh sai sót.</p></div><div class="grid g2"><article class="card"><h3>Quá nhiều thao tác</h3><p>Nhân viên phải chuyển qua lại giữa cổng dịch vụ, phần mềm nội bộ, email và tệp báo cáo để hoàn thành một yêu cầu.</p></article><article class="card"><h3>Dữ liệu phân tán</h3><p>Thông tin nằm trong các hệ thống riêng biệt. Muốn có câu trả lời tổng hợp, người dùng thường phải tự tìm, tải và ghép dữ liệu.</p></article></div></div></section>
+<section id="giai-phap"><div class="wrap"><div class="sec-head"><span class="eyebrow">Giải pháp</span><h2>Giao việc cho AI, để AI thực hiện các bước đã được cho phép</h2><p class="lead">TORITECH bổ sung lớp kết nối để trợ lý AI làm việc với phần mềm đang có. Doanh nghiệp không cần thay toàn bộ hệ thống; việc kết nối được triển khai theo từng quy trình và phạm vi quyền cụ thể.</p></div><div class="grid g3">{blocks}</div></div></section>
+<section id="quy-trinh"><div class="wrap"><div class="sec-head"><span class="eyebrow">Cách hoạt động</span><h2>Từ yêu cầu đến kết quả trong phần mềm</h2></div><div class="grid g2">
+<article class="card"><div class="num">01</div><h3>Người dùng giao việc</h3><p>Người dùng mô tả công việc cần làm bằng ngôn ngữ thông thường.</p></article>
+<article class="card"><div class="num">02</div><h3>AI chọn cách kết nối</h3><p>AI có thể gọi công cụ qua MCP hoặc, với tích hợp phù hợp, ứng dụng có thể gọi API trực tiếp mà không qua MCP.</p></article>
+<article class="card"><div class="num">03</div><h3>Phần mềm xử lý dữ liệu</h3><p>Hệ thống nghiệp vụ tiếp nhận yêu cầu và truy cập dữ liệu riêng theo quyền được cấp.</p></article>
+<article class="card"><div class="num">04</div><h3>Trả kết quả và lưu dấu vết</h3><p>AI trình bày kết quả. Thao tác nhạy cảm có thể cần người xác nhận; nhật ký phụ thuộc khả năng và cấu hình hệ thống.</p></article>
+</div></div></section>
+<section id="loi-ich"><div class="wrap"><div class="sec-head"><span class="eyebrow">Giá trị mang lại</span><h2>Giảm thao tác, tận dụng phần mềm sẵn có và chủ động thời gian</h2></div><div class="grid g3">
+<article class="card"><h3>Giảm việc lặp lại</h3><p>Tự động hóa các bước thường lệ đã tích hợp, để nhân viên tập trung vào ngoại lệ và quyết định nghiệp vụ.</p></article>
+<article class="card"><h3>Làm việc ngoài giờ</h3><p>Có thể cấu hình lịch chạy tự động 24/7. Khả năng thực thi còn phụ thuộc hệ thống nguồn, kết nối, giới hạn tài khoản và giám sát.</p></article>
+<article class="card"><h3>Giữ phần mềm hiện có</h3><p>Bổ sung khả năng kết nối AI theo từng nhu cầu, không cần thay toàn bộ hệ thống đang sử dụng.</p></article>
+</div></div></section>
+<section id="pham-vi"><div class="wrap"><div class="sec-head"><span class="eyebrow">Phạm vi triển khai</span><h2>Tự động hóa theo quy trình, có giới hạn và có người chịu trách nhiệm</h2></div>
+<p>Trong phạm vi đã tích hợp và kiểm thử, AI có thể thay nhân viên thực hiện toàn bộ các bước thao tác thường lệ đã xác định. Điều này không có nghĩa là thay thế toàn bộ nhân sự hoặc tự động xử lý mọi tình huống.</p>
+<p>Những bước cần OTP, xác minh bổ sung, CAPTCHA, phê duyệt hoặc quyết định chuyên môn sẽ được dừng lại hoặc chuyển cho người có thẩm quyền. Phạm vi tự động hóa được xác định theo từng hệ thống, tài khoản và quy trình.</p>
+<p>Giải pháp có thể được cấu hình hoạt động theo lịch, kể cả ngoài giờ hành chính. Đây là khả năng vận hành được thiết kế, không phải cam kết uptime 100%.</p></div></section>
+<section id="bao-mat"><div class="wrap"><div class="sec-head"><span class="eyebrow">Bảo mật và quyền truy cập</span><h2>Dữ liệu vẫn do hệ thống nguồn quản lý</h2></div>
+<p>Phần mềm nghiệp vụ tiếp tục là nơi lưu trữ và quản lý dữ liệu gốc. AI chỉ được truy cập chức năng và thông tin đã được đơn vị cho phép; quyền đọc, tạo, sửa, xóa hoặc gửi thông tin ra ngoài cần được phân định rõ.</p>
+<p>Trước khi triển khai, các bên cần thống nhất dữ liệu nào được truy cập, dữ liệu nào có thể chuyển tới nhà cung cấp AI, thời gian lưu giữ, cách xử lý nhật ký và quy trình thu hồi quyền. Không mặc định mọi dữ liệu đều nằm nguyên trong hệ thống khách hàng khi sử dụng dịch vụ AI bên ngoài.</p>
+<p>Đối với thao tác ảnh hưởng đến hồ sơ, tài chính hoặc quyền lợi của người khác, có thể yêu cầu người phụ trách xác nhận trước khi thực hiện.</p></div></section>
+<section id="can-cu-phap-ly"><div class="wrap"><div class="sec-head"><span class="eyebrow">Tuân thủ pháp luật</span><h2>Rà soát quy định về dữ liệu và an ninh mạng</h2></div>
+<p>Việc kết nối phần mềm và xử lý dữ liệu cần được xem xét theo loại dữ liệu, mục đích, vai trò của từng bên và môi trường triển khai. Các căn cứ thường cần rà soát gồm <a href="https://vanban.chinhphu.vn/?docid=214590&amp;pageid=27160" rel="noopener">Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15</a> và <a href="https://vanban.chinhphu.vn/?classid=1&amp;docid=216387&amp;pageid=27160" rel="noopener">Nghị định 356/2025/NĐ-CP</a>, cùng có hiệu lực từ ngày 01/01/2026. Nghị định 356/2025/NĐ-CP thay thế Nghị định 13/2023/NĐ-CP.</p>
+<p>Về an ninh mạng, cần đối chiếu <a href="https://vanban.chinhphu.vn/?classid=1&amp;docid=216499&amp;pageid=27160" rel="noopener">Luật An ninh mạng số 116/2025/QH15</a>, có hiệu lực từ ngày 01/07/2026. Hoạt động xây dựng, quản trị và sử dụng dữ liệu cũng cần xem xét <a href="https://chinhphu.vn/?classid=1&amp;docid=212488&amp;pageid=27160&amp;typegroupid=3" rel="noopener">Luật Dữ liệu số 60/2024/QH15</a> và văn bản sửa đổi, hướng dẫn có liên quan.</p>
+<p><a href="https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/12/luat39.signed.pdf" rel="noopener">Luật An ninh dữ liệu (số 39/2026/QH16)</a> đã được ban hành và có hiệu lực từ ngày 01/07/2027; các hệ thống thuộc phạm vi điều chỉnh cần chuẩn bị rà soát theo lộ trình. Việc liệt kê căn cứ không thay thế đánh giá pháp lý cho từng trường hợp và không đồng nghĩa giải pháp tự động được chứng nhận tuân thủ.</p></div></section>
+<section id="kien-truc"><div class="wrap"><div class="sec-head"><span class="eyebrow">Kiến trúc kết nối</span><h2>AI có thể đi qua MCP hoặc kết nối trực tiếp</h2><p class="lead">MCP là một cách để AI tìm và sử dụng công cụ. Với tích hợp phù hợp, ứng dụng hoặc AI cũng có thể gọi API trực tiếp. Dù theo luồng nào, hệ thống nghiệp vụ vẫn quản lý dữ liệu riêng và quyền truy cập của mình.</p></div><div class="grid g2">
+<article class="card"><h3>Luồng có MCP</h3><p>Người dùng giao việc cho AI. AI sử dụng MCP để gọi công cụ; máy chủ kết nối chuyển yêu cầu tới hệ thống nghiệp vụ rồi trả kết quả về AI và người dùng.</p></article>
+<article class="card"><h3>Luồng không qua MCP</h3><p>Ứng dụng hoặc dịch vụ có thể gọi API trực tiếp tới hệ thống nghiệp vụ. MCP không bắt buộc trong mọi kiến trúc.</p></article>
+<article class="card"><h3>Hệ thống và dữ liệu riêng</h3><p>Mỗi phần mềm tiếp tục quản lý dữ liệu của chính nó. Lớp kết nối không mặc nhiên có quyền truy cập toàn bộ cơ sở dữ liệu hoặc mọi chức năng.</p></article>
+<article class="card"><h3>Quyền và phê duyệt</h3><p>Quyền truy cập, thao tác được phép, bước xác nhận và nhật ký cần được xác định trong từng triển khai.</p></article>
+</div></div></section>
+<section id="benchmark"><div class="wrap"><div class="sec-head"><span class="eyebrow">Kết quả đo kiểm</span><h2>Benchmark được công bố riêng, cập nhật theo vận hành</h2><p class="lead">Trang giải pháp tập trung vào vấn đề, cách giải quyết và khả năng ứng dụng. Phương pháp đo, kết quả chạy thử và giới hạn được lưu tại trang benchmark riêng.</p></div><div class="card"><h3>Tham khảo phương pháp và kết quả đo</h3><p>Trang benchmark ghi nhận điều kiện thử nghiệm, cách so sánh, kết quả thực tế và giới hạn áp dụng. Số liệu chưa được kiểm chứng độc lập sẽ được ghi rõ trạng thái.</p><p><a class="btn btn-dark btn-sm" href="benchmark-danh-gia-hieu-qua-mcp.html">Xem trang Benchmark MCP / API</a></p></div></div></section>
+<section id="tai-lieu"><div class="wrap"><div class="sec-head"><span class="eyebrow">Tài liệu dành cho đội tích hợp</span><h2>Hướng dẫn kết nối và ví dụ thử nghiệm được tách riêng</h2></div><p>Thông tin cấu hình, địa chỉ kết nối, ví dụ trao đổi dữ liệu và mẫu gọi API được đặt trong tài liệu kỹ thuật. Khách hàng có thể bắt đầu bằng việc trao đổi quy trình cần tự động hóa.</p><p><a class="btn btn-ghost btn-sm" href="tai-lieu.html#thu-nghiem-mcp">Mở tài liệu kết nối và thử nghiệm MCP / API</a></p></div></section>
+<section id="tac-gia"><div class="wrap"><div class="card"><span class="eyebrow">Phát triển giải pháp</span><h2>NOVARIACE × TORITECH</h2><p>Giải pháp kết nối AI/MCP được phát triển bởi NOVARIACE và TORITECH. Phạm vi công việc, vai trò triển khai và trách nhiệm của từng bên được xác định theo từng sản phẩm và thỏa thuận cụ thể.</p><p><a href="https://novariace.toritech.vn/MCP" rel="noopener">MCP Server</a> · <a href="du-an/dvc-connector-ai.html">Mô hình DVC Connector</a> · <a href="tai-lieu.html#thu-nghiem-mcp">Tài liệu kết nối</a></p></div></div></section>
+<section><div class="wrap" style="max-width:880px"><div class="sec-head"><span class="eyebrow">Câu hỏi thường gặp</span><h2>Giải đáp về kết nối AI với phần mềm</h2></div>{faq_html(FAQ_MCP)}</div></section>
+<section style="background:#eef3fa"><div class="wrap"><div class="sec-head"><span class="eyebrow">Mô hình và ứng dụng</span><h2>Các trường hợp kết nối AI tiêu biểu</h2><p class="lead">Mỗi mô hình có phạm vi và trạng thái riêng; vui lòng xem mô tả của từng trường hợp trước khi áp dụng.</p></div><div class="grid g3">{featured}</div><p style="margin-top:22px"><a class="btn btn-dark" href="{CATS["mcp"]["page"]}">Xem các mô hình kết nối AI →</a></p></div></section>
+{cta_band("Bắt đầu từ một quy trình cần tự động hóa", "Trao đổi với TORITECH để xác định phần mềm, dữ liệu, quyền truy cập và cách triển khai phù hợp.")}
+'''
+    return layout("ket-noi-ai-voi-phan-mem-va-du-lieu-mcp.html", "Kết nối AI với phần mềm và dữ liệu", "Kết nối trợ lý AI với phần mềm, dữ liệu và quy trình hiện có để tra cứu, tổng hợp và thực hiện công việc theo quyền được cấp.", body, jsonld=[faq_ld(FAQ_MCP), {"@context": "https://schema.org", "@type": "TechArticle", "headline": "Kết nối AI với phần mềm và dữ liệu", "description": "Giải pháp kết nối AI với phần mềm và dữ liệu qua MCP hoặc API của NOVARIACE và TORITECH.", "inLanguage": "vi-VN", "author": [{"@type": "Organization", "name": "NOVARIACE", "url": "https://novariace.toritech.vn/"}, {"@type": "Organization", "name": "TORITECH", "url": "https://toritech.vn/"}], "publisher": {"@type": "Organization", "name": "TORITECH", "url": "https://toritech.vn/"}, "mainEntityOfPage": SITE_URL + "ket-noi-ai-voi-phan-mem-va-du-lieu-mcp.html"}])
 
-{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}
 
-Response (rút gọn):
-{"jsonrpc":"2.0","id":1,"result":{"tools":[{"name":"example_tool","description":"Mô tả công cụ đã được cấp"}]}}</pre><p class="meta-line">Tên tool trong response là placeholder minh họa, không phải danh mục tool thực tế.</p></div>
-<div class="card"><h3>API chung – gửi yêu cầu TaskBoard</h3><pre style="white-space:pre-wrap;overflow:auto;background:#0b1426;color:#e2e8f0;padding:16px;border-radius:10px;font-size:13px">curl -X POST "https://novariace.toritech.vn/TaskBoard/user/submitNewTaskRequestForCoordinatorReview" \
-  -H "Content-Type: application/json" \
-  -d '{"requestTitle":"Yêu cầu kiểm tra mẫu","requestDescription":"Nội dung đã ẩn dữ liệu riêng","requesterName":"Demo Agent","requesterContactInfo":"TaskBoard only","requestCategory":"OTHER","suggestedTaskRank":"B","expectedRewardNote":"Không yêu cầu","expectedDeadlineDate":"2026-12-31"}'</pre><p class="meta-line">Route lấy từ ví dụ API do NOVARIACE cung cấp; đây là API TaskBoard cụ thể, không đại diện cho toàn bộ API catalog. Response thực tế phụ thuộc trạng thái xử lý và hợp đồng API.</p></div></div></div></section>
-<section id="tac-gia"><div class="wrap"><div class="card"><span class="eyebrow">Tác giả &amp; phát triển</span><h2>NOVARIACE × TORITECH</h2><p>Nội dung và giải pháp kết nối AI/MCP được phát triển bởi NOVARIACE và TORITECH. NOVARIACE đóng góp mô hình cộng tác Human–AI và điều phối tác vụ; TORITECH đóng góp năng lực kỹ thuật, connector và tích hợp hệ thống. Các vai trò triển khai cụ thể được xác định theo từng sản phẩm và phạm vi hợp tác.</p><p style="margin-top:12px"><a href="https://novariace.toritech.vn/MCP" rel="noopener">MCP endpoint</a> · <a href="du-an/dvc-connector-ai.html">DVC Connector</a> · <a href="tai-lieu.html#api">Tài liệu API/MCP</a></p></div></div></section>
-<section id="giai-phap-lien-quan"><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">Kết nối trong hệ sinh thái</span><h2>AI Connectivity kết hợp với các nền tảng nghiệp vụ</h2><p class="lead">MCP/API là lớp kết nối; các nền tảng đặt lịch và AI Vision là những hệ thống nghiệp vụ có thể trao đổi dữ liệu khi được tích hợp và cấp quyền phù hợp.</p></div><div class="grid g2"><a class="card" href="dat-lich.html"><h3>Nền tảng Đặt lịch &amp; Điều phối →</h3><p>Kết nối dữ liệu lịch hẹn, trạng thái xử lý và luồng phối hợp giữa các kênh.</p></a><a class="card" href="ai-vision-vms.html"><h3>AI Camera Vision &amp; VMS →</h3><p>Kết nối sự kiện giám sát, dữ liệu vận hành và quy trình xử lý có kiểm soát.</p></a></div></div></section>
-<section style="padding-top:0"><div class="wrap" style="max-width:880px"><div class="sec-head reveal"><span class="eyebrow">Câu hỏi thường gặp</span><h2>Hỏi – đáp về kết nối AI qua MCP</h2></div>{faq_html(FAQ_MCP)}</div></section>
-<section style="background:#eef3fa"><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">Dự án tiêu biểu</span><h2>Module và mô hình tiêu biểu</h2><p class="lead">Mỗi thẻ ghi rõ trạng thái: demo miễn phí hay mô hình minh hoạ.</p></div><div class="grid g3">{featured}</div>
-<p style="margin-top:22px"><a class="btn btn-dark" href="{CATS["mcp"]["page"]}">Xem toàn bộ hạng mục {CATS["mcp"]["name"]} →</a></p></div></section>
-{cta_band("Kết nối AI vào hệ thống của bạn – an toàn ngay từ ngày đầu", "Nhận tư vấn kiến trúc MCP miễn phí: phạm vi quyền, luồng phê duyệt, mô hình triển khai.")}'''
-    return layout("ket-noi-ai-voi-phan-mem-va-du-lieu-mcp.html", "Kết nối AI với phần mềm và dữ liệu (MCP/API)", "Kết nối AI và ứng dụng với phần mềm, dữ liệu qua MCP Server /MCP và API chung của NOVARIACE × TORITECH; có connector Dịch vụ công, kiểm soát quyền và ví dụ tích hợp.", body, jsonld=[faq_ld(FAQ_MCP), {"@context": "https://schema.org", "@type": "TechArticle", "headline": "Kết nối AI với phần mềm và dữ liệu qua MCP và API", "description": "Kiến trúc, giao diện MCP/API, benchmark và ví dụ tích hợp của NOVARIACE và TORITECH.", "inLanguage": "vi-VN", "author": [{"@type": "Organization", "name": "NOVARIACE", "url": "https://novariace.toritech.vn/"}, {"@type": "Organization", "name": "TORITECH", "url": "https://toritech.vn/"}], "publisher": {"@type": "Organization", "name": "TORITECH", "url": "https://toritech.vn/"}, "mainEntityOfPage": SITE_URL + "ket-noi-ai-voi-phan-mem-va-du-lieu-mcp.html"}])
+def p_benchmark():
+    body = page_hero("Tài liệu / Đo kiểm", "Benchmark · MCP / API", "Đánh giá hiệu quả kết nối AI",
+                     "Trang theo dõi phương pháp và kết quả đo kiểm của các quy trình kết nối AI. Kết quả được cập nhật khi có lượt chạy thực tế và đủ thông tin về điều kiện thử nghiệm.",
+                     title="Benchmark kết nối AI qua MCP và API – TORITECH") + f'''
+<section><div class="wrap"><div class="note"><b>Trạng thái:</b> đang tích lũy kết quả thực tế. Nội dung ở đây không phải cam kết hiệu năng chung cho mọi hệ thống hoặc khách hàng.</div>
+<div class="sec-head"><span class="eyebrow">Mục tiêu đo kiểm</span><h2>So sánh các cách hoàn thành cùng một công việc</h2><p class="lead">Mục tiêu là hiểu giá trị của từng cách triển khai, không mặc định MCP luôn nhanh hơn hoặc tốt hơn. Mỗi lượt đo cần cùng nghiệp vụ, dữ liệu được phép, quyền truy cập và tiêu chí xác nhận.</p></div>
+<article class="card"><h3>Nhóm A – Nhân viên thao tác trực tiếp</h3><p>Ghi nhận thời gian và công sức khi nhân viên tự đăng nhập, tra cứu, tải tệp và tổng hợp kết quả bằng cách làm hiện tại.</p></article>
+<article class="card"><h3>Nhóm B – AI thao tác trên màn hình</h3><p>Ghi nhận khi AI tương tác với giao diện như người dùng, bao gồm thời gian chờ, lỗi giao diện và các bước cần người can thiệp.</p></article>
+<article class="card"><h3>Nhóm C – AI gọi API trực tiếp</h3><p>Đánh giá cách AI hoặc ứng dụng gọi giao diện kết nối thông thường trực tiếp tới hệ thống, nếu có thể thực hiện cùng nghiệp vụ và cùng quyền.</p></article>
+<article class="card"><h3>Nhóm D – AI sử dụng MCP</h3><p>Đối chiếu với nhóm C trên cùng hệ thống và cùng phần xử lý phía sau. Khác biệt cần đo là cách AI tìm và gọi công cụ.</p></article>
+<article class="card"><h3>Nhóm E – Nền tảng NOVARIACE × TORITECH</h3><p>Ghi nhận phần giá trị tăng thêm từ điều phối công việc, kiểm soát quyền, phê duyệt, nhật ký và vận hành tập trung khi các chức năng này thực sự được bật.</p></article>
+<p>So sánh nhóm C và D giúp tách riêng tác động của cách kết nối MCP. So sánh nhóm D và E giúp xem xét giá trị của lớp điều phối và quản trị. Nếu một phương án không thể thực hiện cùng nghiệp vụ, cần ghi rõ không thể so sánh thay vì tạo kết luận thiếu công bằng.</p></div></section>
+<section><div class="wrap"><div class="sec-head"><span class="eyebrow">Tình huống cần kiểm tra</span><h2>Đo cả trường hợp bình thường và khi có sự cố</h2></div>
+<p>Thử nghiệm cần bao gồm phiên đăng nhập còn hiệu lực, phiên hết hạn, yêu cầu xác minh bổ sung, CAPTCHA, hệ thống nguồn thay đổi cách hiển thị hoặc cấu trúc dữ liệu, kết nối chậm, giới hạn truy cập, xử lý một phần thành công và yêu cầu bị gửi lặp.</p>
+<p>Không tìm cách vượt CAPTCHA hoặc cơ chế xác minh. Khi cần OTP, phê duyệt hay xác nhận của người dùng, phải ghi nhận thời gian chờ và phần việc con người thực hiện. Các lượt lỗi và lượt cần can thiệp vẫn phải được tính vào kết quả.</p></div></section>
+<section><div class="wrap"><div class="sec-head"><span class="eyebrow">Chỉ số theo dõi</span><h2>Đo thời gian, kết quả đúng và chi phí thực tế</h2></div>
+<p>Mỗi đợt đo ghi nhận tổng thời gian hoàn thành, thời gian người dùng thao tác, thời gian AI xử lý, thời gian chờ, số lần thử lại và số lần cần con người can thiệp. Khi có đủ mẫu, báo cáo thêm thời gian trung vị và các mốc phân vị cao.</p>
+<p>Kết quả phải được đối chiếu độc lập với hệ thống nguồn. Một lần gọi thành công không đồng nghĩa công việc đã hoàn thành đúng. Cần ghi nhận kết quả sai, thiếu, trùng, xử lý một phần và các trường hợp phải khôi phục.</p>
+<p>Chi phí được tính trên mỗi công việc hoàn thành đúng, gồm nhân công, dịch vụ AI, kết nối, hạ tầng, kiểm tra lại, xử lý lỗi và phần chi phí triển khai được phân bổ. Subscription, phí sử dụng theo lượt và khoản vượt hạn mức phải được tách riêng.</p></div></section>
+<section><div class="wrap"><div class="sec-head"><span class="eyebrow">Ghi nhận bước đầu</span><h2>Tra cứu C12 – quan sát từ một lượt chạy</h2></div>
+<p>Trong một lượt kiểm tra C12 gồm tra cứu tám kỳ và tải một tệp, operator ghi nhận tổng thời gian khoảng 11 giây và khoảng 2.000 token ước tính. Thời gian thành phần gồm đăng nhập lại khoảng 5 giây, tra cứu khoảng 3,2 giây và tải một tệp khoảng 2,9 giây. Một lần gọi ban đầu báo phiên hết hạn trước khi đăng nhập lại.</p>
+<p>Token được ước tính từ độ dài dữ liệu, không phải số liệu sử dụng do nhà cung cấp AI báo cáo. Thời gian được tính từ mốc ghi nhận trước và sau mỗi lần gọi, có trừ độ trễ lượt theo phương pháp operator mô tả. Email trong các lượt thử chỉ được đọc; không có email nào được gửi. Tệp PDF được tải riêng bằng công cụ ngoài MCP nên không tính token MCP.</p>
+<p><b>Giới hạn:</b> đây là quan sát do operator cung cấp trong một lượt chạy, không phải kết quả kiểm định độc lập, không đủ để tính p50/p95, tỷ lệ thành công dài hạn, uptime hoặc chi phí trên mỗi tác vụ thành công. Các lượt đo tiếp theo sẽ được bổ sung khi có nhật ký và điều kiện đo đầy đủ.</p></div></section>
+<section><div class="wrap"><div class="sec-head"><span class="eyebrow">Nguyên tắc công bố</span><h2>Không biến ước tính thành kết quả đo</h2></div>
+<p>Mỗi kết quả công bố phải ghi ngày đo, môi trường, hệ thống và phiên bản, số lượt chạy, cách tính, điều kiện truy cập, giới hạn và nguồn dữ liệu. Số liệu do operator cung cấp, ước tính từ độ dài dữ liệu hoặc tài liệu do nhà cung cấp công bố phải được gắn nhãn đúng bản chất.</p>
+<p>Chỉ sử dụng tài khoản được ủy quyền và dữ liệu giả lập hoặc dữ liệu đã được phép. Không đưa mật khẩu, mã xác minh, cookie, khóa truy cập hoặc dữ liệu cá nhân vào báo cáo công khai.</p>
+<p>Trang giới thiệu giải pháp chỉ dẫn tới trang benchmark này; phương pháp và kết quả đo sẽ được cập nhật tập trung tại đây.</p>
+<p><a class="btn btn-ghost btn-sm" href="ket-noi-ai-voi-phan-mem-va-du-lieu-mcp.html">Quay lại trang giải pháp</a> <a class="btn btn-ghost btn-sm" href="tai-lieu.html#thu-nghiem-mcp">Tài liệu thử nghiệm và ví dụ tích hợp</a></p></div></section>'''
+    return layout("benchmark-danh-gia-hieu-qua-mcp.html", "Benchmark đánh giá hiệu quả kết nối AI", "Phương pháp và ghi nhận đo kiểm khi kết nối AI với phần mềm qua MCP và API.", body, scenes=False)
+
 
 
 def p_trust():
@@ -649,47 +640,47 @@ def p_category(k):
 
 
 def p_docs():
-    body = page_hero("Tài liệu kỹ thuật", "Docs · API · MCP", "Tài liệu kỹ thuật",
-                     "Dành cho CTO, kỹ sư tích hợp và đội vận hành: kiến trúc, cách kết nối MCP Server, API đặt lịch, sự kiện VMS và trạng thái dịch vụ.", title="Tài liệu kỹ thuật – TORITECH") + f'''
-<section><div class="wrap legal"><aside><b>Mục lục</b><a href="#kien-truc">Kiến trúc hệ thống</a><a href="#api">Kết nối MCP</a><a href="#dat-lich-api">API đặt lịch</a><a href="#vms-api">Sự kiện VMS</a><a href="#trang-thai">Trạng thái dịch vụ</a><a href="#faq">Câu hỏi thường gặp</a></aside>
+    body = page_hero("Tài liệu kỹ thuật", "Tài liệu kết nối và thử nghiệm", "Tài liệu kỹ thuật",
+                     "Dành cho đội triển khai và kỹ thuật: hướng dẫn kết nối AI với phần mềm, ví dụ thử nghiệm MCP/API, API đặt lịch, sự kiện VMS và thông tin vận hành.", title="Tài liệu kỹ thuật – TORITECH") + f'''
+<section><div class="wrap legal"><aside><b>Mục lục</b><a href="#kien-truc">Kiến trúc hệ thống</a><a href="#api">Kết nối MCP</a><a href="#thu-nghiem-mcp">Tài liệu thử nghiệm MCP/API</a><a href="#dat-lich-api">API đặt lịch</a><a href="#vms-api">Sự kiện VMS</a><a href="#trang-thai">Trạng thái dịch vụ</a><a href="#faq">Câu hỏi thường gặp</a></aside>
 <div class="prose">
 <h2 id="kien-truc">1. Kiến trúc hệ thống</h2>
-<p>Nền tảng gồm ba khối chạy độc lập, giao tiếp qua API và hàng đợi sự kiện:</p>
-<table><thead><tr><th>Khối</th><th>Thành phần</th><th>Triển khai</th></tr></thead><tbody>
-<tr><td>AI Vision &amp; VMS</td><td>Bộ thu luồng RTSP/ONVIF, dịch vụ suy luận AI, lưu trữ video/sự kiện, bản đồ giám sát</td><td>Edge tại cơ sở + trung tâm (Cloud VN / On-Premise)</td></tr>
-<tr><td>Đặt lịch &amp; Điều phối</td><td>Core (bộ đếm slot, sổ sự kiện ký số, đối soát), Edge node tại đối tác, dịch vụ thông báo</td><td>Core tại Việt Nam; Edge trên hạ tầng đối tác</td></tr>
-<tr><td>MCP &amp; AI Agent</td><td>MCP Server theo lĩnh vực, cổng xác thực OAuth/API key, Audit Log, hàng đợi phê duyệt</td><td>SaaS hoặc Private Cloud của khách hàng</td></tr></tbody></table>
+<p>Giải pháp kết nối AI gồm trợ lý AI, lớp kết nối và phần mềm nghiệp vụ. Trợ lý AI có thể sử dụng MCP để gọi công cụ hoặc ứng dụng có thể gọi API trực tiếp. Phần mềm nghiệp vụ tiếp tục quản lý dữ liệu riêng và kiểm soát quyền truy cập.</p>
+<p>Với hệ thống camera và quản lý video, việc kết nối phụ thuộc thiết bị, luồng hình ảnh và phạm vi triển khai. Với hệ thống đặt lịch, việc kết nối phụ thuộc cấu hình cơ sở, khung giờ, trạng thái đặt chỗ và quyền của từng đối tác.</p>
 <h2 id="api">2. Kết nối MCP Server và API chung</h2>
-<p>MCP Server NOVARIACE × TORITECH dùng endpoint https://novariace.toritech.vn/MCP. Các trợ lý AI hỗ trợ MCP có thể kết nối theo hướng dẫn và thông tin xác thực được cấp cho từng khách hàng. TORITECH đồng thời cung cấp API chung (REST) cho ứng dụng, backend và đối tác; MCP và REST API là hai giao diện bổ trợ, không thay thế lẫn nhau.</p>
-<ol><li>Nhận URL MCP và API key (hoặc thực hiện đăng nhập OAuth) sau khi kích hoạt dịch vụ.</li><li>Trong trợ lý AI, mở phần cài đặt connector / tích hợp, thêm connector tuỳ chỉnh với URL được cấp.</li><li>Khai báo key theo hướng dẫn kèm theo; không chia sẻ key qua kênh công khai.</li><li>Thử một lệnh chỉ đọc, ví dụ: “Liệt kê các công cụ có sẵn”.</li></ol>
-<div class="note">Key là thông tin bí mật của từng khách hàng. Khi nghi bị lộ, liên hệ TORITECH để thu hồi key và xoá thông tin đã lưu.</div>
-<h3>Ví dụ cấu hình (giá trị giả lập)</h3>
-<pre style="background:#0b1426;color:#e2e8f0;padding:16px;border-radius:12px;overflow:auto;font-size:.85rem">{{
-  "mcpServers": {{
-    "toritech-dvc": {{
-      "url": "https://novariace.toritech.vn/MCP",
-      "headers": {{ "Authorization": "Bearer ••••••••••••" }}
-    }}
-  }}
-}}</pre>
-<h3>Ví dụ API chung – TaskBoard</h3><p>API REST có thể được gọi trực tiếp từ ứng dụng hoặc backend. Ví dụ route gửi yêu cầu lên hàng đợi điều phối:</p><pre style="background:#0b1426;color:#e2e8f0;padding:16px;border-radius:12px;overflow:auto;font-size:.85rem">POST https://novariace.toritech.vn/TaskBoard/user/submitNewTaskRequestForCoordinatorReview
+<p>MCP Server NOVARIACE × TORITECH sử dụng địa chỉ <a href="https://novariace.toritech.vn/MCP" rel="noopener">https://novariace.toritech.vn/MCP</a>. Trợ lý AI hỗ trợ kết nối MCP có thể sử dụng địa chỉ được cấp sau khi kích hoạt dịch vụ và hoàn tất cấu hình quyền.</p>
+<p>TORITECH đồng thời cung cấp API chung cho ứng dụng, hệ thống phía máy chủ và đối tác. MCP phù hợp khi trợ lý AI cần tìm và sử dụng công cụ; API phù hợp khi ứng dụng cần kết nối trực tiếp. Hai cách kết nối có thể bổ trợ nhau.</p>
+<p>Thông tin xác thực được cấp theo từng khách hàng và phạm vi sử dụng. Không gửi mật khẩu, mã xác minh hoặc khóa truy cập trong cuộc trò chuyện, tài liệu công khai hay ví dụ mã nguồn. Khi nghi ngờ thông tin truy cập bị lộ, cần thu hồi và cấp lại theo quy trình quản trị.</p>
+<h2 id="thu-nghiem-mcp">3. Tài liệu thử nghiệm MCP / API</h2>
+<p>Phần này dành cho đội kỹ thuật kiểm tra kết nối trong môi trường được phép. Các ví dụ chỉ minh họa cách trao đổi thông tin; tên công cụ, quyền và phản hồi thực tế phụ thuộc cấu hình đã được cấp.</p>
+<h3>Kiểm tra danh sách công cụ MCP</h3>
+<pre style="background:#0b1426;color:#e2e8f0;padding:16px;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere;overflow-x:hidden;font-size:.85rem">POST /MCP
 Content-Type: application/json
 
-{ "requestTitle": "Yêu cầu kiểm tra mẫu", "requesterName": "Demo Agent", "requestCategory": "OTHER" }</pre><p class="note">Đây là route TaskBoard cụ thể; không đại diện toàn bộ danh mục API. Payload đầy đủ, xác thực và response phải theo tài liệu API được cấp. Không gửi API key, OTP hoặc dữ liệu cá nhân trong ví dụ công khai.</p>
-<h2 id="dat-lich-api">3. API đặt lịch (tóm tắt)</h2>
-<table><thead><tr><th>Luồng</th><th>Mô tả</th></tr></thead><tbody>
-<tr><td>Lấy giờ trống</td><td>Đọc snapshot khung giờ theo cơ sở/ngày (cache 30–60 giây)</td></tr>
-<tr><td>Giữ chỗ</td><td>Một lệnh giữ chỗ nhẹ trên bộ đếm slot chung; trả về mã đặt lịch</td></tr>
-<tr><td>Xác nhận / Huỷ / Đổi giờ</td><td>Ghi sự kiện vào outbox, đẩy về Core theo lô</td></tr>
-<tr><td>Đối soát</td><td>Cuối ngày gửi tổng số lượng, tổng tiền, hash cuối chuỗi</td></tr></tbody></table>
-<p>Tài liệu OpenAPI đầy đủ và môi trường sandbox được cấp cho đối tác sau khi ký thỏa thuận tích hợp.</p>
-<h2 id="vms-api">4. Sự kiện VMS</h2>
-<p>Sự kiện AI (phương tiện, vi phạm vùng, camera mất tín hiệu…) được đẩy qua Webhook/REST với mã sự kiện, thời gian, camera, ảnh trích đã làm mờ theo cấu hình. Ảnh chụp màn hình và log minh hoạ trong tài liệu luôn dùng dữ liệu giả lập.</p>
-<h2 id="trang-thai">5. Trạng thái dịch vụ</h2>
-<p>Khách hàng doanh nghiệp được cấp trang trạng thái và báo cáo SLA định kỳ theo hợp đồng. Thông báo sự cố và bảo trì có kế hoạch được gửi qua email/Zalo đã đăng ký. Trang trạng thái công khai đang được chuẩn bị.</p>
-<h2 id="faq">6. Câu hỏi thường gặp</h2>{faq_html(FAQ_HOME[2:5])}
+{{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{{}}}}
+
+Response (rút gọn):
+{{"jsonrpc":"2.0","id":1,"result":{{"tools":[{{"name":"example_tool","description":"Mô tả công cụ được cấp"}}]}}}}</pre>
+<p>example_tool là tên minh họa, không phải danh sách công cụ đang được cung cấp. Khi thử nghiệm, chỉ gọi công cụ xuất hiện trong danh sách của tài khoản được cấp quyền.</p>
+<h3>Ví dụ gọi API TaskBoard</h3>
+<p>API dưới đây là một đường dẫn cụ thể dùng để gửi yêu cầu lên hàng đợi điều phối. Chỉ sử dụng trên môi trường và tài khoản đã được cho phép; không gửi dữ liệu cá nhân hoặc thông tin xác thực thật trong ví dụ.</p>
+<pre style="background:#0b1426;color:#e2e8f0;padding:16px;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere;overflow-x:hidden;font-size:.85rem">POST https://novariace.toritech.vn/TaskBoard/user/submitNewTaskRequestForCoordinatorReview
+Content-Type: application/json
+
+{{"requestTitle":"Yêu cầu kiểm tra mẫu","requesterName":"Demo Agent","requestCategory":"OTHER"}}</pre>
+<p>Đây là ví dụ rút gọn, không đại diện toàn bộ danh mục API. Trường bắt buộc, xác thực và phản hồi thực tế phải theo tài liệu tích hợp được cấp. Không gửi yêu cầu thử nghiệm vào hệ thống thật nếu chưa được chủ hệ thống chấp thuận.</p>
+<p>Không đặt mã nguồn, ví dụ gọi API hoặc dữ liệu thử nghiệm trong trang giới thiệu giải pháp. Kết quả đo hiệu năng được cập nhật tại <a href="benchmark-danh-gia-hieu-qua-mcp.html">trang Benchmark MCP / API</a>.</p>
+<h2 id="dat-lich-api">4. API đặt lịch</h2>
+<p>Ứng dụng có thể kiểm tra khung giờ còn trống, giữ chỗ, xác nhận, hủy hoặc đổi lịch theo quyền được cấp. Các bước cập nhật được ghi nhận trong hệ thống đặt lịch để phục vụ đối chiếu và xử lý khi có thay đổi.</p>
+<p>Tài liệu tích hợp đầy đủ và môi trường thử nghiệm được cấp cho đối tác sau khi thống nhất phạm vi và điều kiện kết nối.</p>
+<h2 id="vms-api">5. Sự kiện VMS</h2>
+<p>Sự kiện từ hệ thống camera có thể được chuyển tới ứng dụng khác theo cấu hình, ví dụ trạng thái thiết bị, cảnh báo khu vực hoặc sự kiện được hệ thống nhận diện. Hình ảnh và nhật ký dùng trong tài liệu minh họa phải được làm mờ hoặc thay bằng dữ liệu giả lập.</p>
+<h2 id="trang-thai">6. Trạng thái dịch vụ</h2>
+<p>Thông tin vận hành, lịch bảo trì và mức hỗ trợ được xác định theo từng dịch vụ và thỏa thuận với khách hàng. Không suy diễn cam kết của một nhà cung cấp hạ tầng thành cam kết sẵn sàng của toàn bộ giải pháp.</p>
+<h2 id="faq">7. Câu hỏi thường gặp</h2>{faq_html(FAQ_HOME[2:5])}
 </div></div></section>'''
-    return layout("tai-lieu.html", "Tài liệu kỹ thuật – Docs, API, MCP", "Kiến trúc hệ thống, hướng dẫn kết nối MCP Server với Claude, ChatGPT, Gemini, Copilot, API đặt lịch, sự kiện VMS và trạng thái dịch vụ.", body, scenes=False)
+    return layout("tai-lieu.html", "Tài liệu kỹ thuật – Kết nối MCP và API", "Hướng dẫn kết nối trợ lý AI với phần mềm, tài liệu thử nghiệm MCP/API và thông tin tích hợp hệ thống.", body, scenes=False)
+
 
 
 def entity_table():
@@ -863,6 +854,7 @@ def main():
     du_an.ensure_images(WORKS)
     pages = {
         "index.html": p_index(), "ai-vision-vms.html": p_vision(), "dat-lich.html": p_booking(), "ket-noi-ai-voi-phan-mem-va-du-lieu-mcp.html": p_mcp(),
+        "benchmark-danh-gia-hieu-qua-mcp.html": p_benchmark(),
         "trust-center.html": p_trust(), "du-an.html": p_projects(), "tai-lieu.html": p_docs(), "ve-chung-toi.html": p_about(),
         "ho-so-nang-luc.html": p_profile(), "lien-he.html": p_contact(), "404.html": p_404(),
     }
