@@ -21,3 +21,11 @@ Work only within the scope of the claimed GitHub Issue. Inspect the current page
 6. An independent Reviewer verifies the page and scorecard before merge.
 
 The page issues are work requests, not pre-existing audit reports. No page should be described as audited or scored until its Baseline scorecard has actually been completed and posted.
+
+
+## Strategic and quantitative-content rules (mandatory)
+Read and apply all shared skills, especially:
+- `.github/skills/toritech-ai-first-strategy.md`
+- `.github/skills/toritech-evidence-metrics-benchmark.md`
+
+All pages must support TORITECH's AI-First identity and current AI Connectivity focus across Public Services, ERP and SME. Reframe legacy products around AI connectivity without inventing AI functionality or erasing verified history. Distinguish live, tested, proposed and roadmap capabilities. Treat metrics as evidence: never fabricate numbers or security claims; benchmark manual operation, AI browser/UI operation and AI via MCP fairly. Complete the strategic-fit and evidence review in the page issue before implementation.
