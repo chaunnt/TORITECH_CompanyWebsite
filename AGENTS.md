@@ -2,9 +2,12 @@
 
 Before working on any website page, read:
 1. `.github/skills/README.md`
-2. `.github/skills/toritech-digital-presentation.md`
-3. `.github/skills/toritech-content-quality-gate.md`
-4. `.github/skills/toritech-url-tinh-khong-animation.md` (project rules: URL ≥ 5 words, no MP4 export button, no JavaScript animation for content/data, no "phạt nguội").
+2. `.github/skills/toritech-ai-first-strategy.md`
+3. `.github/skills/toritech-digital-presentation.md`
+4. `.github/skills/toritech-evidence-metrics-benchmark.md`
+5. `.github/skills/toritech-public-evidence-claims.md`
+6. `.github/skills/toritech-content-quality-gate.md`
+7. `.github/skills/toritech-url-tinh-khong-animation.md` (project rules: URL ≥ 5 words, no MP4 export button, no JavaScript animation for content/data, no "phạt nguội").
 
 These shared skills are the single source of truth for page writing, presentation, customer-first terminology, SEO/GEO/AIO, evidence and QA. Do not duplicate or override them in agent-specific files.
 
@@ -30,3 +33,7 @@ Read and apply all shared skills, especially:
 - `.github/skills/toritech-evidence-metrics-benchmark.md`
 
 All pages must support TORITECH's AI-First identity and current AI Connectivity focus across Public Services, ERP and SME. Reframe legacy products around AI connectivity without inventing AI functionality or erasing verified history. Distinguish live, tested, proposed and roadmap capabilities. Treat metrics as evidence: never fabricate numbers or security claims; benchmark manual operation, AI browser/UI operation and AI via MCP fairly. Complete the strategic-fit and evidence review in the page issue before implementation.
+
+
+## 7. Article readability and compliance rules
+Follow the single source of truth in .github/skills/README.md and .github/skills/toritech-digital-presentation.md. For public solution and project articles, lead with customer problem, solution and capabilities; put technical details below. Use short paragraphs, no tables and no horizontal-scroll content. Code samples go to tai-lieu.html#thu-nghiem-mcp; benchmark methods and results go to benchmark-danh-gia-hieu-qua-mcp.html. Every software/data article includes context-appropriate legal references checked against official sources. Do not create agent-specific variations of these rules.
