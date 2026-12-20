@@ -5,6 +5,7 @@ All agents working on this repository must read the shared skills before creatin
 ## Skills
 - [Digital Presentation & Page Authoring](./toritech-digital-presentation.md) — content strategy, page structure, visual storytelling, SEO/GEO/AIO and implementation.
 - [Content Quality Gate](./toritech-content-quality-gate.md) — review rubric, release gates and final QA checklist.
+- [URL, trang tĩnh, không animation](./toritech-url-tinh-khong-animation.md) — URL ≥ 5 từ, không nút Xuất MP4, không JavaScript animation hiển thị nội dung, không dùng chữ "phạt nguội".
 
 ## Shared editorial principle
 Write for the customer, not for the technology. Lead with the real-world task or outcome. Explain technical terms such as MCP only after the reader understands what the solution helps them do.
