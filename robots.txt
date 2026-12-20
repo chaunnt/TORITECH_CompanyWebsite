@@ -18,8 +18,10 @@ User-agent: CCBot
 User-agent: DuckDuckBot
 User-agent: coccocbot-web
 Allow: /
+Disallow: /cdn-cgi/
 
 User-agent: *
 Allow: /
+Disallow: /cdn-cgi/
 
 Sitemap: https://toritech.vn/sitemap.xml

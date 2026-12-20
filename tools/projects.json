@@ -114,7 +114,7 @@
       "title": "Review đơn vị dịch vụ – ví dụ: Review trạm đăng kiểm",
       "desc": "Mô hình trang review đơn vị dịch vụ, minh hoạ bằng trạm đăng kiểm: danh bạ toàn quốc lấy từ API, bản đồ, giờ làm việc, đánh giá của khách hàng và đặt lịch trực tuyến. Áp dụng được cho garage, cứu hộ, bảo hiểm và các loại cơ sở dịch vụ khác.",
       "kind": "Mô hình tương tác",
-      "old_href": "showcase/danh-ba-dang-kiem-ttdk.html"
+      "old_href": ["showcase/danh-ba-dang-kiem-ttdk.html", "du-an/danh-ba-dang-kiem-ttdk.html"]
     },
     {
       "artifact_slug": "5fb07d09-0c0e-48ae-8279-456526268702",
