@@ -183,3 +183,10 @@ An operator-reported trial described one complete C12 check covering 8 periods a
 - Downloading the PDF separately with curl was reported as approximately 2.4 seconds for 687 KB and did not consume MCP tokens.
 
 Label this **Customer-/operator-provided observation**, not independently audited. It is one observed run, token counts are estimates, timing includes the operator's stated latency adjustment, and it does not establish p50/p95, reliability, cost per successful task, 24/7 uptime or 100% automation. Do not generalize beyond this test scope.
+
+
+## 13. Keep benchmark reporting on a dedicated page
+
+All benchmark methodology, test conditions, raw or summarized results, operator observations, sample sizes, token estimates and limitations must be maintained on the dedicated public page benchmark-danh-gia-hieu-qua-mcp.html. The solution article may contain only a short explanatory paragraph and a link to that page. Do not reproduce benchmark tables, detailed comparison arms or partial measurement logs in a marketing/solution article.
+
+As real runs accumulate, update the dedicated page with date, environment, versions, sample size, method, result, uncertainty and limitations. Keep operator-reported observations distinct from independently verified results. Do not remove earlier runs without documenting corrections or exclusions.
