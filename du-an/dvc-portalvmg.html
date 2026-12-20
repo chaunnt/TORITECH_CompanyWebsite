@@ -3,16 +3,15 @@
 <head>
 <meta charset="utf-8">
 <!-- toritech:meta -->
-<meta name="description" content="Trợ lý AI tra cứu tài khoản, phân quyền, số dư, lịch sử tin nhắn đã gửi và nhà mạng theo số điện thoại trên Nền tảng nhắn tin SMS của VMG – chỉ đọc, không gửi tin. Dự án demo miễn phí thuộc connector Dịch vụ công."><link rel="canonical" href="https://toritech.vn/du-an/dvc-portalvmg.html">
+<meta name="description" content="Trợ lý AI hỗ trợ CSKH và kế toán tra cứu số dư, lịch sử tin đã gửi và nhà mạng của số điện thoại trên Nền tảng nhắn tin SMS của VMG. Chỉ tra cứu, không gửi tin. Bản demo miễn phí."><link rel="canonical" href="https://toritech.vn/du-an/dvc-portalvmg.html">
 <link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml">
 <meta property="og:type" content="article"><meta property="og:site_name" content="TORITECH"><meta property="og:locale" content="vi_VN">
-<meta property="og:title" content="Module PortalVMG – Trợ lý AI tra cứu số dư, lịch sử tin nhắn và nhà mạng trên Nền tảng nhắn tin SMS của VMG – MCP &amp; AI Agent | TORITECH"><meta property="og:description" content="Trợ lý AI tra cứu tài khoản, phân quyền, số dư, lịch sử tin nhắn đã gửi và nhà mạng theo số điện thoại trên Nền tảng nhắn tin SMS của VMG – chỉ đọc, không gửi tin. Dự án demo miễn phí thuộc connector Dịch vụ công."><meta property="og:url" content="https://toritech.vn/du-an/dvc-portalvmg.html">
+<meta property="og:title" content="Tra cứu số dư, lịch sử tin nhắn SMS và nhà mạng bằng trợ lý AI – MCP &amp; AI Agent | TORITECH"><meta property="og:description" content="Trợ lý AI hỗ trợ CSKH và kế toán tra cứu số dư, lịch sử tin đã gửi và nhà mạng của số điện thoại trên Nền tảng nhắn tin SMS của VMG. Chỉ tra cứu, không gửi tin. Bản demo miễn phí."><meta property="og:url" content="https://toritech.vn/du-an/dvc-portalvmg.html">
 <meta property="og:image" content="https://toritech.vn/assets/img/du-an/dvc-portalvmg.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Module PortalVMG – Trợ lý AI tra cứu số dư, lịch sử tin nhắn và nhà mạng trên Nền tảng nhắn tin SMS của VMG – MCP &amp; AI Agent | TORITECH"><meta name="twitter:description" content="Trợ lý AI tra cứu tài khoản, phân quyền, số dư, lịch sử tin nhắn đã gửi và nhà mạng theo số điện thoại trên Nền tảng nhắn tin SMS của VMG – chỉ đọc, không gửi tin. Dự án demo miễn phí thuộc connector Dịch vụ công."><meta name="twitter:image" content="https://toritech.vn/assets/img/du-an/dvc-portalvmg.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Tra cứu số dư, lịch sử tin nhắn SMS và nhà mạng bằng trợ lý AI – MCP &amp; AI Agent | TORITECH"><meta name="twitter:description" content="Trợ lý AI hỗ trợ CSKH và kế toán tra cứu số dư, lịch sử tin đã gửi và nhà mạng của số điện thoại trên Nền tảng nhắn tin SMS của VMG. Chỉ tra cứu, không gửi tin. Bản demo miễn phí."><meta name="twitter:image" content="https://toritech.vn/assets/img/du-an/dvc-portalvmg.jpg">
 <!-- /toritech:meta -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Module PortalVMG – Trợ lý AI tra cứu số dư, lịch sử tin nhắn và nhà mạng trên Nền tảng nhắn tin SMS của VMG</title>
-<meta name="description" content="Module PortalVMG của connector Dịch vụ công giúp trợ lý AI tra cứu tài khoản, phân quyền, số dư, lịch sử tin nhắn đã gửi và nhà mạng theo số điện thoại trên Nền tảng nhắn tin SMS của VMG. Dự án demo miễn phí của TORITECH.">
+<title>Tra cứu số dư, lịch sử tin nhắn SMS và nhà mạng bằng trợ lý AI | TORITECH</title>
 <style>
 :root{--ink:#0f172a;--muted:#475569;--line:#e2e8f0;--bg:#f6f8fb;--brand:#0e7490;--brand2:#14b8a6;--warn:#b45309;--warnbg:#fffbeb}
 *{box-sizing:border-box}
@@ -56,6 +55,15 @@ p{margin:0 0 14px}
 .btn{display:inline-block;padding:10px 18px;border-radius:10px;text-decoration:none;font-weight:600}
 .btn.p{background:var(--brand);color:#fff}
 .btn.s{border:1px solid var(--brand);color:var(--brand);background:#fff}
+.btn:focus-visible,a:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.flow{counter-reset:f;list-style:none;padding:0;margin:14px 0;display:grid;gap:8px}
+.flow li{position:relative;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px 10px 50px}
+.flow li:before{counter-increment:f;content:counter(f);position:absolute;left:12px;top:10px;width:26px;height:26px;border-radius:50%;background:var(--brand);color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:14px}
+.flow .who{display:inline-block;font-size:12.5px;font-weight:700;padding:1px 8px;border-radius:99px;margin-right:6px}
+.who.u{background:#ccfbf1;color:#134e4a}.who.a{background:#e0e7ff;color:#3730a3}.who.s{background:#f1f5f9;color:#334155}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0}
+.faq summary{font-weight:600;cursor:pointer}
+.faq details p{margin:8px 0 0}
 @media (max-width:560px){body{font-size:16px}.bub{max-width:96%}}
 </style>
 </head>
@@ -91,14 +99,16 @@ p{margin:0 0 14px}
 #tt-foot .tt-legal a:hover{color:#22d3ee}
 @media print{#tt-top,#tt-foot{display:none}}
 </style>
-<div id="tt-top" role="banner"><div class="tt-in"><a class="tt-brand" href="../" aria-label="TORITECH – Trang chủ"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="tt-lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#14b8a6"/></linearGradient></defs><path d="M20 3l15 8.5v17L20 37 5 28.5v-17z" fill="url(#tt-lg)"/><path d="M20 3l15 8.5L20 20 5 11.5z" fill="#a5f3fc" opacity=".55"/><path d="M13 15h14M20 15v13" stroke="#062029" stroke-width="3.2" stroke-linecap="round"/></svg>TORITECH</a><nav class="tt-crumb" aria-label="Vị trí"><a href="../du-an.html">Dự án</a> / <a href="../du-an-mcp-ai-agent.html">MCP &amp; AI Agent</a> / Module PortalVMG – Trợ lý AI tra cứu số dư, lịch sử tin nhắn và nhà mạng trên Nền tảng nhắn tin SMS của VMG</nav><a class="tt-btn" href="../du-an-mcp-ai-agent.html">← Về hạng mục MCP &amp; AI Agent</a><a class="tt-btn tt-cta" href="../lien-he.html">Liên hệ</a></div></div>
+<div id="tt-top" role="banner"><div class="tt-in"><a class="tt-brand" href="../" aria-label="TORITECH – Trang chủ"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="tt-lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#14b8a6"/></linearGradient></defs><path d="M20 3l15 8.5v17L20 37 5 28.5v-17z" fill="url(#tt-lg)"/><path d="M20 3l15 8.5L20 20 5 11.5z" fill="#a5f3fc" opacity=".55"/><path d="M13 15h14M20 15v13" stroke="#062029" stroke-width="3.2" stroke-linecap="round"/></svg>TORITECH</a><nav class="tt-crumb" aria-label="Vị trí"><a href="../du-an.html">Dự án</a> / <a href="../du-an-mcp-ai-agent.html">MCP &amp; AI Agent</a> / Tra cứu số dư, lịch sử tin nhắn SMS và nhà mạng bằng trợ lý AI</nav><a class="tt-btn" href="../du-an-mcp-ai-agent.html">← Về hạng mục MCP &amp; AI Agent</a><a class="tt-btn tt-cta" href="../lien-he.html">Liên hệ</a></div></div>
 <!-- /toritech:top -->
 
-<header class="hero"><div class="wrap">
-  <span class="eyebrow">Connector Dịch vụ công · Module 4/17</span>
-  <h1>PortalVMG: trợ lý AI tra cứu số dư, lịch sử tin nhắn và nhà mạng trên Nền tảng nhắn tin SMS của VMG</h1>
-  <p>Module PortalVMG cho phép trợ lý AI tra cứu tài khoản doanh nghiệp trên Nền tảng nhắn tin SMS của VMG: thông tin tài khoản, phân quyền, số dư, lịch sử tin nhắn đã gửi theo khoảng thời gian và nhà mạng của một số điện thoại. Người dùng hỏi bằng lời, trợ lý tra cứu và tổng hợp câu trả lời. Module chỉ tra cứu, không gửi tin nhắn.</p>
-</div></header>
+<main id="noi-dung">
+<div class="hero"><div class="wrap">
+  <span class="eyebrow">Connector Dịch vụ công · Module 4/17 · PortalVMG</span>
+  <h1>Tra cứu số dư, lịch sử tin nhắn SMS và nhà mạng bằng trợ lý AI</h1>
+  <p>Dành cho bộ phận chăm sóc khách hàng, kế toán và marketing của doanh nghiệp đang gửi tin SMS qua Nền tảng nhắn tin SMS của VMG. Module PortalVMG giúp trợ lý AI tra cứu tài khoản doanh nghiệp trên nền tảng này: thông tin tài khoản, phân quyền, số dư, lịch sử tin nhắn đã gửi theo khoảng thời gian và nhà mạng của một số điện thoại. Người dùng hỏi bằng lời, trợ lý tra cứu và tổng hợp câu trả lời. Module chỉ tra cứu, không gửi tin nhắn.</p>
+  <div class="btns"><a class="btn p" href="#hop-tac">Trao đổi triển khai</a></div>
+</div></div>
 
 <section><div class="wrap">
   <h2>Tình huống: khách nói "không nhận được tin", ai kiểm tra?</h2>
@@ -109,7 +119,7 @@ p{margin:0 0 14px}
 
 <section class="alt"><div class="wrap">
   <h2>Module PortalVMG làm được gì?</h2>
-  <p>Module cung cấp cho trợ lý AI (qua MCP – Model Context Protocol, chuẩn kết nối giữa mô hình AI và hệ thống bên ngoài) bảy thao tác dưới đây. Danh sách bám đúng các chức năng connector hiện có.</p>
+  <p>Module nối trợ lý AI với hệ thống qua <b>MCP – Kết nối AI với công cụ, dữ liệu và ứng dụng</b>. MCP giúp AI kết nối với phần mềm, dữ liệu và công cụ bên ngoài để thực hiện các tác vụ theo quyền được cấp (tên đầy đủ: Model Context Protocol). Module dùng được với trợ lý AI có hỗ trợ kết nối MCP và cung cấp bảy thao tác dưới đây. Danh sách bám đúng các chức năng connector hiện có.</p>
   <ol class="steps">
     <li><b>1. Ghi nhận đồng ý (consent).</b> Lưu xác nhận người dùng đồng ý uỷ quyền truy cập tài khoản trên nền tảng. Chỉ gọi sau khi người dùng đồng ý nội dung uỷ quyền, và chỉ cần một lần cho mỗi tài khoản.</li>
     <li><b>2. Đăng nhập.</b> Đăng nhập bằng thông tin người dùng cung cấp, bắt buộc sau bước đồng ý. Máy chủ connector chỉ lưu tạm phiên làm việc, không lưu mật khẩu; khi phiên hết hạn, trợ lý đăng nhập lại bằng thông tin người dùng đã đưa trong phiên trò chuyện.</li>
@@ -122,12 +132,12 @@ p{margin:0 0 14px}
   <p>Các thao tác 3–7 cần đăng nhập trước. Khi gặp lỗi yêu cầu đăng nhập, hướng dẫn của module yêu cầu trợ lý đăng nhập lại rồi gọi lại thao tác vừa lỗi. Module không có thao tác gửi tin, nạp tiền hay thay đổi cấu hình tài khoản.</p>
 
   <h3>Ví dụ hội thoại</h3>
-  <div class="chat" aria-label="Ví dụ hội thoại minh hoạ">
+  <div class="chat" role="group" aria-label="Ví dụ hội thoại minh hoạ">
     <div class="bub u">Khách số 09xx xxx 123 báo hôm qua không nhận được mã xác thực. Kiểm tra giúp anh tin có được gửi không.</div>
     <div class="bub a">Em cần anh đồng ý uỷ quyền truy cập tài khoản nhắn tin của công ty và cung cấp thông tin đăng nhập. Em chỉ tra cứu, không gửi tin.</div>
     <div class="tool">consent → login</div>
     <div class="tool">listSentMessages (từ 00:00 đến 23:59 hôm qua, số nhận 09xx xxx 123)</div>
-    <div class="bub a">Hôm qua có 2 tin gửi tới số này, lúc 9:14 và 9:16. Em liệt kê trạng thái hệ thống ghi nhận cho từng tin để anh trả lời khách.</div>
+    <div class="bub a">Hôm qua có 2 tin gửi tới số này, lúc 9:14 và 9:16. Em liệt kê thông tin nền tảng ghi nhận cho từng tin để anh trả lời khách.</div>
     <div class="tool">lookupPhoneNumber (09xx xxx 123)</div>
     <div class="bub a">Số này thuộc nhà mạng X. Nếu tin đã ghi nhận gửi đi mà khách vẫn không nhận, anh có thể hướng dẫn khách kiểm tra chặn tin hoặc báo bộ phận kỹ thuật.</div>
     <div class="bub u">Tiện cho anh xem số dư tài khoản còn bao nhiêu.</div>
@@ -137,6 +147,28 @@ p{margin:0 0 14px}
 </div></section>
 
 <section><div class="wrap">
+  <h2>Quy trình và vai trò của người dùng, trợ lý AI</h2>
+  <p>Trợ lý AI chỉ làm việc trên tài khoản người dùng đã uỷ quyền và chỉ đọc dữ liệu. Luồng một lần tra cứu như sau:</p>
+  <ol class="flow">
+    <li><span class="who u">Người dùng</span>Đặt câu hỏi bằng lời, ví dụ kiểm tra tin gửi tới một số điện thoại trong ngày hôm qua.</li>
+    <li><span class="who u">Người dùng</span>Đồng ý nội dung uỷ quyền (một lần cho mỗi tài khoản) và cung cấp thông tin đăng nhập của tài khoản doanh nghiệp. Người quản lý tài khoản quyết định ai được làm bước này.</li>
+    <li><span class="who a">Trợ lý AI</span>Ghi nhận đồng ý, đăng nhập, rồi gọi thao tác tra cứu phù hợp với câu hỏi.</li>
+    <li><span class="who s">Nền tảng</span>Trả kết quả theo quyền của tài khoản. Hết phiên thì trợ lý đăng nhập lại rồi gọi lại thao tác.</li>
+    <li><span class="who a">Trợ lý AI</span>Tóm tắt kết quả bằng lời. Người dùng tự quyết định trả lời khách, nạp tiền hay báo bộ phận kỹ thuật.</li>
+  </ol>
+  <div class="tblwrap"><table class="tbl">
+    <caption class="note" style="caption-side:bottom;text-align:left;padding-top:6px">Đầu vào theo mô tả tham số của từng thao tác trong connector; đầu ra là nội dung nền tảng trả về, trợ lý chỉ tóm tắt.</caption>
+    <thead><tr><th>Thao tác</th><th>Người dùng cung cấp</th><th>Nhận lại</th></tr></thead>
+    <tbody>
+      <tr><td>Lịch sử tin đã gửi</td><td>Tên tài khoản, từ ngày, đến ngày (bắt buộc); loại dịch vụ, số điện thoại nhận (không bắt buộc)</td><td>Danh sách tin trong khoảng thời gian, chia trang tối đa 100 tin</td></tr>
+      <tr><td>Số dư</td><td>Không cần thêm (có thể chọn trang)</td><td>Thông tin số dư tài khoản</td></tr>
+      <tr><td>Nhà mạng</td><td>Một số điện thoại</td><td>Nhà mạng của số đó</td></tr>
+      <tr><td>Tài khoản, phân quyền</td><td>Không cần thêm</td><td>Thông tin tài khoản và các quyền đang có</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section class="alt"><div class="wrap">
   <h2>Lợi ích khi sử dụng</h2>
   <h3>Ai hưởng lợi</h3>
   <p><b>Chăm sóc khách hàng</b> kiểm tra nhanh một tin có được gửi tới khách hay không khi có phản ánh. <b>Kế toán</b> xem số dư và lịch sử gửi theo tháng để đối chiếu chi phí nhắn tin. <b>Marketing</b> kiểm tra nhà mạng của số điện thoại trước khi lên kế hoạch gửi. <b>Quản trị viên</b> rà soát tài khoản đang có những quyền gì.</p>
@@ -160,6 +192,14 @@ p{margin:0 0 14px}
     </tbody>
   </table></div>
   <p class="note">Các con số thời gian trong bảng là ước lượng minh hoạ, phụ thuộc lượng tin và cách làm việc của từng người; không phải số đo thực tế.</p>
+</div></section>
+
+<section class="faq"><div class="wrap">
+  <h2>Câu hỏi thường gặp</h2>
+  <details><summary>Trợ lý AI có gửi tin nhắn SMS thay tôi được không?</summary><p>Không. Module chỉ có các thao tác tra cứu: tài khoản, phân quyền, số dư, lịch sử tin đã gửi và nhà mạng. Không có thao tác gửi tin, nạp tiền hay đổi cấu hình.</p></details>
+  <details><summary>Mật khẩu tài khoản có bị lưu lại không?</summary><p>Theo mô tả của module, máy chủ connector chỉ lưu tạm phiên làm việc theo tài khoản, không lưu mật khẩu. Thông tin đăng nhập do người dùng đưa trong phiên trò chuyện với trợ lý. Lưu ý: thông tin đăng nhập gõ vào cuộc trò chuyện có thể được nền tảng AI lưu trong lịch sử hội thoại; nên dùng tài khoản chỉ có quyền cần thiết và đổi mật khẩu khi ngừng dùng.</p></details>
+  <details><summary>Trang này khác gì trang VMGPortal – AI Agent vận hành nền tảng?</summary><p>Module PortalVMG trong trang này chỉ tra cứu. Trang <a href="vmgportal-ai-sms.html">VMGPortal – AI Agent vận hành nền tảng nhắn tin</a> mô tả một mô hình rộng hơn của TORITECH; xem thêm tổng quan <a href="dvc-connector-ai.html">connector Dịch vụ công</a>.</p></details>
+  <details><summary>Đây có phải dịch vụ chính thức của VMG không?</summary><p>Không. Đây là dự án demo miễn phí của TORITECH, minh hoạ cách trợ lý AI kết nối với nền tảng nhắn tin; xem phần tuyên bố miễn trừ bên dưới.</p></details>
 </div></section>
 
 <section class="alt" id="phan-bien"><div class="wrap">
@@ -207,7 +247,7 @@ p{margin:0 0 14px}
   </div>
 </div></section>
 
-<section class="alt"><div class="wrap">
+<section class="alt" id="hop-tac"><div class="wrap">
   <div class="cta">
     <h2>Hợp tác triển khai</h2>
     <p>Doanh nghiệp, đơn vị muốn hợp tác triển khai hoặc tuỳ biến, vui lòng liên hệ Công ty TORITECH.</p>
@@ -218,8 +258,9 @@ p{margin:0 0 14px}
   </div>
 </div></section>
 
+</main>
 <!-- toritech:foot -->
-<div id="tt-foot" role="contentinfo"><div class="tt-in"><h2>Cùng hạng mục: MCP &amp; AI Agent</h2><p class="tt-sub">Các dự án và hồ sơ khác của TORITECH trong hạng mục này.</p><ul><li><a href="van-thu-so-vi-pham-giao-thong.html"><img src="../assets/img/du-an/thumb/van-thu-so-vi-pham-giao-thong.webp" alt="" loading="lazy" width="112" height="59"><span><b>Văn thư số xử lý vi phạm giao thông</b><small>Mô phỏng 2.5D</small></span></a></li><li><a href="dvc-connector-ai.html"><img src="../assets/img/du-an/thumb/dvc-connector-ai.webp" alt="" loading="lazy" width="112" height="59"><span><b>DVC Connector – Tự động hoá dịch vụ công bằng AI</b><small>Trang sản phẩm</small></span></a></li><li><a href="claude-van-hanh-nhan-tin-cskh-mcp.html"><img src="../assets/img/du-an/thumb/claude-van-hanh-nhan-tin-cskh-mcp.webp" alt="" loading="lazy" width="112" height="59"><span><b>AI Agent vận hành hệ thống nhắn tin CSKH qua MCP</b><small>Mô phỏng 2.5D</small></span></a></li><li><a href="vmgportal-ai-sms.html"><img src="../assets/img/du-an/thumb/vmgportal-ai-sms.webp" alt="" loading="lazy" width="112" height="59"><span><b>VMGPortal – AI Agent vận hành Nền tảng nhắn tin SMS của VMG</b><small>Trang sản phẩm</small></span></a></li><li><a href="tu-dong-ban-bao-hiem-xe-qua-zalo.html"><img src="../assets/img/du-an/thumb/tu-dong-ban-bao-hiem-xe-qua-zalo.webp" alt="" loading="lazy" width="112" height="59"><span><b>Tự động bán bảo hiểm xe qua Zalo</b><small>Trang sản phẩm</small></span></a></li><li><a href="tro-ly-giao-thong-bao-hiem-tnds.html"><img src="../assets/img/du-an/thumb/tro-ly-giao-thong-bao-hiem-tnds.webp" alt="" loading="lazy" width="112" height="59"><span><b>Tặng gói trợ lý giao thông kèm bảo hiểm TNDS ô tô, xe máy</b><small>Mô hình tương tác</small></span></a></li><li><a href="ai-ho-tro-thu-tuc-hanh-chinh-cong.html"><img src="../assets/img/du-an/thumb/ai-ho-tro-thu-tuc-hanh-chinh-cong.webp" alt="" loading="lazy" width="112" height="59"><span><b>Mô hình AI hỗ trợ thủ tục hành chính công</b><small>Mô hình tương tác</small></span></a></li><li><a href="tro-ly-dong-hanh-tinh-than.html"><img src="../assets/img/du-an/thumb/tro-ly-dong-hanh-tinh-than.webp" alt="" loading="lazy" width="112" height="59"><span><b>Trợ lý AI đồng hành tinh thần cho người đi làm</b><small>Mô hình tương tác</small></span></a></li><li><a href="cong-chuyen-tiep-thong-bao-thue.html"><img src="../assets/img/du-an/thumb/cong-chuyen-tiep-thong-bao-thue.webp" alt="" loading="lazy" width="112" height="59"><span><b>Cổng chuyển tiếp thông báo thuế lên ứng dụng ngân hàng, ví điện tử</b><small>Mô hình tương tác</small></span></a></li><li><a href="tro-ly-ai-thue-ho-kinh-doanh.html"><img src="../assets/img/du-an/thumb/tro-ly-ai-thue-ho-kinh-doanh.webp" alt="" loading="lazy" width="112" height="59"><span><b>Trợ lý AI thuế cho hộ kinh doanh: nhắc hạn, tổng hợp doanh thu, chuẩn bị tờ khai</b><small>Mô hình tương tác</small></span></a></li><li><a href="dang-ky-kenh-nhan-thong-bao-dong-y-ky-so.html"><img src="../assets/img/du-an/thumb/dang-ky-kenh-nhan-thong-bao-dong-y-ky-so.webp" alt="" loading="lazy" width="112" height="59"><span><b>Đăng ký kênh nhận thông báo với sự đồng ý ký số, rút đồng ý trong 24 giờ</b><small>Mô hình tương tác</small></span></a></li><li><a href="dieu-phoi-lich-dang-kiem-khi-thai-xe-may.html"><img src="../assets/img/du-an/thumb/dieu-phoi-lich-dang-kiem-khi-thai-xe-may.webp" alt="" loading="lazy" width="112" height="59"><span><b>Điều phối lịch đăng kiểm ô tô và kiểm định khí thải xe máy, có AI Agent đặt lịch thay chủ xe</b><small>Mô hình tương tác</small></span></a></li><li><a href="doi-soat-hoa-don-dau-vao.html"><img src="../assets/img/du-an/thumb/doi-soat-hoa-don-dau-vao.webp" alt="" loading="lazy" width="112" height="59"><span><b>AI Agent đối soát hoá đơn điện tử đầu vào qua MCP</b><small>Mô hình tương tác</small></span></a></li><li><a href="ke-toan-ai-mcp.html"><img src="../assets/img/du-an/thumb/ke-toan-ai-mcp.webp" alt="" loading="lazy" width="112" height="59"><span><b>Kế toán AI qua MCP trên phần mềm kế toán MISA: chủ doanh nghiệp duyệt sổ sách trên điện thoại</b><small>Mô hình tương tác</small></span></a></li><li><a href="dvc-dvcbaohiemxahoi.html"><img src="../assets/img/du-an/thumb/dvc-dvcbaohiemxahoi.webp" alt="" loading="lazy" width="112" height="59"><span><b>DVCBaoHiemXaHoi – AI tra cứu và tải thông báo C12 BHXH</b><small>Trang sản phẩm</small></span></a></li><li><a href="dvc-misaketoan.html"><img src="../assets/img/du-an/thumb/dvc-misaketoan.webp" alt="" loading="lazy" width="112" height="59"><span><b>MISAKETOAN – Hỏi trợ lý AI số liệu tổng quan tài chính trên MISA Kế toán</b><small>Trang sản phẩm</small></span></a></li><li><a href="dvc-office365email.html"><img src="../assets/img/du-an/thumb/dvc-office365email.webp" alt="" loading="lazy" width="112" height="59"><span><b>Office365Email – Trợ lý AI đọc, lọc và gửi email Microsoft 365 doanh nghiệp</b><small>Trang sản phẩm</small></span></a></li><li><a href="dvc-contentgenerator-phuong-an-ky-thuat.html"><img src="../assets/img/du-an/thumb/dvc-contentgenerator-phuong-an-ky-thuat.webp" alt="" loading="lazy" width="112" height="59"><span><b>MCP hỗ trợ AI Agent viết tài liệu trình bày phương án kỹ thuật dự án</b><small>Trang sản phẩm</small></span></a></li><li><a href="quy-chuan-trinh-bay-ban-phuong-an-ky-thuat-du-an.html"><img src="../assets/img/du-an/thumb/quy-chuan-trinh-bay-ban-phuong-an-ky-thuat-du-an.webp" alt="" loading="lazy" width="112" height="59"><span><b>Quy chuẩn trình bày bản phương án kỹ thuật dự án (HTML5) và căn cứ pháp lý</b><small>Trang sản phẩm</small></span></a></li></ul><a class="tt-more" href="../du-an-mcp-ai-agent.html">Xem toàn bộ hạng mục MCP &amp; AI Agent →</a><div class="tt-legal"><span>© CÔNG TY TNHH TORITECH · MST 0317545179</span><span>Hotline/Zalo <a href="tel:+84343902960">0343 902 960</a> · <a href="mailto:chau.nguyen@toritech.vn">chau.nguyen@toritech.vn</a></span><a href="../">Trang chủ</a><a href="../du-an.html">Tất cả dự án</a><a href="../lien-he.html">Liên hệ</a><a href="../chinh-sach-bao-ve-du-lieu-ca-nhan.html">Bảo vệ dữ liệu cá nhân</a></div></div></div><script>(function(){function fit(){var W=document.documentElement.clientWidth;["tt-top","tt-foot"].forEach(function(id){var e=document.getElementById(id);if(!e)return;e.style.marginLeft="0";e.style.width="";var r=e.getBoundingClientRect();if(Math.abs(r.left)>.5||Math.abs(r.width-W)>.5){e.style.marginLeft=(-r.left)+"px";e.style.width=W+"px";e.style.maxWidth="none"}});var t=document.getElementById("tt-top");if(t){t.style.marginTop="0";var y=t.getBoundingClientRect().top+(window.scrollY||0);if(y>.5)t.style.marginTop=(-y)+"px"}}fit();addEventListener("resize",fit);addEventListener("load",fit)})();</script>
+<div id="tt-foot" role="contentinfo"><div class="tt-in"><h2>Cùng hạng mục: MCP &amp; AI Agent</h2><p class="tt-sub">Các dự án và hồ sơ khác của TORITECH trong hạng mục này.</p><ul><li><a href="van-thu-so-vi-pham-giao-thong.html"><img src="../assets/img/du-an/thumb/van-thu-so-vi-pham-giao-thong.webp" alt="" loading="lazy" width="112" height="59"><span><b>Văn thư số xử lý vi phạm giao thông</b><small>Mô phỏng 2.5D</small></span></a></li><li><a href="dvc-connector-ai.html"><img src="../assets/img/du-an/thumb/dvc-connector-ai.webp" alt="" loading="lazy" width="112" height="59"><span><b>DVC Connector – Tự động hoá dịch vụ công bằng AI</b><small>Trang sản phẩm</small></span></a></li><li><a href="claude-van-hanh-nhan-tin-cskh-mcp.html"><img src="../assets/img/du-an/thumb/claude-van-hanh-nhan-tin-cskh-mcp.webp" alt="" loading="lazy" width="112" height="59"><span><b>AI Agent vận hành hệ thống nhắn tin CSKH qua MCP</b><small>Mô phỏng 2.5D</small></span></a></li><li><a href="vmgportal-ai-sms.html"><img src="../assets/img/du-an/thumb/vmgportal-ai-sms.webp" alt="" loading="lazy" width="112" height="59"><span><b>VMGPortal – AI Agent vận hành Nền tảng nhắn tin SMS của VMG</b><small>Trang sản phẩm</small></span></a></li><li><a href="tu-dong-ban-bao-hiem-xe-qua-zalo.html"><img src="../assets/img/du-an/thumb/tu-dong-ban-bao-hiem-xe-qua-zalo.webp" alt="" loading="lazy" width="112" height="59"><span><b>Tự động bán bảo hiểm xe qua Zalo</b><small>Trang sản phẩm</small></span></a></li><li><a href="tro-ly-giao-thong-bao-hiem-tnds.html"><img src="../assets/img/du-an/thumb/tro-ly-giao-thong-bao-hiem-tnds.webp" alt="" loading="lazy" width="112" height="59"><span><b>Tặng gói trợ lý giao thông kèm bảo hiểm TNDS ô tô, xe máy</b><small>Mô hình tương tác</small></span></a></li><li><a href="ai-ho-tro-thu-tuc-hanh-chinh-cong.html"><img src="../assets/img/du-an/thumb/ai-ho-tro-thu-tuc-hanh-chinh-cong.webp" alt="" loading="lazy" width="112" height="59"><span><b>Mô hình AI hỗ trợ thủ tục hành chính công</b><small>Mô hình tương tác</small></span></a></li><li><a href="tro-ly-dong-hanh-tinh-than.html"><img src="../assets/img/du-an/thumb/tro-ly-dong-hanh-tinh-than.webp" alt="" loading="lazy" width="112" height="59"><span><b>Trợ lý AI đồng hành tinh thần cho người đi làm</b><small>Mô hình tương tác</small></span></a></li><li><a href="cong-chuyen-tiep-thong-bao-thue.html"><img src="../assets/img/du-an/thumb/cong-chuyen-tiep-thong-bao-thue.webp" alt="" loading="lazy" width="112" height="59"><span><b>Cổng chuyển tiếp thông báo thuế lên ứng dụng ngân hàng, ví điện tử</b><small>Mô hình tương tác</small></span></a></li><li><a href="tro-ly-ai-thue-ho-kinh-doanh.html"><img src="../assets/img/du-an/thumb/tro-ly-ai-thue-ho-kinh-doanh.webp" alt="" loading="lazy" width="112" height="59"><span><b>Trợ lý AI thuế cho hộ kinh doanh: nhắc hạn, tổng hợp doanh thu, chuẩn bị tờ khai</b><small>Mô hình tương tác</small></span></a></li><li><a href="dang-ky-kenh-nhan-thong-bao-dong-y-ky-so.html"><img src="../assets/img/du-an/thumb/dang-ky-kenh-nhan-thong-bao-dong-y-ky-so.webp" alt="" loading="lazy" width="112" height="59"><span><b>Đăng ký kênh nhận thông báo với sự đồng ý ký số, rút đồng ý trong 24 giờ</b><small>Mô hình tương tác</small></span></a></li><li><a href="dieu-phoi-lich-dang-kiem-khi-thai-xe-may.html"><img src="../assets/img/du-an/thumb/dieu-phoi-lich-dang-kiem-khi-thai-xe-may.webp" alt="" loading="lazy" width="112" height="59"><span><b>Điều phối lịch đăng kiểm ô tô và kiểm định khí thải xe máy, có AI Agent đặt lịch thay chủ xe</b><small>Mô hình tương tác</small></span></a></li><li><a href="doi-soat-hoa-don-dau-vao.html"><img src="../assets/img/du-an/thumb/doi-soat-hoa-don-dau-vao.webp" alt="" loading="lazy" width="112" height="59"><span><b>AI Agent đối soát hoá đơn điện tử đầu vào qua MCP</b><small>Mô hình tương tác</small></span></a></li><li><a href="ke-toan-ai-mcp.html"><img src="../assets/img/du-an/thumb/ke-toan-ai-mcp.webp" alt="" loading="lazy" width="112" height="59"><span><b>Kế toán AI qua MCP trên phần mềm kế toán MISA: chủ doanh nghiệp duyệt sổ sách trên điện thoại</b><small>Mô hình tương tác</small></span></a></li><li><a href="dvc-dvcbaohiemxahoi.html"><img src="../assets/img/du-an/thumb/dvc-dvcbaohiemxahoi.webp" alt="" loading="lazy" width="112" height="59"><span><b>DVCBaoHiemXaHoi – AI tra cứu và tải thông báo C12 BHXH</b><small>Trang sản phẩm</small></span></a></li><li><a href="dvc-misaketoan.html"><img src="../assets/img/du-an/thumb/dvc-misaketoan.webp" alt="" loading="lazy" width="112" height="59"><span><b>MISAKETOAN – Hỏi trợ lý AI số liệu tổng quan tài chính trên MISA Kế toán</b><small>Trang sản phẩm</small></span></a></li><li><a href="dvc-office365email.html"><img src="../assets/img/du-an/thumb/dvc-office365email.webp" alt="" loading="lazy" width="112" height="59"><span><b>Đọc, lọc và soạn email Microsoft 365 bằng trợ lý AI</b><small>Trang sản phẩm</small></span></a></li><li><a href="dvc-contentgenerator-phuong-an-ky-thuat.html"><img src="../assets/img/du-an/thumb/dvc-contentgenerator-phuong-an-ky-thuat.webp" alt="" loading="lazy" width="112" height="59"><span><b>MCP hỗ trợ AI Agent viết tài liệu trình bày phương án kỹ thuật dự án</b><small>Trang sản phẩm</small></span></a></li><li><a href="quy-chuan-trinh-bay-ban-phuong-an-ky-thuat-du-an.html"><img src="../assets/img/du-an/thumb/quy-chuan-trinh-bay-ban-phuong-an-ky-thuat-du-an.webp" alt="" loading="lazy" width="112" height="59"><span><b>Quy chuẩn trình bày bản phương án kỹ thuật dự án (HTML5) và căn cứ pháp lý</b><small>Trang sản phẩm</small></span></a></li></ul><a class="tt-more" href="../du-an-mcp-ai-agent.html">Xem toàn bộ hạng mục MCP &amp; AI Agent →</a><div class="tt-legal"><span>© CÔNG TY TNHH TORITECH · MST 0317545179</span><span>Hotline/Zalo <a href="tel:+84343902960">0343 902 960</a> · <a href="mailto:chau.nguyen@toritech.vn">chau.nguyen@toritech.vn</a></span><a href="../">Trang chủ</a><a href="../du-an.html">Tất cả dự án</a><a href="../lien-he.html">Liên hệ</a><a href="../chinh-sach-bao-ve-du-lieu-ca-nhan.html">Bảo vệ dữ liệu cá nhân</a></div></div></div><script>(function(){function fit(){var W=document.documentElement.clientWidth;["tt-top","tt-foot"].forEach(function(id){var e=document.getElementById(id);if(!e)return;e.style.marginLeft="0";e.style.width="";var r=e.getBoundingClientRect();if(Math.abs(r.left)>.5||Math.abs(r.width-W)>.5){e.style.marginLeft=(-r.left)+"px";e.style.width=W+"px";e.style.maxWidth="none"}});var t=document.getElementById("tt-top");if(t){t.style.marginTop="0";var y=t.getBoundingClientRect().top+(window.scrollY||0);if(y>.5)t.style.marginTop=(-y)+"px"}}fit();addEventListener("resize",fit);addEventListener("load",fit)})();</script>
 <!-- /toritech:foot -->
 </body>
 </html>

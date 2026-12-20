@@ -224,8 +224,8 @@
       "artifact_slug": "dvc-office365email",
       "href": "du-an/dvc-office365email.html",
       "cat": "mcp",
-      "title": "Office365Email – Trợ lý AI đọc, lọc và gửi email Microsoft 365 doanh nghiệp",
-      "desc": "Module của connector Dịch vụ công giúp trợ lý AI xem thư mục, lọc và đọc email, soạn và gửi email HTML qua tài khoản Microsoft 365 đã uỷ quyền. Dự án demo miễn phí.",
+      "title": "Đọc, lọc và soạn email Microsoft 365 bằng trợ lý AI",
+      "desc": "Trợ lý AI hỗ trợ tìm, đọc, tóm tắt email và soạn thư từ hộp thư Microsoft 365 doanh nghiệp; trợ lý được hướng dẫn xin xác nhận trước khi gửi. Bản demo miễn phí.",
       "kind": "Trang sản phẩm"
     },
     {
@@ -248,8 +248,8 @@
       "artifact_slug": "dvc-portalvmg",
       "href": "du-an/dvc-portalvmg.html",
       "cat": "mcp",
-      "title": "Module PortalVMG – Trợ lý AI tra cứu số dư, lịch sử tin nhắn và nhà mạng trên Nền tảng nhắn tin SMS của VMG",
-      "desc": "Trợ lý AI tra cứu tài khoản, phân quyền, số dư, lịch sử tin nhắn đã gửi và nhà mạng theo số điện thoại trên Nền tảng nhắn tin SMS của VMG – chỉ đọc, không gửi tin. Dự án demo miễn phí thuộc connector Dịch vụ công.",
+      "title": "Tra cứu số dư, lịch sử tin nhắn SMS và nhà mạng bằng trợ lý AI",
+      "desc": "Trợ lý AI hỗ trợ CSKH và kế toán tra cứu số dư, lịch sử tin đã gửi và nhà mạng của số điện thoại trên Nền tảng nhắn tin SMS của VMG. Chỉ tra cứu, không gửi tin. Bản demo miễn phí.",
       "kind": "Trang sản phẩm"
     }
   ],
