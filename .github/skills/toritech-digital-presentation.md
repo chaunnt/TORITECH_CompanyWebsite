@@ -117,6 +117,8 @@ The order may be adapted to the solution, but problem → solution → customer 
 
 ## 11. Paragraph-first presentation; no tables or horizontal scrolling
 
+> ⚠ Quy tắc về bảng đang mâu thuẫn, chờ chủ sở hữu chọn: xem mục A trong `toritech-quy-tac-dang-mau-thuan-cho-chu-so-huu-chon.md`.
+
 - Public articles, solution pages and project pages use headings and ordinary paragraphs as the default content format. Do not use data tables, comparison tables or dense bullet lists in these pages.
 - Replace tables with short titled sections or cards, each explained in one or more concise paragraphs. A comparison should be expressed as a series of clearly labelled paragraphs, not a table.
 - Do not create horizontal scrolling containers, minimum-width diagrams, wide code blocks or responsive table wrappers. The public article must fit the viewport without sideways scrolling on mobile.

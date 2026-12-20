@@ -18,12 +18,12 @@ Quy tắc riêng của website TORITECH (chủ sở hữu ban hành 20/12/2026).
 ## 3. Không JavaScript animation để hiển thị nội dung/dữ liệu
 - Không canvas minh hoạ động, không hiệu ứng hiện dần khi cuộn (`opacity:0` chờ JS), không số đếm chạy, không nội dung chỉ hiện sau khi bấm nút đổi cảnh.
 - Mọi chữ, số liệu, bảng phải có sẵn trong HTML tĩnh khi tải trang → LLM, công cụ tìm kiếm, trình đọc màn hình và bản in đều đọc được.
-- Minh hoạ bằng: bảng so sánh, danh sách bước, khối "Vấn đề / Giải pháp" tĩnh (`scene_block()`), ảnh tĩnh có alt.
+- ⚠ (mâu thuẫn mục A, chờ chủ sở hữu chọn) Minh hoạ bằng: bảng so sánh, danh sách bước, khối "Vấn đề / Giải pháp" tĩnh (`scene_block()`), ảnh tĩnh có alt.
 - JavaScript chỉ dùng cho chức năng (menu, chia sẻ, in, cookie), không dùng để hiển thị nội dung.
 
 ## 4. Ngôn từ và số liệu
 - Không dùng chữ "phạt nguội" (nhạy cảm); nói chung "tiện ích giao thông", "tra cứu thông tin phương tiện".
-- Số liệu ước tính phải ghi "kịch bản ước tính, không phải số đo thực tế" và nêu giả định tính toán ngay cạnh.
+- ⚠ (mâu thuẫn mục F, chờ chủ sở hữu chọn) Số liệu ước tính phải ghi "kịch bản ước tính, không phải số đo thực tế" và nêu giả định tính toán ngay cạnh.
 
 ## 5. Kiểm tra trước khi merge
 ```bash
@@ -31,4 +31,4 @@ grep -rl "Xuất MP4\|data-video=\|<canvas\|scenes.js" --include=*.html .   # tr
 grep -l "phạt nguội" index.html *.html                                     # phải rỗng với trang site
 grep -rn '[^-a-z]mcp\.html' tools/build.py                                 # không còn link URL cũ
 ```
-Trang dự án sinh từ artifact (thư mục `du-an/`) có thể còn canvas trong nội dung artifact; xử lý theo page issue riêng.
+Trang dự án sinh từ artifact (thư mục `du-an/`) có thể còn canvas trong nội dung artifact; xử lý theo page issue riêng. ⚠ Xem mục C trong `toritech-quy-tac-dang-mau-thuan-cho-chu-so-huu-chon.md`.
