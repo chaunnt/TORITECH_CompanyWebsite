@@ -119,7 +119,7 @@ def _top(w, cat_name, cat_page, logo):
             f'<a class="tt-btn tt-cta" href="../lien-he.html">Liên hệ</a></div></div>\n<!-- /toritech:top -->\n')
 
 
-def _foot(w, cat_name, cat_page, works, docs, co):
+def _foot(w, cat_name, cat_page, works, docs, cats, co):
     items = []
     for o in works:
         if o is w or o["cat"] != w["cat"]:
@@ -130,9 +130,25 @@ def _foot(w, cat_name, cat_page, works, docs, co):
         if d["cat"] == w["cat"]:
             items.append(f'<li><a href="../{cat_page}#ho-so"><span><b>{escape(d["title"])}</b><small>Công văn / Đề xuất · cung cấp theo yêu cầu</small></span></a></li>')
     lst = f'<ul>{"".join(items)}</ul>' if items else '<p class="tt-sub">Chưa có bài khác trong hạng mục này.</p>'
+    # Cross-category discovery: show a small, useful sample from other public categories.
+    cross_items = []
+    seen_categories = set()
+    for other in works:
+        other_cat = other["cat"]
+        if other_cat == w["cat"] or other_cat not in cats or cats[other_cat].get("noindex") or other_cat in seen_categories:
+            continue
+        seen_categories.add(other_cat)
+        cross_items.append(
+            f'<li><a href="{os.path.basename(other["href"])}"><img src="../{thumb_rel(other)}" alt="" loading="lazy" width="112" height="59">'
+            f'<span><b>{escape(other["title"])}</b><small>{escape(cats[other_cat]["name"])} · {escape(other["kind"])}</small></span></a></li>'
+        )
+        if len(cross_items) >= 3:
+            break
+    cross = (f'<h2 style="margin-top:28px">Khám phá hạng mục liên quan</h2>'
+             f'<p class="tt-sub">Một số dự án ở lĩnh vực khác có thể bổ trợ cho bài toán này.</p><ul>{"".join(cross_items)}</ul>') if cross_items else ""
     email = f' · <a href="mailto:{co["email_support"]}">{co["email_support"]}</a>' if co["email_support"] else ""
     return (f'<!-- toritech:foot -->\n<div id="tt-foot" role="contentinfo"><div class="tt-in">'
-            f'<h2>Cùng hạng mục: {escape(cat_name)}</h2><p class="tt-sub">Các dự án và hồ sơ khác của TORITECH trong hạng mục này.</p>{lst}'
+            f'<h2>Cùng hạng mục: {escape(cat_name)}</h2><p class="tt-sub">Các dự án và hồ sơ khác của TORITECH trong hạng mục này.</p>{lst}{cross}'
             f'<a class="tt-more" href="../{cat_page}">Xem toàn bộ hạng mục {escape(cat_name)} →</a>'
             f'<div class="tt-legal"><span>© {co["legal_name"]} · MST {co["tax_id"]}</span>'
             f'<span>Hotline/Zalo <a href="tel:{co["hotline_tel"]}">{co["hotline"]}</a>{email}</span>'
@@ -155,7 +171,7 @@ def inject_chrome(works, docs, cats, co, site_url, logo):
         nl = "" if html[m.end() - 1] == "\n" else "\n"
         html = html[:m.end()] + nl + _top(w, cat_name, cat_page, logo) + html[m.end():]
         i = html.lower().rfind("</body>")
-        html = html[:i] + _foot(w, cat_name, cat_page, works, docs, co) + html[i:]
+        html = html[:i] + _foot(w, cat_name, cat_page, works, docs, cats, co) + html[i:]
         with open(fp, "w", encoding="utf-8") as f:
             f.write(html)
 
