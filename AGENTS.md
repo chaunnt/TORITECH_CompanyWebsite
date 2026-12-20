@@ -8,3 +8,15 @@ Before working on any website page, read:
 These shared skills are the single source of truth for page writing, presentation, customer-first terminology, SEO/GEO/AIO, evidence and QA. Do not duplicate or override them in agent-specific files.
 
 Work only within the scope of the claimed GitHub Issue. Inspect the current page and related pages before editing. Never invent claims or report a change as complete without validating it. In the handoff, include changed paths, public URLs, checks and unresolved limitations.
+
+
+## Mandatory workflow for every page issue
+
+1. Before editing, the assigned agent must read the complete page and post a page-specific Baseline scorecard in that page's GitHub Issue, using the exact 7-dimension rubric and scorecard template in `.github/skills/toritech-content-quality-gate.md`.
+2. The Baseline must include evidence, concrete defects, unverified items, and proposed Title/H1/meta description. Never invent or guess a score from the filename or metadata.
+3. Wait for the Coordinator to confirm the scope and direction before implementation. Do not let multiple agents edit the same page concurrently.
+4. Keep each PR limited to its assigned page unless the Coordinator approves a cross-page change.
+5. After implementation, post the Final scorecard using the same rubric, including the PR link, test evidence, unresolved issues and before/after score delta.
+6. An independent Reviewer verifies the page and scorecard before merge.
+
+The page issues are work requests, not pre-existing audit reports. No page should be described as audited or scored until its Baseline scorecard has actually been completed and posted.
