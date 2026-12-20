@@ -133,3 +133,11 @@ For the Final scorecard, replace the proposed title/H1/meta with the actual valu
 
 ## 8. Review output
 The independent reviewer must verify the scorecard against the actual page and PR. Record the review score, critical failures, evidence inspected and remaining blockers. Do not mark a page passed if its scorecard is missing or behavior/claims could not be verified.
+
+## 9. Portfolio-wide quality threshold (owner requirement, 20/12/2026)
+- The release target for every new or materially revised article/page is **at least 90/100** using the seven-dimension rubric above. A page scoring 89 or below is not ready for release; revise and rescore rather than averaging away a weak dimension.
+- The portfolio target is an **average score greater than 90/100** across all published editorial/solution/project pages. Report both the individual page score and the current portfolio mean; do not claim the portfolio target is met until all in-scope pages have been assessed.
+- Do not inflate scores to meet the target. Any critical failure blocks release regardless of score.
+- Scorecards must state what was actually inspected. Mark Lighthouse, live rendering, structured-data validation, crawl/index status, link crawl and mobile testing as Not verified unless run.
+- A 90+ score requires evidence-backed claims, useful internal links, complete page metadata, truthful structured data, a clear entity/author relationship, and accessible visual explanations where relevant.
+- For project articles, verify that the generated footer contains both same-category recommendations and useful cross-category recommendations. The build must regenerate these links when a new article is added.
