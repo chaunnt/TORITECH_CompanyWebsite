@@ -528,26 +528,26 @@ def p_mcp():
 <p>Về an ninh mạng, cần đối chiếu <a href="https://vanban.chinhphu.vn/?classid=1&amp;docid=216499&amp;pageid=27160" rel="noopener">Luật An ninh mạng số 116/2025/QH15</a>, có hiệu lực từ ngày 01/07/2026. Hoạt động xây dựng, quản trị và sử dụng dữ liệu cũng cần xem xét <a href="https://chinhphu.vn/?classid=1&amp;docid=212488&amp;pageid=27160&amp;typegroupid=3" rel="noopener">Luật Dữ liệu số 60/2024/QH15</a> và văn bản sửa đổi, hướng dẫn có liên quan.</p>
 <p><a href="https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/12/luat39.signed.pdf" rel="noopener">Luật An ninh dữ liệu (số 39/2026/QH16)</a> đã được ban hành và có hiệu lực từ ngày 01/07/2027; các hệ thống thuộc phạm vi điều chỉnh cần chuẩn bị rà soát theo lộ trình. Việc liệt kê căn cứ không thay thế đánh giá pháp lý cho từng trường hợp và không đồng nghĩa giải pháp tự động được chứng nhận tuân thủ.</p></div></section>
 <section id="kien-truc" class="mcp-architecture"><style>
-.mcp-architecture .arch-board{display:grid;gap:18px;padding:clamp(16px,3vw,28px);border:1px solid #dbe5f0;border-radius:22px;background:linear-gradient(145deg,#f8fbff,#eef5fb)}
-.mcp-architecture .arch-top{display:grid;grid-template-columns:1fr auto 1.2fr;align-items:center;gap:12px;max-width:760px;width:100%;margin:0 auto}
-.mcp-architecture .arch-node{min-width:0;padding:16px 14px;border:1px solid #d5e1ee;border-radius:14px;background:#fff;text-align:center;box-shadow:0 5px 18px rgba(24,48,76,.06)}
-.mcp-architecture .arch-node strong{display:block;color:#142b45;font-size:15px}
-.mcp-architecture .arch-node small{display:block;margin-top:5px;color:#52677e;font-size:12px;line-height:1.45}
-.mcp-architecture .arch-node.ai{border-color:#8bd8d3;background:#edfbf9}
-.mcp-architecture .arch-node.mcp{border-color:#9dc6fa;background:#eff6ff}
-.mcp-architecture .arch-arrow{color:#47708f;font-size:22px;font-weight:700;text-align:center}
-.mcp-architecture .arch-branch-title{margin:2px 0 -8px;text-align:center;color:#52677e;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
-.mcp-architecture .arch-paths{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.mcp-architecture .arch-path{padding:16px;border:1px solid #d8e3ef;border-radius:16px;background:rgba(255,255,255,.78)}
-.mcp-architecture .arch-path h3{margin:0 0 12px;font-size:15px;color:#173653}
-.mcp-architecture .arch-chain{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:7px}
-.mcp-architecture .arch-chain .arch-node{padding:12px 7px}
-.mcp-architecture .arch-chain .arch-node strong{font-size:13px}
-.mcp-architecture .arch-chain .arch-node small{font-size:11px}
-.mcp-architecture .arch-data{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;max-width:760px;width:100%;margin:0 auto}
-.mcp-architecture .arch-note{margin:0;color:#52677e;font-size:13px;line-height:1.6}
-.mcp-architecture .arch-guard{padding:14px 16px;border-radius:14px;background:#fff7e8;border:1px solid #f1d8a8;color:#684b17;font-size:13px;line-height:1.6}
-@media(max-width:680px){.mcp-architecture .arch-top,.mcp-architecture .arch-data{grid-template-columns:1fr;max-width:100%}.mcp-architecture .arch-top .arch-arrow,.mcp-architecture .arch-data .arch-arrow{transform:rotate(90deg)}.mcp-architecture .arch-paths{grid-template-columns:1fr}.mcp-architecture .arch-chain{grid-template-columns:1fr}.mcp-architecture .arch-chain .arch-arrow{transform:rotate(90deg)}.mcp-architecture .arch-node{width:100%;box-sizing:border-box}}
+.mcp-architecture .arch-board{{display:grid;gap:18px;padding:clamp(16px,3vw,28px);border:1px solid #dbe5f0;border-radius:22px;background:linear-gradient(145deg,#f8fbff,#eef5fb)}}
+.mcp-architecture .arch-top{{display:grid;grid-template-columns:1fr auto 1.2fr;align-items:center;gap:12px;max-width:760px;width:100%;margin:0 auto}}
+.mcp-architecture .arch-node{{min-width:0;padding:16px 14px;border:1px solid #d5e1ee;border-radius:14px;background:#fff;text-align:center;box-shadow:0 5px 18px rgba(24,48,76,.06)}}
+.mcp-architecture .arch-node strong{{display:block;color:#142b45;font-size:15px}}
+.mcp-architecture .arch-node small{{display:block;margin-top:5px;color:#52677e;font-size:12px;line-height:1.45}}
+.mcp-architecture .arch-node.ai{{border-color:#8bd8d3;background:#edfbf9}}
+.mcp-architecture .arch-node.mcp{{border-color:#9dc6fa;background:#eff6ff}}
+.mcp-architecture .arch-arrow{{color:#47708f;font-size:22px;font-weight:700;text-align:center}}
+.mcp-architecture .arch-branch-title{{margin:2px 0 -8px;text-align:center;color:#52677e;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}}
+.mcp-architecture .arch-paths{{display:grid;grid-template-columns:1fr 1fr;gap:14px}}
+.mcp-architecture .arch-path{{padding:16px;border:1px solid #d8e3ef;border-radius:16px;background:rgba(255,255,255,.78)}}
+.mcp-architecture .arch-path h3{{margin:0 0 12px;font-size:15px;color:#173653}}
+.mcp-architecture .arch-chain{{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:7px}}
+.mcp-architecture .arch-chain .arch-node{{padding:12px 7px}}
+.mcp-architecture .arch-chain .arch-node strong{{font-size:13px}}
+.mcp-architecture .arch-chain .arch-node small{{font-size:11px}}
+.mcp-architecture .arch-data{{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;max-width:760px;width:100%;margin:0 auto}}
+.mcp-architecture .arch-note{{margin:0;color:#52677e;font-size:13px;line-height:1.6}}
+.mcp-architecture .arch-guard{{padding:14px 16px;border-radius:14px;background:#fff7e8;border:1px solid #f1d8a8;color:#684b17;font-size:13px;line-height:1.6}}
+@media(max-width:680px){{.mcp-architecture .arch-top,.mcp-architecture .arch-data{{grid-template-columns:1fr;max-width:100%}}.mcp-architecture .arch-top .arch-arrow,.mcp-architecture .arch-data .arch-arrow{{transform:rotate(90deg)}}.mcp-architecture .arch-paths{{grid-template-columns:1fr}}.mcp-architecture .arch-chain{{grid-template-columns:1fr}}.mcp-architecture .arch-chain .arch-arrow{{transform:rotate(90deg)}}.mcp-architecture .arch-node{{width:100%;box-sizing:border-box}}}}
 </style>
 <div class="wrap"><div class="sec-head"><span class="eyebrow">Kiến trúc kết nối</span><h2>Một hệ thống nghiệp vụ, hai cách để AI kết nối</h2><p class="lead">Người dùng giao việc cho trợ lý AI. Tùy kiến trúc tích hợp, AI có thể sử dụng MCP để gọi công cụ hoặc ứng dụng có thể gọi API trực tiếp. Cả hai cách đều đi tới hệ thống nghiệp vụ — nơi tiếp tục quản lý dữ liệu riêng và quyền truy cập.</p></div>
 <div class="arch-board" role="img" aria-label="Sơ đồ hai luồng kết nối AI: qua MCP hoặc gọi API trực tiếp; cả hai đều truy cập hệ thống nghiệp vụ và dữ liệu riêng theo quyền được cấp.">
