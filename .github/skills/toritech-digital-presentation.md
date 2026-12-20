@@ -93,3 +93,36 @@ For each completed page, report:
 - Include a static HTML5/SVG architecture/data-flow visual with an accessible text equivalent; include user/AI client, MCP/API boundary, connector/service layer, source systems/data stores, identity/permissions, approvals and audit where applicable.
 - Link to at least one relevant page in the same category and one useful page in another category. Prefer contextually relevant pages, not generic link stuffing.
 - After editing a page, run the repository build and internal-link audit; verify generated related links, sitemap, llms.txt and broken local anchors/paths.
+
+
+## 10. Customer-first article structure and reading order (mandatory)
+
+Public solution pages and project articles must be written for a busy human reader first, while retaining enough explicit context for search engines and AI systems. Put the customer problem and solution before technical details.
+
+Recommended order:
+1. Hero: plain-language outcome, intended customer and a clear next step.
+2. Problem: what the customer currently struggles with and why it matters.
+3. Solution: what TORITECH provides and what changes for the customer.
+4. Capabilities: concrete tasks and use cases, grouped by customer role or workflow.
+5. How it works: a short, understandable sequence from request to result.
+6. Benefits: operational value, without unsupported percentages or guarantees.
+7. Trust and legal basis: data handling, permissions, human approval, limitations and applicable legal references.
+8. Deployment: prerequisites, operating model, exception handling and support.
+9. Technical details: architecture, interfaces, integrations and constraints.
+10. Benchmark: one short explanatory paragraph linking to the dedicated benchmark page. Do not reproduce test design, raw results or measurement tables in the solution article.
+11. Documentation: link to the technical/testing documentation page for configuration, payloads, API routes and code samples. Do not place code samples in the solution article.
+12. FAQ and CTA.
+
+The order may be adapted to the solution, but problem → solution → customer capabilities must appear before technical architecture, code, detailed benchmark or implementation internals. Put the most important answer in the first screen and first paragraphs. Use descriptive headings and short paragraphs so a reader can scan the page without reading every word.
+
+## 11. Paragraph-first presentation; no tables or horizontal scrolling
+
+- Public articles, solution pages and project pages use headings and ordinary paragraphs as the default content format. Do not use data tables, comparison tables or dense bullet lists in these pages.
+- Replace tables with short titled sections or cards, each explained in one or more concise paragraphs. A comparison should be expressed as a series of clearly labelled paragraphs, not a table.
+- Do not create horizontal scrolling containers, minimum-width diagrams, wide code blocks or responsive table wrappers. The public article must fit the viewport without sideways scrolling on mobile.
+- Prefer static, responsive HTML/CSS visuals and simple diagrams that scale to the available width. Any visual must have a text equivalent.
+- This rule concerns public editorial pages. Detailed code examples belong on the technical/testing documentation page, where code formatting is appropriate; benchmark methods and results belong on the dedicated benchmark page.
+
+## 12. Technical material and benchmark separation
+
+The solution article is not the API manual or test report. Link to tai-lieu.html#thu-nghiem-mcp for MCP/API setup, sanitized examples, routes and code. Link to benchmark-danh-gia-hieu-qua-mcp.html for methodology, test conditions and actual measurement updates. Keep the links visible and descriptive. The benchmark page is updated over time; do not duplicate its content in each solution article.

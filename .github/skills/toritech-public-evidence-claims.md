@@ -166,3 +166,18 @@ Do not add a source merely to make the bibliography longer. If a source does not
 - [ ] Infrastructure, subscription, API usage, overages and one-time costs are separated.
 - [ ] Subscription limits and separate API billing are checked for the exact provider/product.
 - [ ] Unsupported claims have been removed rather than padded with weak sources.
+
+
+## 10. Vietnamese legal reference baseline for software and data-processing articles
+
+Every public solution article, project article and software-related case study must contain a concise section such as “Tuân thủ pháp luật và bảo vệ dữ liệu”. It must name relevant legal instruments, link to official government sources and explain that applicability depends on data, purpose, role of each party, system type and deployment. Do not claim that listing a law proves a product is compliant or certified. Do not copy a generic legal disclaimer without checking the article's actual data flows.
+
+At minimum, screen these current/future instruments when relevant:
+
+- Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15, effective 01/01/2026. Official source: https://vanban.chinhphu.vn/?docid=214590&pageid=27160
+- Nghị định số 356/2025/NĐ-CP, effective 01/01/2026, detailing implementation of the Personal Data Protection Law and replacing Nghị định 13/2023/NĐ-CP from that date. Official source: https://vanban.chinhphu.vn/?classid=1&docid=216387&pageid=27160
+- Luật An ninh mạng số 116/2025/QH15, effective 01/07/2026. Official source: https://vanban.chinhphu.vn/?classid=1&docid=216499&pageid=27160. Do not cite the former Luật An ninh mạng số 24/2018/QH14 or Luật An toàn thông tin mạng số 86/2015/QH13 as the current primary law after the 2025 law's effective date; check transitional provisions where relevant.
+- Luật Dữ liệu số 60/2024/QH15, effective 01/07/2025, as amended by relevant later laws. Official source: https://chinhphu.vn/?classid=1&docid=212488&pageid=27160&typegroupid=3
+- Luật An ninh dữ liệu (số 39/2026/QH16), effective 01/07/2027. It has been enacted but is not yet in force as of 20/12/2026. Official text: https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/12/luat39.signed.pdf. Mention it as an upcoming requirement only where relevant; do not present it as already effective.
+
+Add other sector-specific laws where the actual workflow requires them, such as electronic transactions, health, finance, tax, public administration, telecommunications or consumer protection. Verify exact number, title, amendments and effective date from an official source before publication. Do not say every provision applies identically to every software product; describe the actual legal roles and processing activities.
