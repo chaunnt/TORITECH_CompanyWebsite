@@ -117,12 +117,12 @@ The order may be adapted to the solution, but problem → solution → customer 
 
 ## 11. Paragraph-first presentation; no tables or horizontal scrolling
 
-> ⚠ Quy tắc về bảng đang mâu thuẫn, chờ chủ sở hữu chọn: xem mục A trong `toritech-quy-tac-dang-mau-thuan-cho-chu-so-huu-chon.md`.
+> Owner decision 20/12/2026: legal pages and the company profile (Hồ sơ năng lực) may keep short tables; solution and project articles may not.
 
 - Public articles, solution pages and project pages use headings and ordinary paragraphs as the default content format. Do not use data tables, comparison tables or dense bullet lists in these pages.
 - Replace tables with short titled sections or cards, each explained in one or more concise paragraphs. A comparison should be expressed as a series of clearly labelled paragraphs, not a table.
 - Do not create horizontal scrolling containers, minimum-width diagrams, wide code blocks or responsive table wrappers. The public article must fit the viewport without sideways scrolling on mobile.
-- Prefer static, responsive HTML/CSS visuals and simple diagrams that scale to the available width. Any visual must have a text equivalent.
+- Prefer static, responsive HTML/CSS visuals and simple diagrams that scale to the available width. Any visual must have a text equivalent. A 2.5D canvas scene is allowed and encouraged on every specific solution page as extra illustration (owner decision 20/12/2026), but all text and figures must also be present in static HTML; see `toritech-url-du-nghia-noi-dung-tinh-minh-hoa-2-5d-khong-xuat-mp4.md`.
 - This rule concerns public editorial pages. Detailed code examples belong on the technical/testing documentation page, where code formatting is appropriate; benchmark methods and results belong on the dedicated benchmark page.
 
 ## 12. Technical material and benchmark separation

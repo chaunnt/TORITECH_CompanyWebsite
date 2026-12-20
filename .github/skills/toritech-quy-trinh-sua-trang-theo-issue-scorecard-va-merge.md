@@ -1,7 +1,6 @@
 # Skill: TORITECH – Quy trình sửa trang theo GitHub Issue, scorecard và merge
 
 Gom từ `AGENTS.md` (20/12/2026). Áp dụng cho mọi agent (Claude, Copilot, Gemini, Codex, Cursor…) khi làm việc trên một trang.
-> Chỗ có ký hiệu ⚠ đang mâu thuẫn với quy tắc khác, chờ chủ sở hữu chọn: xem `toritech-quy-tac-dang-mau-thuan-cho-chu-so-huu-chon.md`.
 
 ## Phạm vi
 Work only within the scope of the claimed GitHub Issue. Inspect the current page and related pages before editing. Never invent claims or report a change as complete without validating it. In the handoff, include changed paths, public URLs, checks and unresolved limitations.
@@ -18,8 +17,8 @@ Work only within the scope of the claimed GitHub Issue. Inspect the current page
 
 The page issues are work requests, not pre-existing audit reports. No page should be described as audited or scored until its Baseline scorecard has actually been completed and posted.
 
-⚠ Bước 3 và 6 (chờ Coordinator duyệt, Reviewer độc lập trước merge) khác cách làm khi chủ sở hữu yêu cầu trực tiếp "sửa xong merge" – xem mục B trong file mâu thuẫn.
-⚠ Bước 7 (chạy `python3 tools/build.py` trước bàn giao) hiện làm đổi nhiều trang không liên quan vì HTML trên `main` đã lệch với `tools/` – xem mục D trong file mâu thuẫn.
+**Ngoại lệ (chủ sở hữu chốt 20/12/2026):** khi chủ sở hữu yêu cầu trực tiếp "sửa xong merge", agent merge ngay sau khi đã đăng Final scorecard, không chờ Coordinator duyệt bước 3 hay Reviewer độc lập bước 6.
+Lưu ý bước 7: HTML trên `main` hiện lệch với `tools/` (chạy build đổi khoảng 37 trang). Việc đồng bộ lại là một việc riêng, chưa làm; đến khi xong, chỉ commit các trang thuộc phạm vi issue và ghi rõ trong PR – xem `toritech-build-script-them-du-an-artifact-va-deploy.md`.
 
 ## Strategic and quantitative-content rules (mandatory)
 Read and apply all shared skills, especially:

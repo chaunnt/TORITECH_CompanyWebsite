@@ -160,10 +160,10 @@ A critical failure is any unqualified 100% automation, 24/7 uptime, fixed-total-
 
 Apply the customer-first order in toritech-digital-presentation.md: problem, solution, customer capabilities and workflow first; technical architecture, benchmark and implementation details later. A human reader should understand the offer by scanning the hero, section headings and opening paragraphs.
 
-> ⚠ Quy tắc về bảng đang mâu thuẫn, chờ chủ sở hữu chọn: xem mục A trong `toritech-quy-tac-dang-mau-thuan-cho-chu-so-huu-chon.md`.
+> Owner decision 20/12/2026: legal pages (terms, cookie, DPA, SLA…) and the company profile (Hồ sơ năng lực) may keep short tables; solution and project articles may not. 2.5D canvas scenes are allowed and encouraged on solution pages as extra illustration, provided all text and figures also exist in static HTML.
 
 Public articles and solution/project pages must use paragraph-first presentation. Do not use tables, dense bullet lists or horizontally scrolling containers. Replace tables with short titled paragraphs/cards. Ensure no content requires sideways scrolling on mobile. Code samples and API payloads belong only in tai-lieu.html#thu-nghiem-mcp; benchmark methodology and results belong only in benchmark-danh-gia-hieu-qua-mcp.html. Solution pages link to these pages rather than duplicating their content.
 
 Every public article about software, data, AI integration or digital services must include a concise “Tuân thủ pháp luật và bảo vệ dữ liệu” section. Screen and cite applicable instruments from the shared Public Evidence skill, including Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15, Nghị định 356/2025/NĐ-CP, Luật An ninh mạng 116/2025/QH15 and Luật Dữ liệu 60/2024/QH15. Mention Luật An ninh dữ liệu 39/2026/QH16 as upcoming from 01/07/2027, not as already effective. Applicability must be explained in context; a list of laws is not a compliance certification.
 
-Critical failures include benchmark results or code examples embedded in the solution article, tables or horizontal-scroll layouts in public editorial pages, and a missing legal-basis section on a software/data article.
+Critical failures include benchmark results or code examples embedded in the solution article, tables in solution/project articles, horizontal-scroll layouts in any public page, and a missing legal-basis section on a software/data article.
