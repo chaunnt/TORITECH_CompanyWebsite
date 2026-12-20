@@ -164,3 +164,22 @@ Use:
 - Total cost per verified successful task = (labor + model/token + connector/API + infrastructure + review/recovery + amortized setup/integration) / independently verified successful tasks.
 State VND assumptions, source/date for model/API prices and FX if converting, productive hours, amortization period and test horizon. Separate one-time setup from recurring operation. Count failed-run and recovery costs in the numerator; only verified successful outcomes in the denominator.
 Pilot sample sizes such as 30 runs/arm and validation such as 100 runs/arm are planning defaults, not statistical guarantees. Adjust final sample size based on pilot variance, confidence needs and available resources. Publish n, date, environment, version, p50/p95, success/correctness rate, intervention rate, uncertainty, exclusions and limitations.
+
+
+## 12. Public evidence when internal measurements are unavailable
+
+Apply `.github/skills/toritech-public-evidence-claims.md` whenever TORITECH has not yet measured a claimed outcome. Public sources may explain protocol capabilities, provider plan limits, pricing models and service-specific SLAs; they must never be presented as TORITECH test results. Keep external facts, customer/operator observations, measured results, estimates and targets in separate evidence classes.
+
+Do not leave useful content empty just because no benchmark exists: explain verified architecture and workflow, cite primary public documentation, disclose scope and limitations, publish the pending test protocol, and omit unsupported percentages or savings. The public-evidence skill governs automation wording, 24/7 availability language and fixed-vs-variable cost statements.
+
+### Current C12 operator observation (case-specific, not a general benchmark)
+
+An operator-reported trial described one complete C12 check covering 8 periods and one downloaded file:
+- Approximately 11 seconds end-to-end.
+- Approximately 2,000 tokens estimated from payload length (not provider-reported token telemetry).
+- Login request approximately 5.0 seconds; C12 lookup approximately 3.2 seconds; one file download call approximately 2.9 seconds.
+- One expired-session call was observed before re-login; proactive login may remove that failed call when implemented and verified.
+- Email was read-only; no email was sent.
+- Downloading the PDF separately with curl was reported as approximately 2.4 seconds for 687 KB and did not consume MCP tokens.
+
+Label this **Customer-/operator-provided observation**, not independently audited. It is one observed run, token counts are estimates, timing includes the operator's stated latency adjustment, and it does not establish p50/p95, reliability, cost per successful task, 24/7 uptime or 100% automation. Do not generalize beyond this test scope.
