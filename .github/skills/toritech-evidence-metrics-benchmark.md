@@ -141,3 +141,45 @@ If these details cannot fit the page, show a concise methodology note and link t
 - Keep credentials, bearer tokens, cookies, personal data and customer identifiers out of published logs. Publish sanitized examples and a reproducibility note.
 - If no authorized environment, test account or comparable baseline is available, publish the benchmark protocol and mark results “Chưa đo kiểm”; never substitute estimates and call them measured.
 - Do not compare an API/MCP path that has broader permissions or preloaded data against a manual/browser path with narrower permissions. Keep scope and success criteria equivalent.
+
+## 9. Fair comparison design for MCP/API products (mandatory)
+For an AI workflow where both MCP and a common REST API exist, do not collapse the protocol and the delivered platform into one comparator. Use five arms when technically feasible:
+- A — human/manual baseline.
+- B — AI via browser/UI.
+- C — AI calling REST API directly.
+- D — AI calling MCP backed by the same connector/backend as C.
+- E — delivered platform (e.g. NOVARIACE × TORITECH) with its actual orchestration, connector and governance features enabled.
+The key protocol comparison is C vs D: keep backend, connector, task, data, model, permissions and success criteria equivalent; change only the interaction/discovery interface. D vs E measures platform/orchestration value only when the additional features are explicitly listed and logged. If an arm cannot perform an equivalent operation, mark N/A and explain; never invent a strawman.
+- Report both protocol-level and end-to-end business outcomes. Do not attribute connector/backend improvements to MCP itself.
+- Compare identical permission scopes and data availability. Randomize or alternate run order where practical; preserve failures and disclose exclusions.
+
+## 10. Failure scenarios and stopping rules
+Include relevant cases such as normal flow, expired session, OTP handoff, CAPTCHA handoff (never bypass), changed HTML/API schema, timeout/rate limit, partial batch failure and duplicate request/idempotency. Record the failure stage, classification, retry/backoff, recovery, human time and final verified outcome.
+Before validation, freeze per-step timeout, overall deadline, maximum retries and backoff policy. A pilot may inform the thresholds; do not change them mid-validation. Runs exceeding the frozen threshold count as failed or needs-human, with actual elapsed time retained. A practical starting proposal may be up to two retries with backoff, but the final threshold must reflect the target service/SLA and be documented rather than treated as universal.
+For sensitive portals, use staging or authorized test accounts and synthetic/approved data. If no staging exists, obtain explicit operational/legal approval and safeguards before any production test. Never log OTPs, passwords, cookies, bearer tokens or personal identifiers.
+
+## 11. Cost allocation and publication plan
+Use:
+- Hourly labor rate = stated gross monthly salary assumption (VND) / productive paid hours per month.
+- Total cost per verified successful task = (labor + model/token + connector/API + infrastructure + review/recovery + amortized setup/integration) / independently verified successful tasks.
+State VND assumptions, source/date for model/API prices and FX if converting, productive hours, amortization period and test horizon. Separate one-time setup from recurring operation. Count failed-run and recovery costs in the numerator; only verified successful outcomes in the denominator.
+Pilot sample sizes such as 30 runs/arm and validation such as 100 runs/arm are planning defaults, not statistical guarantees. Adjust final sample size based on pilot variance, confidence needs and available resources. Publish n, date, environment, version, p50/p95, success/correctness rate, intervention rate, uncertainty, exclusions and limitations.
+
+
+## 12. Public evidence when internal measurements are unavailable
+
+Apply `.github/skills/toritech-public-evidence-claims.md` whenever TORITECH has not yet measured a claimed outcome. Public sources may explain protocol capabilities, provider plan limits, pricing models and service-specific SLAs; they must never be presented as TORITECH test results. Keep external facts, customer/operator observations, measured results, estimates and targets in separate evidence classes.
+
+Do not leave useful content empty just because no benchmark exists: explain verified architecture and workflow, cite primary public documentation, disclose scope and limitations, publish the pending test protocol, and omit unsupported percentages or savings. The public-evidence skill governs automation wording, 24/7 availability language and fixed-vs-variable cost statements.
+
+### Current C12 operator observation (case-specific, not a general benchmark)
+
+An operator-reported trial described one complete C12 check covering 8 periods and one downloaded file:
+- Approximately 11 seconds end-to-end.
+- Approximately 2,000 tokens estimated from payload length (not provider-reported token telemetry).
+- Login request approximately 5.0 seconds; C12 lookup approximately 3.2 seconds; one file download call approximately 2.9 seconds.
+- One expired-session call was observed before re-login; proactive login may remove that failed call when implemented and verified.
+- Email was read-only; no email was sent.
+- Downloading the PDF separately with curl was reported as approximately 2.4 seconds for 687 KB and did not consume MCP tokens.
+
+Label this **Customer-/operator-provided observation**, not independently audited. It is one observed run, token counts are estimates, timing includes the operator's stated latency adjustment, and it does not establish p50/p95, reliability, cost per successful task, 24/7 uptime or 100% automation. Do not generalize beyond this test scope.
