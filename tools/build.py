@@ -367,7 +367,7 @@ def p_index():
 
 <section style="padding-top:0"><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">Hệ sinh thái giải pháp</span><h2>Ba trụ cột công nghệ</h2><p class="lead">Mỗi trụ cột dùng được độc lập, kết hợp lại thành một luồng vận hành khép kín: camera phát hiện, nền tảng điều phối, AI Agent xử lý và thông báo.</p></div>{pillars}</div></section>
 
-<section class="dark" id="van-de-giai-phap"><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">Vấn đề → Giải pháp</span><h2>Xem trực quan từng bài toán được giải quyết thế nào</h2><p class="lead">Bấm <b>Vấn đề</b> / <b>Giải pháp</b> để chuyển cảnh.</p></div>
+<section class="dark" id="van-de-giai-phap"><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">Vấn đề → Giải pháp</span><h2>Bốn bài toán thực tế và cách TORITECH giải quyết</h2><p class="lead">Mỗi khối nêu vấn đề đang gặp và giải pháp tương ứng.</p></div>
 <div class="stack">{scenes}</div></div></section>
 
 <section id="trust"><div class="wrap" style="max-width:880px">
