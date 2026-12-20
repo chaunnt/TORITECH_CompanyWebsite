@@ -608,6 +608,7 @@ FAQ_ABOUT = [
     ("TORITECH là công ty gì?", "CÔNG TY TNHH TORITECH (MST 0317545179, trụ sở tại Thành phố Hồ Chí Minh) là công ty công nghệ phát triển ba nhóm giải pháp: camera AI và quản lý video tập trung (VMS), nền tảng đặt lịch hẹn quy mô lớn, và công cụ kết nối AI với phần mềm, dữ liệu của đơn vị."),
     ("TORITECH phục vụ những ai?", "Cơ quan quản lý và đơn vị hạ tầng cần giám sát, điều phối dịch vụ công; doanh nghiệp và trung tâm vận hành như trung tâm đăng kiểm, chuỗi dịch vụ, kế toán dịch vụ; và người dân dùng dịch vụ đặt lịch, nhận thông báo."),
     ("MCP là gì và TORITECH dùng MCP để làm gì?", "MCP (Model Context Protocol) là giao thức kết nối AI với công cụ, dữ liệu và ứng dụng bên ngoài. TORITECH dùng MCP để trợ lý AI tra cứu, tổng hợp, soạn việc trên cổng dịch vụ công, phần mềm kế toán, công cụ văn phòng theo quyền được cấp; lệnh ghi, gửi ra ngoài cần người có thẩm quyền duyệt."),
+    ("TTDK có phải ứng dụng của Cục Đăng kiểm Việt Nam không?", "Không. TTDK – Đặt lịch đăng kiểm là nền tảng của doanh nghiệp, giúp chủ xe đặt lịch hẹn tại trung tâm đăng kiểm; việc kiểm định và cấp chứng nhận vẫn do trung tâm đăng kiểm thực hiện. Hãy dùng TTDK qua website ttdk.com.vn hoặc các kênh được công bố tại đó."),
     ("TORITECH có đại diện cơ quan nhà nước không?", "Không. Với dịch vụ công, TORITECH là bên trung gian kết nối kỹ thuật, không đại diện cơ quan nhà nước và không thay đổi kết quả thủ tục. Chi tiết tại trang Miễn trừ trách nhiệm dữ liệu dịch vụ công."),
     ("Làm sao nhận hồ sơ năng lực hoặc đặt lịch demo?", "Gọi hoặc nhắn Zalo 0343 902 960, gửi email chau.nguyen@toritech.vn, hoặc xem bản tóm tắt tại trang Hồ sơ năng lực (có nút In / PDF)."),
 ]
@@ -622,35 +623,59 @@ def p_about():
         ("mcp.html", "MCP – Kết nối AI với công cụ, dữ liệu và ứng dụng", "Để AI thực hiện công việc thực tế",
          "Cho doanh nghiệp, kế toán dịch vụ, văn thư: trợ lý AI tra cứu, tổng hợp, soạn việc trên cổng dịch vụ công, phần mềm kế toán, công cụ văn phòng theo quyền được cấp; lệnh ghi cần người duyệt.", "Xem giải pháp kết nối AI"),
     ])
+    live = "".join(f'<div class="card reveal"><span class="eyebrow">{e}</span><h3>{t}</h3><p>{d}</p><p style="margin-top:10px"><a href="{h}" rel="noopener" target="_blank" style="font-weight:600">{lk} ↗</a></p></div>' for e, t, d, h, lk in [
+        ("Đang vận hành · Đặt lịch đăng kiểm", "TTDK – Đặt lịch đăng kiểm",
+         "Chủ xe chọn trung tâm đăng kiểm, ngày giờ phù hợp và nhận nhắc hẹn; kết nối nhiều trung tâm đăng kiểm trên cả nước. Có ứng dụng TTDK và mini app trên Zalo (ra mắt tháng 6/2023 theo báo Người Đô Thị).",
+         "https://ttdk.com.vn/", "ttdk.com.vn"),
+        ("Đang vận hành · Giao thông số", "TAMOVE – Nền tảng giao thông số",
+         "Gom các tiện ích cho chủ xe vào một nơi: đặt lịch đăng kiểm, bảo hiểm điện tử và hỗ trợ cứu hộ 24/7.",
+         "https://tamove.vn/", "tamove.vn"),
+    ])
     vals = "".join(f'<div class="card reveal"><h3>{a}</h3><p>{b}</p></div>' for a, b in [
         ("Thực chiến", "Giải pháp xuất phát từ bài toán vận hành thật: ùn tắc đăng kiểm, văn thư xử phạt, thao tác dịch vụ công lặp lại."),
         ("An toàn theo thiết kế", "Bảo vệ dữ liệu, phân quyền và nhật ký được thiết kế từ đầu, không phải bổ sung sau."),
         ("Mở và tương thích", "Dùng chuẩn mở (ONVIF, RTSP, MCP, REST) để khách hàng không bị khoá chặt vào một nhà cung cấp. MCP (Model Context Protocol) là giao thức kết nối AI với công cụ, dữ liệu và ứng dụng bên ngoài."),
     ])
     body = page_hero("Về chúng tôi", "Về TORITECH", 'TORITECH phát triển <span class="hl">camera AI</span>, nền tảng đặt lịch và công cụ kết nối AI với phần mềm',
-                     "Chúng tôi giúp cơ quan quản lý và doanh nghiệp tại Việt Nam giám sát bằng camera AI, tổ chức đặt lịch dịch vụ số lượng lớn, và để trợ lý AI xử lý việc thực tế trên phần mềm, dữ liệu của đơn vị theo quyền được cấp.",
+                     "Chúng tôi vận hành TTDK – nền tảng đặt lịch đăng kiểm ô tô kết nối nhiều trung tâm trên cả nước, và giúp cơ quan quản lý, doanh nghiệp giám sát bằng camera AI, để trợ lý AI xử lý việc thực tế trên phần mềm, dữ liệu của đơn vị theo quyền được cấp.",
                      extra='<div class="actions" style="margin-top:18px"><a class="btn btn-primary btn-sm" href="lien-he.html?topic=demo">Liên hệ tư vấn</a> <a class="btn btn-ghost btn-sm" href="ho-so-nang-luc.html">Xem hồ sơ năng lực</a></div>',
                      title="Về TORITECH") + f'''
 <section><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">TORITECH làm gì, cho ai</span><h2>Ba nhóm giải pháp, mỗi nhóm dùng được độc lập</h2></div><div class="grid g3">{what}</div></div></section>
+<section style="padding-top:0"><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">Sản phẩm đang vận hành</span><h2>Nền tảng người dân và doanh nghiệp đang dùng</h2></div><div class="grid g2">{live}</div>
+<p class="meta-line" style="margin-top:14px">TTDK và TAMOVE là nền tảng của doanh nghiệp, không phải ứng dụng của Cục Đăng kiểm Việt Nam hay cơ quan nhà nước. Việc kiểm định và cấp chứng nhận do trung tâm đăng kiểm thực hiện.</p></div></section>
+<section style="padding-top:0"><div class="wrap" style="max-width:960px"><div class="sec-head reveal"><span class="eyebrow">Bối cảnh</span><h2>Vì sao chúng tôi làm nền tảng đặt lịch đăng kiểm</h2></div>
+<div class="prose"><p>Cuối năm 2022 đến đầu năm 2023, ngành đăng kiểm rơi vào khủng hoảng: nhiều trung tâm tạm đóng cửa phục vụ điều tra, chủ xe xếp hàng từ rạng sáng, có nơi chờ nhiều ngày. Theo VnExpress (13/3/2023), tính đến 12/3/2023 có 52 trung tâm tạm đóng cửa; Hà Nội còn 6/31 trung tâm mở cửa với năng lực kiểm định khoảng 14%, TP HCM duy trì 10/19 trung tâm, đáp ứng 49% nhu cầu.</p>
+<p>Khi năng lực kiểm định bị giới hạn, cách phân bổ chỗ trở thành vấn đề chính: đặt lịch hẹn trước giúp chủ xe biết giờ đến, giúp trung tâm điều tiết lượng xe theo năng lực thật thay cho hàng chờ ngoài cổng. Đó là bài toán TTDK được xây dựng để giải.</p>
+<p class="meta-line">Nguồn: <a href="https://vnexpress.net/khung-hoang-dang-kiem-4579502.html" rel="noopener" target="_blank">VnExpress – Khủng hoảng đăng kiểm (13/3/2023)</a>.</p></div></div></section>
 <section style="padding-top:0"><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">Nguyên tắc</span><h2>Cách chúng tôi làm việc</h2></div><div class="grid g3">{vals}</div></div></section>
-<section style="padding-top:0"><div class="wrap legal"><aside><b>Nội dung</b><a href="#phap-nhan">Thông tin pháp nhân</a><a href="#nang-luc">Năng lực</a><a href="#vai-tro">Vai trò và giới hạn</a><a href="#hoi-dap">Hỏi – đáp</a><a href="#lien-he">Liên hệ</a></aside>
+<section style="padding-top:0"><div class="wrap legal"><aside><b>Nội dung</b><a href="#phap-nhan">Thông tin pháp nhân</a><a href="#nang-luc">Năng lực &amp; mốc chính</a><a href="#vai-tro">Vai trò và giới hạn</a><a href="#hoi-dap">Hỏi – đáp</a><a href="#lien-he">Liên hệ</a></aside>
 <div class="prose"><h2 id="phap-nhan">Thông tin pháp nhân</h2>{entity_table()}
 <p class="meta-line">Thông tin công bố theo quy định về thương mại điện tử (Luật Thương mại điện tử số 122/2025/QH15 và văn bản hướng dẫn).</p>
 <h2 id="nang-luc">Năng lực</h2><ul>
-<li><b>Đang vận hành:</b> nền tảng đặt lịch đăng kiểm ô tô kết nối nhiều trung tâm đăng kiểm trên cả nước – xem <a href="du-an-dat-lich.html">các dự án đặt lịch &amp; điều phối</a>.</li>
+<li><b>Đang vận hành:</b> TTDK – nền tảng đặt lịch đăng kiểm ô tô kết nối nhiều trung tâm đăng kiểm trên cả nước (<a href="https://ttdk.com.vn/" rel="noopener" target="_blank">ttdk.com.vn</a>), có mini app trên Zalo từ tháng 6/2023 – xem thêm <a href="du-an-dat-lich.html">các dự án đặt lịch &amp; điều phối</a>.</li>
+<li><b>Đang vận hành:</b> TAMOVE – nền tảng giao thông số cho chủ xe (<a href="https://tamove.vn/" rel="noopener" target="_blank">tamove.vn</a>).</li>
+<li><b>Đối tác chiến lược</b> mảng giao thông và dịch vụ công của MoMo và ZaloPay.</li>
 <li><b>Đã xây dựng:</b> connector kết nối AI với dịch vụ công (BHXH) và công cụ văn phòng – xem <a href="du-an/dvc-connector-ai.html">DVC Connector</a>.</li>
 <li><b>Mô hình đề xuất:</b> kiến trúc dữ liệu đăng kiểm và giám sát camera cho cấp tỉnh/thành – xem <a href="du-an/kien-truc-du-lieu-dang-kiem.html">mô hình kiến trúc dữ liệu đăng kiểm</a>.</li></ul>
 <p class="meta-line">Các trang dự án là mô hình trình diễn, dữ liệu mẫu hoặc giả lập, trừ khi ghi rõ khác.</p>
+<h3>Mốc chính</h3><ul>
+<li><b>10/2022 – 3/2023:</b> khủng hoảng đăng kiểm; nhu cầu đặt lịch trước để tránh xếp hàng tăng mạnh.</li>
+<li><b>31/10/2022:</b> CÔNG TY TNHH TORITECH được cấp mã số doanh nghiệp 0317545179.</li>
+<li><b>6/2023:</b> mini app TTDK Đặt lịch đăng kiểm ra mắt trên Zalo (<a href="https://nguoidothi.net.vn/tu-nay-co-the-gia-han-dat-lich-dang-kiem-phuong-tien-nhanh-chong-tren-zalo-39994.html" rel="noopener" target="_blank">Người Đô Thị, 26/6/2023</a>).</li>
+<li><b>2026:</b> mở rộng sang kết nối trợ lý AI với dịch vụ công, phần mềm kế toán và công cụ văn phòng (MCP).</li></ul>
 <p><a class="btn btn-dark" href="ho-so-nang-luc.html">Xem hồ sơ năng lực</a></p>
 <h2 id="vai-tro">Vai trò và giới hạn</h2><ul>
 <li>Với dịch vụ công, TORITECH là bên trung gian kết nối kỹ thuật, không đại diện cơ quan nhà nước – xem <a href="mien-tru-trach-nhiem-dich-vu-cong.html">Miễn trừ trách nhiệm dữ liệu dịch vụ công</a>.</li>
 <li>Trợ lý AI chỉ thao tác trong phạm vi quyền được cấp; lệnh ghi, sửa, xoá, gửi ra ngoài cần người có thẩm quyền duyệt – xem <a href="chinh-sach-bao-mat-ai-mcp.html">Chính sách bảo mật AI &amp; MCP</a>.</li>
 <li>Danh mục tích hợp trên website thể hiện khả năng kỹ thuật, không phải danh sách đối tác đã ký kết.</li></ul>
 <h2 id="hoi-dap">Hỏi – đáp</h2>{faq_html(FAQ_ABOUT)}
-<h2 id="lien-he">Liên hệ</h2><p>Hotline/Zalo: <a href="tel:{CO["hotline_tel"]}">{CO["hotline"]}</a> · Trụ sở: {CO["address"]}</p><p><a class="btn btn-primary" href="lien-he.html">Gửi yêu cầu tư vấn</a></p></div></div></section>'''
+<h2 id="lien-he">Liên hệ</h2><p>Hotline/Zalo: <a href="tel:{CO["hotline_tel"]}">{CO["hotline"]}</a> · Trụ sở: {CO["address"]}</p>
+<p>Yêu cầu về dữ liệu cá nhân và báo cáo bảo mật hiện nhận qua cùng hộp thư {CO["email_dpo"]}; ghi rõ chủ đề "Yêu cầu về dữ liệu cá nhân" hoặc "Báo cáo bảo mật" để được chuyển đúng người xử lý – <a href="lien-he.html?topic=dulieu">gửi yêu cầu về dữ liệu cá nhân</a>.</p><p><a class="btn btn-primary" href="lien-he.html">Gửi yêu cầu tư vấn</a></p></div></div></section>'''
     return layout("ve-chung-toi.html", "Về chúng tôi – camera AI, đặt lịch và kết nối AI",
-                  "CÔNG TY TNHH TORITECH (MST 0317545179) phát triển camera AI, nền tảng đặt lịch và công cụ kết nối AI với phần mềm cho cơ quan quản lý, doanh nghiệp.",
-                  body, scenes=False, jsonld=[faq_ld(FAQ_ABOUT)])
+                  "CÔNG TY TNHH TORITECH (MST 0317545179) vận hành TTDK – đặt lịch đăng kiểm, TAMOVE; phát triển camera AI và công cụ kết nối AI với phần mềm cho doanh nghiệp.",
+                  body, scenes=False, jsonld=[faq_ld(FAQ_ABOUT), {"@context": "https://schema.org", "@type": "AboutPage", "url": SITE_URL + "ve-chung-toi.html", "name": "Về TORITECH",
+                  "about": {"@type": "Organization", "name": CO["short"], "legalName": CO["legal_name"], "taxID": CO["tax_id"], "url": SITE_URL},
+                  "mentions": [{"@type": "WebSite", "name": "TTDK – Đặt lịch đăng kiểm", "url": "https://ttdk.com.vn/"}, {"@type": "WebSite", "name": "TAMOVE – Nền tảng giao thông số", "url": "https://tamove.vn/"}]}])
 
 
 def p_profile():
