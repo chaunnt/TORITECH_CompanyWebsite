@@ -261,3 +261,27 @@ a.contact-ch .btn{align-self:flex-start}a.contact-ch:hover{border-color:#14b8a6}
 .scene-static{grid-template-columns:1fr}.scene-static .ps{grid-template-columns:1fr 1fr}.scene-static .ps div{opacity:1!important}
 @media(max-width:640px){.scene-static .ps{grid-template-columns:1fr}}
 .hero-facts{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:22px}.hero-facts h2{font-size:1.1rem;color:#fff;margin:0 0 10px}.hero-facts ul{margin:0;padding-left:18px;color:#cbd5e1}.hero-facts li{margin:6px 0}.hero-facts a{color:#5eead4}
+
+
+/* MCP solution architecture diagram */
+.mcp-architecture .arch-board{display:grid;gap:18px;padding:clamp(16px,3vw,28px);border:1px solid #dbe5f0;border-radius:22px;background:linear-gradient(145deg,#f8fbff,#eef5fb)}
+.mcp-architecture .arch-top{display:grid;grid-template-columns:1fr auto 1.2fr;align-items:center;gap:12px;max-width:760px;width:100%;margin:0 auto}
+.mcp-architecture .arch-node{min-width:0;padding:16px 14px;border:1px solid #d5e1ee;border-radius:14px;background:#fff;text-align:center;box-shadow:0 5px 18px rgba(24,48,76,.06)}
+.mcp-architecture .arch-node strong{display:block;color:#142b45;font-size:15px}
+.mcp-architecture .arch-node small{display:block;margin-top:5px;color:#52677e;font-size:12px;line-height:1.45}
+.mcp-architecture .arch-node.ai{border-color:#8bd8d3;background:#edfbf9}
+.mcp-architecture .arch-node.mcp{border-color:#9dc6fa;background:#eff6ff}
+.mcp-architecture .arch-arrow{color:#47708f;font-size:22px;font-weight:700;text-align:center}
+.mcp-architecture .arch-branch-title{margin:2px 0 -8px;text-align:center;color:#52677e;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.mcp-architecture .arch-paths{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mcp-architecture .arch-path{padding:16px;border:1px solid #d8e3ef;border-radius:16px;background:rgba(255,255,255,.78)}
+.mcp-architecture .arch-path h3{margin:0 0 12px;font-size:15px;color:#173653}
+.mcp-architecture .arch-chain{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:7px}
+.mcp-architecture .arch-chain .arch-node{padding:12px 7px}
+.mcp-architecture .arch-chain .arch-node strong{font-size:13px}
+.mcp-architecture .arch-chain .arch-node small{font-size:11px}
+.mcp-architecture .arch-data{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;max-width:760px;width:100%;margin:0 auto}
+.mcp-architecture .arch-note{margin:0;color:#52677e;font-size:13px;line-height:1.6}
+.mcp-architecture .arch-guard{padding:14px 16px;border-radius:14px;background:#fff7e8;border:1px solid #f1d8a8;color:#684b17;font-size:13px;line-height:1.6}
+@media(max-width:680px){.mcp-architecture .arch-top,.mcp-architecture .arch-data{grid-template-columns:1fr;max-width:100%}.mcp-architecture .arch-top .arch-arrow,.mcp-architecture .arch-data .arch-arrow{transform:rotate(90deg)}.mcp-architecture .arch-paths{grid-template-columns:1fr}.mcp-architecture .arch-chain{grid-template-columns:1fr}.mcp-architecture .arch-chain .arch-arrow{transform:rotate(90deg)}.mcp-architecture .arch-node{width:100%;box-sizing:border-box}}
+
