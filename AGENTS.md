@@ -4,6 +4,7 @@ Before working on any website page, read:
 1. `.github/skills/README.md`
 2. `.github/skills/toritech-digital-presentation.md`
 3. `.github/skills/toritech-content-quality-gate.md`
+4. `.github/skills/toritech-url-tinh-khong-animation.md` (project rules: URL ≥ 5 words, no MP4 export button, no JavaScript animation for content/data, no "phạt nguội").
 
 These shared skills are the single source of truth for page writing, presentation, customer-first terminology, SEO/GEO/AIO, evidence and QA. Do not duplicate or override them in agent-specific files.
 

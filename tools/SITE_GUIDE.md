@@ -10,6 +10,14 @@ Tài liệu nội bộ (không deploy). Dùng khi cần thêm/sửa trang, và c
   - Được giữ: tên văn bản pháp luật và cơ quan ban hành khi trích dẫn căn cứ pháp lý; công nghệ/kênh phổ thông (Zalo, Google Drive, Claude, ChatGPT…).
   - Artifact mới có tên riêng đơn vị/đối tác: thay bằng tên chung trong bản trên website (chỉ đổi chữ hiển thị, không đổi mã/logic), hoặc `--skip` với lý do "cần chủ sở hữu duyệt" nếu tên gắn liền với nội dung (thương hiệu trang, danh sách cơ sở thật).
 
+## 0b. Quy tắc trình bày bắt buộc (chủ sở hữu 20/12/2026)
+- **Tên URL tối thiểu 5 từ**, không dấu, nối bằng gạch ngang, khớp tiêu đề trang (vd. `ket-noi-ai-voi-phan-mem-va-du-lieu-mcp.html` cho "Kết nối AI với phần mềm và dữ liệu (MCP)"). Đổi URL trang đã đăng: trang site thêm vào `SITE_REDIRECTS` trong `tools/build.py`, trang dự án thêm `old_href`; build sinh trang chuyển hướng (noindex, canonical về URL mới) và sitemap chỉ ghi URL mới. URL ngắn hiện có (`dat-lich.html`, `ai-vision-vms.html`, `lien-he.html`…) chỉ đổi khi có yêu cầu.
+- **Không tạo nút "Xuất MP4"** hay công cụ dựng video trên trang. Mỗi trang chỉ một thanh công cụ (Chia sẻ, In/PDF) ở đầu trang, không lặp ở từng khối.
+- **Không dùng JavaScript animation để hiển thị dữ liệu/nội dung**: không canvas minh hoạ động, không hiệu ứng hiện dần khi cuộn, không số đếm chạy. Mọi nội dung và số liệu phải có sẵn trong HTML tĩnh để LLM và công cụ tìm kiếm đọc được; minh hoạ dùng bảng, danh sách, ảnh tĩnh có alt. (`scenes.js` đã gỡ; `scene_block()` sinh khối Vấn đề/Giải pháp tĩnh.)
+- **Không dùng chữ "phạt nguội"** trên website (nhạy cảm); dùng cách nói chung như "tiện ích giao thông", "tra cứu thông tin phương tiện".
+- **Số liệu ước tính/giả định** (so sánh thời gian, token, giờ công…) phải ghi rõ "kịch bản ước tính, không phải số đo thực tế" và liệt kê giả định tính toán ngay cạnh bảng.
+- Được phép nêu (chủ sở hữu 20/12/2026): TTDK – Đặt lịch đăng kiểm (ttdk.com.vn), TAMOVE (tamove.vn), "Đối tác chiến lược mảng giao thông và dịch vụ công của MoMo và ZaloPay".
+
 ## 0. Quy tắc làm việc tiết kiệm (đọc trước)
 - **Mọi phần chung đều do script làm.** Header/chân trang site, header + chân trang + "Cùng hạng mục" + thẻ SEO/OG của trang dự án, ảnh đại diện, thumbnail, trang hạng mục, sitemap, llms.txt, trang chuyển hướng → `python3 tools/build.py`. **Không** sửa tay file `.html` đã sinh, **không** đọc/ghi từng dòng danh sách; sửa ở `tools/` rồi build.
 - Thêm dự án: `python3 tools/add_work.py ...` (xem docstring) → `python3 tools/build.py`. Không cần mở `projects.json`.
@@ -43,7 +51,7 @@ Tài liệu nội bộ (không deploy). Dùng khi cần thêm/sửa trang, và c
 - Trang Liên hệ: **không có form**; chỉ nút bấm trực tiếp Email (mailto, tiêu đề theo `?topic=`), Gọi, Zalo.
 - Mỗi giải pháp: cảnh 2.5D (Vấn đề ↔ Giải pháp), năng lực, lợi ích theo vai trò (quản lý vs kỹ thuật), bảng thông số, dự án liên quan, CTA.
 - Footer 4 cột (Pháp nhân · Sản phẩm · Tài nguyên · Pháp lý) + dải pháp lý.
-- Mọi trang: nút Chia sẻ (FB, Zalo, LinkedIn, X, Telegram, Email, copy, Web Share), In/PDF, Xuất MP4 (trang có cảnh 2.5D); OG image, JSON-LD, canonical; cập nhật `sitemap.xml`, `llms.txt` (build.py tự làm).
+- Mọi trang: một thanh công cụ ở đầu trang gồm Chia sẻ (FB, Zalo, LinkedIn, X, Telegram, Email, copy, Web Share) và In/PDF; **không** có nút Xuất MP4; OG image, JSON-LD, canonical; cập nhật `sitemap.xml`, `llms.txt` (build.py tự làm).
 
 ## 3. Trang pháp lý bắt buộc (đã có – giữ đồng bộ)
 Điều khoản sử dụng · Bảo vệ dữ liệu cá nhân & sinh trắc học · Bảo mật & quản trị AI/MCP · Miễn trừ trách nhiệm dữ liệu dịch vụ công · DPA · SLA & quy chuẩn kỹ thuật · Thanh toán/hoàn huỷ/gia hạn · Cookie. Thông tin pháp nhân ở footer + Về chúng tôi.

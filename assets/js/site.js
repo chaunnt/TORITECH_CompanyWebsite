@@ -1,4 +1,4 @@
-/* TORITECH – site interactions: menu, chia sẻ MXH, in, xuất MP4, cookie, form liên hệ */
+/* TORITECH – site interactions: menu, chia sẻ MXH, in, cookie, form liên hệ */
 (function () {
   'use strict';
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -19,12 +19,6 @@
   });
   document.addEventListener('click', function (e) { $$('.has-sub.open').forEach(function (li) { if (!li.contains(e.target)) { li.classList.remove('open'); li.querySelector('button').setAttribute('aria-expanded', 'false'); } }); });
   var hdr = $('.site-header'); if (hdr) { var onS = function () { hdr.classList.toggle('scrolled', window.scrollY > 8); }; window.addEventListener('scroll', onS, { passive: true }); onS(); }
-
-  /* ---------- reveal on scroll ---------- */
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .12 });
-    $$('.reveal').forEach(function (el) { io.observe(el); });
-  } else $$('.reveal').forEach(function (el) { el.classList.add('in'); });
 
   /* ---------- share ---------- */
   function pageUrl() { return location.href.split('#')[0]; }
@@ -80,53 +74,6 @@
 
   /* ---------- print ---------- */
   $$('[data-print]').forEach(function (b) { b.addEventListener('click', function () { window.print(); }); });
-
-  /* ---------- MP4 export ---------- */
-  var vm = $('#video-modal');
-  var lastVideo = null;
-  function vmShow(state) { if (!vm) return; vm.hidden = false; vm.setAttribute('data-state', state); requestAnimationFrame(function () { vm.classList.add('open'); }); }
-  function vmHide() { if (!vm) return; vm.classList.remove('open'); setTimeout(function () { vm.hidden = true; }, 200); }
-  $$('[data-video]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      if (!window.ToriScenes) return;
-      var keys = b.getAttribute('data-video').split(',');
-      var name = b.getAttribute('data-video-name') || ('toritech-' + keys.join('-'));
-      var title = b.getAttribute('data-video-title') || document.title;
-      vmShow('rec');
-      var bar = $('.vm-bar i', vm), pct = $('.vm-pct', vm);
-      var job = ToriScenes.record(ToriScenes.segmentsFor(keys, keys.length > 2 ? 3.8 : 4.6), {
-        title: title, url: pageUrl(),
-        onProgress: function (k) { if (bar) bar.style.width = (k * 100).toFixed(1) + '%'; if (pct) pct.textContent = Math.round(k * 100) + '%'; }
-      });
-      vm._job = job;
-      job.then(function (r) {
-        var file = name + '.' + r.ext;
-        lastVideo = { blob: r.blob, file: file, type: r.type };
-        var url = URL.createObjectURL(r.blob);
-        var v = $('video', vm); if (v) { v.src = url; }
-        var a = $('[data-dl]', vm); if (a) { a.href = url; a.download = file; a.textContent = 'Tải video (' + r.ext.toUpperCase() + ', ' + (r.blob.size / 1048576).toFixed(1) + ' MB)'; }
-        var note = $('.vm-note', vm);
-        if (note) note.textContent = r.ext === 'mp4' ? 'Video MP4 1280×720 – sẵn sàng đăng Facebook, Zalo, LinkedIn, YouTube.' : 'Trình duyệt này chưa ghi được MP4 nên đã xuất WebM. Mở trang bằng Chrome/Edge bản mới hoặc Safari để có MP4.';
-        var sh = $('[data-share-video]', vm);
-        if (sh) { var f = new File([r.blob], file, { type: r.type }); sh.hidden = !(navigator.canShare && navigator.canShare({ files: [f] })); }
-        vmShow('done');
-      }).catch(function (err) {
-        if (err && err.message === 'cancelled') { vmHide(); return; }
-        var e = $('.vm-err', vm); if (e) e.textContent = (err && err.message) || 'Không ghi được video.'; vmShow('err');
-      });
-    });
-  });
-  if (vm) {
-    vm.addEventListener('click', function (e) {
-      if (e.target.closest('[data-cancel]')) { if (vm._job && vm._job.cancel) vm._job.cancel(); vmHide(); }
-      else if (e.target === vm || e.target.closest('[data-close]')) { if (vm.getAttribute('data-state') !== 'rec') vmHide(); }
-    });
-    var sv = $('[data-share-video]', vm);
-    sv && sv.addEventListener('click', function () {
-      if (!lastVideo) return; var f = new File([lastVideo.blob], lastVideo.file, { type: lastVideo.type });
-      navigator.share({ files: [f], title: document.title, text: document.title + ' – ' + pageUrl() }).catch(function () { });
-    });
-  }
 
   /* ---------- cookie consent ---------- */
   var ck = $('#cookie-banner'), KEY = 'tori-cookie-v1';

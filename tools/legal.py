@@ -127,7 +127,6 @@ def pages(CO):
                 "Website TORITECH chỉ dùng cookie/bộ nhớ trình duyệt thiết yếu và không cài mã theo dõi quảng cáo.",
                 "Giải thích loại cookie, bộ nhớ trình duyệt website sử dụng và cách bạn kiểm soát.", [
         ("Cookie website đang dùng", tbl(["Loại", "Mục đích", "Trạng thái"], [["Thiết yếu", "Ghi nhớ lựa chọn cookie (localStorage: tori-cookie-v1)", "Luôn bật"], ["Phân tích (Analytics)", "Đo lượt truy cập", "Không sử dụng"], ["Tiếp thị (Marketing)", "Quảng cáo, theo dõi chéo trang", "Không sử dụng"]]) + "<p>Font chữ được tải từ Google Fonts; nhà cung cấp có thể ghi nhận địa chỉ IP kỹ thuật khi tải font. Các nút chia sẻ chỉ mở trang của mạng xã hội khi bạn bấm.</p>"),
-        ("Video tạo trên trình duyệt", "<p>Tính năng “Xuất MP4” dựng video ngay trên thiết bị của bạn; video không được tải lên máy chủ của TORITECH.</p>"),
         ("Kiểm soát", '<p>Bạn có thể thay đổi lựa chọn bất kỳ lúc nào bằng nút <button type="button" class="tool" data-cookie-reset>Tuỳ chọn cookie</button> hoặc xoá dữ liệu trang trong cài đặt trình duyệt.</p>'),
         ("Cập nhật", "<p>Nếu website bổ sung công cụ phân tích hoặc tiếp thị, banner đồng ý sẽ yêu cầu bạn chọn trước khi kích hoạt, và chính sách này được cập nhật.</p>"),
     ]))

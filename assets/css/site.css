@@ -225,7 +225,7 @@ details p{margin:10px 0 0;color:var(--muted)}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 
 /* reveal */
-.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}.reveal.in{opacity:1;transform:none}
+.reveal{opacity:1}/* không dùng hiệu ứng hiện dần: nội dung luôn hiển thị trong HTML tĩnh (20/12/2026) */
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 .print-snapshot{display:none}
 
@@ -257,3 +257,7 @@ a.contact-ch h3{margin:2px 0;word-break:break-word}a.contact-ch p{color:var(--mu
 a.contact-ch .btn{align-self:flex-start}a.contact-ch:hover{border-color:#14b8a6}
 .filters a.tool{text-decoration:none}.filters a.tool[aria-current]{background:#14b8a6;color:#04201c;border-color:#14b8a6}
 :focus-visible{outline:3px solid #22d3ee;outline-offset:2px;border-radius:4px}
+
+.scene-static{grid-template-columns:1fr}.scene-static .ps{grid-template-columns:1fr 1fr}.scene-static .ps div{opacity:1!important}
+@media(max-width:640px){.scene-static .ps{grid-template-columns:1fr}}
+.hero-facts{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:22px}.hero-facts h2{font-size:1.1rem;color:#fff;margin:0 0 10px}.hero-facts ul{margin:0;padding-left:18px;color:#cbd5e1}.hero-facts li{margin:6px 0}.hero-facts a{color:#5eead4}
