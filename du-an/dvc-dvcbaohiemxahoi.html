@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <!-- toritech:meta -->
-<meta name="description" content="Module của connector Dịch vụ công giúp trợ lý AI đăng nhập cổng BHXH (có ghi nhận đồng ý), tra cứu danh sách thông báo C12 theo năm và tải file PDF C12 theo kỳ."><link rel="canonical" href="https://toritech.vn/du-an/dvc-dvcbaohiemxahoi.html">
+<meta name="description" content="Trợ lý AI hỗ trợ kế toán, nhân sự tra cứu danh sách thông báo C12 theo năm và tải file PDF từng kỳ trên cổng BHXH, sau khi người dùng đồng ý. Bản demo miễn phí."><link rel="canonical" href="https://toritech.vn/du-an/dvc-dvcbaohiemxahoi.html">
 <link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml">
 <meta property="og:type" content="article"><meta property="og:site_name" content="TORITECH"><meta property="og:locale" content="vi_VN">
-<meta property="og:title" content="DVCBaoHiemXaHoi – AI tra cứu và tải thông báo C12 BHXH – MCP &amp; AI Agent | TORITECH"><meta property="og:description" content="Module của connector Dịch vụ công giúp trợ lý AI đăng nhập cổng BHXH (có ghi nhận đồng ý), tra cứu danh sách thông báo C12 theo năm và tải file PDF C12 theo kỳ."><meta property="og:url" content="https://toritech.vn/du-an/dvc-dvcbaohiemxahoi.html">
+<meta property="og:title" content="Tra cứu và tải thông báo C12 BHXH bằng trợ lý AI – MCP &amp; AI Agent | TORITECH"><meta property="og:description" content="Trợ lý AI hỗ trợ kế toán, nhân sự tra cứu danh sách thông báo C12 theo năm và tải file PDF từng kỳ trên cổng BHXH, sau khi người dùng đồng ý. Bản demo miễn phí."><meta property="og:url" content="https://toritech.vn/du-an/dvc-dvcbaohiemxahoi.html">
 <meta property="og:image" content="https://toritech.vn/assets/img/du-an/dvc-dvcbaohiemxahoi.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="DVCBaoHiemXaHoi – AI tra cứu và tải thông báo C12 BHXH – MCP &amp; AI Agent | TORITECH"><meta name="twitter:description" content="Module của connector Dịch vụ công giúp trợ lý AI đăng nhập cổng BHXH (có ghi nhận đồng ý), tra cứu danh sách thông báo C12 theo năm và tải file PDF C12 theo kỳ."><meta name="twitter:image" content="https://toritech.vn/assets/img/du-an/dvc-dvcbaohiemxahoi.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Tra cứu và tải thông báo C12 BHXH bằng trợ lý AI – MCP &amp; AI Agent | TORITECH"><meta name="twitter:description" content="Trợ lý AI hỗ trợ kế toán, nhân sự tra cứu danh sách thông báo C12 theo năm và tải file PDF từng kỳ trên cổng BHXH, sau khi người dùng đồng ý. Bản demo miễn phí."><meta name="twitter:image" content="https://toritech.vn/assets/img/du-an/dvc-dvcbaohiemxahoi.jpg">
 <!-- /toritech:meta -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Module DVCBaoHiemXaHoi – AI tra cứu và tải thông báo C12 BHXH tự động</title>
+<title>Tra cứu và tải thông báo C12 BHXH bằng trợ lý AI | TORITECH</title>
 <style>
 :root{--ink:#0f172a;--muted:#475569;--line:#e2e8f0;--bg:#f6f8fb;--brand:#0e7490;--brand2:#14b8a6;--warn:#b45309;--warnbg:#fffbeb}
 *{box-sizing:border-box}
@@ -29,23 +29,29 @@ p{margin:0 0 14px}
 .steps{list-style:none;padding:0;margin:16px 0;display:grid;gap:10px}
 .steps li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .steps b{color:var(--brand)}
-code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;background:#eef2f7;border-radius:6px;padding:1px 6px;word-break:break-all}
 .chat{background:#0b1426;border-radius:16px;padding:16px;display:grid;gap:10px;margin:18px 0}
 .bub{max-width:88%;padding:10px 13px;border-radius:14px;font-size:15px;line-height:1.5}
 .bub.u{justify-self:end;background:var(--brand2);color:#04201c}
 .bub.a{background:#1e2a44;color:#e2e8f0}
-.tool{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;color:#a5f3fc;background:#111c33;border:1px solid #1e2a44;border-radius:10px;padding:7px 10px;justify-self:start;max-width:100%;overflow:auto}
+.tool{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;color:#a5f3fc;background:#111c33;border:1px solid #1e2a44;border-radius:10px;padding:7px 10px;justify-self:start;max-width:100%;overflow-wrap:anywhere}
 .note{font-size:14px;color:var(--muted)}
-.tbl{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;font-size:15px}
-.tbl th,.tbl td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
-.tbl th{background:#ecfeff;color:#134e4a}
-.tblwrap{overflow-x:auto;margin:14px 0}
+.card p{margin:0 0 8px}.card p:last-child{margin-bottom:0}
+.card.law{border-top:4px solid var(--brand)}
+.skip{position:absolute;left:-9999px;top:0}.skip:focus{left:8px;top:8px;z-index:2147483647;background:#fff;color:var(--ink);padding:8px 12px;border-radius:8px}
+.dflow{list-style:none;padding:0;margin:14px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
+.dflow li{flex:1 1 150px;background:#fff;border:1px solid var(--line);border-top:4px solid var(--brand2);border-radius:12px;padding:10px 12px;font-size:14.5px}
+.dflow li b{display:block;color:var(--brand)}
+.dflow li span{color:var(--muted)}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:14px}
 .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
 .card.yes{border-left:5px solid var(--brand2)}
 .card.no{border-left:5px solid #f97316}
 .card.lim{border-left:5px solid #64748b}
-.card h3{margin-top:0}
+.card h3,.card h4{margin-top:0}
+.card h4{font-size:17px;margin:0 0 6px}
+.midcta{background:#fff;border:1px solid var(--line);border-left:5px solid var(--brand);border-radius:12px;padding:14px 16px;margin:18px 0 0}
+.midcta p{margin:0}
+.hero a.in{color:#67e8f9}
 .card ul{margin:0;padding-left:20px}
 .disc{background:var(--warnbg);border:2px solid #f59e0b;border-radius:14px;padding:18px 20px;margin:0}
 .disc h2{color:var(--warn);font-size:20px}
@@ -56,8 +62,19 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;backgrou
 .btn{display:inline-block;padding:10px 18px;border-radius:10px;text-decoration:none;font-weight:600}
 .btn.p{background:var(--brand);color:#fff}
 .btn.s{border:1px solid var(--brand);color:var(--brand);background:#fff}
+.btn:focus-visible,a:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.flow{counter-reset:f;list-style:none;padding:0;margin:14px 0;display:grid;gap:8px}
+.flow li{position:relative;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px 10px 50px}
+.flow li:before{counter-increment:f;content:counter(f);position:absolute;left:12px;top:10px;width:26px;height:26px;border-radius:50%;background:var(--brand);color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:14px}
+.flow .who{display:inline-block;font-size:12.5px;font-weight:700;padding:1px 8px;border-radius:99px;margin-right:6px}
+.who.u{background:#ccfbf1;color:#134e4a}.who.a{background:#e0e7ff;color:#3730a3}.who.s{background:#f1f5f9;color:#334155}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0}
+.faq summary{font-weight:600;cursor:pointer}
+.faq details p{margin:8px 0 0}
 @media (max-width:560px){body{font-size:16px}.bub{max-width:96%}}
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Tra cứu và tải thông báo C12 bảo hiểm xã hội của doanh nghiệp bằng trợ lý AI", "description": "Trợ lý AI hỗ trợ kế toán, nhân sự tra cứu danh sách thông báo C12 theo năm và tải file PDF từng kỳ trên cổng BHXH, sau khi người dùng đồng ý. Bản demo miễn phí.", "inLanguage": "vi", "datePublished": "2026-12-11", "dateModified": "2026-12-22", "url": "https://toritech.vn/du-an/dvc-dvcbaohiemxahoi.html", "author": {"@type": "Organization", "name": "TORITECH", "url": "https://toritech.vn/"}, "publisher": {"@type": "Organization", "name": "CÔNG TY TNHH TORITECH", "url": "https://toritech.vn/"}, "about": ["Kết nối AI qua MCP", "Thông báo C12 bảo hiểm xã hội", "Trợ lý AI tra cứu dịch vụ công"], "isPartOf": {"@type": "WebPage", "name": "Dự án MCP & AI Agent", "url": "https://toritech.vn/du-an-mcp-ai-agent.html"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Thông báo C12 là gì?", "acceptedAnswer": {"@type": "Answer", "text": "Là thông báo kết quả đóng bảo hiểm xã hội, bảo hiểm y tế, bảo hiểm thất nghiệp mà cơ quan BHXH gửi đơn vị theo kỳ, dùng để đối chiếu số đã đóng và số còn phải đóng."}}, {"@type": "Question", "name": "Trợ lý AI có kê khai hay nộp hồ sơ BHXH thay tôi không?", "acceptedAnswer": {"@type": "Answer", "text": "Không. Module chỉ có thao tác tra cứu danh sách C12 và tải file C12; không kê khai, không nộp hồ sơ, không điều chỉnh số liệu trên cổng."}}, {"@type": "Question", "name": "Có phải đưa mật khẩu cho trợ lý không?", "acceptedAnswer": {"@type": "Answer", "text": "Không bắt buộc. Người dùng có thể tự đăng nhập trên form do module mở ra. Nếu chọn đăng nhập trực tiếp, mã số thuế, tên đăng nhập và mật khẩu gõ vào cuộc trò chuyện có thể được nền tảng AI lưu trong lịch sử hội thoại; nên đổi mật khẩu khi ngừng dùng."}}, {"@type": "Question", "name": "Module này liên quan gì tới connector Dịch vụ công?", "acceptedAnswer": {"@type": "Answer", "text": "DVCBaoHiemXaHoi là một module trong connector Dịch vụ công của TORITECH, cùng các module khác như số liệu kế toán MISA và email Microsoft 365."}}, {"@type": "Question", "name": "Đây có phải dịch vụ của cơ quan BHXH không?", "acceptedAnswer": {"@type": "Answer", "text": "Không. Đây là dự án demo miễn phí của TORITECH, minh hoạ cách trợ lý AI kết nối với cổng dịch vụ công; xem phần tuyên bố miễn trừ bên dưới."}}]}</script>
 </head>
 <body>
 <!-- toritech:top -->
@@ -91,70 +108,126 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;backgrou
 #tt-foot .tt-legal a:hover{color:#22d3ee}
 @media print{#tt-top,#tt-foot{display:none}}
 </style>
-<div id="tt-top" role="banner"><div class="tt-in"><a class="tt-brand" href="../" aria-label="TORITECH – Trang chủ"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="tt-lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#14b8a6"/></linearGradient></defs><path d="M20 3l15 8.5v17L20 37 5 28.5v-17z" fill="url(#tt-lg)"/><path d="M20 3l15 8.5L20 20 5 11.5z" fill="#a5f3fc" opacity=".55"/><path d="M13 15h14M20 15v13" stroke="#062029" stroke-width="3.2" stroke-linecap="round"/></svg>TORITECH</a><nav class="tt-crumb" aria-label="Vị trí"><a href="../du-an.html">Dự án</a> / <a href="../du-an-mcp-ai-agent.html">MCP &amp; AI Agent</a> / DVCBaoHiemXaHoi – AI tra cứu và tải thông báo C12 BHXH</nav><a class="tt-btn" href="../du-an-mcp-ai-agent.html">← Về hạng mục MCP &amp; AI Agent</a><a class="tt-btn tt-cta" href="../lien-he.html">Liên hệ</a></div></div>
+<div id="tt-top" role="banner"><div class="tt-in"><a class="tt-brand" href="../" aria-label="TORITECH – Trang chủ"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="tt-lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#14b8a6"/></linearGradient></defs><path d="M20 3l15 8.5v17L20 37 5 28.5v-17z" fill="url(#tt-lg)"/><path d="M20 3l15 8.5L20 20 5 11.5z" fill="#a5f3fc" opacity=".55"/><path d="M13 15h14M20 15v13" stroke="#062029" stroke-width="3.2" stroke-linecap="round"/></svg>TORITECH</a><nav class="tt-crumb" aria-label="Vị trí"><a href="../du-an.html">Dự án</a> / <a href="../du-an-mcp-ai-agent.html">MCP &amp; AI Agent</a> / Tra cứu và tải thông báo C12 BHXH bằng trợ lý AI</nav><a class="tt-btn" href="../du-an-mcp-ai-agent.html">← Về hạng mục MCP &amp; AI Agent</a><a class="tt-btn tt-cta" href="../lien-he.html">Liên hệ</a></div></div>
 <!-- /toritech:top -->
+<a class="skip" href="#noi-dung">Bỏ qua tới nội dung</a>
 
-<header class="hero"><div class="wrap">
-  <span class="eyebrow">Connector Dịch vụ công · Module 1/17</span>
-  <h1>DVCBaoHiemXaHoi: để trợ lý AI tra cứu và tải thông báo C12 BHXH thay bạn</h1>
-  <p>Module DVCBaoHiemXaHoi cho phép trợ lý AI đăng nhập cổng dịch vụ công BHXH bằng tài khoản của doanh nghiệp, xem danh sách thông báo C12 trong năm và lấy file PDF C12 của từng kỳ. Người phụ trách chỉ cần ra lệnh bằng lời, không phải tự mở cổng, đăng nhập và tải từng tháng.</p>
-</div></header>
+<main id="noi-dung">
+<div class="hero"><div class="wrap">
+  <span class="eyebrow">Connector Dịch vụ công · Module 1/17 · DVCBaoHiemXaHoi</span>
+  <h1>Tra cứu và tải thông báo C12 bảo hiểm xã hội của doanh nghiệp bằng trợ lý AI</h1>
+  <p>Dành cho kế toán, nhân sự phụ trách bảo hiểm và kế toán dịch vụ. Module DVCBaoHiemXaHoi giúp trợ lý AI tra cứu danh sách thông báo C12 của đơn vị theo năm và lấy file PDF C12 của từng kỳ trên cổng dịch vụ công BHXH. Người dùng đồng ý và đăng nhập bằng tài khoản của đơn vị, sau đó hỏi bằng lời thay vì tự mở cổng và tải từng tháng. Đây là một ví dụ thuộc hướng <a href="../ket-noi-ai-voi-phan-mem-va-du-lieu-mcp.html" class="in">kết nối AI với phần mềm, dữ liệu và dịch vụ công</a> của TORITECH.</p>
+  <div class="btns"><a class="btn p" href="#hop-tac">Trao đổi triển khai</a></div>
+</div></div>
 
 <section><div class="wrap">
   <h2>Tình huống quen thuộc mỗi đầu tháng</h2>
-  <p>Chị Lan là kế toán kiêm nhân sự của một công ty khoảng 40 lao động. Đầu tháng nào chị cũng phải lấy thông báo C12 – thông báo kết quả đóng bảo hiểm xã hội, bảo hiểm y tế, bảo hiểm thất nghiệp của đơn vị – để đối chiếu số đã nộp, số còn nợ, và lưu hồ sơ.</p>
-  <p>Công việc không khó nhưng lặp lại: mở cổng, đăng nhập, chọn kỳ, tải file, đổi tên, cất vào thư mục. Đến cuối năm, khi cần đủ 12 kỳ cho quyết toán hoặc kiểm tra, chị lại phải làm lại từng tháng còn thiếu. Nếu chị đang phụ trách nhiều pháp nhân trong cùng nhóm công ty, khối lượng nhân lên theo số đơn vị.</p>
-  <p>DVCBaoHiemXaHoi được làm ra để chuyển chuỗi thao tác đó cho trợ lý AI, còn người phụ trách giữ vai trò cấp quyền và kiểm tra kết quả.</p>
+  <p>Chị Lan là kế toán kiêm nhân sự của một công ty khoảng 40 lao động. Đầu tháng nào chị cũng lấy thông báo C12 – thông báo kết quả đóng bảo hiểm xã hội, bảo hiểm y tế, bảo hiểm thất nghiệp của đơn vị – để đối chiếu số đã nộp, số còn phải nộp và lưu hồ sơ.</p>
+  <p>Công việc không khó nhưng lặp lại: mở cổng, đăng nhập, chọn kỳ, tải file, đổi tên, cất vào thư mục. Đến cuối năm, khi cần đủ các kỳ cho quyết toán hoặc kiểm tra, chị lại phải dò xem còn thiếu tháng nào. Nếu chị phụ trách nhiều pháp nhân trong cùng nhóm công ty, khối lượng nhân lên theo số đơn vị.</p>
+  <p>DVCBaoHiemXaHoi được làm ra để chuỗi thao tác tra cứu và tải đó có thể giao cho trợ lý AI, còn người phụ trách giữ vai trò cấp quyền và kiểm tra kết quả.</p>
 </div></section>
 
 <section class="alt"><div class="wrap">
   <h2>Module DVCBaoHiemXaHoi làm được gì?</h2>
-  <p>Module cung cấp cho trợ lý AI (qua giao thức MCP – Model Context Protocol, chuẩn kết nối giữa mô hình AI và hệ thống bên ngoài) các thao tác sau. Danh sách dưới đây bám đúng các chức năng mà connector hiện có, không thêm tính năng ngoài.</p>
+  <p>Module nối trợ lý AI với cổng BHXH qua <b>MCP – Kết nối AI với công cụ, dữ liệu và ứng dụng</b>. MCP giúp AI kết nối với phần mềm, dữ liệu và công cụ bên ngoài để thực hiện các tác vụ theo quyền được cấp (tên đầy đủ: Model Context Protocol). Module dùng được với trợ lý AI có hỗ trợ kết nối MCP và cung cấp các thao tác dưới đây; danh sách bám đúng mô tả chức năng connector hiện có (đối chiếu ngày 22/12/2026). Module chỉ tra cứu và tải, không có thao tác kê khai hay nộp hồ sơ. Mọi thao tác đều gắn với mã số thuế của đơn vị, nên người dùng cần cho trợ lý biết mã số thuế ngay từ đầu, kể cả khi tự đăng nhập trên form.</p>
   <ol class="steps">
-    <li><b>1. Ghi nhận đồng ý (consent) trước khi đăng nhập.</b> Trước lần đăng nhập, hệ thống ghi lại thời điểm người dùng đồng ý với nội dung cho phép truy cập tài khoản. Không có bước này thì không đăng nhập được.</li>
-    <li><b>2. Đăng nhập cổng BHXH.</b> Có hai cách: người dùng tự nhập thông tin trên form đăng nhập do module mở ra, hoặc người dùng cung cấp mã đơn vị, tên đăng nhập, mật khẩu để trợ lý đăng nhập trực tiếp.</li>
-    <li><b>3. Tra cứu danh sách thông báo C12 theo năm.</b> Trả về các kỳ C12 hiện có của đơn vị trong năm được hỏi, giúp biết tháng nào đã có thông báo.</li>
-    <li><b>4. Tạo link tải C12 theo kỳ.</b> Chọn đúng kỳ theo định dạng năm-tháng (ví dụ 202610), module chuẩn bị file và trả về đường dẫn tải.</li>
-    <li><b>5. Tải file PDF C12.</b> Dùng đường dẫn vừa tạo để lấy file PDF về lưu trữ hoặc chuyển tiếp.</li>
+    <li><b>1. Ghi nhận đồng ý (consent).</b> Ghi nhận sự đồng ý của người dùng với nội dung cho phép truy cập tài khoản BHXH của đơn vị. Bước này bắt buộc trước khi đăng nhập.</li>
+    <li><b>2. Đăng nhập bằng form.</b> Mở form đăng nhập để người dùng tự nhập thông tin của mình, không phải gõ mật khẩu vào cuộc trò chuyện.</li>
+    <li><b>3. Đăng nhập trực tiếp.</b> Dùng khi người dùng đã cung cấp mã số thuế của đơn vị, tên đăng nhập và mật khẩu cho trợ lý.</li>
+    <li><b>4. Tra cứu danh sách thông báo C12 theo năm.</b> Người dùng nêu năm; trợ lý nhận lại các kỳ C12 hiện có của đơn vị trong năm đó, nhờ vậy biết tháng nào đã có thông báo.</li>
+    <li><b>5. Tạo link tải C12 theo kỳ.</b> Người dùng nêu kỳ theo dạng năm-tháng (ví dụ 202610); module chuẩn bị file và trả về đường dẫn tải.</li>
+    <li><b>6. Tải file PDF C12.</b> Dùng đường dẫn vừa tạo để lấy file PDF về lưu trữ hoặc chuyển tiếp.</li>
   </ol>
-  <p>Khi phiên đăng nhập hết hạn giữa chừng, hướng dẫn của module yêu cầu trợ lý đăng nhập lại bằng thông tin đang giữ trong phiên làm việc rồi gọi lại thao tác vừa lỗi, nên người dùng không phải bắt đầu lại từ đầu.</p>
+  <p>Khi phiên đăng nhập hết hạn, hướng dẫn của module yêu cầu trợ lý đăng nhập lại bằng thông tin đang giữ trong phiên làm việc rồi gọi lại thao tác vừa lỗi. Việc này chỉ làm được khi người dùng đã đưa thông tin đăng nhập cho trợ lý (cách đăng nhập trực tiếp) và thông tin đó còn trong cuộc trò chuyện; nếu người dùng tự đăng nhập trên form, họ cần đăng nhập lại.</p>
 
   <h3>Ví dụ hội thoại</h3>
-  <div class="chat" aria-label="Ví dụ hội thoại minh hoạ">
+  <div class="chat" role="group" aria-label="Ví dụ hội thoại minh hoạ">
     <div class="bub u">Lấy giúp chị thông báo C12 tháng 10/2026 của công ty, rồi cho chị biết năm nay còn thiếu kỳ nào.</div>
-    <div class="bub a">Trước khi đăng nhập cổng BHXH, chị xác nhận đồng ý cho trợ lý truy cập tài khoản đơn vị nhé. Chị muốn tự nhập mật khẩu trên form, hay cung cấp để em đăng nhập?</div>
+    <div class="bub a">Trước khi đăng nhập cổng BHXH, chị xác nhận đồng ý cho trợ lý truy cập tài khoản của đơn vị nhé. Em có thể mở form để chị tự nhập mật khẩu, không cần gõ vào đây.</div>
     <div class="bub u">Chị đồng ý, em mở form để chị tự nhập.</div>
     <div class="tool">recordLoginConsent → requestLoginViaForm</div>
-    <div class="tool">tracuuDanhSachC12 (năm 2026) → downloadC12File (kỳ 202610)</div>
-    <div class="bub a">Đã có file C12 kỳ 10/2026, chị tải tại đường dẫn bên dưới. Năm 2026 hiện có thông báo từ kỳ 01 đến kỳ 10; kỳ 11 và 12 chưa phát sinh.</div>
+    <div class="bub a">Chị nhập xong trên form rồi báo em nhé.</div>
+    <div class="bub u">Xong rồi.</div>
+    <div class="tool">tracuuDanhSachC12 (năm 2026) → downloadC12File (kỳ 202610) → tải file PDF</div>
+    <div class="bub a">Đã có file C12 kỳ 10/2026, chị tải tại đường dẫn bên dưới. Năm 2026 hiện có thông báo từ kỳ 01 đến kỳ 10; kỳ 11 và 12 chưa có trên cổng. Chị nên mở file để đối chiếu số liệu.</div>
   </div>
-  <p class="note">Hội thoại minh hoạ, dữ liệu giả lập. Tên thao tác hiển thị để người đọc thấy trợ lý gọi chức năng nào.</p>
+  <p class="note">Hội thoại minh hoạ, tên người, kỳ và số kỳ là giả lập. Tên thao tác hiển thị để người đọc thấy trợ lý gọi chức năng nào.</p>
 </div></section>
 
 <section><div class="wrap">
+  <h2>Quy trình và vai trò của người dùng, trợ lý AI</h2>
+  <p>Trợ lý AI chỉ làm việc trên tài khoản đơn vị mà người dùng đã đồng ý và đăng nhập. Các thao tác của module đều là tra cứu và tải, không thay đổi dữ liệu trên cổng BHXH. Quyết định dùng file C12 vào việc gì, xử lý chênh lệch ra sao vẫn do người phụ trách.</p>
+  <ol class="flow">
+    <li><span class="who u">Người dùng</span>Nêu yêu cầu bằng lời, ví dụ lấy C12 một kỳ hoặc kiểm tra các kỳ trong năm.</li>
+    <li><span class="who u">Người dùng</span>Đồng ý cho truy cập tài khoản, rồi tự đăng nhập trên form (hoặc cung cấp mã số thuế, tên đăng nhập, mật khẩu nếu chọn cách đăng nhập trực tiếp).</li>
+    <li><span class="who a">Trợ lý AI</span>Tra cứu danh sách C12 theo năm, tạo link và tải file của kỳ được yêu cầu.</li>
+    <li><span class="who a">Trợ lý AI</span>Báo lại kỳ nào đã có, kỳ nào chưa có, kèm đường dẫn file.</li>
+    <li><span class="who u">Người dùng</span>Mở file gốc, đối chiếu số liệu và lưu trữ theo quy định của đơn vị.</li>
+  </ol>
+
+  <h3>Người dùng cần cung cấp gì, nhận lại gì</h3>
+  <div class="grid2">
+    <div class="card"><h4>Đăng nhập</h4><p>Người dùng cung cấp sự đồng ý, mã số thuế của đơn vị và thông tin tài khoản (tên đăng nhập, mật khẩu) qua form hoặc trực tiếp. Kết quả là phiên làm việc với cổng BHXH.</p></div>
+    <div class="card"><h4>Danh sách C12 theo năm</h4><p>Người dùng nêu năm (cùng mã số thuế của đơn vị). Trợ lý nhận lại các kỳ C12 hiện có của đơn vị trong năm đó.</p></div>
+    <div class="card"><h4>File C12 một kỳ</h4><p>Người dùng nêu kỳ dạng năm-tháng. Trợ lý nhận lại đường dẫn tải và file PDF của kỳ đó.</p></div>
+  </div>
+
+  <h3>Dữ liệu đi qua đâu</h3>
+  <ol class="dflow" aria-label="Sơ đồ đường đi dữ liệu, giải thích bằng chữ ở đoạn ngay dưới">
+    <li><b>Người dùng</b><span>nêu yêu cầu, đồng ý, tự đăng nhập trên form</span></li>
+    <li><b>Nền tảng trợ lý AI</b><span>lưu hội thoại theo chính sách nhà cung cấp</span></li>
+    <li><b>Máy chủ connector TORITECH</b><span>gửi yêu cầu tới cổng, chuẩn bị link tải file</span></li>
+    <li><b>Cổng dịch vụ công BHXH</b><span>giữ dữ liệu gốc và thông báo C12</span></li>
+  </ol>
+  <p>Một lần tra cứu đi qua ba nơi. Thứ nhất là nền tảng trợ lý AI doanh nghiệp đang dùng: yêu cầu, câu trả lời của trợ lý và mọi thông tin người dùng gõ vào hội thoại (kể cả mật khẩu nếu chọn đăng nhập trực tiếp) nằm trong lịch sử hội thoại theo chính sách của nhà cung cấp đó. Thứ hai là máy chủ connector Dịch vụ công của TORITECH: nhận yêu cầu, làm việc với cổng BHXH bằng phiên đăng nhập của đơn vị và chuẩn bị đường dẫn tải file C12. Thứ ba là cổng dịch vụ công BHXH, nơi dữ liệu gốc vẫn nằm.</p>
+  <p>Thời hạn lưu phiên, file tạm và nhật ký truy cập trên máy chủ connector chưa được công bố trong bản demo. Khi triển khai thực tế, các điểm này cần được thống nhất trong thoả thuận xử lý dữ liệu. Thông tin đăng nhập trợ lý dùng để đăng nhập lại là thông tin nằm trong cuộc trò chuyện trên nền tảng AI. Nên ưu tiên cách đăng nhập bằng form để mật khẩu không nằm trong lịch sử hội thoại, đổi lại là phải đăng nhập lại khi phiên hết hạn.</p>
+</div></section>
+
+<section class="alt"><div class="wrap">
   <h2>Lợi ích khi sử dụng</h2>
   <h3>Ai hưởng lợi</h3>
-  <p><b>Kế toán, nhân sự phụ trách bảo hiểm</b> bớt phần việc lặp lại hằng tháng. <b>Kế toán dịch vụ</b> quản lý nhiều doanh nghiệp tiết kiệm nhiều nhất vì số lần đăng nhập, tải file tỉ lệ với số khách hàng. <b>Chủ doanh nghiệp, giám đốc tài chính</b> hỏi nhanh tình hình C12 mà không phải chờ người phụ trách mở máy.</p>
+  <p><b>Kế toán, nhân sự phụ trách bảo hiểm</b> bớt phần việc lặp lại hằng tháng. <b>Kế toán dịch vụ</b> quản lý nhiều doanh nghiệp có lợi nhất vì số lần đăng nhập, tải file tăng theo số khách hàng. <b>Chủ doanh nghiệp, giám đốc tài chính</b> hỏi được tình hình các kỳ C12 mà không phải chờ người phụ trách mở máy, nếu được cấp quyền.</p>
 
   <h3>Tiết kiệm ở bước nào</h3>
-  <p>Phần mất thời gian nhất là các bước cơ học: đăng nhập, điều hướng tới đúng mục, chọn từng kỳ, tải và đặt tên file. Module gom các bước này thành một câu lệnh. Việc kiểm tra năm nay còn thiếu kỳ nào – vốn phải dò bằng mắt – trở thành một lần tra cứu danh sách theo năm.</p>
+  <p>Phần tốn công là các bước cơ học: đăng nhập, điều hướng tới đúng mục, chọn từng kỳ, tải và đặt tên file. Module gom các bước này vào một yêu cầu. Việc kiểm tra năm nay còn thiếu kỳ nào – vốn phải dò bằng mắt – trở thành một lần tra cứu danh sách theo năm.</p>
 
   <h3>Giảm sai sót gì</h3>
-  <p>Khi làm tay, lỗi hay gặp là tải nhầm kỳ, quên một tháng, lưu trùng file hoặc đặt tên không thống nhất. Trợ lý gọi đúng kỳ theo định dạng năm-tháng và đối chiếu với danh sách C12 của năm, nên kỳ bị thiếu hiện ra rõ ràng.</p>
+  <p>Khi làm tay, lỗi hay gặp là tải nhầm kỳ, quên một tháng, lưu trùng file. Trợ lý gọi đúng kỳ theo định dạng năm-tháng và đối chiếu với danh sách C12 của năm, nên kỳ chưa có hiện ra rõ ràng. Trợ lý vẫn có thể hiểu nhầm yêu cầu, nên người dùng cần kiểm tra kỳ ghi trên file trước khi lưu.</p>
 
   <h3>Chạy định kỳ</h3>
-  <p>Khi kết hợp với tính năng lịch tự động của trợ lý AI (nếu nền tảng AI đang dùng hỗ trợ), có thể đặt lịch đầu tháng để trợ lý tra cứu và lấy C12 kỳ mới, rồi báo lại cho người phụ trách. Việc đăng nhập vẫn cần thông tin hợp lệ do người dùng cấp và đồng ý trước.</p>
+  <p>Kết hợp với tính năng lịch tự động của trợ lý AI (nếu nền tảng AI đang dùng hỗ trợ), có thể đặt lịch đầu tháng để trợ lý tra cứu và lấy C12 kỳ mới rồi báo lại cho người phụ trách. Việc đăng nhập vẫn cần tài khoản hợp lệ và sự đồng ý trước; khi phiên hết hạn mà trợ lý không còn thông tin đăng nhập, người dùng phải đăng nhập lại.</p>
 
-  <div class="tblwrap"><table class="tbl">
-    <thead><tr><th>Công việc</th><th>Làm tay</th><th>Dùng module</th></tr></thead>
-    <tbody>
-      <tr><td>Lấy C12 của một kỳ</td><td>Mở cổng, đăng nhập, tìm mục, chọn kỳ, tải: khoảng 5–10 phút</td><td>Một câu lệnh, chờ trợ lý xử lý: khoảng 1–2 phút</td></tr>
-      <tr><td>Kiểm tra đủ 12 kỳ trong năm</td><td>Dò từng tháng, dễ sót</td><td>Một lần tra cứu danh sách theo năm</td></tr>
-      <tr><td>Phụ trách 10 doanh nghiệp</td><td>Lặp lại 10 lần mỗi tháng: khoảng 1–1,5 giờ</td><td>Ra lệnh lần lượt hoặc theo lịch: khoảng 15–20 phút</td></tr>
-      <tr><td>Phiên đăng nhập hết hạn</td><td>Đăng nhập lại, tìm lại vị trí đang làm</td><td>Trợ lý đăng nhập lại và gọi lại thao tác</td></tr>
-    </tbody>
-  </table></div>
-  <p class="note">Các con số thời gian trong bảng là ước lượng minh hoạ, phụ thuộc tốc độ cổng BHXH và thói quen làm việc của từng đơn vị; không phải số đo thực tế.</p>
+  <h3>Làm tay và dùng module khác nhau ở đâu</h3>
+  <div class="grid2">
+    <div class="card"><h4>Lấy C12 một kỳ</h4><p>Làm tay: mở cổng, đăng nhập, tìm mục, chọn kỳ, tải. Dùng module: nêu kỳ cần lấy, trợ lý trả đường dẫn file.</p></div>
+    <div class="card"><h4>Kiểm tra đủ kỳ trong năm</h4><p>Làm tay: dò từng tháng, dễ sót. Dùng module: một lần tra cứu danh sách theo năm.</p></div>
+    <div class="card"><h4>Phụ trách nhiều doanh nghiệp</h4><p>Làm tay: lặp lại toàn bộ thao tác cho từng đơn vị. Dùng module: yêu cầu lần lượt hoặc theo lịch, mỗi đơn vị vẫn cần tài khoản và sự đồng ý riêng.</p></div>
+    <div class="card"><h4>Phiên đăng nhập hết hạn</h4><p>Làm tay: đăng nhập lại, tìm lại vị trí đang làm. Dùng module: nếu đã đăng nhập trực tiếp, trợ lý đăng nhập lại bằng thông tin còn trong cuộc trò chuyện và gọi lại thao tác; nếu đăng nhập bằng form, người dùng đăng nhập lại.</p></div>
+  </div>
+  <p class="note">TORITECH chưa đo thời gian thực tế cho module này nên bài không nêu số phút tiết kiệm. Kết quả đo, khi có, sẽ được công bố ở trang benchmark riêng kèm phương pháp và điều kiện thử.</p>
+  <div class="midcta"><p>Muốn thử quy trình này với tài khoản của đơn vị mình hoặc tuỳ biến cho nhiều đơn vị? <a href="#hop-tac">Liên hệ TORITECH để trao đổi triển khai</a>.</p></div>
+</div></section>
+
+<section id="tuan-thu"><div class="wrap">
+  <h2>Tuân thủ pháp luật và bảo vệ dữ liệu</h2>
+  <p>Thông báo C12 tổng hợp nghĩa vụ đóng bảo hiểm của đơn vị và gắn với dữ liệu của người lao động. Khi dùng module, doanh nghiệp quyết định ai được tra cứu, tra cứu để làm gì, nên là bên chịu trách nhiệm chính về việc xử lý dữ liệu đó. TORITECH cung cấp bản demo kết nối và không thay doanh nghiệp xác nhận tuân thủ. Các văn bản dưới đây cần được sàng lọc theo phạm vi sử dụng thực tế (cập nhật ngày 22/12/2026).</p>
+  <div class="grid2">
+    <div class="card law"><h3>Bảo hiểm xã hội</h3><p><a href="https://vbpl.moj.gov.vn/FileData/TW/Lists/vbpq/Attachments/182335/tvVanBanGoc_2025-58-Luat%20Bao%20hiem%20xa%20hoi-HN%20lan%201-Linh.pdf" rel="noopener">Luật Bảo hiểm xã hội số 41/2024/QH15</a> (văn bản hợp nhất trên cơ sở dữ liệu văn bản pháp luật của Bộ Tư pháp), hiệu lực từ 01/07/2025. Quy định trách nhiệm đóng bảo hiểm của người sử dụng lao động; module chỉ giúp lấy thông báo để đối chiếu, không thay đổi nghĩa vụ đó.</p></div>
+    <div class="card law"><h3>Dữ liệu cá nhân</h3><p><a href="https://vanban.chinhphu.vn/?docid=214590&amp;pageid=27160" rel="noopener">Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15</a> và <a href="https://vanban.chinhphu.vn/?classid=1&amp;docid=216387&amp;pageid=27160" rel="noopener">Nghị định 356/2025/NĐ-CP</a>, cùng hiệu lực từ 01/01/2026. Doanh nghiệp cần có căn cứ xử lý dữ liệu của người lao động, chỉ tra cứu đúng mục đích và giới hạn người được tra cứu.</p></div>
+    <div class="card law"><h3>An ninh mạng</h3><p><a href="https://vanban.chinhphu.vn/?classid=1&amp;docid=216499&amp;pageid=27160" rel="noopener">Luật An ninh mạng số 116/2025/QH15</a>, hiệu lực từ 01/07/2026. Liên quan tới việc bảo vệ tài khoản BHXH của đơn vị và thông tin đăng nhập cung cấp cho trợ lý.</p></div>
+    <div class="card law"><h3>Quản trị dữ liệu</h3><p><a href="https://chinhphu.vn/?classid=1&amp;docid=212488&amp;pageid=27160&amp;typegroupid=3" rel="noopener">Luật Dữ liệu số 60/2024/QH15</a>, hiệu lực từ 01/07/2025. Hữu ích khi doanh nghiệp phân loại dữ liệu và quy định quyền truy cập cho từng bộ phận.</p></div>
+    <div class="card law"><h3>Sắp có hiệu lực</h3><p><a href="https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/12/luat39.signed.pdf" rel="noopener">Luật An ninh dữ liệu số 39/2026/QH16</a> có hiệu lực từ 01/07/2027, chưa áp dụng tại thời điểm viết; doanh nghiệp nên theo dõi khi lập kế hoạch dài hạn.</p></div>
+  </div>
+  <p class="note">Phần này giúp sàng lọc văn bản liên quan, không phải ý kiến pháp lý hay tuyên bố đã tuân thủ. Xem thêm <a href="../chinh-sach-bao-ve-du-lieu-ca-nhan.html">Chính sách bảo vệ dữ liệu cá nhân</a>, <a href="../chinh-sach-bao-mat-ai-mcp.html">Chính sách bảo mật AI/MCP</a>, <a href="../mien-tru-trach-nhiem-dich-vu-cong.html">Miễn trừ trách nhiệm dữ liệu dịch vụ công</a> và <a href="../thoa-thuan-xu-ly-du-lieu-dpa.html">Thoả thuận xử lý dữ liệu</a> của TORITECH.</p>
+</div></section>
+
+<section class="faq"><div class="wrap">
+  <h2>Câu hỏi thường gặp</h2>
+  <details><summary>Thông báo C12 là gì?</summary><p>Là thông báo kết quả đóng bảo hiểm xã hội, bảo hiểm y tế, bảo hiểm thất nghiệp mà cơ quan BHXH gửi đơn vị theo kỳ, dùng để đối chiếu số đã đóng và số còn phải đóng.</p></details>
+  <details><summary>Trợ lý AI có kê khai hay nộp hồ sơ BHXH thay tôi không?</summary><p>Không. Module chỉ có thao tác tra cứu danh sách C12 và tải file C12; không kê khai, không nộp hồ sơ, không điều chỉnh số liệu trên cổng.</p></details>
+  <details><summary>Có phải đưa mật khẩu cho trợ lý không?</summary><p>Không bắt buộc. Người dùng có thể tự đăng nhập trên form do module mở ra. Nếu chọn đăng nhập trực tiếp, mã số thuế, tên đăng nhập và mật khẩu gõ vào cuộc trò chuyện có thể được nền tảng AI lưu trong lịch sử hội thoại; nên đổi mật khẩu khi ngừng dùng.</p></details>
+  <details><summary>Module này liên quan gì tới connector Dịch vụ công?</summary><p>DVCBaoHiemXaHoi là một module trong <a href="dvc-connector-ai.html">connector Dịch vụ công</a> của TORITECH, cùng các module khác như <a href="dvc-misaketoan.html">số liệu kế toán MISA</a> và <a href="dvc-office365email.html">email Microsoft 365</a>.</p></details>
+  <details><summary>Đây có phải dịch vụ của cơ quan BHXH không?</summary><p>Không. Đây là dự án demo miễn phí của TORITECH, minh hoạ cách trợ lý AI kết nối với cổng dịch vụ công; xem phần tuyên bố miễn trừ bên dưới.</p></details>
 </div></section>
 
 <section class="alt" id="phan-bien"><div class="wrap">
@@ -162,35 +235,29 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;backgrou
   <div class="grid2">
     <div class="card yes">
       <h3>Vì sao nên dùng</h3>
-      <ul>
-        <li>C12 là chứng từ đối chiếu nghĩa vụ bảo hiểm của đơn vị; lấy đủ, lấy đúng kỳ và lấy sớm giúp phát hiện chênh lệch khi còn kịp xử lý.</li>
-        <li>Công việc lặp lại, quy tắc rõ ràng, ít cần phán đoán – đúng loại việc nên giao cho máy.</li>
-        <li>Người phụ trách giữ quyền kiểm soát: phải đồng ý trước khi đăng nhập, có thể tự nhập mật khẩu trên form.</li>
-      </ul>
+      <p>C12 là chứng từ đối chiếu nghĩa vụ bảo hiểm của đơn vị; lấy đủ, đúng kỳ và sớm giúp phát hiện chênh lệch khi còn kịp xử lý với cơ quan BHXH.</p>
+      <p>Đây là việc lặp lại, quy tắc rõ, chỉ đọc và tải, không thay đổi dữ liệu trên cổng – loại việc phù hợp để giao cho trợ lý trước.</p>
+      <p>Người phụ trách giữ quyền kiểm soát: phải đồng ý trước khi đăng nhập và có thể tự nhập mật khẩu trên form.</p>
     </div>
     <div class="card no">
       <h3>Nếu không dùng thì sao</h3>
-      <ul>
-        <li>Mỗi kỳ vẫn mất vài phút thao tác tay; với kế toán dịch vụ, thời gian này nhân theo số khách hàng và dồn vào những ngày đầu tháng vốn đã nhiều việc.</li>
-        <li>C12 thường chỉ được lấy khi cần gấp (quyết toán, thanh tra, giải quyết chế độ cho người lao động); lúc đó mới phát hiện thiếu kỳ hoặc có khoản nợ đóng từ nhiều tháng trước.</li>
-        <li>Chi phí ẩn nằm ở việc tìm lại file, hỏi lại người cũ khi nhân sự nghỉ việc, và việc chỉ một người biết cách lấy chứng từ.</li>
-      </ul>
+      <p>Mỗi kỳ vẫn phải thao tác tay; với kế toán dịch vụ, việc này lặp lại theo số khách hàng và dồn vào những ngày đầu tháng vốn đã nhiều việc.</p>
+      <p>C12 thường chỉ được lấy khi cần gấp (quyết toán, thanh tra, giải quyết chế độ cho người lao động); lúc đó mới phát hiện thiếu kỳ hoặc có khoản chưa đóng từ nhiều tháng trước.</p>
+      <p>Khi chỉ một người biết cách lấy chứng từ, đơn vị phải hỏi lại hoặc tìm lại file mỗi lần người đó nghỉ việc hay vắng mặt.</p>
     </div>
     <div class="card lim">
       <h3>Giới hạn cần nói rõ</h3>
-      <ul>
-        <li>Phụ thuộc hoàn toàn vào cổng BHXH: cổng bảo trì, chậm hoặc đổi giao diện thì module có thể lỗi hoặc ngừng chạy.</li>
-        <li>Cần tài khoản đơn vị hợp lệ và sự đồng ý của người có thẩm quyền; module không tạo hay khôi phục tài khoản.</li>
-        <li>Module chỉ tra cứu và tải C12; không kê khai, không nộp hồ sơ, không điều chỉnh số liệu.</li>
-        <li>Không thay chuyên môn: đọc hiểu C12, xử lý chênh lệch và làm việc với cơ quan BHXH vẫn là việc của kế toán, nhân sự.</li>
-      </ul>
+      <p>Phụ thuộc hoàn toàn vào cổng BHXH: cổng bảo trì, chậm hoặc đổi giao diện thì module có thể lỗi hoặc ngừng chạy.</p>
+      <p>Cần tài khoản đơn vị hợp lệ và sự đồng ý của người có thẩm quyền; module không tạo hay khôi phục tài khoản.</p>
+      <p>Chỉ tra cứu và tải C12; không kê khai, không nộp hồ sơ, không điều chỉnh số liệu.</p>
+      <p>Không thay chuyên môn: đọc hiểu C12, xử lý chênh lệch và làm việc với cơ quan BHXH vẫn là việc của kế toán, nhân sự.</p>
     </div>
   </div>
 </div></section>
 
 <section><div class="wrap">
   <div class="disc" role="note" aria-label="Tuyên bố miễn trừ trách nhiệm">
-    <h2>DISCLAIMER – Tuyên bố miễn trừ trách nhiệm</h2>
+    <h2>Tuyên bố miễn trừ trách nhiệm (DISCLAIMER)</h2>
     <ul>
       <li>Đây là <b>DỰ ÁN DEMO</b>, cung cấp <b>MIỄN PHÍ</b>, chỉ nhằm minh hoạ khả năng kết nối trợ lý AI với hệ thống dịch vụ công.</li>
       <li>TORITECH không cam kết về tính sẵn sàng, tính chính xác hay tính liên tục của module.</li>
@@ -202,7 +269,7 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;backgrou
   </div>
 </div></section>
 
-<section class="alt"><div class="wrap">
+<section class="alt" id="hop-tac"><div class="wrap">
   <div class="cta">
     <h2>Hợp tác triển khai</h2>
     <p>Doanh nghiệp, đơn vị muốn hợp tác triển khai hoặc tuỳ biến, vui lòng liên hệ Công ty TORITECH.</p>
@@ -213,8 +280,9 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;backgrou
   </div>
 </div></section>
 
+</main>
 <!-- toritech:foot -->
-<div id="tt-foot" role="contentinfo"><div class="tt-in"><h2>Cùng hạng mục: MCP &amp; AI Agent</h2><p class="tt-sub">Các dự án và hồ sơ khác của TORITECH trong hạng mục này.</p><ul><li><a href="van-thu-so-vi-pham-giao-thong.html"><img src="../assets/img/du-an/thumb/van-thu-so-vi-pham-giao-thong.webp" alt="" loading="lazy" width="112" height="59"><span><b>Văn thư số xử lý vi phạm giao thông</b><small>Mô phỏng 2.5D</small></span></a></li><li><a href="dvc-connector-ai.html"><img src="../assets/img/du-an/thumb/dvc-connector-ai.webp" alt="" loading="lazy" width="112" height="59"><span><b>DVC Connector – Tự động hoá dịch vụ công bằng AI</b><small>Trang sản phẩm</small></span></a></li><li><a href="claude-van-hanh-nhan-tin-cskh-mcp.html"><img src="../assets/img/du-an/thumb/claude-van-hanh-nhan-tin-cskh-mcp.webp" alt="" loading="lazy" width="112" height="59"><span><b>AI Agent vận hành hệ thống nhắn tin CSKH: Zalo OA, SMS, Email</b><small>Mô phỏng 2.5D</small></span></a></li><li><a href="tro-ly-ai-van-hanh-nen-tang-nhan-tin-sms-vmg.html"><img src="../assets/img/du-an/thumb/tro-ly-ai-van-hanh-nen-tang-nhan-tin-sms-vmg.webp" alt="" loading="lazy" width="112" height="59"><span><b>Trợ lý AI hỗ trợ vận hành Nền tảng nhắn tin SMS của VMG</b><small>Trang sản phẩm</small></span></a></li><li><a href="tu-dong-ban-bao-hiem-xe-qua-zalo.html"><img src="../assets/img/du-an/thumb/tu-dong-ban-bao-hiem-xe-qua-zalo.webp" alt="" loading="lazy" width="112" height="59"><span><b>Tự động bán bảo hiểm xe qua Zalo</b><small>Trang sản phẩm</small></span></a></li><li><a href="tro-ly-giao-thong-bao-hiem-tnds.html"><img src="../assets/img/du-an/thumb/tro-ly-giao-thong-bao-hiem-tnds.webp" alt="" loading="lazy" width="112" height="59"><span><b>Tặng gói trợ lý giao thông kèm bảo hiểm TNDS ô tô, xe máy</b><small>Mô hình tương tác</small></span></a></li><li><a href="ai-ho-tro-thu-tuc-hanh-chinh-cong.html"><img src="../assets/img/du-an/thumb/ai-ho-tro-thu-tuc-hanh-chinh-cong.webp" alt="" loading="lazy" width="112" height="59"><span><b>Mô hình AI hỗ trợ thủ tục hành chính công</b><small>Mô hình tương tác</small></span></a></li><li><a href="tro-ly-dong-hanh-tinh-than.html"><img src="../assets/img/du-an/thumb/tro-ly-dong-hanh-tinh-than.webp" alt="" loading="lazy" width="112" height="59"><span><b>Trợ lý AI đồng hành tinh thần cho người đi làm</b><small>Mô hình tương tác</small></span></a></li><li><a href="cong-chuyen-tiep-thong-bao-thue.html"><img src="../assets/img/du-an/thumb/cong-chuyen-tiep-thong-bao-thue.webp" alt="" loading="lazy" width="112" height="59"><span><b>Cổng chuyển tiếp thông báo thuế lên ứng dụng ngân hàng, ví điện tử</b><small>Mô hình tương tác</small></span></a></li><li><a href="tro-ly-ai-thue-ho-kinh-doanh.html"><img src="../assets/img/du-an/thumb/tro-ly-ai-thue-ho-kinh-doanh.webp" alt="" loading="lazy" width="112" height="59"><span><b>Trợ lý AI thuế cho hộ kinh doanh: nhắc hạn, tổng hợp doanh thu, chuẩn bị tờ khai</b><small>Mô hình tương tác</small></span></a></li><li><a href="dang-ky-kenh-nhan-thong-bao-dong-y-ky-so.html"><img src="../assets/img/du-an/thumb/dang-ky-kenh-nhan-thong-bao-dong-y-ky-so.webp" alt="" loading="lazy" width="112" height="59"><span><b>Đăng ký kênh nhận thông báo với sự đồng ý ký số, rút đồng ý trong 24 giờ</b><small>Mô hình tương tác</small></span></a></li><li><a href="dieu-phoi-lich-dang-kiem-khi-thai-xe-may.html"><img src="../assets/img/du-an/thumb/dieu-phoi-lich-dang-kiem-khi-thai-xe-may.webp" alt="" loading="lazy" width="112" height="59"><span><b>Điều phối lịch đăng kiểm ô tô và kiểm định khí thải xe máy, có AI Agent đặt lịch thay chủ xe</b><small>Mô hình tương tác</small></span></a></li><li><a href="doi-soat-hoa-don-dau-vao.html"><img src="../assets/img/du-an/thumb/doi-soat-hoa-don-dau-vao.webp" alt="" loading="lazy" width="112" height="59"><span><b>Trợ lý AI đối soát hoá đơn điện tử đầu vào với sổ mua hàng</b><small>Mô hình tương tác</small></span></a></li><li><a href="ke-toan-ai-mcp.html"><img src="../assets/img/du-an/thumb/ke-toan-ai-mcp.webp" alt="" loading="lazy" width="112" height="59"><span><b>Kế toán AI trên phần mềm MISA: chủ doanh nghiệp duyệt sổ sách trên điện thoại</b><small>Mô hình tương tác</small></span></a></li><li><a href="dvc-misaketoan.html"><img src="../assets/img/du-an/thumb/dvc-misaketoan.webp" alt="" loading="lazy" width="112" height="59"><span><b>MISAKETOAN – Hỏi trợ lý AI số liệu tổng quan tài chính trên MISA Kế toán</b><small>Trang sản phẩm</small></span></a></li><li><a href="dvc-office365email.html"><img src="../assets/img/du-an/thumb/dvc-office365email.webp" alt="" loading="lazy" width="112" height="59"><span><b>Đọc, lọc và soạn email Microsoft 365 bằng trợ lý AI</b><small>Trang sản phẩm</small></span></a></li><li><a href="dvc-contentgenerator-phuong-an-ky-thuat.html"><img src="../assets/img/du-an/thumb/dvc-contentgenerator-phuong-an-ky-thuat.webp" alt="" loading="lazy" width="112" height="59"><span><b>Trợ lý AI hỗ trợ viết tài liệu trình bày phương án kỹ thuật dự án</b><small>Trang sản phẩm</small></span></a></li><li><a href="quy-chuan-trinh-bay-ban-phuong-an-ky-thuat-du-an.html"><img src="../assets/img/du-an/thumb/quy-chuan-trinh-bay-ban-phuong-an-ky-thuat-du-an.webp" alt="" loading="lazy" width="112" height="59"><span><b>Quy chuẩn trình bày bản phương án kỹ thuật dự án (HTML5) và căn cứ pháp lý</b><small>Trang sản phẩm</small></span></a></li><li><a href="dvc-portalvmg.html"><img src="../assets/img/du-an/thumb/dvc-portalvmg.webp" alt="" loading="lazy" width="112" height="59"><span><b>Tra cứu số dư, lịch sử tin nhắn SMS và nhà mạng bằng trợ lý AI</b><small>Trang sản phẩm</small></span></a></li></ul><a class="tt-more" href="../du-an-mcp-ai-agent.html">Xem toàn bộ hạng mục MCP &amp; AI Agent →</a><div class="tt-legal"><span>© CÔNG TY TNHH TORITECH · MST 0317545179</span><span>Hotline/Zalo <a href="tel:+84343902960">0343 902 960</a> · <a href="mailto:chau.nguyen@toritech.vn">chau.nguyen@toritech.vn</a></span><a href="../">Trang chủ</a><a href="../du-an.html">Tất cả dự án</a><a href="../lien-he.html">Liên hệ</a><a href="../chinh-sach-bao-ve-du-lieu-ca-nhan.html">Bảo vệ dữ liệu cá nhân</a></div></div></div><script>(function(){function fit(){var W=document.documentElement.clientWidth;["tt-top","tt-foot"].forEach(function(id){var e=document.getElementById(id);if(!e)return;e.style.marginLeft="0";e.style.width="";var r=e.getBoundingClientRect();if(Math.abs(r.left)>.5||Math.abs(r.width-W)>.5){e.style.marginLeft=(-r.left)+"px";e.style.width=W+"px";e.style.maxWidth="none"}});var t=document.getElementById("tt-top");if(t){t.style.marginTop="0";var y=t.getBoundingClientRect().top+(window.scrollY||0);if(y>.5)t.style.marginTop=(-y)+"px"}}fit();addEventListener("resize",fit);addEventListener("load",fit)})();</script>
+<div id="tt-foot" role="contentinfo"><div class="tt-in"><h2>Cùng hạng mục: MCP &amp; AI Agent</h2><p class="tt-sub">Các dự án và hồ sơ khác của TORITECH trong hạng mục này.</p><ul><li><a href="van-thu-so-vi-pham-giao-thong.html"><img src="../assets/img/du-an/thumb/van-thu-so-vi-pham-giao-thong.webp" alt="" loading="lazy" width="112" height="59"><span><b>Văn thư số xử lý vi phạm giao thông</b><small>Mô phỏng 2.5D</small></span></a></li><li><a href="dvc-connector-ai.html"><img src="../assets/img/du-an/thumb/dvc-connector-ai.webp" alt="" loading="lazy" width="112" height="59"><span><b>DVC Connector – Tự động hoá dịch vụ công bằng AI</b><small>Trang sản phẩm</small></span></a></li><li><a href="claude-van-hanh-nhan-tin-cskh-mcp.html"><img src="../assets/img/du-an/thumb/claude-van-hanh-nhan-tin-cskh-mcp.webp" alt="" loading="lazy" width="112" height="59"><span><b>AI Agent vận hành hệ thống nhắn tin CSKH: Zalo OA, SMS, Email</b><small>Mô phỏng 2.5D</small></span></a></li><li><a href="tro-ly-ai-van-hanh-nen-tang-nhan-tin-sms-vmg.html"><img src="../assets/img/du-an/thumb/tro-ly-ai-van-hanh-nen-tang-nhan-tin-sms-vmg.webp" alt="" loading="lazy" width="112" height="59"><span><b>Trợ lý AI hỗ trợ vận hành Nền tảng nhắn tin SMS của VMG</b><small>Trang sản phẩm</small></span></a></li><li><a href="tu-dong-ban-bao-hiem-xe-qua-zalo.html"><img src="../assets/img/du-an/thumb/tu-dong-ban-bao-hiem-xe-qua-zalo.webp" alt="" loading="lazy" width="112" height="59"><span><b>Tự động bán bảo hiểm xe qua Zalo</b><small>Trang sản phẩm</small></span></a></li><li><a href="tro-ly-giao-thong-bao-hiem-tnds.html"><img src="../assets/img/du-an/thumb/tro-ly-giao-thong-bao-hiem-tnds.webp" alt="" loading="lazy" width="112" height="59"><span><b>Tặng gói trợ lý giao thông kèm bảo hiểm TNDS ô tô, xe máy</b><small>Mô hình tương tác</small></span></a></li><li><a href="ai-ho-tro-thu-tuc-hanh-chinh-cong.html"><img src="../assets/img/du-an/thumb/ai-ho-tro-thu-tuc-hanh-chinh-cong.webp" alt="" loading="lazy" width="112" height="59"><span><b>Mô hình AI hỗ trợ thủ tục hành chính công</b><small>Mô hình tương tác</small></span></a></li><li><a href="tro-ly-dong-hanh-tinh-than.html"><img src="../assets/img/du-an/thumb/tro-ly-dong-hanh-tinh-than.webp" alt="" loading="lazy" width="112" height="59"><span><b>Trợ lý AI đồng hành tinh thần cho người đi làm</b><small>Mô hình tương tác</small></span></a></li><li><a href="cong-chuyen-tiep-thong-bao-thue.html"><img src="../assets/img/du-an/thumb/cong-chuyen-tiep-thong-bao-thue.webp" alt="" loading="lazy" width="112" height="59"><span><b>Cổng chuyển tiếp thông báo thuế lên ứng dụng ngân hàng, ví điện tử</b><small>Mô hình tương tác</small></span></a></li><li><a href="tro-ly-ai-thue-ho-kinh-doanh.html"><img src="../assets/img/du-an/thumb/tro-ly-ai-thue-ho-kinh-doanh.webp" alt="" loading="lazy" width="112" height="59"><span><b>Trợ lý AI thuế cho hộ kinh doanh: nhắc hạn, tổng hợp doanh thu, chuẩn bị tờ khai</b><small>Mô hình tương tác</small></span></a></li><li><a href="dang-ky-kenh-nhan-thong-bao-dong-y-ky-so.html"><img src="../assets/img/du-an/thumb/dang-ky-kenh-nhan-thong-bao-dong-y-ky-so.webp" alt="" loading="lazy" width="112" height="59"><span><b>Đăng ký kênh nhận thông báo với sự đồng ý ký số, rút đồng ý trong 24 giờ</b><small>Mô hình tương tác</small></span></a></li><li><a href="dieu-phoi-lich-dang-kiem-khi-thai-xe-may.html"><img src="../assets/img/du-an/thumb/dieu-phoi-lich-dang-kiem-khi-thai-xe-may.webp" alt="" loading="lazy" width="112" height="59"><span><b>Điều phối lịch đăng kiểm ô tô và kiểm định khí thải xe máy, có AI Agent đặt lịch thay chủ xe</b><small>Mô hình tương tác</small></span></a></li><li><a href="doi-soat-hoa-don-dau-vao.html"><img src="../assets/img/du-an/thumb/doi-soat-hoa-don-dau-vao.webp" alt="" loading="lazy" width="112" height="59"><span><b>Trợ lý AI đối soát hoá đơn điện tử đầu vào với sổ mua hàng</b><small>Mô hình tương tác</small></span></a></li><li><a href="ke-toan-ai-mcp.html"><img src="../assets/img/du-an/thumb/ke-toan-ai-mcp.webp" alt="" loading="lazy" width="112" height="59"><span><b>Kế toán AI trên phần mềm MISA: chủ doanh nghiệp duyệt sổ sách trên điện thoại</b><small>Mô hình tương tác</small></span></a></li><li><a href="dvc-misaketoan.html"><img src="../assets/img/du-an/thumb/dvc-misaketoan.webp" alt="" loading="lazy" width="112" height="59"><span><b>Hỏi số liệu tổng quan tài chính MISA Kế toán bằng trợ lý AI</b><small>Trang sản phẩm</small></span></a></li><li><a href="dvc-office365email.html"><img src="../assets/img/du-an/thumb/dvc-office365email.webp" alt="" loading="lazy" width="112" height="59"><span><b>Đọc, lọc và soạn email Microsoft 365 bằng trợ lý AI</b><small>Trang sản phẩm</small></span></a></li><li><a href="dvc-contentgenerator-phuong-an-ky-thuat.html"><img src="../assets/img/du-an/thumb/dvc-contentgenerator-phuong-an-ky-thuat.webp" alt="" loading="lazy" width="112" height="59"><span><b>Trợ lý AI hỗ trợ viết tài liệu trình bày phương án kỹ thuật dự án</b><small>Trang sản phẩm</small></span></a></li><li><a href="quy-chuan-trinh-bay-ban-phuong-an-ky-thuat-du-an.html"><img src="../assets/img/du-an/thumb/quy-chuan-trinh-bay-ban-phuong-an-ky-thuat-du-an.webp" alt="" loading="lazy" width="112" height="59"><span><b>Quy chuẩn trình bày bản phương án kỹ thuật dự án (HTML5) và căn cứ pháp lý</b><small>Trang sản phẩm</small></span></a></li><li><a href="dvc-portalvmg.html"><img src="../assets/img/du-an/thumb/dvc-portalvmg.webp" alt="" loading="lazy" width="112" height="59"><span><b>Tra cứu số dư, lịch sử tin nhắn SMS và nhà mạng bằng trợ lý AI</b><small>Trang sản phẩm</small></span></a></li></ul><h2 style="margin-top:28px">Khám phá hạng mục liên quan</h2><p class="tt-sub">Một số dự án ở lĩnh vực khác có thể bổ trợ cho bài toán này.</p><ul><li><a href="kien-truc-du-lieu-dang-kiem.html"><img src="../assets/img/du-an/thumb/kien-truc-du-lieu-dang-kiem.webp" alt="" loading="lazy" width="112" height="59"><span><b>Kiến trúc dữ liệu đăng kiểm cho Đô thị thông minh</b><small>AI Vision &amp; VMS · Mô hình tương tác</small></span></a></li><li><a href="dat-lich-da-kenh-phan-tan.html"><img src="../assets/img/du-an/thumb/dat-lich-da-kenh-phan-tan.webp" alt="" loading="lazy" width="112" height="59"><span><b>Đặt lịch &amp; đơn hàng đa kênh, dữ liệu phân tán</b><small>Đặt lịch &amp; Điều phối · Đề xuất kiến trúc</small></span></a></li><li><a href="tran-bong-ngau-nhien.html"><img src="../assets/img/du-an/thumb/tran-bong-ngau-nhien.webp" alt="" loading="lazy" width="112" height="59"><span><b>Trận bóng ngẫu nhiên</b><small>Game &amp; Giải trí · Ứng dụng web</small></span></a></li></ul><a class="tt-more" href="../du-an-mcp-ai-agent.html">Xem toàn bộ hạng mục MCP &amp; AI Agent →</a><div class="tt-legal"><span>© CÔNG TY TNHH TORITECH · MST 0317545179</span><span>Hotline/Zalo <a href="tel:+84343902960">0343 902 960</a> · <a href="mailto:chau.nguyen@toritech.vn">chau.nguyen@toritech.vn</a></span><a href="../">Trang chủ</a><a href="../du-an.html">Tất cả dự án</a><a href="../lien-he.html">Liên hệ</a><a href="../chinh-sach-bao-ve-du-lieu-ca-nhan.html">Bảo vệ dữ liệu cá nhân</a></div></div></div><script>(function(){function fit(){var W=document.documentElement.clientWidth;["tt-top","tt-foot"].forEach(function(id){var e=document.getElementById(id);if(!e)return;e.style.marginLeft="0";e.style.width="";var r=e.getBoundingClientRect();if(Math.abs(r.left)>.5||Math.abs(r.width-W)>.5){e.style.marginLeft=(-r.left)+"px";e.style.width=W+"px";e.style.maxWidth="none"}});var t=document.getElementById("tt-top");if(t){t.style.marginTop="0";var y=t.getBoundingClientRect().top+(window.scrollY||0);if(y>.5)t.style.marginTop=(-y)+"px"}}fit();addEventListener("resize",fit);addEventListener("load",fit)})();</script>
 <!-- /toritech:foot -->
 </body>
 </html>
