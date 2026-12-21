@@ -329,6 +329,11 @@
       "artifact_slug": "cbf97a77-0eac-434b-a0c7-a3bc66e956fe",
       "title": "Hàng chờ đẩy lên repo ZWorld",
       "reason": "công cụ nội bộ (hàng chờ file đẩy lên repo GitHub), không phải mô hình/dự án công ty"
+    },
+    {
+      "artifact_slug": "41fc1af6-3c79-4b15-8516-f67ef593b0ed",
+      "title": "ToriPal – ngồi yên vài phút",
+      "reason": "cần chủ sở hữu duyệt: trang thư giãn cá nhân (câu nhẹ mỗi ngày, vòng thở, nhật ký một dòng), không có mô tả giải pháp/kết nối AI; chủ đề sức khoẻ tinh thần – cần xác nhận có phải mô hình của dự án Trợ lý đồng hành tinh thần trước khi đăng"
     }
   ]
 }
