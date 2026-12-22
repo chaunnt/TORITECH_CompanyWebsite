@@ -13,6 +13,7 @@ Gom từ `tools/SITE_GUIDE.md` mục 0a và các dòng liên quan ở mục 0b, 
 
 ## Tên được phép nêu thêm (chủ sở hữu 20/12/2026)
 - TTDK – Đặt lịch đăng kiểm (ttdk.com.vn), TAMOVE (tamove.vn), "Đối tác chiến lược mảng giao thông và dịch vụ công của MoMo và ZaloPay".
+- **Airbnb** (chủ sở hữu 23/12/2026): được nêu tên khi mô tả module Airbnb của connector Dịch vụ công; không gọi là "đối tác", kèm câu nhãn hiệu thuộc chủ sở hữu tương ứng.
 
 ## Trang ý tưởng/mô hình đề xuất được nêu tên cơ quan, ứng dụng nhà nước (chủ sở hữu 22/12/2026)
 Ngoại lệ của mục 0a cho trang trình bày **ý tưởng mô hình dự án** (ví dụ `du-an/tram-giao-thong-so.html`): được nêu tên ứng dụng VNeTraffic, CSGT và cơ quan nhà nước liên quan, kể cả trên ảnh minh hoạ, khi đủ các điều kiện:
