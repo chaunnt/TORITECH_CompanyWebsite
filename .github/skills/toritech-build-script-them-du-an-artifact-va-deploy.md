@@ -15,6 +15,15 @@ Gom từ `tools/SITE_GUIDE.md` mục 0, 1, 5, 6 (20/12/2026). Dùng khi thêm/s�
   - `robots.txt` chặn `/cdn-cgi/` (Cloudflare Email Obfuscation sinh link `/cdn-cgi/l/email-protection`). Trang `404.html` có `noindex`, không canonical.
 
 
+## 0c. Agent không chạy được Python (chủ sở hữu 22/12/2026)
+Một số agent (ChatGPT/Copilot/Gemini qua web hoặc connector GitHub) chỉ sửa được file, không chạy được `python3 tools/build.py`. Khi đó:
+- Chỉ sửa nội dung bài **ngoài** các khối `<!-- toritech:meta|top|foot -->` và sửa `tools/projects.json` (title, desc, meta_desc). **Không** xoá, viết lại hay tự thêm khối marker; không tự viết thẻ canonical/OG/Twitter/description, header, footer, danh sách "Cùng hạng mục" – build sinh các phần này.
+- Không sửa tay `du-an.html`, `du-an-*.html`, `llms.txt`, `sitemap.xml`, trang chuyển hướng `showcase/`.
+- Ghi trong mô tả PR: "Chưa chạy tools/build.py" và liệt kê việc build cần làm (ảnh OG thiếu, thẻ dự án đổi).
+- Workflow `.github/workflows/build-check.yml` ("Kiểm tra build website") tự chạy build trên mỗi PR vào `main`: **đỏ** khi file trong PR khác bản build sinh ra, trang `du-an/*.html` thiếu marker, hoặc dòng thêm mới có từ cấm; **cảnh báo** khi `projects.json` đổi mà trang danh sách/llms/sitemap chưa commit và khi build đổi file ngoài PR (lệch toàn site – việc riêng bên dưới). Artifact `build-output` chứa patch của các file trong PR sau khi build.
+- Workflow chỉ kiểm tra, không tự commit. Trước khi merge, người hoặc agent chạy được Python (Claude Code, máy local) chạy build, commit các file thuộc PR cho đến khi workflow xanh.
+- Agent chạy được Python vẫn làm như mục 0: chạy build, kiểm tra playwright, chỉ commit file thuộc phạm vi việc.
+
 **Việc còn mở (chủ sở hữu chốt 20/12/2026, làm riêng):** HTML trên `main` đã có chỗ sửa không nằm trong `tools/`; chạy build toàn site làm đổi khoảng 37 trang và sinh `benchmark-danh-gia-hieu-qua-mcp.html` chưa đăng. Cần đồng bộ `tools/` theo HTML hiện tại trước khi commit kết quả build toàn site. Trong lúc chờ: chạy build để kiểm tra nhưng chỉ commit các file thuộc phạm vi việc đang làm.
 
 ## 1. Thông tin cố định  _(chuyển từ SITE_GUIDE mục 1)_

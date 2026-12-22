@@ -1,0 +1,80 @@
+# -*- coding: utf-8 -*-
+"""Kiểm tra PR website sau khi chạy tools/build.py (dùng trong .github/workflows/build-check.yml).
+
+Lỗi (job đỏ):
+  1. File trong PR khác với bản build.py sinh ra  -> PR chưa chạy build hoặc sửa tay phần do script làm.
+  2. Trang du-an/*.html trong PR thiếu marker <!-- toritech:meta|top|foot -->.
+  3. Dòng .html PR thêm/sửa có từ cấm ("phạt nguội", "Xuất MP4", "showcase" ngoài thư mục showcase/).
+Cảnh báo (không chặn):
+  - projects.json đổi nhưng trang danh sách / llms.txt / sitemap.xml chưa được commit theo build.
+  - Số file ngoài PR mà build thay đổi (lệch tools/ và HTML trên main – việc riêng).
+"""
+import os
+import re
+import subprocess
+import sys
+
+BASE = os.environ.get("BASE_REF", "main")
+
+
+def git(*a):
+    return subprocess.run(["git", *a], capture_output=True, text=True, check=True).stdout
+
+
+pr_files = [f for f in git("diff", "--name-only", "--diff-filter=AMR", f"origin/{BASE}...HEAD").split("\n") if f]
+built = set(f for f in git("diff", "--name-only").split("\n") if f)
+built |= set(f for f in git("ls-files", "--others", "--exclude-standard").split("\n") if f)
+BIN = (".jpg", ".jpeg", ".png", ".webp", ".gif", ".svg", ".ico")
+
+errors, warns = [], []
+
+not_built = [f for f in pr_files if f in built and not f.lower().endswith(BIN)]
+for f in not_built:
+    errors.append(f"`{f}`: khác với kết quả `python3 tools/build.py` – PR chưa chạy build hoặc sửa tay phần do script sinh.")
+
+for f in pr_files:
+    if not f.endswith(".html"):
+        continue
+    try:
+        html = git("show", f"HEAD:{f}")
+    except subprocess.CalledProcessError:
+        continue
+    if f.startswith("du-an/"):
+        miss = [k for k in ("meta", "top", "foot") if f"<!-- toritech:{k} -->" not in html]
+        if miss:
+            errors.append(f"`{f}`: thiếu marker toritech:{', toritech:'.join(miss)} (không xoá/viết tay phần do build chèn).")
+    added = "\n".join(l[1:] for l in git("diff", "-U0", f"origin/{BASE}...HEAD", "--", f).split("\n")
+                      if l.startswith("+") and not l.startswith("+++"))
+    text = re.sub(r"<[^>]+>", " ", added)  # chỉ xét dòng PR thêm/sửa, không chặn lỗi cũ của trang khác
+    for word in ("phạt nguội", "Phạt nguội", "Xuất MP4"):
+        if word in text:
+            errors.append(f"`{f}`: có từ cấm \"{word}\".")
+    if not f.startswith("showcase/") and re.search(r"\bshowcase\b", text, re.I):
+        errors.append(f"`{f}`: có chữ \"showcase\" trong nội dung.")
+
+if "tools/projects.json" in pr_files:
+    listing = [f for f in built if (f in ("du-an.html", "llms.txt", "sitemap.xml") or re.fullmatch(r"du-an-[a-z-]+\.html", f)) and f not in pr_files]
+    if listing:
+        warns.append("`tools/projects.json` đổi nhưng chưa commit bản build của: " + ", ".join(f"`{f}`" for f in sorted(listing))
+                     + ". Kiểm tra diff (có thể lẫn phần lệch build toàn site) rồi commit phần thuộc PR.")
+
+others = sorted(f for f in built if f not in pr_files)
+if others:
+    warns.append(f"Build thay đổi thêm {len(others)} file ngoài PR (lệch giữa tools/ và HTML trên main – việc riêng, không chặn PR).")
+
+out = ["## Kiểm tra build website", ""]
+out += ["### Lỗi", *[f"- {e}" for e in errors], ""] if errors else ["Không có lỗi chặn.", ""]
+if warns:
+    out += ["### Cảnh báo", *[f"- {w}" for w in warns], ""]
+out += ["Agent/người không chạy được Python: tải artifact `build-output` (patch của các file trong PR sau khi build) "
+        "hoặc nhờ người có Python chạy `python3 tools/build.py` rồi commit các file thuộc PR. "
+        "Xem `.github/skills/toritech-build-script-them-du-an-artifact-va-deploy.md`."]
+report = "\n".join(out)
+print(report)
+summary = os.environ.get("GITHUB_STEP_SUMMARY")
+if summary:
+    with open(summary, "a", encoding="utf-8") as fh:
+        fh.write(report + "\n")
+with open("build-pr-files.txt", "w", encoding="utf-8") as fh:
+    fh.write("\n".join(f for f in pr_files if f in built))
+sys.exit(1 if errors else 0)
