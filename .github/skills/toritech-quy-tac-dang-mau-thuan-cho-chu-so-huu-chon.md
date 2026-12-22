@@ -5,6 +5,10 @@ Ghi các chỗ hai quy tắc nói ngược nhau và quyết định của chủ 
 ## Đang chờ
 (Không có.)
 
+## Đã chốt ngày 22/12/2026
+- **G. Tên cơ quan/ứng dụng nhà nước trong trang ý tưởng mô hình:** được nêu (VNeTraffic, CSGT…) khi trang ghi rõ là mô hình đề xuất và có tuyên bố miễn trừ – xem `toritech-bao-mat-noi-dung-ten-doi-tac-va-tu-ngu-cam.md`. Trang dịch vụ/dự án đã triển khai vẫn dùng tên chung.
+- **H. Agent không chạy được Python:** không sửa phần do script sinh; PR phải qua workflow "Kiểm tra build website" trước merge – xem `toritech-build-script-them-du-an-artifact-va-deploy.md` mục 0c.
+
 ## Đã chốt ngày 20/12/2026
 - **A. Bảng:** bài giải pháp và bài dự án không dùng bảng, dùng đoạn văn có tiêu đề hoặc thẻ. Trang pháp lý và Hồ sơ năng lực được giữ bảng ngắn. Không có khối cuộn ngang. Các trang đang có bảng sửa dần theo issue từng trang.
 - **B. Duyệt trước merge:** khi chủ sở hữu bảo "sửa xong merge", agent merge sau khi đăng Final scorecard, không chờ Coordinator hay Reviewer độc lập.

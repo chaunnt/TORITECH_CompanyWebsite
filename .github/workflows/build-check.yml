@@ -1,0 +1,48 @@
+name: Kiểm tra build website
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  build-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Cài Pillow
+        run: pip install pillow
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Cài Playwright khi có dự án thiếu ảnh đại diện
+        run: |
+          MISSING=$(python3 -c "import json,os;d=json.load(open('tools/projects.json',encoding='utf-8'));print(sum(not os.path.exists('assets/img/du-an/'+os.path.basename(w['href'])[:-5]+'.jpg') for w in d['works']))")
+          echo "Dự án thiếu ảnh: $MISSING"
+          if [ "$MISSING" != "0" ]; then
+            npm i --prefix "$RUNNER_TEMP/pw" playwright@1
+            "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps chromium
+          fi
+      - name: Chạy tools/build.py
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: python3 tools/build.py
+      - name: So sánh kết quả build với PR
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: python3 .github/scripts/build_check.py
+      - name: Tạo patch build cho các file trong PR
+        if: always()
+        run: |
+          if [ -s build-pr-files.txt ]; then git diff -- $(cat build-pr-files.txt) > build-output.patch; else : > build-output.patch; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: build-output
+          path: build-output.patch
+          if-no-files-found: ignore
