@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<!-- toritech:meta -->
+<meta name="description" content="Mô hình đề xuất: cơ quan gửi văn bản một lần, cổng chuyển tiếp so khớp số căn cước và đưa đến ví điện tử, ngân hàng số mà người dân đã đăng ký nhận."><link rel="canonical" href="https://toritech.vn/du-an/mo-hinh-cong-chuyen-tiep-van-ban-thong-bao-da-kenh.html">
+<link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml">
+<meta property="og:type" content="article"><meta property="og:site_name" content="TORITECH"><meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Gửi văn bản thông báo đến người dân qua ví điện tử và ngân hàng số – MCP &amp; AI Agent | TORITECH"><meta property="og:description" content="Mô hình đề xuất: cơ quan gửi văn bản một lần, cổng chuyển tiếp so khớp số căn cước và đưa đến ví điện tử, ngân hàng số mà người dân đã đăng ký nhận."><meta property="og:url" content="https://toritech.vn/du-an/mo-hinh-cong-chuyen-tiep-van-ban-thong-bao-da-kenh.html">
+<meta property="og:image" content="https://toritech.vn/assets/img/du-an/mo-hinh-cong-chuyen-tiep-van-ban-thong-bao-da-kenh.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Gửi văn bản thông báo đến người dân qua ví điện tử và ngân hàng số – MCP &amp; AI Agent | TORITECH"><meta name="twitter:description" content="Mô hình đề xuất: cơ quan gửi văn bản một lần, cổng chuyển tiếp so khớp số căn cước và đưa đến ví điện tử, ngân hàng số mà người dân đã đăng ký nhận."><meta name="twitter:image" content="https://toritech.vn/assets/img/du-an/mo-hinh-cong-chuyen-tiep-van-ban-thong-bao-da-kenh.jpg">
+<!-- /toritech:meta -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mô hình cổng chuyển tiếp văn bản thông báo</title>
+<meta name="claude:search" content="Trang mô tả mô hình cổng chuyển tiếp văn bản thông báo từ cơ quan đến người dân qua ứng dụng ví điện tử và ngân hàng số. Có hình minh hoạ 2.5D dạng isometric, mô tả 6 tác nhân, quy trình 8 bước có dashboard đối soát, sơ đồ workflow swimlane, các trạng thái gửi, tiếp nhận, xem và danh mục căn cứ pháp lý về định danh tài khoản và quản lý thuế. Giống một bản thuyết minh kiến trúc tích hợp, luồng dữ liệu webhook.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a1428);--ink:light-dark(#0f1d3a,#e9eef8);--mut:light-dark(#4a5876,#a9b6cf);
+--blue:light-dark(#1446a0,#5b8cff);--blue2:light-dark(#e8effc,#13254a);--yel:light-dark(#f2b300,#ffc933);--yel2:light-dark(#fff5d6,#2d2610);
+--grn:light-dark(#0f8a6a,#3fd1a8);--line:light-dark(#d5ddec,#24375e);--card:light-dark(#f5f8fd,#101f3d);
+--band:light-dark(#0f2a63,#061024);--bandInk:#f1f5ff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header.hero{background:var(--band);color:var(--bandInk);padding:36px 0 8px}
+.hero h1{font-size:clamp(28px,4.2vw,48px);line-height:1.08;margin:0 0 14px;font-weight:800;max-width:21ch}
+.hero h1 b{color:#ffc933;font-weight:800}
+.hero p.lead{font-size:17px;max-width:68ch;margin:0;color:#cdd8f2}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin:18px 0 0;padding:0;list-style:none}
+.facts li{font-size:14px;color:#cdd8f2}.facts strong{display:block;font-size:24px;color:#fff;line-height:1.2}
+.isoWrap{margin-top:8px}
+svg.iso{width:100%;height:auto;display:block}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.toc .scroll{display:flex;flex-wrap:wrap;gap:6px;padding:10px 0}
+nav.toc a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;padding:8px 12px;border-radius:999px;background:var(--card)}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--yel);color:#111}
+@media(max-width:900px){nav.toc{position:static}}
+section{padding:44px 0 8px}
+h2{font-size:clamp(24px,3vw,34px);line-height:1.12;margin:0 0 8px;font-weight:800}
+h2+p.sub{color:var(--mut);margin:0 0 22px;max-width:75ch}
+h3{font-size:18px;margin:0 0 6px;line-height:1.3}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:16px}
+.card{background:var(--card);border-radius:14px;padding:18px 18px 16px;border:1px solid var(--line)}
+.card .tag{display:inline-block;font-size:13px;font-weight:700;color:var(--blue);margin-bottom:4px}
+.card p{margin:0 0 8px}.card ul{margin:0;padding-left:18px}.card li{margin:2px 0}
+.card.core{background:var(--blue);color:#fff;border-color:transparent}.card.core .tag{color:#ffd54d}
+.note{font-size:14px;color:var(--mut);margin:14px 0 0}
+ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+ol.steps>li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;padding:16px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.num{width:48px;height:48px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;font-size:20px;display:grid;place-items:center}
+li.extra .num{background:var(--yel);color:#111}
+.steps p{margin:0 0 6px}.steps ul{margin:4px 0 0;padding-left:18px}
+.who{font-size:13px;font-weight:600;color:var(--mut)}
+.out{display:inline-block;margin-top:6px;font-size:14px;background:var(--yel2);border-radius:8px;padding:3px 10px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;margin:0 0 12px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{display:inline-block;width:30px;height:0;border-top:3px solid}
+.lgB{border-color:var(--blue)!important}.lgY{border-color:var(--yel)!important;border-top-style:dashed!important}.lgG{border-color:var(--grn)!important;border-top-style:dotted!important}
+.swWrap{border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+svg.sw{display:block;width:100%;height:auto}
+.states{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin:0;padding:0;list-style:none}
+.states li{flex:1 1 180px;background:var(--card);border-radius:12px;padding:14px;border-top:5px solid var(--blue)}
+.states li.bad{border-top-color:var(--yel)}
+.states b{display:block;font-size:17px}.states small{color:var(--mut);font-size:14px}
+.ref{display:inline-block;font-size:12.5px;font-weight:700;color:var(--blue);background:var(--blue2);border-radius:6px;padding:0 6px;white-space:nowrap}
+h3.grp{margin:26px 0 12px;font-size:19px}
+ol.law{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+ol.law>li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;padding:16px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+ol.law .code{font-weight:800;color:var(--blue);font-size:15px}
+ol.law ul{margin:6px 0 4px;padding-left:18px}ol.law small{color:var(--mut);font-size:14px}
+.warn{background:var(--yel2);border-left:5px solid var(--yel);border-radius:10px;padding:12px 14px;margin:16px 0 0}
+@media(max-width:600px){ol.law>li{grid-template-columns:minmax(0,1fr)}}
+pre{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:13.5px;line-height:1.5;margin:0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+footer{margin-top:48px;padding:26px 0 40px;background:var(--band);color:#cdd8f2;font-size:14px}
+/* 2.5D */
+.gt{fill:light-dark(#eef3fb,#162a52)}.gl{fill:light-dark(#d3ddef,#0f2042)}.gr{fill:light-dark(#c2cfe8,#0b1834)}
+.nt{fill:#f4e7cf}.nl{fill:#d8c19c}.nr{fill:#c4a97f}
+.kt{fill:#3b4a66}.kl{fill:#26324a}.kr{fill:#1b2438}
+.scr{fill:#bfe0ff}
+.st{fill:#7d93bf}.sl{fill:#4b5f8e}.sr{fill:#3a4c78}.led{fill:#8ef0c9}
+.bt{fill:#ffc933}.bl{fill:#1a4fb4}.br{fill:#123b8a}
+.lkf{fill:#ffffff;opacity:.92}.lka{fill:none;stroke:#ffffff;stroke-width:3.5;opacity:.92}
+.ct{fill:#9fd8c6}.cl{fill:#2c9c7d}.cr{fill:#1f7a61}
+.ch{fill:#ffc933}
+.pt{fill:#ffd9b0}.pl{fill:#1a4fb4}.pr{fill:#123b8a}.ph{fill:#f2c79c}
+.wt{fill:#ffffff}.wl{fill:#cfd8e8}.wr{fill:#b7c3da}.lk{fill:#f2b300}
+path.fw,path.rt,path.us{fill:none;stroke-width:3.2;stroke-linejoin:round}
+path.fw{stroke:var(--blue)}path.rt{stroke:var(--yel);stroke-dasharray:7 5}path.us{stroke:var(--grn);stroke-dasharray:2 5;stroke-linecap:round}
+.mB{fill:var(--blue)}.mY{fill:var(--yel)}.mG{fill:var(--grn)}
+.bd rect{fill:#1446a0;stroke:#fff;stroke-width:2}.bd text{fill:#fff;font-weight:700;font-size:13px}
+.bd.y rect{fill:#f2b300}.bd.y text{fill:#111}.bd.g2 rect{fill:#0f8a6a}
+.ld{stroke:#9fb6e6;stroke-width:1.5;fill:none;opacity:.8}
+.lb{fill:#ffffff;font-weight:700;font-size:16px;paint-order:stroke;stroke:#0f2a63;stroke-width:5px;stroke-linejoin:round}
+.lb2{fill:#cdd8f2;font-size:13px;paint-order:stroke;stroke:#0f2a63;stroke-width:5px;stroke-linejoin:round}
+/* swimlane */
+.ln0{fill:light-dark(#ffffff,#0c1730)}.ln1{fill:light-dark(#f3f6fc,#0f1d3b)}.lnh{fill:light-dark(#e3eaf7,#152a55)}
+.lnt{fill:var(--ink);font-weight:700;font-size:14px}
+.ph0{fill:light-dark(#e8effc,#152a55)}.ph1{fill:light-dark(#fff5d6,#2d2610)}.pht{fill:var(--ink);font-weight:700;font-size:14px}
+.nd rect{stroke-width:2}.nd text{fill:var(--ink);font-size:11.5px}
+.nd.f rect{fill:light-dark(#e8effc,#13254a);stroke:var(--blue)}
+.nd.r rect{fill:light-dark(#fff5d6,#2d2610);stroke:var(--yel)}
+.nd.u rect{fill:light-dark(#e3f6f0,#0d2a24);stroke:var(--grn)}
+.nd rect.pill{fill:var(--ink);stroke:none}.nd text.pt{fill:var(--bg);font-weight:700;font-size:11.5px}
+path.e{stroke-width:2.2}
+@media(prefers-reduced-motion:no-preference){nav.toc a{transition:background .15s}}
+</style>
+</head>
+<body>
+<!-- toritech:top -->
+<style>
+#tt-top,#tt-top :not(svg,svg *),#tt-foot,#tt-foot :not(svg,svg *){all:revert;box-sizing:border-box}
+#tt-top{display:block;width:100%;align-self:stretch;justify-self:stretch;grid-column:1/-1;margin:0;background:#0b1426;color:#e2e8f0;font:500 14px/1.4 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;border-bottom:1px solid #1e2a44;position:relative;z-index:2147483000}
+#tt-top .tt-in{max-width:1200px;margin:0 auto;padding:9px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#tt-top a{color:inherit;text-decoration:none}
+#tt-top .tt-brand{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.04em;color:#fff}
+#tt-top .tt-brand svg{width:26px;height:26px;display:block}
+#tt-top .tt-crumb{flex:1;min-width:0;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+#tt-top .tt-crumb a{color:#cbd5e1}#tt-top .tt-crumb a:hover{color:#22d3ee}
+#tt-top .tt-btn{display:inline-block;padding:6px 12px;border-radius:999px;border:1px solid #334155;font-size:13px;font-weight:600;white-space:nowrap}
+#tt-top .tt-btn:hover{border-color:#22d3ee;color:#22d3ee}
+#tt-top .tt-cta{background:#14b8a6;border-color:#14b8a6;color:#04201c}
+#tt-top .tt-cta:hover{background:#2dd4bf;color:#04201c}
+#tt-foot{display:block;width:100%;align-self:stretch;justify-self:stretch;grid-column:1/-1;margin:0;background:#0b1426;color:#cbd5e1;font:400 14px/1.55 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;position:relative;z-index:2}
+#tt-foot .tt-in{max-width:1200px;margin:0 auto;padding:32px 16px 22px}
+#tt-foot h2{margin:0 0 4px;font-size:20px;font-weight:700;color:#fff}
+#tt-foot .tt-sub{margin:0 0 18px;color:#94a3b8;font-size:13.5px}
+#tt-foot a{color:inherit;text-decoration:none}
+#tt-foot ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+#tt-foot li{margin:0;padding:0}
+#tt-foot li a{display:flex;gap:12px;align-items:flex-start;padding:10px;border:1px solid #1e2a44;border-radius:12px;background:#111c33;height:100%}
+#tt-foot li a:hover{border-color:#22d3ee}
+#tt-foot li img{width:112px;height:59px;object-fit:cover;border-radius:6px;flex:none;background:#1e2a44;display:block}
+#tt-foot li b{display:block;color:#fff;font-size:14px;font-weight:600;line-height:1.35}
+#tt-foot li small{display:block;color:#94a3b8;font-size:12px;margin-top:3px}
+#tt-foot .tt-more{display:inline-block;margin-top:16px;color:#22d3ee;font-weight:600}
+#tt-foot .tt-legal{margin-top:24px;padding-top:14px;border-top:1px solid #1e2a44;font-size:12.5px;color:#94a3b8;display:flex;gap:6px 16px;flex-wrap:wrap}
+#tt-foot .tt-legal a:hover{color:#22d3ee}
+@media print{#tt-top,#tt-foot{display:none}}
+</style>
+<div id="tt-top" role="banner"><div class="tt-in"><a class="tt-brand" href="../" aria-label="TORITECH – Trang chủ"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="tt-lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#14b8a6"/></linearGradient></defs><path d="M20 3l15 8.5v17L20 37 5 28.5v-17z" fill="url(#tt-lg)"/><path d="M20 3l15 8.5L20 20 5 11.5z" fill="#a5f3fc" opacity=".55"/><path d="M13 15h14M20 15v13" stroke="#062029" stroke-width="3.2" stroke-linecap="round"/></svg>TORITECH</a><nav class="tt-crumb" aria-label="Vị trí"><a href="../du-an.html">Dự án</a> / <a href="../du-an-mcp-ai-agent.html">MCP &amp; AI Agent</a> / Gửi văn bản thông báo đến người dân qua ví điện tử và ngân hàng số</nav><a class="tt-btn" href="../du-an-mcp-ai-agent.html">← Về hạng mục MCP &amp; AI Agent</a><a class="tt-btn tt-cta" href="../lien-he.html">Liên hệ</a></div></div>
+<!-- /toritech:top -->
+<header class="hero">
+<div class="wrap">
+<h1>Cổng chuyển tiếp văn bản thông báo đến người dân qua <b>ví điện tử</b> và <b>ngân hàng số</b></h1>
+<p class="lead">Cơ quan gửi văn bản một lần. Cổng chuyển tiếp so khớp số căn cước công dân và đưa văn bản đến đúng ứng dụng mà người dân đã đăng ký nhận. Mọi chặng truyền đều mã hoá, và cán bộ biết từng văn bản đã được ứng dụng tiếp nhận chưa, người dân mở xem lúc nào.</p>
+<ul class="facts">
+<li><strong>2 chặng mã hoá</strong>cơ quan → cổng, cổng → từng ứng dụng</li>
+<li><strong>Số CCCD</strong>là khoá so khớp người nhận</li>
+<li><strong>4 trạng thái</strong>đã gửi, đã chuyển tiếp, đã tiếp nhận, đã xem</li>
+<li><strong>Dashboard</strong>đối soát kết quả theo từng văn bản</li>
+</ul>
+<div class="isoWrap"><svg class="iso" viewBox="51 183 1163 627" role="img" aria-labelledby="isoT">
+<title id="isoT">Mô hình 2.5D: cán bộ tải văn bản lên phần mềm gửi, văn bản mã hoá đi qua cổng chuyển tiếp đa kênh, tách sang cổng tiếp nhận của ví điện tử và ngân hàng số, rồi đến ứng dụng trên điện thoại người dân; trạng thái trả ngược về cổng.</title>
+<defs>
+<marker id="aB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="mB"/></marker>
+<marker id="aY" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="mY"/></marker>
+<marker id="aG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="mG"/></marker>
+</defs>
+<polygon class="gl" points="67.1,407.0 730.1,789.8 730.1,774.4 67.1,391.6"/><polygon class="gr" points="1050.2,605.0 730.1,789.8 730.1,774.4 1050.2,589.6"/><polygon class="gt" points="387.2,206.8 1050.2,589.6 730.1,774.4 67.1,391.6"/><path class="fw" d="M366.2,386.5 L389.1,399.7" marker-end="url(#aB)"/><path class="fw" d="M453.9,437.1 L507.2,467.9" marker-end="url(#aB)"/><path class="fw" d="M640.6,509.7 L657.7,519.6 L745.4,469.0 L777.7,487.7" marker-end="url(#aB)"/><path class="rt" d="M762.5,496.5 L745.4,486.6 L657.7,537.2 L627.2,519.6" marker-end="url(#aY)"/><path class="fw" d="M579.6,544.9 L612.0,563.6 L539.6,605.4 L556.7,615.3" marker-end="url(#aB)"/><path class="rt" d="M541.5,624.1 L509.1,605.4 L581.5,563.6 L566.3,554.8" marker-end="url(#aY)"/><path class="fw" d="M834.9,520.7 L876.8,544.9" marker-end="url(#aB)"/><path class="rt" d="M861.6,553.7 L821.6,530.6" marker-end="url(#aY)"/><path class="fw" d="M613.9,648.3 L655.8,672.5" marker-end="url(#aB)"/><path class="rt" d="M640.6,681.3 L600.6,658.2" marker-end="url(#aY)"/><path class="rt" d="M492.0,476.7 L440.5,447.0" marker-end="url(#aY)"/><path class="rt" d="M373.8,408.5 L352.9,396.4" marker-end="url(#aY)"/><path class="us" d="M848.2,656.0 L951.1,596.6 L886.3,559.2" marker-end="url(#aG)"/><path class="us" d="M817.7,673.6 L730.1,724.2 L665.3,686.8" marker-end="url(#aG)"/><polygon class="nl" points="211.9,352.0 288.1,396.0 288.1,365.2 211.9,321.2"/><polygon class="nr" points="364.3,352.0 288.1,396.0 288.1,365.2 364.3,321.2"/><polygon class="nt" points="288.1,277.2 364.3,321.2 288.1,365.2 211.9,321.2"/><polygon class="kl" points="232.9,320.1 237.4,322.7 237.4,283.1 232.9,280.5"/><polygon class="kr" points="290.8,291.9 237.4,322.7 237.4,283.1 290.8,252.3"/><polygon class="kt" points="286.2,249.7 290.8,252.3 237.4,283.1 232.9,280.5"/><polygon class="scr" points="285.1,290.0 243.1,314.2 243.1,285.1 285.1,260.9"/><polygon class="pl" points="330.4,386.1 347.2,395.8 347.2,351.8 330.4,342.1"/><polygon class="pr" points="363.9,386.1 347.2,395.8 347.2,351.8 363.9,342.1"/><polygon class="pt" points="347.2,332.4 363.9,342.1 347.2,351.8 330.4,342.1"/><circle class="ph" cx="347.2" cy="328.0" r="11.9"/><polygon class="sl" points="352.9,424.6 413.8,459.8 413.8,358.6 352.9,323.4"/><polygon class="sr" points="474.8,424.6 413.8,459.8 413.8,358.6 474.8,323.4"/><polygon class="st" points="413.8,288.2 474.8,323.4 413.8,358.6 352.9,323.4"/><polygon class="led" points="467.2,407.0 421.5,433.4 421.5,428.1 467.2,401.7"/><polygon class="led" points="467.2,387.2 421.5,413.6 421.5,408.3 467.2,381.9"/><polygon class="led" points="467.2,367.4 421.5,393.8 421.5,388.5 467.2,362.1"/><polygon class="led" points="467.2,347.6 421.5,374.0 421.5,368.7 467.2,342.3"/><polygon class="cl" points="745.4,510.4 798.7,541.2 798.7,475.2 745.4,444.4"/><polygon class="cr" points="852.0,510.4 798.7,541.2 798.7,475.2 852.0,444.4"/><polygon class="ct" points="798.7,413.6 852.0,444.4 798.7,475.2 745.4,444.4"/><polygon class="bl" points="455.8,501.6 554.8,558.8 554.8,444.4 455.8,387.2"/><polygon class="br" points="653.9,501.6 554.8,558.8 554.8,444.4 653.9,387.2"/><polygon class="bt" points="554.8,330.0 653.9,387.2 554.8,444.4 455.8,387.2"/><polygon class="lkf" points="619.6,477.4 581.5,499.4 581.5,464.2 619.6,442.2"/><path class="lka" d="M591.6,453.0 v-9 a9,9 0 0 1 18,0 v9" /><polygon class="kl" points="846.3,566.5 857.8,573.1 857.8,485.1 846.3,478.5"/><polygon class="kr" points="907.3,544.5 857.8,573.1 857.8,485.1 907.3,456.5"/><polygon class="kt" points="895.9,449.9 907.3,456.5 857.8,485.1 846.3,478.5"/><polygon class="ch" points="901.6,484.0 883.3,494.6 883.3,477.8 901.6,467.3"/><polygon class="ch" points="878.7,497.2 860.4,507.8 860.4,491.0 878.7,480.5"/><polygon class="ch" points="901.6,506.0 883.3,516.6 883.3,499.8 901.6,489.3"/><polygon class="ch" points="878.7,519.2 860.4,529.8 860.4,513.0 878.7,502.5"/><polygon class="cl" points="524.3,638.0 577.7,668.8 577.7,602.8 524.3,572.0"/><polygon class="cr" points="631.0,638.0 577.7,668.8 577.7,602.8 631.0,572.0"/><polygon class="ct" points="577.7,541.2 631.0,572.0 577.7,602.8 524.3,572.0"/><polygon class="pl" points="816.2,666.6 833.0,676.3 833.0,632.3 816.2,622.6"/><polygon class="pr" points="849.8,666.6 833.0,676.3 833.0,632.3 849.8,622.6"/><polygon class="pt" points="833.0,612.9 849.8,622.6 833.0,632.3 816.2,622.6"/><circle class="ph" cx="833.0" cy="608.5" r="11.9"/><polygon class="kl" points="625.3,694.1 636.8,700.7 636.8,612.7 625.3,606.1"/><polygon class="kr" points="686.3,672.1 636.8,700.7 636.8,612.7 686.3,584.1"/><polygon class="kt" points="674.9,577.5 686.3,584.1 636.8,612.7 625.3,606.1"/><polygon class="ch" points="680.6,611.6 662.3,622.2 662.3,605.4 680.6,594.9"/><polygon class="ch" points="657.7,624.8 639.4,635.4 639.4,618.6 657.7,608.1"/><polygon class="ch" points="680.6,633.6 662.3,644.2 662.3,627.4 680.6,616.9"/><polygon class="wl" points="459.2,430.5 483.6,444.6 483.6,442.0 459.2,427.9"/><polygon class="wr" points="501.9,434.1 483.6,444.6 483.6,442.0 501.9,431.4"/><polygon class="wt" points="477.5,417.3 501.9,431.4 483.6,442.0 459.2,427.9"/><circle class="lk" cx="480.5" cy="429.7" r="5"/><polygon class="wl" points="834.5,513.0 858.9,527.1 858.9,524.5 834.5,510.4"/><polygon class="wr" points="877.2,516.6 858.9,527.1 858.9,524.5 877.2,513.9"/><polygon class="wt" points="852.8,499.8 877.2,513.9 858.9,524.5 834.5,510.4"/><circle class="lk" cx="855.9" cy="512.2" r="5"/><polygon class="wl" points="613.5,640.6 637.9,654.7 637.9,652.1 613.5,638.0"/><polygon class="wr" points="656.2,644.2 637.9,654.7 637.9,652.1 656.2,641.5"/><polygon class="wt" points="631.8,627.4 656.2,641.5 637.9,652.1 613.5,638.0"/><circle class="lk" cx="634.9" cy="639.8" r="5"/><path class="ld" d="M288.1,312.4 L218.1,225.4"/><text class="lb" x="218.1" y="217.4" text-anchor="middle">Cán bộ quản lý</text><text class="lb2" x="218.1" y="235.4" text-anchor="middle">tải văn bản lên</text><path class="ld" d="M413.8,323.4 L403.8,261.4"/><text class="lb" x="403.8" y="253.4" text-anchor="middle">Phần mềm gửi văn bản</text><text class="lb2" x="403.8" y="271.4" text-anchor="middle">ký số, mã hoá</text><path class="ld" d="M551.0,389.4 L551.0,302.4"/><text class="lb" x="551.0" y="294.4" text-anchor="middle">Cổng chuyển tiếp đa kênh</text><text class="lb2" x="551.0" y="312.4" text-anchor="middle">giải mã, so khớp CCCD</text><path class="ld" d="M798.7,444.4 L778.7,382.4"/><text class="lb" x="778.7" y="374.4" text-anchor="middle">Cổng tiếp nhận (webhook)</text><text class="lb2" x="778.7" y="392.4" text-anchor="middle">của ví điện tử</text><path class="ld" d="M876.8,467.5 L916.8,435.5"/><text class="lb" x="916.8" y="427.5" text-anchor="start">Ví điện tử</text><text class="lb2" x="916.8" y="445.5" text-anchor="start">các ví điện tử phổ biến</text><path class="ld" d="M551.0,653.4 L461.0,695.4"/><text class="lb" x="461.0" y="713.4" text-anchor="middle">Cổng tiếp nhận (webhook)</text><text class="lb2" x="461.0" y="731.4" text-anchor="middle">của ngân hàng số</text><path class="ld" d="M631.0,697.4 L741.0,754.4"/><text class="lb" x="741.0" y="772.4" text-anchor="start">Ngân hàng số</text><text class="lb2" x="741.0" y="790.4" text-anchor="start">các ứng dụng ngân hàng số</text><path class="ld" d="M833.0,622.6 L788.0,634.6"/><text class="lb" x="788.0" y="652.6" text-anchor="end">Người dân</text><text class="lb2" x="788.0" y="670.6" text-anchor="end">CCCD + SĐT</text><g class="bd"><rect x="277.7" y="332.4" width="17" height="22" rx="11"/><text x="286.2" y="347.9" text-anchor="middle">2</text></g><g class="bd"><rect x="496.8" y="424.6" width="17" height="22" rx="11"/><text x="505.3" y="440.1" text-anchor="middle">3</text></g><g class="bd"><rect x="542.5" y="377.5" width="17" height="22" rx="11"/><text x="551.0" y="393.0" text-anchor="middle">4</text></g><g class="bd"><rect x="702.6" y="475.2" width="17" height="22" rx="11"/><text x="711.1" y="490.7" text-anchor="middle">5</text></g><g class="bd"><rect x="573.0" y="567.6" width="17" height="22" rx="11"/><text x="581.5" y="583.1" text-anchor="middle">5</text></g><g class="bd y"><rect x="667.7" y="506.0" width="41" height="22" rx="11"/><text x="688.2" y="521.5" text-anchor="middle">1·6·7</text></g><g class="bd y"><rect x="511.5" y="578.6" width="41" height="22" rx="11"/><text x="532.0" y="594.1" text-anchor="middle">1·6·7</text></g><g class="bd"><rect x="868.3" y="507.1" width="17" height="22" rx="11"/><text x="876.8" y="522.6" text-anchor="middle">6</text></g><g class="bd"><rect x="594.0" y="665.5" width="17" height="22" rx="11"/><text x="602.5" y="681.0" text-anchor="middle">6</text></g><g class="bd"><rect x="433.9" y="460.9" width="17" height="22" rx="11"/><text x="442.4" y="476.4" text-anchor="middle">8</text></g><g class="bd g2"><rect x="887.1" y="611.6" width="29" height="22" rx="11"/><text x="901.6" y="627.1" text-anchor="middle">1·7</text></g><g class="bd g2"><rect x="757.5" y="686.4" width="29" height="22" rx="11"/><text x="772.0" y="701.9" text-anchor="middle">1·7</text></g>
+</svg></div>
+</div>
+</header>
+<nav class="toc" aria-label="Mục lục"><div class="wrap"><div class="scroll">
+<a href="#tac-nhan">Tác nhân</a><a href="#quy-trinh">Quy trình 8 bước</a><a href="#swimlane">Sơ đồ swimlane</a><a href="#trang-thai">Trạng thái văn bản</a><a href="#can-cu">Căn cứ pháp lý</a><a href="#bao-mat">Bảo mật dữ liệu</a>
+</div></div></nav>
+<main class="wrap">
+
+<section id="tac-nhan">
+<h2>Sáu tác nhân, mỗi bên giữ đúng phần dữ liệu của mình</h2>
+<p class="sub">Cổng chuyển tiếp là điểm duy nhất biết một số CCCD đăng ký nhận ở những ứng dụng nào. Cơ quan không cần kết nối riêng với từng ví hay ngân hàng; mỗi ứng dụng chỉ nhận văn bản của người dùng của chính mình.</p>
+<div class="grid">
+<div class="card"><span class="tag">Tác nhân 1</span><h3>Cán bộ quản lý</h3>
+<p>Người của cơ quan ban hành thông báo (phường, xã, sở, ngành).</p>
+<ul><li>Tải văn bản thông báo lên phần mềm gửi văn bản, kèm danh sách người nhận theo số CCCD.</li><li>Theo dõi kết quả trên dashboard đối soát: ai đã nhận, ai đã xem, ai chưa có kênh nhận.</li></ul></div>
+<div class="card"><span class="tag">Tác nhân 2</span><h3>Phần mềm gửi văn bản</h3>
+<p>Hệ thống của cơ quan: phần mềm quản lý văn bản hoặc phân hệ thông báo.</p>
+<ul><li>Kiểm tra tệp và danh sách CCCD, ký số văn bản.</li><li>Mã hoá gói dữ liệu bằng khoá công khai của cổng chuyển tiếp, gửi qua kết nối bảo mật.</li><li>Nhận trạng thái trả về để cán bộ xem.</li></ul></div>
+<div class="card core"><span class="tag">Tác nhân 3 · trung tâm</span><h3>Cổng xử lý chuyển tiếp văn bản đa kênh</h3>
+<ul><li>Giữ danh bạ đăng ký: số CCCD → các kênh nhận (ứng dụng, mã tài khoản).</li><li>Giải mã, kiểm tra chữ ký số, so khớp CCCD.</li><li>Mã hoá lại riêng cho từng ứng dụng, gửi đến webhook, thử lại khi lỗi.</li><li>Ghi nhật ký và trạng thái của từng văn bản cho từng người nhận.</li></ul></div>
+<div class="card"><span class="tag">Tác nhân 4</span><h3>Cổng tiếp nhận dữ liệu (webhooks) của ứng dụng</h3>
+<p>Điểm nhận do mỗi ví điện tử hoặc ngân hàng số dựng và vận hành.</p>
+<ul><li>Gửi bản đăng ký nhận văn bản của người dùng về cổng chuyển tiếp.</li><li>Giải mã gói tin bằng khoá riêng của ứng dụng, tìm tài khoản theo CCCD.</li><li>Gửi ngược trạng thái "Đã tiếp nhận", "Đã xem" kèm thời gian.</li></ul></div>
+<div class="card"><span class="tag">Tác nhân 5</span><h3>Ứng dụng ví điện tử và ngân hàng số</h3>
+<p>Kênh người dân đang dùng hằng ngày, ví dụ các ví điện tử và ứng dụng ngân hàng số phổ biến.</p>
+<ul><li>Cho người dân bật nhận văn bản. Tài khoản đã được xác thực định danh mức 2 bằng CCCD khi mở, theo quy định bắt buộc <span class="ref">CC-01</span> <span class="ref">CC-02</span> <span class="ref">CC-03</span>.</li><li>Đẩy thông báo, hiển thị văn bản trong hộp thư văn bản của ứng dụng.</li><li>Ghi thời điểm người dân mở xem.</li></ul></div>
+<div class="card"><span class="tag">Tác nhân 6</span><h3>Người dân</h3>
+<ul><li>Đăng ký nhận văn bản trên ứng dụng mình dùng, bằng số CCCD và số điện thoại đã gắn với tài khoản.</li><li>Nhận thông báo, mở xem văn bản.</li><li>Có thể đăng ký trên nhiều ứng dụng, và tự huỷ đăng ký.</li></ul></div>
+</div>
+<p class="note">Tên ứng dụng chỉ là ví dụ về kênh nhận, không thể hiện quan hệ hợp tác đã ký.</p>
+</section>
+
+<section id="quy-trinh">
+<h2>Quy trình 8 bước, từ đăng ký đến báo cáo đối soát</h2>
+<p class="sub">Bước 1 làm một lần khi người dân bật nhận văn bản. Bước 2 đến 8 lặp lại với mỗi văn bản.</p>
+<ol class="steps">
+<li><span class="num">1</span><div><h3>Người dân đăng ký nhận văn bản trên ứng dụng</h3><span class="who">Người dân → Ứng dụng → Cổng tiếp nhận → Cổng chuyển tiếp</span>
+<ul><li>1.1 Trong ứng dụng ví hoặc ngân hàng số, người dân bật "Nhận văn bản thông báo", xác nhận số CCCD và số điện thoại.</li>
+<li>1.2 Xác thực định danh mức 2 bằng CCCD. Ứng dụng đối chiếu số CCCD và số điện thoại với thông tin định danh của tài khoản. Thông tin này đã được xác thực khi mở tài khoản, vì pháp luật bắt buộc: tài khoản thanh toán và ví điện tử phải đối chiếu khớp sinh trắc học với căn cước <span class="ref">CC-02</span> <span class="ref">CC-03</span>; số thuê bao di động phải đối chiếu với Cơ sở dữ liệu quốc gia về dân cư <span class="ref">CC-04</span>; tài khoản định danh điện tử mức độ 2 gắn với số thuê bao chính chủ <span class="ref">CC-01</span>.</li>
+<li>1.3 Cổng tiếp nhận của ứng dụng mã hoá bản đăng ký (CCCD, SĐT, mã tài khoản trên ứng dụng, thời điểm đồng ý) và gửi về cổng chuyển tiếp.</li>
+<li>1.4 Cổng chuyển tiếp lưu vào danh bạ đăng ký. Một CCCD có thể có nhiều kênh nhận.</li></ul>
+<span class="out">Kết quả: danh bạ CCCD → kênh nhận</span></div></li>
+<li><span class="num">2</span><div><h3>Cán bộ tải văn bản thông báo lên hệ thống gửi văn bản</h3><span class="who">Cán bộ quản lý → Phần mềm gửi văn bản</span>
+<p>Cán bộ tải tệp văn bản (PDF), nhập trích yếu, mức độ, hạn xem nếu có, và danh sách người nhận theo CCCD (nhập tay hoặc từ tệp Excel). Phần mềm kiểm tra CCCD đủ 12 chữ số và loại số trùng.</p>
+<p>Ví dụ với cơ quan thuế: số định danh cá nhân là mã số thuế của cá nhân, nên cơ quan thuế đã có sẵn số CCCD của người nhận <span class="ref">CC-05</span> <span class="ref">CC-06</span>.</p>
+<span class="out">Kết quả: văn bản sẵn sàng gửi</span></div></li>
+<li><span class="num">3</span><div><h3>Hệ thống mã hoá dữ liệu và gửi qua cổng chuyển tiếp</h3><span class="who">Phần mềm gửi văn bản → Cổng chuyển tiếp</span>
+<p>Phần mềm ký số văn bản, đóng gói (mã văn bản, trích yếu, tệp, danh sách CCCD), mã hoá bằng khoá công khai của cổng và gửi qua HTTPS có xác thực hai chiều. Cổng trả ngay mã tiếp nhận.</p>
+<span class="out">Trạng thái: Đã gửi</span></div></li>
+<li><span class="num">4</span><div><h3>Cổng giải mã dữ liệu, so khớp căn cước công dân</h3><span class="who">Cổng chuyển tiếp</span>
+<ul><li>4.1 Giải mã bằng khoá riêng của cổng, kiểm tra chữ ký số và tính toàn vẹn của văn bản.</li>
+<li>4.2 So khớp từng số CCCD với danh bạ đăng ký. CCCD khớp: lập danh sách kênh nhận. CCCD chưa đăng ký kênh nào: ghi "Chưa có kênh nhận" và báo về phần mềm gửi để cơ quan dùng cách gửi khác.</li></ul>
+<span class="out">Kết quả: danh sách người nhận theo từng ứng dụng</span></div></li>
+<li><span class="num">5</span><div><h3>Cổng mã hoá dữ liệu và gửi đến hệ thống tiếp nhận của các ứng dụng</h3><span class="who">Cổng chuyển tiếp → Cổng tiếp nhận (webhook) của từng ứng dụng</span>
+<p>Với mỗi ứng dụng, cổng tạo một gói tin chỉ chứa người nhận thuộc ứng dụng đó, mã hoá bằng khoá công khai của ứng dụng, ký gói tin và gửi đến webhook. Khi lỗi mạng, cổng thử lại theo lịch giãn dần; mỗi gói có mã riêng để ứng dụng không tạo văn bản trùng.</p>
+<span class="out">Trạng thái: Đã chuyển tiếp</span></div></li>
+<li><span class="num">6</span><div><h3>Ứng dụng thông báo cho người dân và trả trạng thái "Đã tiếp nhận"</h3><span class="who">Cổng tiếp nhận → Ứng dụng → Người dân; Cổng tiếp nhận → Cổng chuyển tiếp</span>
+<ul><li>6.1 Cổng tiếp nhận giải mã, tìm tài khoản người dân theo CCCD.</li>
+<li>6.2 Ứng dụng lưu văn bản vào hộp thư văn bản và đẩy thông báo lên điện thoại.</li>
+<li>6.3 Người dân thấy thông báo.</li>
+<li>6.4 Cổng tiếp nhận gửi về cổng chuyển tiếp: mã văn bản, CCCD, "Đã tiếp nhận", thời điểm.</li>
+<li>6.5 Cổng chuyển tiếp cập nhật trạng thái.</li></ul>
+<span class="out">Trạng thái: Đã tiếp nhận</span></div></li>
+<li><span class="num">7</span><div><h3>Người dân mở xem văn bản, ứng dụng báo trạng thái và thời gian xem</h3><span class="who">Người dân → Ứng dụng → Cổng tiếp nhận → Cổng chuyển tiếp</span>
+<ul><li>7.1 Người dân bấm thông báo và mở văn bản.</li>
+<li>7.2 Ứng dụng ghi thời điểm mở xem.</li>
+<li>7.3 Cổng tiếp nhận gửi "Đã xem" kèm thời gian về cổng chuyển tiếp.</li>
+<li>7.4 Cổng chuyển tiếp ghi lần xem đầu tiên, giữ thêm các lần xem sau.</li></ul>
+<span class="out">Trạng thái: Đã xem, kèm thời gian</span></div></li>
+<li><span class="num">8</span><div><h3>Đối soát và báo cáo trên dashboard</h3><span class="who">Cổng chuyển tiếp → Phần mềm gửi văn bản → Cán bộ quản lý</span>
+<ul><li>8.1 Cổng chuyển tiếp tổng hợp trạng thái và chuyển về phần mềm gửi văn bản.</li><li>8.2 Cán bộ theo dõi trên dashboard đối soát theo từng văn bản: số người đã tiếp nhận, đã xem, chưa xem, chưa có kênh nhận, kèm thời gian.</li></ul>
+<span class="out">Kết quả: báo cáo đối soát</span></div></li>
+</ol>
+</section>
+
+<section id="swimlane">
+<h2>Sơ đồ workflow dạng swimlane</h2>
+<p class="sub">Mỗi làn là một tác nhân, thời gian chạy từ trái sang phải. Số trên mỗi ô khớp với số bước ở phần quy trình.</p>
+<div class="legend"><span><i class="lgB"></i>Văn bản đã mã hoá đi tới người dân</span><span><i class="lgY"></i>Đăng ký và trạng thái trả ngược về cổng</span><span><i class="lgG"></i>Người dân thao tác trên ứng dụng</span></div>
+<div class="swWrap scroll"><svg class="sw" viewBox="0 0 1264 694" role="img" aria-labelledby="swT">
+<title id="swT">Sơ đồ swimlane 6 làn, bước 1.1 đến 8.2, luồng văn bản màu xanh, luồng đăng ký và trạng thái trả ngược màu vàng.</title>
+<defs>
+<marker id="sB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="mB"/></marker>
+<marker id="sY" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="mY"/></marker>
+<marker id="sG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="mG"/></marker>
+</defs><rect class="ph0" x="172" y="8" width="104" height="40" rx="6"/><text class="pht" x="224.0" y="33" text-anchor="middle">Đăng ký</text><rect class="ph1" x="280" y="8" width="212" height="40" rx="6"/><text class="pht" x="386.0" y="33" text-anchor="middle">Gửi văn bản</text><rect class="ph0" x="496" y="8" width="320" height="40" rx="6"/><text class="pht" x="656.0" y="33" text-anchor="middle">Xử lý tại cổng</text><rect class="ph1" x="820" y="8" width="212" height="40" rx="6"/><text class="pht" x="926.0" y="33" text-anchor="middle">Phát thông báo</text><rect class="ph0" x="1036" y="8" width="212" height="40" rx="6"/><text class="pht" x="1142.0" y="33" text-anchor="middle">Xem văn bản</text><rect class="ln0" x="0" y="60" width="1264" height="104"/><rect class="lnh" x="0" y="60" width="162" height="104"/><text class="lnt" x="14" y="117.0">Cán bộ quản lý</text><rect class="ln1" x="0" y="164" width="1264" height="104"/><rect class="lnh" x="0" y="164" width="162" height="104"/><text class="lnt" x="14" y="212.0">Phần mềm gửi</text><text class="lnt" x="14" y="230.0">văn bản</text><rect class="ln0" x="0" y="268" width="1264" height="104"/><rect class="lnh" x="0" y="268" width="162" height="104"/><text class="lnt" x="14" y="316.0">Cổng chuyển</text><text class="lnt" x="14" y="334.0">tiếp đa kênh</text><rect class="ln1" x="0" y="372" width="1264" height="104"/><rect class="lnh" x="0" y="372" width="162" height="104"/><text class="lnt" x="14" y="420.0">Cổng tiếp nhận</text><text class="lnt" x="14" y="438.0">(webhook)</text><rect class="ln0" x="0" y="476" width="1264" height="104"/><rect class="lnh" x="0" y="476" width="162" height="104"/><text class="lnt" x="14" y="524.0">Ứng dụng ví /</text><text class="lnt" x="14" y="542.0">ngân hàng số</text><rect class="ln1" x="0" y="580" width="1264" height="104"/><rect class="lnh" x="0" y="580" width="162" height="104"/><text class="lnt" x="14" y="637.0">Người dân</text><path class="us e" d="M224.0,599.0 L224.0,563.0" marker-end="url(#sG)"/><path class="rt e" d="M224.0,495.0 L224.0,459.0" marker-end="url(#sY)"/><path class="rt e" d="M224.0,391.0 L224.0,355.0" marker-end="url(#sY)"/><path class="fw e" d="M381.0,112.0 L386.0,112.0 L386.0,216.0 L389.0,216.0" marker-end="url(#sB)"/><path class="fw e" d="M489.0,216.0 L494.0,216.0 L494.0,320.0 L497.0,320.0" marker-end="url(#sB)"/><path class="fw e" d="M597.0,320.0 L605.0,320.0" marker-end="url(#sB)"/><path class="fw e" d="M705.0,320.0 L713.0,320.0" marker-end="url(#sB)"/><path class="fw e" d="M813.0,320.0 L818.0,320.0 L818.0,424.0 L821.0,424.0" marker-end="url(#sB)"/><path class="fw e" d="M872.0,457.0 L872.0,493.0" marker-end="url(#sB)"/><path class="fw e" d="M872.0,561.0 L872.0,597.0" marker-end="url(#sB)"/><path class="rt e" d="M921.0,424.0 L929.0,424.0" marker-end="url(#sY)"/><path class="rt e" d="M980.0,391.0 L980.0,355.0" marker-end="url(#sY)"/><path class="us e" d="M921.0,632.0 L1037.0,632.0" marker-end="url(#sG)"/><path class="us e" d="M1088.0,599.0 L1088.0,563.0" marker-end="url(#sG)"/><path class="rt e" d="M1088.0,495.0 L1088.0,459.0" marker-end="url(#sY)"/><path class="rt e" d="M1137.0,424.0 L1142.0,424.0 L1142.0,320.0 L1145.0,320.0" marker-end="url(#sY)"/><path class="rt e" d="M1196.0,287.0 L1196.0,251.0" marker-end="url(#sY)"/><path class="rt e" d="M1196.0,183.0 L1196.0,147.0" marker-end="url(#sY)"/><g class="nd u"><rect x="175.0" y="599.0" width="98" height="66" rx="9"/><text x="224.0" y="621.0" text-anchor="middle">Đăng ký nhận</text><text x="224.0" y="636.0" text-anchor="middle">văn bản</text><text x="224.0" y="651.0" text-anchor="middle">CCCD + SĐT</text><rect class="pill" x="169.0" y="590.0" width="33" height="18" rx="9"/><text class="pt" x="185.5" y="603.0" text-anchor="middle">1.1</text></g><g class="nd u"><rect x="175.0" y="495.0" width="98" height="66" rx="9"/><text x="224.0" y="517.0" text-anchor="middle">Xác thực</text><text x="224.0" y="532.0" text-anchor="middle">định danh mức 2</text><text x="224.0" y="547.0" text-anchor="middle">bằng CCCD</text><rect class="pill" x="169.0" y="486.0" width="33" height="18" rx="9"/><text class="pt" x="185.5" y="499.0" text-anchor="middle">1.2</text></g><g class="nd r"><rect x="175.0" y="391.0" width="98" height="66" rx="9"/><text x="224.0" y="413.0" text-anchor="middle">Gửi bản</text><text x="224.0" y="428.0" text-anchor="middle">đăng ký</text><text x="224.0" y="443.0" text-anchor="middle">(mã hoá)</text><rect class="pill" x="169.0" y="382.0" width="33" height="18" rx="9"/><text class="pt" x="185.5" y="395.0" text-anchor="middle">1.3</text></g><g class="nd r"><rect x="175.0" y="287.0" width="98" height="66" rx="9"/><text x="224.0" y="316.5" text-anchor="middle">Lưu danh bạ</text><text x="224.0" y="331.5" text-anchor="middle">CCCD → kênh</text><rect class="pill" x="169.0" y="278.0" width="33" height="18" rx="9"/><text class="pt" x="185.5" y="291.0" text-anchor="middle">1.4</text></g><g class="nd f"><rect x="283.0" y="79.0" width="98" height="66" rx="9"/><text x="332.0" y="101.0" text-anchor="middle">Tải văn bản</text><text x="332.0" y="116.0" text-anchor="middle">+ danh sách</text><text x="332.0" y="131.0" text-anchor="middle">CCCD</text><rect class="pill" x="277.0" y="70.0" width="19" height="18" rx="9"/><text class="pt" x="286.5" y="83.0" text-anchor="middle">2</text></g><g class="nd f"><rect x="391.0" y="183.0" width="98" height="66" rx="9"/><text x="440.0" y="205.0" text-anchor="middle">Ký số,</text><text x="440.0" y="220.0" text-anchor="middle">mã hoá,</text><text x="440.0" y="235.0" text-anchor="middle">gửi cổng</text><rect class="pill" x="385.0" y="174.0" width="19" height="18" rx="9"/><text class="pt" x="394.5" y="187.0" text-anchor="middle">3</text></g><g class="nd f"><rect x="499.0" y="287.0" width="98" height="66" rx="9"/><text x="548.0" y="309.0" text-anchor="middle">Giải mã,</text><text x="548.0" y="324.0" text-anchor="middle">kiểm tra</text><text x="548.0" y="339.0" text-anchor="middle">chữ ký số</text><rect class="pill" x="493.0" y="278.0" width="33" height="18" rx="9"/><text class="pt" x="509.5" y="291.0" text-anchor="middle">4.1</text></g><g class="nd f"><rect x="607.0" y="287.0" width="98" height="66" rx="9"/><text x="656.0" y="309.0" text-anchor="middle">So khớp</text><text x="656.0" y="324.0" text-anchor="middle">CCCD với</text><text x="656.0" y="339.0" text-anchor="middle">danh bạ</text><rect class="pill" x="601.0" y="278.0" width="33" height="18" rx="9"/><text class="pt" x="617.5" y="291.0" text-anchor="middle">4.2</text></g><g class="nd f"><rect x="715.0" y="287.0" width="98" height="66" rx="9"/><text x="764.0" y="309.0" text-anchor="middle">Mã hoá riêng</text><text x="764.0" y="324.0" text-anchor="middle">từng ứng dụng,</text><text x="764.0" y="339.0" text-anchor="middle">gửi webhook</text><rect class="pill" x="709.0" y="278.0" width="19" height="18" rx="9"/><text class="pt" x="718.5" y="291.0" text-anchor="middle">5</text></g><g class="nd f"><rect x="823.0" y="391.0" width="98" height="66" rx="9"/><text x="872.0" y="413.0" text-anchor="middle">Giải mã,</text><text x="872.0" y="428.0" text-anchor="middle">tìm tài khoản</text><text x="872.0" y="443.0" text-anchor="middle">theo CCCD</text><rect class="pill" x="817.0" y="382.0" width="33" height="18" rx="9"/><text class="pt" x="833.5" y="395.0" text-anchor="middle">6.1</text></g><g class="nd f"><rect x="823.0" y="495.0" width="98" height="66" rx="9"/><text x="872.0" y="517.0" text-anchor="middle">Lưu văn bản,</text><text x="872.0" y="532.0" text-anchor="middle">đẩy</text><text x="872.0" y="547.0" text-anchor="middle">thông báo</text><rect class="pill" x="817.0" y="486.0" width="33" height="18" rx="9"/><text class="pt" x="833.5" y="499.0" text-anchor="middle">6.2</text></g><g class="nd u"><rect x="823.0" y="599.0" width="98" height="66" rx="9"/><text x="872.0" y="628.5" text-anchor="middle">Nhận</text><text x="872.0" y="643.5" text-anchor="middle">thông báo</text><rect class="pill" x="817.0" y="590.0" width="33" height="18" rx="9"/><text class="pt" x="833.5" y="603.0" text-anchor="middle">6.3</text></g><g class="nd r"><rect x="931.0" y="391.0" width="98" height="66" rx="9"/><text x="980.0" y="413.0" text-anchor="middle">Gửi trạng thái</text><text x="980.0" y="428.0" text-anchor="middle">Đã tiếp nhận</text><text x="980.0" y="443.0" text-anchor="middle">+ thời điểm</text><rect class="pill" x="925.0" y="382.0" width="33" height="18" rx="9"/><text class="pt" x="941.5" y="395.0" text-anchor="middle">6.4</text></g><g class="nd r"><rect x="931.0" y="287.0" width="98" height="66" rx="9"/><text x="980.0" y="316.5" text-anchor="middle">Ghi</text><text x="980.0" y="331.5" text-anchor="middle">Đã tiếp nhận</text><rect class="pill" x="925.0" y="278.0" width="33" height="18" rx="9"/><text class="pt" x="941.5" y="291.0" text-anchor="middle">6.5</text></g><g class="nd u"><rect x="1039.0" y="599.0" width="98" height="66" rx="9"/><text x="1088.0" y="628.5" text-anchor="middle">Mở xem</text><text x="1088.0" y="643.5" text-anchor="middle">văn bản</text><rect class="pill" x="1033.0" y="590.0" width="33" height="18" rx="9"/><text class="pt" x="1049.5" y="603.0" text-anchor="middle">7.1</text></g><g class="nd u"><rect x="1039.0" y="495.0" width="98" height="66" rx="9"/><text x="1088.0" y="524.5" text-anchor="middle">Ghi thời</text><text x="1088.0" y="539.5" text-anchor="middle">điểm xem</text><rect class="pill" x="1033.0" y="486.0" width="33" height="18" rx="9"/><text class="pt" x="1049.5" y="499.0" text-anchor="middle">7.2</text></g><g class="nd r"><rect x="1039.0" y="391.0" width="98" height="66" rx="9"/><text x="1088.0" y="420.5" text-anchor="middle">Gửi Đã xem</text><text x="1088.0" y="435.5" text-anchor="middle">+ thời gian</text><rect class="pill" x="1033.0" y="382.0" width="33" height="18" rx="9"/><text class="pt" x="1049.5" y="395.0" text-anchor="middle">7.3</text></g><g class="nd r"><rect x="1147.0" y="287.0" width="98" height="66" rx="9"/><text x="1196.0" y="316.5" text-anchor="middle">Ghi Đã xem,</text><text x="1196.0" y="331.5" text-anchor="middle">thời gian</text><rect class="pill" x="1141.0" y="278.0" width="33" height="18" rx="9"/><text class="pt" x="1157.5" y="291.0" text-anchor="middle">7.4</text></g><g class="nd r"><rect x="1147.0" y="183.0" width="98" height="66" rx="9"/><text x="1196.0" y="212.5" text-anchor="middle">Nhận trạng</text><text x="1196.0" y="227.5" text-anchor="middle">thái, tổng hợp</text><rect class="pill" x="1141.0" y="174.0" width="33" height="18" rx="9"/><text class="pt" x="1157.5" y="187.0" text-anchor="middle">8.1</text></g><g class="nd r"><rect x="1147.0" y="79.0" width="98" height="66" rx="9"/><text x="1196.0" y="101.0" text-anchor="middle">Theo dõi</text><text x="1196.0" y="116.0" text-anchor="middle">dashboard</text><text x="1196.0" y="131.0" text-anchor="middle">đối soát</text><rect class="pill" x="1141.0" y="70.0" width="33" height="18" rx="9"/><text class="pt" x="1157.5" y="83.0" text-anchor="middle">8.2</text></g></svg></div>
+<p class="note">Trên điện thoại, sơ đồ thu nhỏ theo màn hình; nội dung từng ô có đầy đủ bằng chữ ở phần Quy trình 8 bước phía trên.</p>
+</section>
+
+<section id="trang-thai">
+<h2>Mỗi văn bản, với mỗi người nhận, có một trạng thái rõ ràng</h2>
+<p class="sub">Cổng chuyển tiếp giữ trạng thái và thời điểm của từng cặp văn bản và CCCD; phần mềm gửi văn bản đọc lại để báo cáo.</p>
+<ol class="states">
+<li><b>Đã gửi</b><small>Bước 3, cổng đã nhận gói từ cơ quan</small></li>
+<li><b>Đã chuyển tiếp</b><small>Bước 5, đã gửi đến webhook của ứng dụng</small></li>
+<li><b>Đã tiếp nhận</b><small>Bước 6, ứng dụng đã lưu và thông báo</small></li>
+<li><b>Đã xem</b><small>Bước 7, có thời gian mở xem</small></li>
+<li class="bad"><b>Chưa có kênh nhận</b><small>Bước 4, CCCD chưa đăng ký ứng dụng nào</small></li>
+<li class="bad"><b>Gửi lỗi, đang thử lại</b><small>Bước 5, webhook chưa phản hồi</small></li>
+</ol>
+</section>
+
+<section id="can-cu">
+<h2>Căn cứ pháp lý về định danh tài khoản và thông tin người nộp thuế</h2>
+<p class="sub">Mô hình dựa trên việc tài khoản ví điện tử, tài khoản ngân hàng và số điện thoại đều đã được định danh bằng căn cước theo quy định bắt buộc, nên không cần thêm bước xác thực riêng. Mã CC được dẫn ở các bước phía trên.</p>
+<h3 class="grp">A. Định danh tài khoản ví điện tử, tài khoản ngân hàng, số điện thoại</h3>
+<ol class="law">
+<li><span class="code">CC-01</span><div><b>Nghị định 69/2024/NĐ-CP ngày 25/6/2024 của Chính phủ quy định về định danh và xác thực điện tử</b> (hiệu lực 01/7/2024; được sửa đổi, bổ sung bởi Nghị định 320/2026/NĐ-CP ngày 13/8/2026, hiệu lực 28/9/2026).
+<ul><li>Điều 10 khoản 2 điểm b, c: khi cấp tài khoản định danh điện tử mức độ 2, công dân khai số thuê bao di động chính chủ; cán bộ xác thực ảnh khuôn mặt, vân tay với Cơ sở dữ liệu căn cước.</li></ul></div></li>
+<li><span class="code">CC-02</span><div><b>Thông tư 17/2024/TT-NHNN ngày 28/6/2024 của Ngân hàng Nhà nước Việt Nam quy định việc mở và sử dụng tài khoản thanh toán tại tổ chức cung ứng dịch vụ thanh toán</b> (được sửa đổi, bổ sung bởi Thông tư 25/2025/TT-NHNN ngày 31/8/2025).
+<ul><li>Điều 12 khoản 2 điểm a: giấy tờ tuỳ thân của công dân Việt Nam gồm thẻ căn cước, căn cước điện tử.</li>
+<li>Điều 15 khoản 2 (sửa đổi bởi khoản 1 Điều 5 Thông tư 25/2025/TT-NHNN, hiệu lực 01/12/2025): gặp mặt trực tiếp và đối chiếu khớp đúng thông tin sinh trắc học của chủ tài khoản.</li>
+<li>Điều 16 khoản 1: mở tài khoản bằng phương tiện điện tử phải đối chiếu sinh trắc học với dữ liệu trong bộ phận lưu trữ của thẻ căn cước hoặc qua tài khoản định danh điện tử.</li>
+<li>Điều 17 khoản 5 điểm c: cá nhân chỉ được rút tiền, giao dịch điện tử sau khi đối chiếu khớp đúng giấy tờ và sinh trắc học (áp dụng từ 01/01/2025 theo khoản 3 Điều 23).</li></ul></div></li>
+<li><span class="code">CC-03</span><div><b>Thông tư 40/2024/TT-NHNN ngày 17/7/2024 của Ngân hàng Nhà nước Việt Nam quy định về hoạt động cung ứng dịch vụ trung gian thanh toán</b> (được sửa đổi, bổ sung bởi Thông tư 41/2025/TT-NHNN ngày 05/11/2025).
+<ul><li>Điều 21 khoản 2 (sửa đổi bởi khoản 1 Điều 6 Thông tư 41/2025/TT-NHNN): khi mở ví điện tử, tổ chức cung ứng dịch vụ gặp mặt trực tiếp, kiểm tra giấy tờ và đối chiếu khớp đúng thông tin sinh trắc học của chủ ví hoặc người đại diện.</li>
+<li>Khoản 2 Điều 27 Thông tư 41/2025/TT-NHNN: quy định trên áp dụng từ 01/01/2026.</li></ul></div></li>
+<li><span class="code">CC-04</span><div><b>Nghị định 163/2024/NĐ-CP ngày 24/12/2024 của Chính phủ quy định chi tiết một số điều và biện pháp thi hành Luật Viễn thông</b> (hướng dẫn Luật Viễn thông số 24/2023/QH15).
+<ul><li>Điều 17 khoản 1 điểm a: công dân Việt Nam đăng ký thông tin thuê bao bằng thẻ căn cước, căn cước điện tử hoặc tài khoản định danh điện tử, mà doanh nghiệp viễn thông truy cập được Cơ sở dữ liệu quốc gia về dân cư.</li>
+<li>Điều 18 khoản 2 điểm a: đối chiếu tối thiểu số định danh cá nhân, họ và tên, ngày tháng năm sinh với Cơ sở dữ liệu quốc gia về dân cư.</li>
+<li>Điều 18 khoản 3: doanh nghiệp từ chối giao kết hợp đồng khi thông tin không khớp hoặc không xác thực được.</li>
+<li>Điều 20: chỉ cung cấp dịch vụ sau khi thuê bao hoàn tất đăng ký và doanh nghiệp đã xác thực, lưu giữ đủ thông tin.</li></ul></div></li>
+</ol>
+<h3 class="grp">B. Cơ quan thuế và số định danh cá nhân của người nộp thuế</h3>
+<ol class="law">
+<li><span class="code">CC-05</span><div><b>Luật Quản lý thuế số 108/2025/QH15 ngày 10/12/2025 của Quốc hội</b> (hiệu lực 01/7/2026).
+<ul><li>Điều 11 khoản 1: mã số thuế của cá nhân, hộ gia đình, hộ kinh doanh, cá nhân kinh doanh là số định danh cá nhân.</li>
+<li>Điều 11 khoản 5 điểm b: mã số thuế được sử dụng trong quản lý thuế và trong trao đổi, chia sẻ, cung cấp thông tin người nộp thuế.</li>
+<li>Điều 38 khoản 2 điểm a: cơ quan quản lý thuế có quyền yêu cầu người nộp thuế cung cấp thông tin, tài liệu liên quan đến nghĩa vụ thuế; sử dụng thông tin từ cơ sở dữ liệu quốc gia và cơ sở dữ liệu chuyên ngành.</li>
+<li>Điều 40 khoản 2: tổ chức tín dụng, tổ chức cung ứng dịch vụ thanh toán cung cấp thông tin tài khoản, giao dịch cho cơ quan quản lý thuế.</li>
+<li>Điều 40 khoản 3: tổ chức, cá nhân khác cung cấp thông tin theo yêu cầu của cơ quan quản lý thuế.</li></ul></div></li>
+<li><span class="code">CC-06</span><div><b>Nghị định 252/2026/NĐ-CP ngày 30/6/2026 của Chính phủ quy định chi tiết thi hành Luật Quản lý thuế.</b>
+<ul><li>Điều 7 khoản 4: cơ quan quản lý Cơ sở dữ liệu quốc gia về dân cư cung cấp, chia sẻ cho cơ quan thuế thông tin định danh cá nhân, gồm số định danh cá nhân, họ và tên, ngày tháng năm sinh, khi xác lập, thay đổi hoặc huỷ số định danh.</li>
+<li>Điều 8 khoản 4: tổ chức tín dụng ghi mã số thuế trong hồ sơ mở tài khoản và chứng từ giao dịch qua tài khoản của người nộp thuế.</li></ul></div></li>
+</ol>
+
+
+</section>
+
+<section id="bao-mat">
+<h2>Bảo mật dữ liệu theo từng chặng</h2>
+<p class="sub">Mỗi chặng truyền dữ liệu có cơ chế bảo vệ riêng.</p>
+<div class="grid">
+<div class="card"><h3>Mã hoá hai chặng</h3><p>Chặng 1 từ phần mềm gửi đến cổng dùng khoá của cổng. Chặng 2 từ cổng đến từng ứng dụng dùng khoá riêng của ứng dụng đó, nên không ứng dụng nào đọc được gói của kênh khác.</p></div>
+<div class="card"><h3>Chỉ gửi phần cần gửi</h3><p>Mỗi ứng dụng chỉ nhận văn bản của người đã đăng ký trên chính ứng dụng đó. Số điện thoại không đi kèm văn bản.</p></div>
+<div class="card"><h3>Xác thực mọi kết nối</h3><p>HTTPS xác thực hai chiều, chữ ký số trên văn bản, chữ ký trên mỗi gói webhook, mã gói duy nhất để chống gửi lặp.</p></div>
+<div class="card"><h3>Người dân tự quyết</h3><p>Người dân tự bật và tự huỷ nhận văn bản. Cổng lưu thời điểm đồng ý làm bằng chứng.</p></div>
+<div class="card"><h3>Nhật ký không sửa được</h3><p>Mọi lần gửi, tiếp nhận, xem đều lưu mã văn bản, CCCD đã che bớt và thời gian, phục vụ đối soát và thanh tra.</p></div>
+</div>
+</section>
+
+
+</main>
+<footer><div class="wrap">Mô hình cổng chuyển tiếp văn bản thông báo đa kênh. Ngày 22/12/2026. Tên ứng dụng chỉ là ví dụ kênh nhận.</div></footer>
+<!-- toritech:foot -->
+<div id="tt-foot" role="contentinfo"><div class="tt-in"><h2>Cùng hạng mục: MCP &amp; AI Agent</h2><p class="tt-sub">Các dự án và hồ sơ khác của TORITECH trong hạng mục này.</p><ul><li><a href="van-thu-so-vi-pham-giao-thong.html"><img src="../assets/img/du-an/thumb/van-thu-so-vi-pham-giao-thong.webp" alt="" loading="lazy" width="112" height="59"><span><b>Văn thư số xử lý vi phạm giao thông</b><small>Mô phỏng 2.5D</small></span></a></li><li><a href="dvc-connector-ai.html"><img src="../assets/img/du-an/thumb/dvc-connector-ai.webp" alt="" loading="lazy" width="112" height="59"><span><b>DVC Connector – Tự động hoá dịch vụ công bằng AI</b><small>Trang sản phẩm</small></span></a></li><li><a href="claude-van-hanh-nhan-tin-cskh-mcp.html"><img src="../assets/img/du-an/thumb/claude-van-hanh-nhan-tin-cskh-mcp.webp" alt="" loading="lazy" width="112" height="59"><span><b>AI Agent vận hành hệ thống nhắn tin CSKH: Zalo OA, SMS, Email</b><small>Mô phỏng 2.5D</small></span></a></li><li><a href="tro-ly-ai-van-hanh-nen-tang-nhan-tin-sms-vmg.html"><img src="../assets/img/du-an/thumb/tro-ly-ai-van-hanh-nen-tang-nhan-tin-sms-vmg.webp" alt="" loading="lazy" width="112" height="59"><span><b>Trợ lý AI hỗ trợ vận hành Nền tảng nhắn tin SMS của VMG</b><small>Trang sản phẩm</small></span></a></li><li><a href="tu-dong-ban-bao-hiem-xe-qua-zalo.html"><img src="../assets/img/du-an/thumb/tu-dong-ban-bao-hiem-xe-qua-zalo.webp" alt="" loading="lazy" width="112" height="59"><span><b>Tự động bán bảo hiểm xe qua Zalo</b><small>Trang sản phẩm</small></span></a></li><li><a href="tro-ly-giao-thong-bao-hiem-tnds.html"><img src="../assets/img/du-an/thumb/tro-ly-giao-thong-bao-hiem-tnds.webp" alt="" loading="lazy" width="112" height="59"><span><b>Tặng gói trợ lý giao thông kèm bảo hiểm TNDS ô tô, xe máy</b><small>Mô hình tương tác</small></span></a></li><li><a href="ai-ho-tro-thu-tuc-hanh-chinh-cong.html"><img src="../assets/img/du-an/thumb/ai-ho-tro-thu-tuc-hanh-chinh-cong.webp" alt="" loading="lazy" width="112" height="59"><span><b>Mô hình AI hỗ trợ thủ tục hành chính công</b><small>Mô hình tương tác</small></span></a></li><li><a href="tro-ly-dong-hanh-tinh-than.html"><img src="../assets/img/du-an/thumb/tro-ly-dong-hanh-tinh-than.webp" alt="" loading="lazy" width="112" height="59"><span><b>Trợ lý AI đồng hành tinh thần cho người đi làm</b><small>Mô hình tương tác</small></span></a></li><li><a href="cong-chuyen-tiep-thong-bao-thue.html"><img src="../assets/img/du-an/thumb/cong-chuyen-tiep-thong-bao-thue.webp" alt="" loading="lazy" width="112" height="59"><span><b>Cổng chuyển tiếp thông báo thuế lên ứng dụng ngân hàng, ví điện tử</b><small>Mô hình tương tác</small></span></a></li><li><a href="tro-ly-ai-thue-ho-kinh-doanh.html"><img src="../assets/img/du-an/thumb/tro-ly-ai-thue-ho-kinh-doanh.webp" alt="" loading="lazy" width="112" height="59"><span><b>Trợ lý AI thuế cho hộ kinh doanh: nhắc hạn, tổng hợp doanh thu, chuẩn bị tờ khai</b><small>Mô hình tương tác</small></span></a></li><li><a href="dang-ky-kenh-nhan-thong-bao-dong-y-ky-so.html"><img src="../assets/img/du-an/thumb/dang-ky-kenh-nhan-thong-bao-dong-y-ky-so.webp" alt="" loading="lazy" width="112" height="59"><span><b>Đăng ký kênh nhận thông báo với sự đồng ý ký số, rút đồng ý trong 24 giờ</b><small>Mô hình tương tác</small></span></a></li><li><a href="dieu-phoi-lich-dang-kiem-khi-thai-xe-may.html"><img src="../assets/img/du-an/thumb/dieu-phoi-lich-dang-kiem-khi-thai-xe-may.webp" alt="" loading="lazy" width="112" height="59"><span><b>Điều phối lịch đăng kiểm ô tô và kiểm định khí thải xe máy, có AI Agent đặt lịch thay chủ xe</b><small>Mô hình tương tác</small></span></a></li><li><a href="doi-soat-hoa-don-dau-vao.html"><img src="../assets/img/du-an/thumb/doi-soat-hoa-don-dau-vao.webp" alt="" loading="lazy" width="112" height="59"><span><b>Trợ lý AI đối soát hoá đơn điện tử đầu vào với sổ mua hàng</b><small>Mô hình tương tác</small></span></a></li><li><a href="ke-toan-ai-mcp.html"><img src="../assets/img/du-an/thumb/ke-toan-ai-mcp.webp" alt="" loading="lazy" width="112" height="59"><span><b>Kế toán AI trên phần mềm MISA: chủ doanh nghiệp duyệt sổ sách trên điện thoại</b><small>Mô hình tương tác</small></span></a></li><li><a href="dvc-dvcbaohiemxahoi.html"><img src="../assets/img/du-an/thumb/dvc-dvcbaohiemxahoi.webp" alt="" loading="lazy" width="112" height="59"><span><b>Tra cứu và tải thông báo C12 BHXH bằng trợ lý AI</b><small>Trang sản phẩm</small></span></a></li><li><a href="dvc-misaketoan.html"><img src="../assets/img/du-an/thumb/dvc-misaketoan.webp" alt="" loading="lazy" width="112" height="59"><span><b>Hỏi số liệu tổng quan tài chính MISA Kế toán bằng trợ lý AI</b><small>Trang sản phẩm</small></span></a></li><li><a href="dvc-office365email.html"><img src="../assets/img/du-an/thumb/dvc-office365email.webp" alt="" loading="lazy" width="112" height="59"><span><b>Đọc, lọc và soạn email Microsoft 365 bằng trợ lý AI</b><small>Trang sản phẩm</small></span></a></li><li><a href="dvc-contentgenerator-phuong-an-ky-thuat.html"><img src="../assets/img/du-an/thumb/dvc-contentgenerator-phuong-an-ky-thuat.webp" alt="" loading="lazy" width="112" height="59"><span><b>Soạn phương án kỹ thuật dự án CNTT theo quy chuẩn bằng trợ lý AI</b><small>Trang sản phẩm</small></span></a></li><li><a href="quy-chuan-trinh-bay-ban-phuong-an-ky-thuat-du-an.html"><img src="../assets/img/du-an/thumb/quy-chuan-trinh-bay-ban-phuong-an-ky-thuat-du-an.webp" alt="" loading="lazy" width="112" height="59"><span><b>Quy chuẩn trình bày bản phương án kỹ thuật dự án (HTML5) và căn cứ pháp lý</b><small>Trang sản phẩm</small></span></a></li><li><a href="dvc-portalvmg.html"><img src="../assets/img/du-an/thumb/dvc-portalvmg.webp" alt="" loading="lazy" width="112" height="59"><span><b>Tra cứu số dư, lịch sử tin nhắn SMS và nhà mạng bằng trợ lý AI</b><small>Trang sản phẩm</small></span></a></li><li><a href="toripal-goc-nghi-cham-soc-tinh-than-nhan-vien.html"><img src="../assets/img/du-an/thumb/toripal-goc-nghi-cham-soc-tinh-than-nhan-vien.webp" alt="" loading="lazy" width="112" height="59"><span><b>ToriPal – góc nghỉ chăm sóc tinh thần nhân viên bằng AI</b><small>Mô hình tương tác</small></span></a></li><li><a href="dvc-gptcontentwriter-soan-bai-dang-theo-nganh-bang-tro-ly-ai.html"><img src="../assets/img/du-an/thumb/dvc-gptcontentwriter-soan-bai-dang-theo-nganh-bang-tro-ly-ai.webp" alt="" loading="lazy" width="112" height="59"><span><b>Soạn bài đăng theo ngành đăng kiểm, bảo dưỡng xe, bảo hiểm bằng trợ lý AI</b><small>Trang sản phẩm</small></span></a></li></ul><h2 style="margin-top:28px">Khám phá hạng mục liên quan</h2><p class="tt-sub">Một số dự án ở lĩnh vực khác có thể bổ trợ cho bài toán này.</p><ul><li><a href="kien-truc-du-lieu-dang-kiem.html"><img src="../assets/img/du-an/thumb/kien-truc-du-lieu-dang-kiem.webp" alt="" loading="lazy" width="112" height="59"><span><b>Kiến trúc dữ liệu đăng kiểm cho Đô thị thông minh</b><small>AI Vision &amp; VMS · Mô hình tương tác</small></span></a></li><li><a href="dat-lich-da-kenh-phan-tan.html"><img src="../assets/img/du-an/thumb/dat-lich-da-kenh-phan-tan.webp" alt="" loading="lazy" width="112" height="59"><span><b>Đặt lịch &amp; đơn hàng đa kênh, dữ liệu phân tán</b><small>Đặt lịch &amp; Điều phối · Đề xuất kiến trúc</small></span></a></li><li><a href="tran-bong-ngau-nhien.html"><img src="../assets/img/du-an/thumb/tran-bong-ngau-nhien.webp" alt="" loading="lazy" width="112" height="59"><span><b>Trận bóng ngẫu nhiên</b><small>Game &amp; Giải trí · Ứng dụng web</small></span></a></li></ul><a class="tt-more" href="../du-an-mcp-ai-agent.html">Xem toàn bộ hạng mục MCP &amp; AI Agent →</a><div class="tt-legal"><span>© CÔNG TY TNHH TORITECH · MST 0317545179</span><span>Hotline/Zalo <a href="tel:+84343902960">0343 902 960</a> · <a href="mailto:chau.nguyen@toritech.vn">chau.nguyen@toritech.vn</a></span><a href="../">Trang chủ</a><a href="../du-an.html">Tất cả dự án</a><a href="../lien-he.html">Liên hệ</a><a href="../chinh-sach-bao-ve-du-lieu-ca-nhan.html">Bảo vệ dữ liệu cá nhân</a></div></div></div><script>(function(){function fit(){var W=document.documentElement.clientWidth;["tt-top","tt-foot"].forEach(function(id){var e=document.getElementById(id);if(!e)return;e.style.marginLeft="0";e.style.width="";var r=e.getBoundingClientRect();if(Math.abs(r.left)>.5||Math.abs(r.width-W)>.5){e.style.marginLeft=(-r.left)+"px";e.style.width=W+"px";e.style.maxWidth="none"}});var t=document.getElementById("tt-top");if(t){t.style.marginTop="0";var y=t.getBoundingClientRect().top+(window.scrollY||0);if(y>.5)t.style.marginTop=(-y)+"px"}}fit();addEventListener("resize",fit);addEventListener("load",fit)})();</script>
+<!-- /toritech:foot -->
+</body>
+</html>

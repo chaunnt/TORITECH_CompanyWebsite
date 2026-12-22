@@ -239,9 +239,10 @@
       "artifact_slug": "site-dvc-contentgenerator-phuong-an-ky-thuat",
       "href": "du-an/dvc-contentgenerator-phuong-an-ky-thuat.html",
       "cat": "mcp",
-      "title": "Trợ lý AI hỗ trợ viết tài liệu trình bày phương án kỹ thuật dự án",
-      "desc": "Module ContentGenerator của connector Dịch vụ công đưa cho trợ lý AI quy chuẩn viết phương án kỹ thuật, thuyết minh giải pháp kỹ thuật cho dự án CNTT, chuyển đổi số: khung 11 mục, mẫu trang A4, căn cứ pháp lý 2026. Dự án demo miễn phí.",
-      "kind": "Trang sản phẩm"
+      "title": "Soạn phương án kỹ thuật dự án CNTT theo quy chuẩn bằng trợ lý AI",
+      "desc": "Trợ lý AI hỗ trợ nhóm viết hồ sơ soạn phương án kỹ thuật, thuyết minh giải pháp kỹ thuật cho dự án công nghệ thông tin, chuyển đổi số theo một quy chuẩn lấy qua MCP: khung 11 mục, mẫu trang A4, căn cứ pháp lý có kiểm tra. Người phụ trách duyệt. Bản demo miễn phí.",
+      "kind": "Trang sản phẩm",
+      "meta_desc": "Trợ lý AI lấy quy chuẩn trình bày qua MCP để soạn phương án kỹ thuật dự án CNTT, chuyển đổi số: khung 11 mục, mẫu A4, căn cứ pháp lý có kiểm tra. Demo miễn phí."
     },
     {
       "artifact_slug": "ad15b749-9c3d-4b97-b880-3cb6ca61974c",
@@ -267,6 +268,24 @@
       "desc": "Nhân viên dừng lại vài phút giữa ngày làm việc: một câu nhẹ cho hôm nay, vòng thở chậm và một dòng nhật ký chỉ lưu trên trình duyệt. Góc nghỉ đi kèm chương trình trợ lý AI đồng hành tinh thần; bản demo giao diện.",
       "kind": "Mô hình tương tác",
       "meta_desc": "Góc nghỉ vài phút cho nhân viên: câu nhẹ mỗi ngày, vòng thở chậm, nhật ký một dòng chỉ lưu trên trình duyệt. Đi kèm trợ lý AI đồng hành tinh thần. Bản demo."
+    },
+    {
+      "artifact_slug": "570e350b-7ab4-43d3-86ac-14c7295c7434",
+      "href": "du-an/mo-hinh-cong-chuyen-tiep-van-ban-thong-bao-da-kenh.html",
+      "cat": "mcp",
+      "title": "Gửi văn bản thông báo đến người dân qua ví điện tử và ngân hàng số",
+      "desc": "Mô hình đề xuất: cơ quan gửi văn bản một lần, cổng chuyển tiếp so khớp số căn cước và đưa văn bản đến ứng dụng ví điện tử hoặc ngân hàng số mà người dân đã tự đăng ký nhận. Mã hoá hai chặng, cán bộ theo dõi trạng thái đã tiếp nhận, đã xem trên dashboard đối soát.",
+      "kind": "Đề xuất kiến trúc",
+      "meta_desc": "Mô hình đề xuất: cơ quan gửi văn bản một lần, cổng chuyển tiếp so khớp số căn cước và đưa đến ví điện tử, ngân hàng số mà người dân đã đăng ký nhận."
+    },
+    {
+      "artifact_slug": "dvc-gptcontentwriter",
+      "href": "du-an/dvc-gptcontentwriter-soan-bai-dang-theo-nganh-bang-tro-ly-ai.html",
+      "cat": "mcp",
+      "title": "Soạn bài đăng theo ngành đăng kiểm, bảo dưỡng xe, bảo hiểm bằng trợ lý AI",
+      "desc": "Trợ lý AI hỗ trợ người phụ trách nội dung của trung tâm đăng kiểm, xưởng bảo dưỡng, đại lý bảo hiểm soạn bản nháp bài đăng theo danh mục cấu hình sẵn; chỉ soạn, không tự đăng, người dùng duyệt trước khi đăng. Bản demo miễn phí.",
+      "kind": "Trang sản phẩm",
+      "meta_desc": "Trợ lý AI soạn bản nháp bài đăng về đăng kiểm, bảo dưỡng xe, bảo hiểm theo danh mục cấu hình sẵn qua MCP; người phụ trách duyệt trước khi đăng. Demo miễn phí."
     }
   ],
   "docs": [],

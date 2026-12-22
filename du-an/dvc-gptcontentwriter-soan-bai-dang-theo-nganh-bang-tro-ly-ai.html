@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<!-- toritech:meta -->
+<meta name="description" content="Trợ lý AI soạn bản nháp bài đăng về đăng kiểm, bảo dưỡng xe, bảo hiểm theo danh mục cấu hình sẵn qua MCP; người phụ trách duyệt trước khi đăng. Demo miễn phí."><link rel="canonical" href="https://toritech.vn/du-an/dvc-gptcontentwriter-soan-bai-dang-theo-nganh-bang-tro-ly-ai.html">
+<link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml">
+<meta property="og:type" content="article"><meta property="og:site_name" content="TORITECH"><meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Soạn bài đăng theo ngành đăng kiểm, bảo dưỡng xe, bảo hiểm bằng trợ lý AI – MCP &amp; AI Agent | TORITECH"><meta property="og:description" content="Trợ lý AI soạn bản nháp bài đăng về đăng kiểm, bảo dưỡng xe, bảo hiểm theo danh mục cấu hình sẵn qua MCP; người phụ trách duyệt trước khi đăng. Demo miễn phí."><meta property="og:url" content="https://toritech.vn/du-an/dvc-gptcontentwriter-soan-bai-dang-theo-nganh-bang-tro-ly-ai.html">
+<meta property="og:image" content="https://toritech.vn/assets/img/du-an/dvc-gptcontentwriter-soan-bai-dang-theo-nganh-bang-tro-ly-ai.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Soạn bài đăng theo ngành đăng kiểm, bảo dưỡng xe, bảo hiểm bằng trợ lý AI – MCP &amp; AI Agent | TORITECH"><meta name="twitter:description" content="Trợ lý AI soạn bản nháp bài đăng về đăng kiểm, bảo dưỡng xe, bảo hiểm theo danh mục cấu hình sẵn qua MCP; người phụ trách duyệt trước khi đăng. Demo miễn phí."><meta name="twitter:image" content="https://toritech.vn/assets/img/du-an/dvc-gptcontentwriter-soan-bai-dang-theo-nganh-bang-tro-ly-ai.jpg">
+<!-- /toritech:meta -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soạn bài đăng theo ngành đăng kiểm, bảo dưỡng xe, bảo hiểm bằng trợ lý AI | TORITECH</title>
+<style>
+:root{--ink:#0f172a;--muted:#475569;--line:#e2e8f0;--bg:#f6f8fb;--brand:#0e7490;--brand2:#14b8a6;--warn:#b45309;--warnbg:#fffbeb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+.hero{background:linear-gradient(150deg,#0b1426,#12305a 60%,#0e7490);color:#e2e8f0;padding:48px 0 40px}
+.eyebrow{display:inline-block;font-size:13px;letter-spacing:.02em;background:rgba(255,255,255,.1);color:#67e8f9;padding:4px 12px;border-radius:99px}
+.hero h1{color:#fff;font-size:clamp(26px,4vw,40px);line-height:1.2;margin:14px 0 10px}
+.hero p{color:#cbd5e1;margin:0;max-width:760px}
+section{padding:40px 0}
+section.alt{background:#eef3fa}
+h2{font-size:clamp(22px,3vw,28px);line-height:1.3;margin:0 0 12px}
+h3{font-size:18px;margin:22px 0 6px}
+p{margin:0 0 14px}
+.steps{list-style:none;padding:0;margin:16px 0;display:grid;gap:10px}
+.steps li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.steps b{color:var(--brand)}
+.chat{background:#0b1426;border-radius:16px;padding:16px;display:grid;gap:10px;margin:18px 0}
+.bub{max-width:88%;padding:10px 13px;border-radius:14px;font-size:15px;line-height:1.5}
+.bub.u{justify-self:end;background:var(--brand2);color:#04201c}
+.bub.a{background:#1e2a44;color:#e2e8f0}
+.tool{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;color:#a5f3fc;background:#111c33;border:1px solid #1e2a44;border-radius:10px;padding:7px 10px;justify-self:start;max-width:100%;overflow-wrap:anywhere}
+.note{font-size:14px;color:var(--muted)}
+.card p{margin:0 0 8px}.card p:last-child{margin-bottom:0}
+.card.law{border-top:4px solid var(--brand)}
+.skip{position:absolute;left:-9999px;top:0}.skip:focus{left:8px;top:8px;z-index:2147483647;background:#fff;color:var(--ink);padding:8px 12px;border-radius:8px}
+.dflow{list-style:none;padding:0;margin:14px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
+.dflow li{flex:1 1 150px;background:#fff;border:1px solid var(--line);border-top:4px solid var(--brand2);border-radius:12px;padding:10px 12px;font-size:14.5px}
+.dflow li b{display:block;color:var(--brand)}
+.dflow li span{color:var(--muted)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.card.yes{border-left:5px solid var(--brand2)}
+.card.no{border-left:5px solid #f97316}
+.card.lim{border-left:5px solid #64748b}
+.card h3{margin-top:0}
+.card h4{margin:0 0 6px;font-size:17px}
+.card ul{margin:0;padding-left:20px}
+.disc{background:var(--warnbg);border:2px solid #f59e0b;border-radius:14px;padding:18px 20px;margin:0}
+.disc h2{color:var(--warn);font-size:20px}
+.disc ul{margin:0;padding-left:20px}
+.disc li{margin-bottom:6px}
+.cta{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.btn{display:inline-block;padding:10px 18px;border-radius:10px;text-decoration:none;font-weight:600}
+.btn.p{background:var(--brand);color:#fff}
+.btn.s{border:1px solid var(--brand);color:var(--brand);background:#fff}
+.btn:focus-visible,a:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.flow{counter-reset:f;list-style:none;padding:0;margin:14px 0;display:grid;gap:8px}
+.flow li{position:relative;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px 10px 50px}
+.flow li:before{counter-increment:f;content:counter(f);position:absolute;left:12px;top:10px;width:26px;height:26px;border-radius:50%;background:var(--brand);color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:14px}
+.flow .who{display:inline-block;font-size:12.5px;font-weight:700;padding:1px 8px;border-radius:99px;margin-right:6px}
+.who.u{background:#ccfbf1;color:#134e4a}.who.a{background:#e0e7ff;color:#3730a3}.who.s{background:#f1f5f9;color:#334155}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0}
+.faq summary{font-weight:600;cursor:pointer}
+.faq details p{margin:8px 0 0}
+@media (max-width:560px){body{font-size:16px}.bub{max-width:96%}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Soạn bài đăng theo ngành đăng kiểm, bảo dưỡng xe, bảo hiểm bằng trợ lý AI", "description": "Trợ lý AI hỗ trợ bộ phận marketing của trung tâm đăng kiểm, xưởng bảo dưỡng và đại lý bảo hiểm soạn bản nháp bài đăng theo từng danh mục nội dung qua MCP. Người duyệt trước khi đăng. Bản demo miễn phí.", "inLanguage": "vi", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "url": "https://toritech.vn/du-an/dvc-gptcontentwriter-soan-bai-dang-theo-nganh-bang-tro-ly-ai.html", "author": {"@type": "Organization", "name": "TORITECH", "url": "https://toritech.vn/"}, "publisher": {"@type": "Organization", "name": "CÔNG TY TNHH TORITECH", "url": "https://toritech.vn/"}, "about": ["Kết nối AI qua MCP", "Soạn nội dung marketing theo ngành", "Nội dung do AI tạo"], "isPartOf": {"@type": "WebPage", "name": "Dự án MCP & AI Agent", "url": "https://toritech.vn/du-an-mcp-ai-agent.html"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Trợ lý AI có tự đăng bài lên fanpage hay website không?", "acceptedAnswer": {"@type": "Answer", "text": "Không. Module chỉ soạn nội dung theo danh mục. Không có thao tác đăng, lên lịch đăng hay xoá bài; người dùng tự đăng sau khi duyệt."}}, {"@type": "Question", "name": "Có tạo được danh mục nội dung mới không?", "acceptedAnswer": {"@type": "Answer", "text": "Không qua module. Năm danh mục được cấu hình sẵn ở máy chủ connector. Đơn vị cần danh mục riêng cho ngành của mình có thể liên hệ TORITECH để trao đổi tuỳ biến."}}, {"@type": "Question", "name": "Nội dung AI soạn có chính xác không?", "acceptedAnswer": {"@type": "Answer", "text": "Không được đảm bảo. Mô hình ngôn ngữ có thể viết sai giá, ngày, quy định hoặc điều khoản bảo hiểm. Mọi bản nháp cần người có hiểu biết kiểm tra trước khi đăng."}}, {"@type": "Question", "name": "Module này khác gì trang trợ lý viết phương án kỹ thuật?", "acceptedAnswer": {"@type": "Answer", "text": "Trang này nói về soạn bài đăng truyền thông ngắn. Trang Soạn phương án kỹ thuật dự án CNTT theo quy chuẩn bằng trợ lý AI nói về tài liệu kỹ thuật dài; xem thêm tổng quan connector Dịch vụ công."}}]}</script>
+</head>
+<body>
+<!-- toritech:top -->
+<style>
+#tt-top,#tt-top :not(svg,svg *),#tt-foot,#tt-foot :not(svg,svg *){all:revert;box-sizing:border-box}
+#tt-top{display:block;width:100%;align-self:stretch;justify-self:stretch;grid-column:1/-1;margin:0;background:#0b1426;color:#e2e8f0;font:500 14px/1.4 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;border-bottom:1px solid #1e2a44;position:relative;z-index:2147483000}
+#tt-top .tt-in{max-width:1200px;margin:0 auto;padding:9px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#tt-top a{color:inherit;text-decoration:none}
+#tt-top .tt-brand{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.04em;color:#fff}
+#tt-top .tt-brand svg{width:26px;height:26px;display:block}
+#tt-top .tt-crumb{flex:1;min-width:0;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+#tt-top .tt-crumb a{color:#cbd5e1}#tt-top .tt-crumb a:hover{color:#22d3ee}
+#tt-top .tt-btn{display:inline-block;padding:6px 12px;border-radius:999px;border:1px solid #334155;font-size:13px;font-weight:600;white-space:nowrap}
+#tt-top .tt-btn:hover{border-color:#22d3ee;color:#22d3ee}
+#tt-top .tt-cta{background:#14b8a6;border-color:#14b8a6;color:#04201c}
+#tt-top .tt-cta:hover{background:#2dd4bf;color:#04201c}
+#tt-foot{display:block;width:100%;align-self:stretch;justify-self:stretch;grid-column:1/-1;margin:0;background:#0b1426;color:#cbd5e1;font:400 14px/1.55 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;position:relative;z-index:2}
+#tt-foot .tt-in{max-width:1200px;margin:0 auto;padding:32px 16px 22px}
+#tt-foot h2{margin:0 0 4px;font-size:20px;font-weight:700;color:#fff}
+#tt-foot .tt-sub{margin:0 0 18px;color:#94a3b8;font-size:13.5px}
+#tt-foot a{color:inherit;text-decoration:none}
+#tt-foot ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+#tt-foot li{margin:0;padding:0}
+#tt-foot li a{display:flex;gap:12px;align-items:flex-start;padding:10px;border:1px solid #1e2a44;border-radius:12px;background:#111c33;height:100%}
+#tt-foot li a:hover{border-color:#22d3ee}
+#tt-foot li img{width:112px;height:59px;object-fit:cover;border-radius:6px;flex:none;background:#1e2a44;display:block}
+#tt-foot li b{display:block;color:#fff;font-size:14px;font-weight:600;line-height:1.35}
+#tt-foot li small{display:block;color:#94a3b8;font-size:12px;margin-top:3px}
+#tt-foot .tt-more{display:inline-block;margin-top:16px;color:#22d3ee;font-weight:600}
+#tt-foot .tt-legal{margin-top:24px;padding-top:14px;border-top:1px solid #1e2a44;font-size:12.5px;color:#94a3b8;display:flex;gap:6px 16px;flex-wrap:wrap}
+#tt-foot .tt-legal a:hover{color:#22d3ee}
+@media print{#tt-top,#tt-foot{display:none}}
+</style>
+<div id="tt-top" role="banner"><div class="tt-in"><a class="tt-brand" href="../" aria-label="TORITECH – Trang chủ"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="tt-lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#14b8a6"/></linearGradient></defs><path d="M20 3l15 8.5v17L20 37 5 28.5v-17z" fill="url(#tt-lg)"/><path d="M20 3l15 8.5L20 20 5 11.5z" fill="#a5f3fc" opacity=".55"/><path d="M13 15h14M20 15v13" stroke="#062029" stroke-width="3.2" stroke-linecap="round"/></svg>TORITECH</a><nav class="tt-crumb" aria-label="Vị trí"><a href="../du-an.html">Dự án</a> / <a href="../du-an-mcp-ai-agent.html">MCP &amp; AI Agent</a> / Soạn bài đăng theo ngành đăng kiểm, bảo dưỡng xe, bảo hiểm bằng trợ lý AI</nav><a class="tt-btn" href="../du-an-mcp-ai-agent.html">← Về hạng mục MCP &amp; AI Agent</a><a class="tt-btn tt-cta" href="../lien-he.html">Liên hệ</a></div></div>
+<!-- /toritech:top -->
+<a class="skip" href="#noi-dung">Bỏ qua tới nội dung</a>
+
+<main id="noi-dung">
+<div class="hero"><div class="wrap">
+  <span class="eyebrow">Connector Dịch vụ công · Module 5/19 · GPTContentWriter</span>
+  <h1>Soạn bài đăng theo ngành đăng kiểm, bảo dưỡng xe và bảo hiểm bằng trợ lý AI</h1>
+  <p>Dành cho người phụ trách nội dung của trung tâm đăng kiểm, xưởng bảo dưỡng ô tô và đại lý bảo hiểm xe. Module GPTContentWriter giúp trợ lý AI soạn bản nháp bài đăng theo từng danh mục nội dung đã cấu hình sẵn: đăng kiểm, bảo dưỡng, bảo hiểm hằng ngày và giới thiệu bảo hiểm trách nhiệm dân sự ô tô. Người dùng nêu yêu cầu bằng lời, trợ lý gọi đúng danh mục và trả về bản nháp. Module chỉ soạn nội dung, không tự đăng lên website hay mạng xã hội; người phụ trách đọc, sửa và quyết định đăng. Đây là một ví dụ thuộc hướng <a href="../ket-noi-ai-voi-phan-mem-va-du-lieu-mcp.html" style="color:#67e8f9">kết nối AI với phần mềm doanh nghiệp đang dùng</a> của TORITECH, phục vụ doanh nghiệp vừa và nhỏ.</p>
+  <div class="btns"><a class="btn p" href="#hop-tac">Trao đổi triển khai</a></div>
+</div></div>
+
+<section><div class="wrap">
+  <h2>Tình huống: mỗi tuần cần vài bài đăng, nhưng không có người viết riêng</h2>
+  <p class="note">Tình huống giả định để minh hoạ.</p>
+  <p>Chị Lan phụ trách khách hàng ở một trung tâm dịch vụ xe. Fanpage và website cần bài đều đặn: nhắc chủ xe kiểm tra hạn đăng kiểm, mẹo bảo dưỡng trước chuyến đi xa, giới thiệu bảo hiểm khi khách đến làm dịch vụ. Chị không phải người viết chuyên nghiệp, và mỗi bài thường mất cả buổi: tìm ý, viết, sửa giọng văn cho hợp với trung tâm, rồi kiểm tra lại thông tin.</p>
+  <p>Khi việc trong ngày dồn lại, bài đăng là việc đầu tiên bị bỏ. Fanpage im lặng vài tuần, rồi lại đăng dồn ba bài một lúc. Giọng văn mỗi bài một kiểu vì mỗi lần một người viết.</p>
+  <p>GPTContentWriter được làm ra để phần soạn bản nháp có thể giao cho trợ lý AI theo những danh mục cố định, còn người phụ trách giữ việc quan trọng hơn: kiểm tra thông tin và quyết định đăng gì.</p>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <h2>Module GPTContentWriter làm được gì?</h2>
+  <p>Module nối trợ lý AI với hệ thống qua <b>MCP – Kết nối AI với công cụ, dữ liệu và ứng dụng</b>. MCP giúp AI kết nối với phần mềm, dữ liệu và công cụ bên ngoài để thực hiện các tác vụ theo quyền được cấp (tên đầy đủ: Model Context Protocol). Module dùng được với trợ lý AI có hỗ trợ kết nối MCP và cung cấp sáu thao tác dưới đây. Danh sách bám đúng các chức năng connector hiện có.</p>
+  <ol class="steps">
+    <li><b>1. Tạo bài viết cho danh mục Đăng kiểm.</b> Soạn nội dung bài đăng thuộc chủ đề đăng kiểm xe.</li>
+    <li><b>2. Tạo bài viết cho danh mục Bảo dưỡng.</b> Soạn nội dung bài đăng về bảo dưỡng, chăm sóc xe.</li>
+    <li><b>3. Tạo bài viết cho danh mục Daily Bảo hiểm.</b> Soạn bài đăng bảo hiểm dùng cho lịch đăng hằng ngày.</li>
+    <li><b>4. Tạo bài viết cho danh mục giới thiệu bảo hiểm trách nhiệm dân sự ô tô.</b> Soạn bài giới thiệu thêm sản phẩm bảo hiểm trách nhiệm dân sự bắt buộc của ô tô cho khách đang dùng dịch vụ (danh mục "upsale").</li>
+    <li><b>5. Tạo bài viết cho một danh mục bảo hiểm riêng.</b> Danh mục thứ năm được cấu hình theo chương trình của một nền tảng bảo hiểm; bài này dùng tên chung theo quy tắc nêu tên của TORITECH.</li>
+    <li><b>6. Kiểm tra cấu hình.</b> Thao tác kỹ thuật để thử cấu hình định tuyến của module, không dùng để soạn bài.</li>
+  </ol>
+  <p>Cả sáu thao tác nhận một khối dữ liệu đầu vào dạng tự do: connector không công bố danh sách trường cố định, nên nội dung yêu cầu (chủ đề, ý chính, đối tượng đọc…) do người dùng nêu và trợ lý chuyển vào. Mỗi danh mục đã được cấu hình sẵn ở phía máy chủ; người dùng không tạo được danh mục mới qua module. Module không có thao tác đăng bài, lên lịch đăng hay xoá bài. Mô tả của từng thao tác yêu cầu trợ lý chỉ gọi khi người dùng cho phép và xin xác nhận rõ ràng trước thao tác có thể tạo, thay đổi, xoá, gửi dữ liệu hoặc phát sinh chi phí; việc soạn bài bằng mô hình AI có thể phát sinh chi phí sử dụng.</p>
+
+  <h3>Ví dụ hội thoại</h3>
+  <div class="chat" role="group" aria-label="Ví dụ hội thoại minh hoạ">
+    <div class="bub u">Soạn giúp chị một bài nhắc chủ xe kiểm tra hạn đăng kiểm trước Tết, giọng thân thiện, khoảng 200 chữ.</div>
+    <div class="bub a">Em sẽ dùng danh mục Đăng kiểm để soạn bản nháp. Mỗi lần soạn có thể phát sinh chi phí mô hình AI. Chị đồng ý cho em tạo bài không?</div>
+    <div class="bub u">Đồng ý.</div>
+    <div class="tool">createPostContentForDangKiem (chủ đề: nhắc hạn đăng kiểm trước Tết; giọng thân thiện; khoảng 200 chữ)</div>
+    <div class="bub a">Đây là bản nháp. Em đánh dấu hai chỗ chị cần kiểm tra lại: giờ mở cửa dịp Tết và cách đặt lịch của trung tâm. Bản nháp chưa được đăng ở đâu cả.</div>
+    <div class="bub u">Thêm một bài mẹo bảo dưỡng trước chuyến về quê nữa.</div>
+    <div class="tool">createPostContentForBaoDuong (sau khi người dùng đồng ý)</div>
+  </div>
+  <p class="note">Hội thoại minh hoạ, nội dung giả lập. Tên thao tác hiển thị để người đọc thấy trợ lý gọi chức năng nào.</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Quy trình và vai trò của người dùng, trợ lý AI</h2>
+  <p>Trợ lý AI chỉ soạn bản nháp. Mọi quyết định đăng thuộc về người phụ trách nội dung. Luồng một lần soạn bài như sau:</p>
+  <ol class="flow">
+    <li><span class="who u">Người dùng</span>Nêu yêu cầu: chủ đề, ý chính, độ dài, giọng văn và kênh định đăng.</li>
+    <li><span class="who a">Trợ lý AI</span>Chọn danh mục phù hợp trong năm danh mục và xin người dùng đồng ý trước khi tạo bài.</li>
+    <li><span class="who s">Máy chủ connector</span>Soạn nội dung theo cấu hình của danh mục và trả bản nháp về trợ lý. Khi lỗi hoặc chậm, trợ lý báo lại để người dùng quyết định thử lại; nếu bản nháp lạc chủ đề, người dùng yêu cầu soạn lại với danh mục khác.</li>
+    <li><span class="who a">Trợ lý AI</span>Trình bày bản nháp, chỉ ra chỗ cần người dùng kiểm tra (giá, ngày, quy định, thông tin liên hệ).</li>
+    <li><span class="who u">Người dùng</span>Đọc, sửa, đối chiếu thông tin và tự đăng lên kênh của đơn vị. Nội dung bảo hiểm nên được người có chuyên môn duyệt.</li>
+  </ol>
+  <h3>Người dùng cần cung cấp gì, nhận lại gì</h3>
+  <div class="grid2">
+    <div class="card"><h4>Đầu vào</h4><p>Yêu cầu bằng lời: chủ đề, ý chính, đối tượng đọc, độ dài mong muốn. Không cần đăng nhập tài khoản riêng của người dùng; module dùng khoá kết nối của connector.</p></div>
+    <div class="card"><h4>Đầu ra</h4><p>Nội dung bài đăng dạng chữ để người dùng xem và chỉnh sửa. Module không trả về ảnh; ảnh có chữ thuộc một module khác của connector.</p></div>
+  </div>
+
+  <h3>Dữ liệu đi qua đâu</h3>
+  <ol class="dflow" aria-label="Sơ đồ đường đi dữ liệu, giải thích bằng chữ ở đoạn ngay dưới">
+    <li><b>Người dùng</b><span>nêu yêu cầu, duyệt bản nháp</span></li>
+    <li><b>Nền tảng trợ lý AI</b><span>lưu hội thoại theo chính sách nhà cung cấp</span></li>
+    <li><b>Máy chủ connector TORITECH</b><span>soạn nội dung theo cấu hình danh mục</span></li>
+    <li><b>Kênh đăng của đơn vị</b><span>người dùng tự đăng sau khi duyệt</span></li>
+  </ol>
+  <p>Yêu cầu của người dùng đi qua nền tảng trợ lý AI đang dùng, nơi hội thoại được lưu theo chính sách của nhà cung cấp đó, rồi tới máy chủ connector Dịch vụ công của TORITECH để soạn nội dung. Connector không công bố nhà cung cấp mô hình ngôn ngữ dùng để soạn bài trong bản demo. Vì vậy người dùng không nên đưa dữ liệu cá nhân của khách hàng (tên, số điện thoại, biển số) vào yêu cầu soạn bài. Bản nháp chỉ ra ngoài khi người dùng tự đăng.</p>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <h2>Lợi ích khi sử dụng</h2>
+  <h3>Ai hưởng lợi</h3>
+  <p><b>Người phụ trách nội dung</b> của trung tâm đăng kiểm, xưởng bảo dưỡng có bản nháp để sửa thay vì bắt đầu từ trang trắng. <b>Đại lý bảo hiểm</b> có bài giới thiệu sản phẩm đều đặn cho lịch đăng hằng ngày. <b>Chủ doanh nghiệp nhỏ</b> giữ được kênh truyền thông hoạt động mà không cần tuyển người viết riêng.</p>
+
+  <h3>Tiết kiệm ở bước nào</h3>
+  <p>Với người không chuyên viết, tìm ý và viết bản đầu tiên thường là phần khó bắt đầu nhất. Trợ lý đảm nhận bước này theo danh mục đã cấu hình, nên người dùng dành thời gian cho việc sửa và kiểm tra thông tin, là phần cần hiểu biết về đơn vị mình.</p>
+
+  <h3>Giảm sai sót gì</h3>
+  <p>Mỗi danh mục có cấu hình riêng ở phía máy chủ, nên các bài cùng chủ đề được soạn theo cùng một cấu hình thay vì theo cách gõ yêu cầu của từng người; mức đồng đều thực tế chưa được TORITECH đo. Bước duyệt bắt buộc của người dùng giúp chặn thông tin sai trước khi lên kênh. Module không có thao tác đăng, nên trợ lý không thể đăng nhầm bài chưa duyệt qua module này.</p>
+
+  <h3>Chạy định kỳ</h3>
+  <p>Nếu nền tảng AI đang dùng có tính năng lịch tự động và cho phép gọi connector theo quyền đã cấp, có thể đặt lịch để trợ lý soạn sẵn bản nháp bài bảo hiểm mỗi sáng hoặc bài nhắc đăng kiểm đầu tuần. Khi chạy theo lịch, không có người bấm đồng ý cho từng lần gọi, nên người dùng cần duyệt trước chính lịch chạy: danh mục nào, bao nhiêu bài, chi phí mỗi lần chạy. Lịch chỉ tạo bản nháp; việc đăng vẫn do người duyệt làm.</p>
+
+  <h3>Làm tay và dùng module khác nhau ở đâu</h3>
+  <div class="grid2">
+    <div class="card"><h4>Bài nhắc đăng kiểm</h4><p>Làm tay: tìm ý, viết, sửa nhiều lần. Dùng module: nêu chủ đề, nhận bản nháp, sửa và kiểm tra thông tin rồi đăng.</p></div>
+    <div class="card"><h4>Lịch đăng bảo hiểm hằng ngày</h4><p>Làm tay: dễ bỏ ngày khi bận. Dùng module: đặt lịch soạn nháp (nếu nền tảng AI hỗ trợ lịch), người duyệt chọn bài đăng.</p></div>
+    <div class="card"><h4>Giới thiệu thêm bảo hiểm cho khách</h4><p>Làm tay: mỗi người viết một kiểu. Dùng module: danh mục riêng giữ cấu trúc bài thống nhất; người có chuyên môn bảo hiểm duyệt nội dung.</p></div>
+    <div class="card"><h4>Bài bảo dưỡng theo mùa</h4><p>Làm tay: viết lại từ đầu mỗi mùa. Dùng module: yêu cầu bản nháp theo dịp (mùa mưa, trước Tết), rồi bổ sung kinh nghiệm thực tế của xưởng.</p></div>
+  </div>
+  <p class="note">TORITECH chưa đo thời gian thực tế cho module này nên bài không nêu số phút tiết kiệm. Kết quả đo, khi có, sẽ được công bố ở trang benchmark riêng kèm phương pháp và điều kiện thử.</p>
+</div></section>
+
+<section id="tuan-thu"><div class="wrap">
+  <h2>Tuân thủ pháp luật và bảo vệ dữ liệu</h2>
+  <p>Bài đăng do AI soạn vẫn là nội dung của đơn vị đăng. Đơn vị dùng module chịu trách nhiệm về tính chính xác, việc ghi nhận nội dung do AI tạo và quy định quảng cáo khi bài có tính chất quảng cáo. TORITECH cung cấp bản demo kết nối và không thay đơn vị xác nhận tuân thủ. Các văn bản dưới đây cần được sàng lọc theo phạm vi sử dụng thực tế (cập nhật ngày 23/12/2026).</p>
+  <div class="grid2">
+    <div class="card law"><h3>Nội dung do AI tạo</h3><p><a href="https://thuvienphapluat.vn/van-ban/Cong-nghe-thong-tin/Luat-Tri-tue-nhan-tao-2025-so-134-2025-QH15-679013.aspx" rel="noopener">Luật Trí tuệ nhân tạo số 134/2025/QH15</a>, hiệu lực từ 01/03/2026, có quy định về minh bạch và gắn nhãn nội dung do AI tạo ra. Đơn vị cần xem bài đăng của mình có thuộc trường hợp phải ghi nhận hay không trước khi đăng.</p></div>
+    <div class="card law"><h3>Quảng cáo</h3><p><a href="https://thuvienphapluat.vn/van-ban/Thuong-mai/Luat-Quang-cao-sua-doi-2025-so-75-2025-QH15-555035.aspx" rel="noopener">Luật sửa đổi, bổ sung một số điều của Luật Quảng cáo số 75/2025/QH15</a>, hiệu lực từ 01/01/2026. Áp dụng khi bài giới thiệu dịch vụ, sản phẩm bảo hiểm có tính chất quảng cáo; đơn vị cần kiểm tra nội dung, cách ghi nhận quảng cáo trên mạng và ngày hiệu lực của các điều khoản liên quan.</p></div>
+    <div class="card law"><h3>Kinh doanh bảo hiểm</h3><p><a href="https://binhphuoc.gov.vn/uploads/binhphuoc/news/2024_04/08-2022-qh15.pdf" rel="noopener">Luật Kinh doanh bảo hiểm số 08/2022/QH15</a>, hiệu lực từ 01/01/2023. Bài giới thiệu sản phẩm bảo hiểm cần đúng thông tin sản phẩm và quy định về tư vấn, giới thiệu bảo hiểm; nên do người có chuyên môn bảo hiểm duyệt.</p></div>
+    <div class="card law"><h3>Dữ liệu cá nhân</h3><p><a href="https://vanban.chinhphu.vn/?docid=214590&amp;pageid=27160" rel="noopener">Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15</a> và <a href="https://vanban.chinhphu.vn/?classid=1&amp;docid=216387&amp;pageid=27160" rel="noopener">Nghị định 356/2025/NĐ-CP</a>, hiệu lực từ 01/01/2026. Liên quan nếu người dùng đưa thông tin khách hàng vào yêu cầu soạn bài; khuyến nghị không làm vậy.</p></div>
+    <div class="card law"><h3>An ninh mạng và dữ liệu</h3><p><a href="https://vanban.chinhphu.vn/?classid=1&amp;docid=216499&amp;pageid=27160" rel="noopener">Luật An ninh mạng số 116/2025/QH15</a> (hiệu lực 01/07/2026) và <a href="https://chinhphu.vn/?classid=1&amp;docid=212488&amp;pageid=27160&amp;typegroupid=3" rel="noopener">Luật Dữ liệu số 60/2024/QH15</a> (hiệu lực 01/07/2025). Liên quan tới nội dung đăng trên không gian mạng và cách đơn vị quản lý dữ liệu.</p></div>
+    <div class="card law"><h3>Sắp có hiệu lực</h3><p><a href="https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/12/luat39.signed.pdf" rel="noopener">Luật An ninh dữ liệu số 39/2026/QH16</a> có hiệu lực từ 01/07/2027, chưa áp dụng tại thời điểm viết.</p></div>
+  </div>
+  <p class="note">Phần này giúp sàng lọc văn bản liên quan, không phải ý kiến pháp lý hay tuyên bố đã tuân thủ. Xem thêm <a href="../chinh-sach-bao-ve-du-lieu-ca-nhan.html">Chính sách bảo vệ dữ liệu cá nhân</a>, <a href="../chinh-sach-bao-mat-ai-mcp.html">Chính sách bảo mật AI/MCP</a> và <a href="../thoa-thuan-xu-ly-du-lieu-dpa.html">Thoả thuận xử lý dữ liệu</a> của TORITECH.</p>
+</div></section>
+
+<section class="faq"><div class="wrap">
+  <h2>Câu hỏi thường gặp</h2>
+  <details><summary>Trợ lý AI có tự đăng bài lên fanpage hay website không?</summary><p>Không. Module chỉ soạn nội dung theo danh mục. Không có thao tác đăng, lên lịch đăng hay xoá bài; người dùng tự đăng sau khi duyệt.</p></details>
+  <details><summary>Có tạo được danh mục nội dung mới không?</summary><p>Không qua module. Năm danh mục được cấu hình sẵn ở máy chủ connector. Đơn vị cần danh mục riêng cho ngành của mình có thể liên hệ TORITECH để trao đổi tuỳ biến.</p></details>
+  <details><summary>Nội dung AI soạn có chính xác không?</summary><p>Không được đảm bảo. Mô hình ngôn ngữ có thể viết sai giá, ngày, quy định hoặc điều khoản bảo hiểm. Mọi bản nháp cần người có hiểu biết kiểm tra trước khi đăng.</p></details>
+  <details><summary>Module này khác gì trang trợ lý viết phương án kỹ thuật?</summary><p>Trang này nói về soạn bài đăng truyền thông ngắn. Trang <a href="dvc-contentgenerator-phuong-an-ky-thuat.html">Soạn phương án kỹ thuật dự án CNTT theo quy chuẩn bằng trợ lý AI</a> nói về tài liệu kỹ thuật dài; xem thêm tổng quan <a href="dvc-connector-ai.html">connector Dịch vụ công</a>.</p></details>
+</div></section>
+
+<section class="alt" id="phan-bien"><div class="wrap">
+  <h2>Phản biện: có thật sự cần module này?</h2>
+  <div class="grid2">
+    <div class="card yes">
+      <h3>Vì sao nên dùng</h3>
+        <p>Với đơn vị dịch vụ xe nhỏ, kênh truyền thông thường im lặng không phải vì thiếu điều để nói mà vì thiếu thời gian viết. Có sẵn bản nháp theo đúng chủ đề ngành giúp duy trì nhịp đăng đều.</p>
+        <p>Danh mục đã cấu hình sẵn cho từng chủ đề, nên người dùng không phải tự viết câu lệnh dài cho AI mỗi lần.</p>
+        <p>Module không có thao tác đăng: rủi ro "AI tự đăng bài sai" bị loại khỏi thiết kế, người duyệt luôn là bước cuối.</p>
+    </div>
+    <div class="card no">
+      <h3>Nếu không dùng thì sao</h3>
+        <p>Bài đăng tiếp tục phụ thuộc vào lúc người phụ trách rảnh; mùa cao điểm đăng kiểm, khi khách cần nhắc hạn nhất, lại là lúc nhân viên bận nhất và kênh dễ bỏ trống.</p>
+        <p>Mỗi người viết một kiểu, khách khó nhận ra giọng của đơn vị. Bài giới thiệu bảo hiểm viết vội dễ thiếu thông tin hoặc hứa quá mức.</p>
+        <p>Đơn vị có thể dùng các công cụ AI rời rạc, mỗi người một tài khoản, khó thống nhất cách viết và khó biết nội dung nào do AI soạn.</p>
+    </div>
+    <div class="card lim">
+      <h3>Giới hạn cần nói rõ</h3>
+        <p>Nội dung do mô hình ngôn ngữ soạn có thể sai hoặc chung chung; module không kiểm tra giá, ngày, quy định hay điều khoản bảo hiểm.</p>
+        <p>Chỉ có năm danh mục cố định, phù hợp ngành dịch vụ xe và bảo hiểm; ngành khác cần tuỳ biến.</p>
+        <p>Phụ thuộc máy chủ connector và mô hình AI phía sau: có thể chậm, lỗi hoặc phát sinh chi phí mỗi lần soạn.</p>
+        <p>Không thay người có chuyên môn: bài về bảo hiểm và quy định đăng kiểm cần người hiểu nghiệp vụ duyệt.</p>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="disc" role="note" aria-label="Tuyên bố miễn trừ trách nhiệm">
+    <h2>DISCLAIMER – Tuyên bố miễn trừ trách nhiệm</h2>
+    <ul>
+      <li>Đây là <b>DỰ ÁN DEMO</b>, cung cấp <b>MIỄN PHÍ</b>, chỉ nhằm minh hoạ khả năng kết nối trợ lý AI với công cụ soạn nội dung.</li>
+      <li>TORITECH không cam kết về tính sẵn sàng, tính chính xác hay tính liên tục của module.</li>
+      <li>TORITECH <b>không chịu trách nhiệm</b> về bất kỳ kết quả, thiệt hại hay hệ quả nào phát sinh khi sử dụng, bao gồm nội dung do module soạn và việc đăng nội dung đó.</li>
+      <li>Người dùng tự chịu trách nhiệm với tài khoản, dữ liệu và nội dung mình đăng.</li>
+      <li>Đây không phải sản phẩm hay dịch vụ chính thức của cơ quan nhà nước hay của nhà cung cấp nền tảng, mô hình AI được kết nối.</li>
+      <li>Các tên gọi, nhãn hiệu được nhắc đến thuộc về chủ sở hữu tương ứng và chỉ dùng để mô tả chức năng.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="alt" id="hop-tac"><div class="wrap">
+  <div class="cta">
+    <h2>Hợp tác triển khai</h2>
+    <p>Doanh nghiệp, đơn vị muốn hợp tác triển khai hoặc tuỳ biến, vui lòng liên hệ Công ty TORITECH.</p>
+    <div class="btns">
+      <a class="btn p" href="mailto:chau.nguyen@toritech.vn?subject=H%E1%BB%A3p%20t%C3%A1c%20module%20GPTContentWriter">Email chau.nguyen@toritech.vn</a>
+      <a class="btn s" href="../lien-he.html?topic=mcp">Trang liên hệ TORITECH</a>
+    </div>
+  </div>
+</div></section>
+
+</main>
+<!-- toritech:foot -->
+<div id="tt-foot" role="contentinfo"><div class="tt-in"><h2>Cùng hạng mục: MCP &amp; AI Agent</h2><p class="tt-sub">Các dự án và hồ sơ khác của TORITECH trong hạng mục này.</p><ul><li><a href="van-thu-so-vi-pham-giao-thong.html"><img src="../assets/img/du-an/thumb/van-thu-so-vi-pham-giao-thong.webp" alt="" loading="lazy" width="112" height="59"><span><b>Văn thư số xử lý vi phạm giao thông</b><small>Mô phỏng 2.5D</small></span></a></li><li><a href="dvc-connector-ai.html"><img src="../assets/img/du-an/thumb/dvc-connector-ai.webp" alt="" loading="lazy" width="112" height="59"><span><b>DVC Connector – Tự động hoá dịch vụ công bằng AI</b><small>Trang sản phẩm</small></span></a></li><li><a href="claude-van-hanh-nhan-tin-cskh-mcp.html"><img src="../assets/img/du-an/thumb/claude-van-hanh-nhan-tin-cskh-mcp.webp" alt="" loading="lazy" width="112" height="59"><span><b>AI Agent vận hành hệ thống nhắn tin CSKH: Zalo OA, SMS, Email</b><small>Mô phỏng 2.5D</small></span></a></li><li><a href="tro-ly-ai-van-hanh-nen-tang-nhan-tin-sms-vmg.html"><img src="../assets/img/du-an/thumb/tro-ly-ai-van-hanh-nen-tang-nhan-tin-sms-vmg.webp" alt="" loading="lazy" width="112" height="59"><span><b>Trợ lý AI hỗ trợ vận hành Nền tảng nhắn tin SMS của VMG</b><small>Trang sản phẩm</small></span></a></li><li><a href="tu-dong-ban-bao-hiem-xe-qua-zalo.html"><img src="../assets/img/du-an/thumb/tu-dong-ban-bao-hiem-xe-qua-zalo.webp" alt="" loading="lazy" width="112" height="59"><span><b>Tự động bán bảo hiểm xe qua Zalo</b><small>Trang sản phẩm</small></span></a></li><li><a href="tro-ly-giao-thong-bao-hiem-tnds.html"><img src="../assets/img/du-an/thumb/tro-ly-giao-thong-bao-hiem-tnds.webp" alt="" loading="lazy" width="112" height="59"><span><b>Tặng gói trợ lý giao thông kèm bảo hiểm TNDS ô tô, xe máy</b><small>Mô hình tương tác</small></span></a></li><li><a href="ai-ho-tro-thu-tuc-hanh-chinh-cong.html"><img src="../assets/img/du-an/thumb/ai-ho-tro-thu-tuc-hanh-chinh-cong.webp" alt="" loading="lazy" width="112" height="59"><span><b>Mô hình AI hỗ trợ thủ tục hành chính công</b><small>Mô hình tương tác</small></span></a></li><li><a href="tro-ly-dong-hanh-tinh-than.html"><img src="../assets/img/du-an/thumb/tro-ly-dong-hanh-tinh-than.webp" alt="" loading="lazy" width="112" height="59"><span><b>Trợ lý AI đồng hành tinh thần cho người đi làm</b><small>Mô hình tương tác</small></span></a></li><li><a href="cong-chuyen-tiep-thong-bao-thue.html"><img src="../assets/img/du-an/thumb/cong-chuyen-tiep-thong-bao-thue.webp" alt="" loading="lazy" width="112" height="59"><span><b>Cổng chuyển tiếp thông báo thuế lên ứng dụng ngân hàng, ví điện tử</b><small>Mô hình tương tác</small></span></a></li><li><a href="tro-ly-ai-thue-ho-kinh-doanh.html"><img src="../assets/img/du-an/thumb/tro-ly-ai-thue-ho-kinh-doanh.webp" alt="" loading="lazy" width="112" height="59"><span><b>Trợ lý AI thuế cho hộ kinh doanh: nhắc hạn, tổng hợp doanh thu, chuẩn bị tờ khai</b><small>Mô hình tương tác</small></span></a></li><li><a href="dang-ky-kenh-nhan-thong-bao-dong-y-ky-so.html"><img src="../assets/img/du-an/thumb/dang-ky-kenh-nhan-thong-bao-dong-y-ky-so.webp" alt="" loading="lazy" width="112" height="59"><span><b>Đăng ký kênh nhận thông báo với sự đồng ý ký số, rút đồng ý trong 24 giờ</b><small>Mô hình tương tác</small></span></a></li><li><a href="dieu-phoi-lich-dang-kiem-khi-thai-xe-may.html"><img src="../assets/img/du-an/thumb/dieu-phoi-lich-dang-kiem-khi-thai-xe-may.webp" alt="" loading="lazy" width="112" height="59"><span><b>Điều phối lịch đăng kiểm ô tô và kiểm định khí thải xe máy, có AI Agent đặt lịch thay chủ xe</b><small>Mô hình tương tác</small></span></a></li><li><a href="doi-soat-hoa-don-dau-vao.html"><img src="../assets/img/du-an/thumb/doi-soat-hoa-don-dau-vao.webp" alt="" loading="lazy" width="112" height="59"><span><b>Trợ lý AI đối soát hoá đơn điện tử đầu vào với sổ mua hàng</b><small>Mô hình tương tác</small></span></a></li><li><a href="ke-toan-ai-mcp.html"><img src="../assets/img/du-an/thumb/ke-toan-ai-mcp.webp" alt="" loading="lazy" width="112" height="59"><span><b>Kế toán AI trên phần mềm MISA: chủ doanh nghiệp duyệt sổ sách trên điện thoại</b><small>Mô hình tương tác</small></span></a></li><li><a href="dvc-dvcbaohiemxahoi.html"><img src="../assets/img/du-an/thumb/dvc-dvcbaohiemxahoi.webp" alt="" loading="lazy" width="112" height="59"><span><b>Tra cứu và tải thông báo C12 BHXH bằng trợ lý AI</b><small>Trang sản phẩm</small></span></a></li><li><a href="dvc-misaketoan.html"><img src="../assets/img/du-an/thumb/dvc-misaketoan.webp" alt="" loading="lazy" width="112" height="59"><span><b>Hỏi số liệu tổng quan tài chính MISA Kế toán bằng trợ lý AI</b><small>Trang sản phẩm</small></span></a></li><li><a href="dvc-office365email.html"><img src="../assets/img/du-an/thumb/dvc-office365email.webp" alt="" loading="lazy" width="112" height="59"><span><b>Đọc, lọc và soạn email Microsoft 365 bằng trợ lý AI</b><small>Trang sản phẩm</small></span></a></li><li><a href="dvc-contentgenerator-phuong-an-ky-thuat.html"><img src="../assets/img/du-an/thumb/dvc-contentgenerator-phuong-an-ky-thuat.webp" alt="" loading="lazy" width="112" height="59"><span><b>Soạn phương án kỹ thuật dự án CNTT theo quy chuẩn bằng trợ lý AI</b><small>Trang sản phẩm</small></span></a></li><li><a href="quy-chuan-trinh-bay-ban-phuong-an-ky-thuat-du-an.html"><img src="../assets/img/du-an/thumb/quy-chuan-trinh-bay-ban-phuong-an-ky-thuat-du-an.webp" alt="" loading="lazy" width="112" height="59"><span><b>Quy chuẩn trình bày bản phương án kỹ thuật dự án (HTML5) và căn cứ pháp lý</b><small>Trang sản phẩm</small></span></a></li><li><a href="dvc-portalvmg.html"><img src="../assets/img/du-an/thumb/dvc-portalvmg.webp" alt="" loading="lazy" width="112" height="59"><span><b>Tra cứu số dư, lịch sử tin nhắn SMS và nhà mạng bằng trợ lý AI</b><small>Trang sản phẩm</small></span></a></li><li><a href="toripal-goc-nghi-cham-soc-tinh-than-nhan-vien.html"><img src="../assets/img/du-an/thumb/toripal-goc-nghi-cham-soc-tinh-than-nhan-vien.webp" alt="" loading="lazy" width="112" height="59"><span><b>ToriPal – góc nghỉ chăm sóc tinh thần nhân viên bằng AI</b><small>Mô hình tương tác</small></span></a></li><li><a href="mo-hinh-cong-chuyen-tiep-van-ban-thong-bao-da-kenh.html"><img src="../assets/img/du-an/thumb/mo-hinh-cong-chuyen-tiep-van-ban-thong-bao-da-kenh.webp" alt="" loading="lazy" width="112" height="59"><span><b>Gửi văn bản thông báo đến người dân qua ví điện tử và ngân hàng số</b><small>Đề xuất kiến trúc</small></span></a></li></ul><h2 style="margin-top:28px">Khám phá hạng mục liên quan</h2><p class="tt-sub">Một số dự án ở lĩnh vực khác có thể bổ trợ cho bài toán này.</p><ul><li><a href="kien-truc-du-lieu-dang-kiem.html"><img src="../assets/img/du-an/thumb/kien-truc-du-lieu-dang-kiem.webp" alt="" loading="lazy" width="112" height="59"><span><b>Kiến trúc dữ liệu đăng kiểm cho Đô thị thông minh</b><small>AI Vision &amp; VMS · Mô hình tương tác</small></span></a></li><li><a href="dat-lich-da-kenh-phan-tan.html"><img src="../assets/img/du-an/thumb/dat-lich-da-kenh-phan-tan.webp" alt="" loading="lazy" width="112" height="59"><span><b>Đặt lịch &amp; đơn hàng đa kênh, dữ liệu phân tán</b><small>Đặt lịch &amp; Điều phối · Đề xuất kiến trúc</small></span></a></li><li><a href="tran-bong-ngau-nhien.html"><img src="../assets/img/du-an/thumb/tran-bong-ngau-nhien.webp" alt="" loading="lazy" width="112" height="59"><span><b>Trận bóng ngẫu nhiên</b><small>Game &amp; Giải trí · Ứng dụng web</small></span></a></li></ul><a class="tt-more" href="../du-an-mcp-ai-agent.html">Xem toàn bộ hạng mục MCP &amp; AI Agent →</a><div class="tt-legal"><span>© CÔNG TY TNHH TORITECH · MST 0317545179</span><span>Hotline/Zalo <a href="tel:+84343902960">0343 902 960</a> · <a href="mailto:chau.nguyen@toritech.vn">chau.nguyen@toritech.vn</a></span><a href="../">Trang chủ</a><a href="../du-an.html">Tất cả dự án</a><a href="../lien-he.html">Liên hệ</a><a href="../chinh-sach-bao-ve-du-lieu-ca-nhan.html">Bảo vệ dữ liệu cá nhân</a></div></div></div><script>(function(){function fit(){var W=document.documentElement.clientWidth;["tt-top","tt-foot"].forEach(function(id){var e=document.getElementById(id);if(!e)return;e.style.marginLeft="0";e.style.width="";var r=e.getBoundingClientRect();if(Math.abs(r.left)>.5||Math.abs(r.width-W)>.5){e.style.marginLeft=(-r.left)+"px";e.style.width=W+"px";e.style.maxWidth="none"}});var t=document.getElementById("tt-top");if(t){t.style.marginTop="0";var y=t.getBoundingClientRect().top+(window.scrollY||0);if(y>.5)t.style.marginTop=(-y)+"px"}}fit();addEventListener("resize",fit);addEventListener("load",fit)})();</script>
+<!-- /toritech:foot -->
+</body>
+</html>
