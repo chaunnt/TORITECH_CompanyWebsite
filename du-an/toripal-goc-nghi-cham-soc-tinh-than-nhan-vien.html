@@ -6,12 +6,12 @@
 <meta name="description" content="Góc nghỉ vài phút cho nhân viên: câu nhẹ mỗi ngày, vòng thở chậm, nhật ký một dòng chỉ lưu trên trình duyệt. Đi kèm trợ lý AI đồng hành tinh thần. Bản demo."><link rel="canonical" href="https://toritech.vn/du-an/toripal-goc-nghi-cham-soc-tinh-than-nhan-vien.html">
 <link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml">
 <meta property="og:type" content="article"><meta property="og:site_name" content="TORITECH"><meta property="og:locale" content="vi_VN">
-<meta property="og:title" content="ToriPal – góc nghỉ vài phút trong chăm sóc tinh thần nhân viên bằng AI – MCP &amp; AI Agent | TORITECH"><meta property="og:description" content="Góc nghỉ vài phút cho nhân viên: câu nhẹ mỗi ngày, vòng thở chậm, nhật ký một dòng chỉ lưu trên trình duyệt. Đi kèm trợ lý AI đồng hành tinh thần. Bản demo."><meta property="og:url" content="https://toritech.vn/du-an/toripal-goc-nghi-cham-soc-tinh-than-nhan-vien.html">
+<meta property="og:title" content="ToriPal – góc nghỉ chăm sóc tinh thần nhân viên bằng AI – MCP &amp; AI Agent | TORITECH"><meta property="og:description" content="Góc nghỉ vài phút cho nhân viên: câu nhẹ mỗi ngày, vòng thở chậm, nhật ký một dòng chỉ lưu trên trình duyệt. Đi kèm trợ lý AI đồng hành tinh thần. Bản demo."><meta property="og:url" content="https://toritech.vn/du-an/toripal-goc-nghi-cham-soc-tinh-than-nhan-vien.html">
 <meta property="og:image" content="https://toritech.vn/assets/img/du-an/toripal-goc-nghi-cham-soc-tinh-than-nhan-vien.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="ToriPal – góc nghỉ vài phút trong chăm sóc tinh thần nhân viên bằng AI – MCP &amp; AI Agent | TORITECH"><meta name="twitter:description" content="Góc nghỉ vài phút cho nhân viên: câu nhẹ mỗi ngày, vòng thở chậm, nhật ký một dòng chỉ lưu trên trình duyệt. Đi kèm trợ lý AI đồng hành tinh thần. Bản demo."><meta name="twitter:image" content="https://toritech.vn/assets/img/du-an/toripal-goc-nghi-cham-soc-tinh-than-nhan-vien.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="ToriPal – góc nghỉ chăm sóc tinh thần nhân viên bằng AI – MCP &amp; AI Agent | TORITECH"><meta name="twitter:description" content="Góc nghỉ vài phút cho nhân viên: câu nhẹ mỗi ngày, vòng thở chậm, nhật ký một dòng chỉ lưu trên trình duyệt. Đi kèm trợ lý AI đồng hành tinh thần. Bản demo."><meta name="twitter:image" content="https://toritech.vn/assets/img/du-an/toripal-goc-nghi-cham-soc-tinh-than-nhan-vien.jpg">
 <!-- /toritech:meta -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ToriPal – góc nghỉ vài phút trong chương trình chăm sóc tinh thần nhân viên bằng AI</title>
+<title>ToriPal: góc nghỉ chăm sóc tinh thần nhân viên bằng AI | TORITECH</title>
 <style>
 :root{--sky1:#f6c7a8;--sky2:#7fb3b8;--hill1:#4f7f7a;--hill2:#2f5b5a;--water:#9cc3c2;--sun:#fff1d6;--ink:#183235;--soft:#46605f;--bg:#eef3f0;--card:#ffffff;--accent:#e9785c}
 body.dusk,body.night{--ink:#f2ece2;--soft:#b9c8c4;--bg:#132a2d;--card:#1b3639}
@@ -27,7 +27,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-app
 body.dusk .greet,body.night .greet{color:#f7f1e6}
 .greet .sub{font-size:clamp(18px,2.6vw,22px);font-weight:600;margin:8px 0 0;max-width:30ch}
 .greet small{font-weight:600;opacity:.8;font-size:15px}
-h1{font-size:clamp(30px,5vw,46px);line-height:1.1;font-weight:800;margin:6px 0 0;max-width:18ch}
+h1{font-size:clamp(26px,4.2vw,40px);line-height:1.15;font-weight:800;margin:6px 0 0;max-width:24ch}
 main{max-width:720px;margin:0 auto;padding:44px 20px 30px;display:grid;gap:56px}
 .line{font-size:clamp(21px,3vw,26px);line-height:1.5;font-weight:600;margin:0}
 .lbl{font-size:14px;font-weight:700;color:var(--soft);margin:0 0 10px}
@@ -45,6 +45,9 @@ textarea{width:100%;min-height:96px;font:17px/1.6 system-ui,sans-serif;padding:1
 .kept li{background:var(--card);border-radius:16px;padding:12px 16px}
 .kept span{display:block;font-size:13px;color:var(--soft)}
 footer{max-width:720px;margin:0 auto;padding:0 20px 40px;font-size:14px;color:var(--soft)}
+.intro{font-size:16px}
+.intro p{margin:0 0 8px}.intro a{color:inherit;font-weight:700}.intro .meta{font-size:13px;color:var(--soft);margin:0}
+.art details{background:var(--card);border-radius:16px;padding:12px 16px;margin:8px 0}.art summary{font-weight:700;cursor:pointer}.art details p{margin:8px 0 0}
 .art{max-width:760px;margin:0 auto;padding:10px 20px 20px;display:grid;gap:36px}
 .art h2{font-size:clamp(22px,3vw,28px);line-height:1.3;margin:0 0 10px}
 .art h3{font-size:18px;margin:0 0 6px}
@@ -60,6 +63,8 @@ footer{max-width:720px;margin:0 auto;padding:0 20px 40px;font-size:14px;color:va
 #sunG{animation:drift 9s ease-in-out infinite alternate}
 @media(prefers-reduced-motion:reduce){.orb,.orb.out,body{transition:none}#sunG{animation:none}}
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "ToriPal", "alternateName": "ToriPal – góc nghỉ vài phút", "url": "https://toritech.vn/du-an/toripal-goc-nghi-cham-soc-tinh-than-nhan-vien.html", "applicationCategory": "HealthApplication", "operatingSystem": "Trình duyệt web", "inLanguage": "vi", "isAccessibleForFree": true, "description": "Trang nghỉ ngắn cho nhân viên: câu nhẹ mỗi ngày, vòng thở chậm, nhật ký một dòng chỉ lưu trên trình duyệt. Đi kèm chương trình trợ lý AI đồng hành tinh thần của TORITECH. Bản demo giao diện, không gọi AI.", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "creator": {"@type": "Organization", "name": "TORITECH", "legalName": "CÔNG TY TNHH TORITECH", "url": "https://toritech.vn/"}, "isPartOf": {"@type": "WebPage", "name": "Trợ lý AI đồng hành tinh thần cho người đi làm", "url": "https://toritech.vn/du-an/tro-ly-dong-hanh-tinh-than.html"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "AI chăm sóc tinh thần nhân viên là gì?", "acceptedAnswer": {"@type": "Answer", "text": "Là chương trình dùng trợ lý AI gửi cho nhân viên vài lời nhắn ngắn mỗi tuần, nhớ những gì từng người đã kể và dẫn họ theo một lộ trình nhỏ; doanh nghiệp chỉ nhận báo cáo tổng hợp ẩn danh. ToriPal là góc nghỉ đi kèm chương trình đó."}}, {"@type": "Question", "name": "ToriPal có dùng AI không?", "acceptedAnswer": {"@type": "Answer", "text": "Bản demo hiện tại không gọi AI. Câu trong ngày được chọn từ danh sách viết sẵn theo ngày; việc ghép với trợ lý AI đồng hành là hướng triển khai đề xuất."}}, {"@type": "Question", "name": "Dòng nhật ký tôi viết được lưu ở đâu, ai đọc được?", "acceptedAnswer": {"@type": "Answer", "text": "Chỉ lưu trong bộ nhớ trình duyệt trên máy đang dùng, không gửi về máy chủ và không đi vào báo cáo của doanh nghiệp. Trên máy dùng chung, người dùng cùng trình duyệt có thể đọc được, nên bấm Xoá hết sau khi viết."}}, {"@type": "Question", "name": "ToriPal có thay chuyên gia tâm lý không?", "acceptedAnswer": {"@type": "Answer", "text": "Không. ToriPal không chẩn đoán hay điều trị. Khi thấy không an toàn, hãy gọi cấp cứu 115 hoặc nhờ người ở gần."}}, {"@type": "Question", "name": "Doanh nghiệp triển khai ToriPal thế nào?", "acceptedAnswer": {"@type": "Answer", "text": "Doanh nghiệp liên hệ TORITECH để gắn ToriPal vào chương trình trợ lý AI đồng hành, tuỳ biến nội dung câu trong ngày và nhận diện thương hiệu; tham gia của nhân viên phải là tự nguyện."}}]}</script>
 </head>
 <body>
 <!-- toritech:top -->
@@ -93,7 +98,7 @@ footer{max-width:720px;margin:0 auto;padding:0 20px 40px;font-size:14px;color:va
 #tt-foot .tt-legal a:hover{color:#22d3ee}
 @media print{#tt-top,#tt-foot{display:none}}
 </style>
-<div id="tt-top" role="banner"><div class="tt-in"><a class="tt-brand" href="../" aria-label="TORITECH – Trang chủ"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="tt-lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#14b8a6"/></linearGradient></defs><path d="M20 3l15 8.5v17L20 37 5 28.5v-17z" fill="url(#tt-lg)"/><path d="M20 3l15 8.5L20 20 5 11.5z" fill="#a5f3fc" opacity=".55"/><path d="M13 15h14M20 15v13" stroke="#062029" stroke-width="3.2" stroke-linecap="round"/></svg>TORITECH</a><nav class="tt-crumb" aria-label="Vị trí"><a href="../du-an.html">Dự án</a> / <a href="../du-an-mcp-ai-agent.html">MCP &amp; AI Agent</a> / ToriPal – góc nghỉ vài phút trong chăm sóc tinh thần nhân viên bằng AI</nav><a class="tt-btn" href="../du-an-mcp-ai-agent.html">← Về hạng mục MCP &amp; AI Agent</a><a class="tt-btn tt-cta" href="../lien-he.html">Liên hệ</a></div></div>
+<div id="tt-top" role="banner"><div class="tt-in"><a class="tt-brand" href="../" aria-label="TORITECH – Trang chủ"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="tt-lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#14b8a6"/></linearGradient></defs><path d="M20 3l15 8.5v17L20 37 5 28.5v-17z" fill="url(#tt-lg)"/><path d="M20 3l15 8.5L20 20 5 11.5z" fill="#a5f3fc" opacity=".55"/><path d="M13 15h14M20 15v13" stroke="#062029" stroke-width="3.2" stroke-linecap="round"/></svg>TORITECH</a><nav class="tt-crumb" aria-label="Vị trí"><a href="../du-an.html">Dự án</a> / <a href="../du-an-mcp-ai-agent.html">MCP &amp; AI Agent</a> / ToriPal – góc nghỉ chăm sóc tinh thần nhân viên bằng AI</nav><a class="tt-btn" href="../du-an-mcp-ai-agent.html">← Về hạng mục MCP &amp; AI Agent</a><a class="tt-btn tt-cta" href="../lien-he.html">Liên hệ</a></div></div>
 <!-- /toritech:top -->
 <div class="scene" aria-hidden="true">
  <svg viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice">
@@ -105,10 +110,14 @@ footer{max-width:720px;margin:0 auto;padding:0 20px 40px;font-size:14px;color:va
   <rect y="410" width="1200" height="110" style="fill:var(--water)"/>
   <g style="stroke:var(--sun)" stroke-width="3" stroke-linecap="round" opacity=".55"><path d="M640 440h110"/><path d="M655 462h80"/><path d="M672 482h46"/><path d="M180 452h70"/><path d="M520 470h56"/></g>
  </svg>
- <div class="greet"><small><span id="when">ToriPal</span> · góc nghỉ của chương trình chăm sóc tinh thần nhân viên</small><h1>Ngồi yên vài phút giữa ngày làm việc</h1><p class="sub" id="hi">Hôm nay chậm một chút cũng không sao.</p></div>
+ <div class="greet"><small><span id="when">Hôm nay</span> · ngồi yên vài phút giữa ngày làm việc</small><h1>ToriPal – góc nghỉ vài phút trong chăm sóc tinh thần nhân viên bằng AI</h1><p class="sub" id="hi">Hôm nay chậm một chút cũng không sao.</p></div>
 </div>
 
 <main>
+ <section class="intro" aria-label="Tóm tắt">
+  <p><b>ToriPal</b> là trang nghỉ ngắn dành cho nhân viên, đi kèm chương trình <a href="tro-ly-dong-hanh-tinh-than.html">trợ lý AI đồng hành tinh thần cho người đi làm</a> của TORITECH. Nhân viên mở trang để đọc một câu nhẹ cho hôm nay, thở chậm vài nhịp và viết lại một dòng chỉ lưu trên trình duyệt của mình. Đây là bản demo giao diện: trang không gọi AI, không cần tài khoản và không gửi dữ liệu đi đâu.</p>
+  <p class="meta">TORITECH · Đăng 22/12/2026 · Cập nhật 22/12/2026</p>
+ </section>
  <section><p class="lbl">Một câu cho hôm nay</p><p class="line" id="today">Không phải việc nào cũng cần xong trong hôm nay.</p></section>
 
  <section class="breath">
@@ -177,6 +186,15 @@ footer{max-width:720px;margin:0 auto;padding:0 20px 40px;font-size:14px;color:va
   <h2>Tuân thủ pháp luật và bảo vệ dữ liệu</h2>
   <p>Bản demo không thu thập dữ liệu cá nhân về máy chủ. Khi ghép với trợ lý AI đồng hành, nội dung nhân viên kể có thể là dữ liệu cá nhân, kể cả thông tin về sức khoẻ tinh thần, nên doanh nghiệp và đơn vị vận hành cần sàng lọc <a href="https://vanban.chinhphu.vn/?docid=214590&amp;pageid=27160" rel="noopener">Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15</a> và <a href="https://vanban.chinhphu.vn/?classid=1&amp;docid=216387&amp;pageid=27160" rel="noopener">Nghị định 356/2025/NĐ-CP</a> (cùng hiệu lực từ 01/01/2026), <a href="https://vanban.chinhphu.vn/?classid=1&amp;docid=216499&amp;pageid=27160" rel="noopener">Luật An ninh mạng số 116/2025/QH15</a> (hiệu lực từ 01/07/2026) và <a href="https://chinhphu.vn/?classid=1&amp;docid=212488&amp;pageid=27160&amp;typegroupid=3" rel="noopener">Luật Dữ liệu số 60/2024/QH15</a> (hiệu lực từ 01/07/2025); <a href="https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/12/luat39.signed.pdf" rel="noopener">Luật An ninh dữ liệu số 39/2026/QH16</a> có hiệu lực từ 01/07/2027. Tham gia phải là tự nguyện, có thông báo mục đích và không dùng nội dung riêng để đánh giá nhân viên.</p>
   <p class="note">Phần này giúp sàng lọc văn bản liên quan, không phải ý kiến pháp lý hay tuyên bố đã tuân thủ (cập nhật 22/12/2026). Xem thêm <a href="../chinh-sach-bao-ve-du-lieu-ca-nhan.html">Chính sách bảo vệ dữ liệu cá nhân</a> và <a href="../chinh-sach-bao-mat-ai-mcp.html">Chính sách bảo mật AI/MCP</a> của TORITECH.</p>
+ </section>
+
+ <section class="faq">
+  <h2>Câu hỏi thường gặp</h2>
+  <details><summary>AI chăm sóc tinh thần nhân viên là gì?</summary><p>Là chương trình dùng trợ lý AI gửi cho nhân viên vài lời nhắn ngắn mỗi tuần, nhớ những gì từng người đã kể và dẫn họ theo một lộ trình nhỏ; doanh nghiệp chỉ nhận báo cáo tổng hợp ẩn danh. ToriPal là góc nghỉ đi kèm chương trình đó.</p></details>
+  <details><summary>ToriPal có dùng AI không?</summary><p>Bản demo hiện tại không gọi AI. Câu trong ngày được chọn từ danh sách viết sẵn theo ngày; việc ghép với trợ lý AI đồng hành là hướng triển khai đề xuất.</p></details>
+  <details><summary>Dòng nhật ký tôi viết được lưu ở đâu, ai đọc được?</summary><p>Chỉ lưu trong bộ nhớ trình duyệt trên máy đang dùng, không gửi về máy chủ và không đi vào báo cáo của doanh nghiệp. Trên máy dùng chung, người dùng cùng trình duyệt có thể đọc được, nên bấm Xoá hết sau khi viết.</p></details>
+  <details><summary>ToriPal có thay chuyên gia tâm lý không?</summary><p>Không. ToriPal không chẩn đoán hay điều trị. Khi thấy không an toàn, hãy gọi cấp cứu 115 hoặc nhờ người ở gần.</p></details>
+  <details><summary>Doanh nghiệp triển khai ToriPal thế nào?</summary><p>Doanh nghiệp liên hệ TORITECH để gắn ToriPal vào chương trình trợ lý AI đồng hành, tuỳ biến nội dung câu trong ngày và nhận diện thương hiệu; tham gia của nhân viên phải là tự nguyện.</p></details>
  </section>
 
  <section id="phan-bien">
