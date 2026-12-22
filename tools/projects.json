@@ -80,7 +80,8 @@
       "title": "Trạm Giao thông số kết nối VNeTraffic và AI đa nền tảng",
       "desc": "Mô hình đề xuất kết nối VNeTraffic, kiosk tại siêu thị/trường học/chung cư và trợ lý AI tương thích để tra cứu, đặt lịch, nhắc lịch, chuẩn bị và kiểm tra hồ sơ; quy trình video call với CSGT phụ thuộc phối hợp và phê duyệt nghiệp vụ.",
       "kind": "Mô hình tương tác",
-      "old_href": "showcase/tram-giao-thong-so.html"
+      "old_href": "showcase/tram-giao-thong-so.html",
+      "meta_desc": "Mô hình đề xuất: kiosk tại siêu thị, trường học, chung cư và trợ lý AI giúp người dân tra cứu, đặt lịch, nhắc hẹn, chuẩn bị hồ sơ theo quyền được cấp."
     },
     {
       "artifact_slug": "9defa8cc-e05e-493f-9f2b-0b63853437d4",

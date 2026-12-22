@@ -11,15 +11,20 @@ Thư mục lưu trữ hình ảnh riêng cho bài viết:
 
 | Tên file | Nội dung | Vị trí sử dụng |
 |---|---|---|
-| `01-tram-giao-thong-so-kiosk.png` | Kiosk/trạm tại siêu thị, trường học hoặc chung cư | Phần giới thiệu mô hình |
-| `02-mini-app-tram.png` | Màn hình danh sách mini app giao thông | Phần danh mục mini app |
-| `03-dat-hen-video-call-csgt.png` | Đặt hẹn và trao đổi video call với CSGT | Phần xác minh thông tin vi phạm |
-| `04-vnetraffic-ai-chatgpt-claude.png` | Liên kết xác thực VNeTraffic và tra cứu thông tin vi phạm trong ChatGPT, Claude | Phần “VNeTraffic trên nhiều nền tảng AI” |
-| `05-tram-giao-thong-so-tong-quan.png` | Ảnh tổng quan/hero của mô hình | Banner đầu trang |
+| `01-tram-giao-thong-so-kiosk.jpg` | Kiosk/trạm tại siêu thị, trường học hoặc chung cư | Phần giới thiệu mô hình |
+| `02-mini-app-tram.jpg` | Màn hình danh sách mini app giao thông | Phần danh mục mini app |
+| `03-dat-hen-video-call-csgt.jpg` | Đặt hẹn và trao đổi video call với CSGT | Phần xác minh thông tin vi phạm |
+| `04-vnetraffic-ai-chatgpt-claude.jpg` | Liên kết xác thực VNeTraffic và tra cứu thông tin vi phạm trong ChatGPT, Claude | Phần “VNeTraffic trên nhiều nền tảng AI” |
+| `05-tram-giao-thong-so-tong-quan.jpg` | Ảnh tổng quan/hero của mô hình | Banner đầu trang |
+
+## Trạng thái (22/12/2026)
+
+Đã upload 5 ảnh dạng JPG (rộng tối đa 1600 px, chất lượng 80). Đã chỉnh trên ảnh trước khi đăng: thay chữ "phạt nguội" bằng "vi phạm" (ảnh 04, 05), thay khối số liệu phương tiện chưa có nguồn bằng khung "Mô hình đề xuất" và chip "AI hỗ trợ 24/7" bằng "AI hỗ trợ theo quyền" (ảnh 05), làm mờ thẻ căn cước (ảnh 01) và tên toà nhà thật (ảnh 03). Ảnh OG `../tram-giao-thong-so.jpg` lấy từ ảnh 05.
 
 ## Quy tắc hình ảnh
 
-- Ưu tiên ảnh PNG/JPG/WebP rõ nét; ảnh hero nên có tỷ lệ 16:9, chiều rộng tối thiểu 1600 px.
+- Không để trên ảnh chữ bị cấm (ví dụ "phạt nguội"), số liệu chưa có nguồn, tuyên bố "24/7"; làm mờ CCCD, khuôn mặt thật, tên toà nhà/địa điểm thật.
+- Ưu tiên ảnh JPG/WebP rõ nét; ảnh hero nên có tỷ lệ 16:9, chiều rộng tối thiểu 1600 px.
 - Tên file dùng chữ thường, không dấu, phân tách bằng dấu gạch ngang; giữ nguyên tên trong bảng để khớp đường dẫn HTML.
 - Không đưa ảnh chứa dữ liệu cá nhân, biển số hoặc hồ sơ thật khi chưa có quyền sử dụng. Dữ liệu trên mockup phải là dữ liệu giả lập và ghi rõ là minh họa.
 - Logo VNeTraffic, ChatGPT, Claude và các thương hiệu khác chỉ sử dụng theo hướng nhận diện minh họa; không ngụ ý quan hệ đối tác hoặc xác nhận chính thức.
