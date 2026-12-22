@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<!-- toritech:meta -->
+<meta name="description" content="Góc nghỉ vài phút cho nhân viên: câu nhẹ mỗi ngày, vòng thở chậm, nhật ký một dòng chỉ lưu trên trình duyệt. Đi kèm trợ lý AI đồng hành tinh thần. Bản demo."><link rel="canonical" href="https://toritech.vn/du-an/toripal-goc-nghi-cham-soc-tinh-than-nhan-vien.html">
+<link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml">
+<meta property="og:type" content="article"><meta property="og:site_name" content="TORITECH"><meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="ToriPal – góc nghỉ vài phút trong chăm sóc tinh thần nhân viên bằng AI – MCP &amp; AI Agent | TORITECH"><meta property="og:description" content="Góc nghỉ vài phút cho nhân viên: câu nhẹ mỗi ngày, vòng thở chậm, nhật ký một dòng chỉ lưu trên trình duyệt. Đi kèm trợ lý AI đồng hành tinh thần. Bản demo."><meta property="og:url" content="https://toritech.vn/du-an/toripal-goc-nghi-cham-soc-tinh-than-nhan-vien.html">
+<meta property="og:image" content="https://toritech.vn/assets/img/du-an/toripal-goc-nghi-cham-soc-tinh-than-nhan-vien.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="ToriPal – góc nghỉ vài phút trong chăm sóc tinh thần nhân viên bằng AI – MCP &amp; AI Agent | TORITECH"><meta name="twitter:description" content="Góc nghỉ vài phút cho nhân viên: câu nhẹ mỗi ngày, vòng thở chậm, nhật ký một dòng chỉ lưu trên trình duyệt. Đi kèm trợ lý AI đồng hành tinh thần. Bản demo."><meta name="twitter:image" content="https://toritech.vn/assets/img/du-an/toripal-goc-nghi-cham-soc-tinh-than-nhan-vien.jpg">
+<!-- /toritech:meta -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ToriPal – góc nghỉ vài phút trong chương trình chăm sóc tinh thần nhân viên bằng AI</title>
+<style>
+:root{--sky1:#f6c7a8;--sky2:#7fb3b8;--hill1:#4f7f7a;--hill2:#2f5b5a;--water:#9cc3c2;--sun:#fff1d6;--ink:#183235;--soft:#46605f;--bg:#eef3f0;--card:#ffffff;--accent:#e9785c}
+body.dusk,body.night{--ink:#f2ece2;--soft:#b9c8c4;--bg:#132a2d;--card:#1b3639}
+body.dawn{--sky1:#fde2c8;--sky2:#b9d6d4}
+body.day{--sky1:#d9ecea;--sky2:#9cc9cc;--sun:#fffbe9}
+body.dusk{--sky1:#f2a98a;--sky2:#4f7f86;--hill1:#3c6563;--hill2:#22403f;--water:#6f9a9b;--sun:#ffd9b5}
+body.night{--sky1:#2c4f57;--sky2:#142b31;--hill1:#1f3b3d;--hill2:#122627;--water:#2a4a4e;--sun:#f3ecd6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip;transition:background 1s}
+.scene{position:relative;height:min(58vh,520px);min-height:340px;overflow:hidden}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.greet{position:absolute;left:0;right:0;top:0;padding:28px 22px;max-width:1100px;margin:0 auto;color:#183235}
+body.dusk .greet,body.night .greet{color:#f7f1e6}
+.greet .sub{font-size:clamp(18px,2.6vw,22px);font-weight:600;margin:8px 0 0;max-width:30ch}
+.greet small{font-weight:600;opacity:.8;font-size:15px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.1;font-weight:800;margin:6px 0 0;max-width:18ch}
+main{max-width:720px;margin:0 auto;padding:44px 20px 30px;display:grid;gap:56px}
+.line{font-size:clamp(21px,3vw,26px);line-height:1.5;font-weight:600;margin:0}
+.lbl{font-size:14px;font-weight:700;color:var(--soft);margin:0 0 10px}
+.breath{display:grid;justify-items:center;gap:18px;background:var(--card);border-radius:28px;padding:34px 20px}
+.orb{width:180px;height:180px;border-radius:50%;background:radial-gradient(circle at 40% 35%,var(--sun),var(--accent));transform:scale(.6);transition:transform 4s ease-in-out;display:grid;place-items:center;color:#183235;font-weight:800}
+.orb.in{transform:scale(1)}
+.orb.out{transform:scale(.6);transition-duration:6s}
+button{font:700 16px system-ui,sans-serif;min-height:46px;padding:10px 22px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button.fill{background:var(--ink);color:var(--bg)}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+textarea{width:100%;min-height:96px;font:17px/1.6 system-ui,sans-serif;padding:14px 16px;border-radius:18px;border:2px solid transparent;background:var(--card);color:var(--ink);resize:vertical}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.hint{font-size:14px;color:var(--soft)}
+.kept{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
+.kept li{background:var(--card);border-radius:16px;padding:12px 16px}
+.kept span{display:block;font-size:13px;color:var(--soft)}
+footer{max-width:720px;margin:0 auto;padding:0 20px 40px;font-size:14px;color:var(--soft)}
+.art{max-width:760px;margin:0 auto;padding:10px 20px 20px;display:grid;gap:36px}
+.art h2{font-size:clamp(22px,3vw,28px);line-height:1.3;margin:0 0 10px}
+.art h3{font-size:18px;margin:0 0 6px}
+.art p{margin:0 0 12px}
+.art .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.art .c{background:var(--card);border-radius:18px;padding:16px 18px}
+.art .c p:last-child{margin:0}
+.art a{color:inherit;font-weight:700}
+.art .tag{display:inline-block;font-size:13px;font-weight:700;background:var(--card);border-radius:999px;padding:3px 12px;color:var(--soft)}
+.art .safe{border-left:5px solid var(--accent)}
+.art .note{font-size:14px;color:var(--soft)}
+@keyframes drift{from{transform:translateY(0)}to{transform:translateY(6px)}}
+#sunG{animation:drift 9s ease-in-out infinite alternate}
+@media(prefers-reduced-motion:reduce){.orb,.orb.out,body{transition:none}#sunG{animation:none}}
+</style>
+</head>
+<body>
+<!-- toritech:top -->
+<style>
+#tt-top,#tt-top :not(svg,svg *),#tt-foot,#tt-foot :not(svg,svg *){all:revert;box-sizing:border-box}
+#tt-top{display:block;width:100%;align-self:stretch;justify-self:stretch;grid-column:1/-1;margin:0;background:#0b1426;color:#e2e8f0;font:500 14px/1.4 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;border-bottom:1px solid #1e2a44;position:relative;z-index:2147483000}
+#tt-top .tt-in{max-width:1200px;margin:0 auto;padding:9px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#tt-top a{color:inherit;text-decoration:none}
+#tt-top .tt-brand{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.04em;color:#fff}
+#tt-top .tt-brand svg{width:26px;height:26px;display:block}
+#tt-top .tt-crumb{flex:1;min-width:0;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+#tt-top .tt-crumb a{color:#cbd5e1}#tt-top .tt-crumb a:hover{color:#22d3ee}
+#tt-top .tt-btn{display:inline-block;padding:6px 12px;border-radius:999px;border:1px solid #334155;font-size:13px;font-weight:600;white-space:nowrap}
+#tt-top .tt-btn:hover{border-color:#22d3ee;color:#22d3ee}
+#tt-top .tt-cta{background:#14b8a6;border-color:#14b8a6;color:#04201c}
+#tt-top .tt-cta:hover{background:#2dd4bf;color:#04201c}
+#tt-foot{display:block;width:100%;align-self:stretch;justify-self:stretch;grid-column:1/-1;margin:0;background:#0b1426;color:#cbd5e1;font:400 14px/1.55 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;position:relative;z-index:2}
+#tt-foot .tt-in{max-width:1200px;margin:0 auto;padding:32px 16px 22px}
+#tt-foot h2{margin:0 0 4px;font-size:20px;font-weight:700;color:#fff}
+#tt-foot .tt-sub{margin:0 0 18px;color:#94a3b8;font-size:13.5px}
+#tt-foot a{color:inherit;text-decoration:none}
+#tt-foot ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+#tt-foot li{margin:0;padding:0}
+#tt-foot li a{display:flex;gap:12px;align-items:flex-start;padding:10px;border:1px solid #1e2a44;border-radius:12px;background:#111c33;height:100%}
+#tt-foot li a:hover{border-color:#22d3ee}
+#tt-foot li img{width:112px;height:59px;object-fit:cover;border-radius:6px;flex:none;background:#1e2a44;display:block}
+#tt-foot li b{display:block;color:#fff;font-size:14px;font-weight:600;line-height:1.35}
+#tt-foot li small{display:block;color:#94a3b8;font-size:12px;margin-top:3px}
+#tt-foot .tt-more{display:inline-block;margin-top:16px;color:#22d3ee;font-weight:600}
+#tt-foot .tt-legal{margin-top:24px;padding-top:14px;border-top:1px solid #1e2a44;font-size:12.5px;color:#94a3b8;display:flex;gap:6px 16px;flex-wrap:wrap}
+#tt-foot .tt-legal a:hover{color:#22d3ee}
+@media print{#tt-top,#tt-foot{display:none}}
+</style>
+<div id="tt-top" role="banner"><div class="tt-in"><a class="tt-brand" href="../" aria-label="TORITECH – Trang chủ"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="tt-lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#14b8a6"/></linearGradient></defs><path d="M20 3l15 8.5v17L20 37 5 28.5v-17z" fill="url(#tt-lg)"/><path d="M20 3l15 8.5L20 20 5 11.5z" fill="#a5f3fc" opacity=".55"/><path d="M13 15h14M20 15v13" stroke="#062029" stroke-width="3.2" stroke-linecap="round"/></svg>TORITECH</a><nav class="tt-crumb" aria-label="Vị trí"><a href="../du-an.html">Dự án</a> / <a href="../du-an-mcp-ai-agent.html">MCP &amp; AI Agent</a> / ToriPal – góc nghỉ vài phút trong chăm sóc tinh thần nhân viên bằng AI</nav><a class="tt-btn" href="../du-an-mcp-ai-agent.html">← Về hạng mục MCP &amp; AI Agent</a><a class="tt-btn tt-cta" href="../lien-he.html">Liên hệ</a></div></div>
+<!-- /toritech:top -->
+<div class="scene" aria-hidden="true">
+ <svg viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice">
+  <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky2)"/><stop offset="1" style="stop-color:var(--sky1)"/></linearGradient></defs>
+  <rect width="1200" height="520" fill="url(#sky)"/>
+  <g id="sunG"><circle cx="690" cy="296" r="64" style="fill:var(--sun)" opacity=".95"/></g>
+  <path d="M0 330 C180 270 320 300 470 320 S780 260 940 300 1120 330 1200 310 V520 H0Z" style="fill:var(--hill1)"/>
+  <path d="M0 380 C160 350 300 372 460 386 S760 350 920 372 1110 394 1200 380 V520 H0Z" style="fill:var(--hill2)"/>
+  <rect y="410" width="1200" height="110" style="fill:var(--water)"/>
+  <g style="stroke:var(--sun)" stroke-width="3" stroke-linecap="round" opacity=".55"><path d="M640 440h110"/><path d="M655 462h80"/><path d="M672 482h46"/><path d="M180 452h70"/><path d="M520 470h56"/></g>
+ </svg>
+ <div class="greet"><small><span id="when">ToriPal</span> · góc nghỉ của chương trình chăm sóc tinh thần nhân viên</small><h1>Ngồi yên vài phút giữa ngày làm việc</h1><p class="sub" id="hi">Hôm nay chậm một chút cũng không sao.</p></div>
+</div>
+
+<main>
+ <section><p class="lbl">Một câu cho hôm nay</p><p class="line" id="today">Không phải việc nào cũng cần xong trong hôm nay.</p></section>
+
+ <section class="breath">
+  <p class="lbl" style="margin:0">Thở chậm vài nhịp, nếu muốn</p>
+  <div class="orb" id="orb"><span id="cue">sẵn sàng</span></div>
+  <button type="button" id="go" class="fill">Bắt đầu</button>
+  <p class="hint" style="margin:0">Hít vào 4 giây, thở ra 6 giây. Dừng lúc nào cũng được.</p>
+ </section>
+
+ <section>
+  <p class="lbl">Để lại một dòng về hôm nay</p>
+  <textarea id="note" placeholder="Hôm nay…" aria-label="Một dòng về hôm nay"></textarea>
+  <div class="row"><button type="button" id="keep">Để lại</button><span class="hint">Dòng này chỉ nằm trong trình duyệt của bạn, không gửi đi đâu.</span></div>
+  <ul class="kept" id="kept"></ul>
+  <div class="row" id="clearRow" hidden><button type="button" id="clear">Xoá hết</button></div>
+ </section>
+</main>
+
+<article class="art" aria-labelledby="gt">
+ <section>
+  <span class="tag">Mô hình giao diện · Bản demo, không gọi AI, không gửi dữ liệu</span>
+  <h2 id="gt">ToriPal là gì trong chương trình chăm sóc tinh thần nhân viên bằng AI?</h2>
+  <p>ToriPal là "góc nghỉ" của hướng <a href="tro-ly-dong-hanh-tinh-than.html">trợ lý AI đồng hành tinh thần cho người đi làm</a> mà TORITECH đang chạy thử. Trợ lý AI gửi cho nhân viên vài lời nhắn ngắn mỗi tuần; ToriPal là nơi nhân viên có thể bấm vào khi cần dừng lại vài phút: một câu nhẹ cho hôm nay, một vòng thở chậm và một ô viết lại một dòng về ngày hôm nay.</p>
+  <p>Trang bạn đang xem là bản demo giao diện. Nó chạy hoàn toàn trên trình duyệt: không gọi mô hình AI, không cần tài khoản, không gửi gì về máy chủ. Câu trong ngày được chọn từ một danh sách viết sẵn theo ngày, màu cảnh đổi theo giờ trên máy người xem.</p>
+ </section>
+
+ <section>
+  <h2>Vấn đề: nhân viên mệt nhưng ít khi tự tìm đến hỗ trợ</h2>
+  <p>Chương trình chăm sóc nhân viên thường đòi thêm một việc: mở ứng dụng, đăng ký buổi chia sẻ, chủ động gọi đường dây tư vấn. Người đang mệt hiếm khi làm thêm việc đó. Họ cũng ngại kể thật nếu nghĩ quản lý có thể đọc được.</p>
+  <p>ToriPal nhắm đúng khoảnh khắc nhỏ đó: vài phút nghỉ không cần đăng nhập, không ai theo dõi, rồi quay lại làm việc. Trợ lý AI đồng hành lo phần nhớ chuyện và lộ trình; ToriPal lo phần nghỉ ngắn.</p>
+ </section>
+
+ <section>
+  <h2>Nhân viên làm được gì với ToriPal?</h2>
+  <div class="cards">
+   <div class="c"><h3>Đọc một câu cho hôm nay</h3><p>Mỗi ngày một câu ngắn, nhẹ, không giảng giải. Câu đổi theo ngày trong năm.</p></div>
+   <div class="c"><h3>Thở chậm vài nhịp</h3><p>Vòng tròn to dần khi hít vào 4 giây, nhỏ lại khi thở ra 6 giây. Dừng lúc nào cũng được; người bật chế độ giảm chuyển động sẽ không thấy hiệu ứng.</p></div>
+   <div class="c"><h3>Viết lại một dòng</h3><p>Ghi một dòng về ngày hôm nay. Dòng này chỉ lưu trong trình duyệt của chính người viết, xoá được bất cứ lúc nào, không ai khác đọc được.</p></div>
+  </div>
+ </section>
+
+ <section>
+  <h2>ToriPal và trợ lý AI ghép với nhau thế nào?</h2>
+  <p>Hướng triển khai đề xuất (chưa có trong bản demo này): lời nhắn tuần của trợ lý AI đồng hành kèm một đường dẫn tới ToriPal, ví dụ vào chiều thứ Sáu hoặc sau một tuần nhân viên kể là nhiều việc. Nhân viên tự quyết có mở hay không. Doanh nghiệp chỉ nhận báo cáo tổng hợp ẩn danh của cả nhóm từ chương trình đồng hành, như mô tả ở trang trợ lý AI; dòng nhật ký trong ToriPal không đi vào báo cáo nào.</p>
+  <p>Nếu sau này ToriPal có thêm phần AI (ví dụ gợi ý câu trong ngày theo chủ đề nhân viên đang theo), phần đó sẽ dùng cách kết nối <b>MCP – Kết nối AI với công cụ, dữ liệu và ứng dụng</b>: MCP giúp AI kết nối với phần mềm, dữ liệu và công cụ bên ngoài để thực hiện các tác vụ theo quyền được cấp. Đây là lộ trình, chưa phải tính năng đang chạy.</p>
+ </section>
+
+ <section>
+  <h2>Ai hưởng lợi</h2>
+  <div class="cards">
+   <div class="c"><h3>Nhân viên</h3><p>Có một chỗ nghỉ ngắn, riêng tư, không phải đăng nhập hay giải thích với ai.</p></div>
+   <div class="c"><h3>Quản lý, nhân sự</h3><p>Có thêm một điểm chạm nhẹ trong chương trình chăm sóc, không làm tăng việc phải theo dõi và không đụng vào nội dung riêng của nhân viên.</p></div>
+   <div class="c"><h3>Doanh nghiệp</h3><p>Bổ sung cho chương trình đồng hành bằng AI một phần nghỉ ngơi dễ dùng; hiệu quả cần được đo khi chạy thử, TORITECH chưa có số liệu cho trang này.</p></div>
+  </div>
+ </section>
+
+ <section>
+  <h2>An toàn và giới hạn</h2>
+  <div class="c safe">
+   <p>ToriPal không phải công cụ chẩn đoán hay điều trị và không thay chuyên gia tâm lý, bác sĩ. Khi có dấu hiệu nguy hiểm, người dùng cần gọi cấp cứu 115 hoặc nhờ người ở gần; trong chương trình đồng hành, tình huống bất thường luôn do người thật xử lý.</p>
+   <p>Dòng viết lại được lưu bằng bộ nhớ trình duyệt (localStorage) trên máy đang dùng: đổi máy, xoá dữ liệu trình duyệt hoặc dùng chế độ ẩn danh thì mất. Trên máy dùng chung, người khác dùng cùng trình duyệt có thể đọc được, nên nên bấm "Xoá hết" sau khi viết.</p>
+  </div>
+ </section>
+
+ <section id="tuan-thu">
+  <h2>Tuân thủ pháp luật và bảo vệ dữ liệu</h2>
+  <p>Bản demo không thu thập dữ liệu cá nhân về máy chủ. Khi ghép với trợ lý AI đồng hành, nội dung nhân viên kể có thể là dữ liệu cá nhân, kể cả thông tin về sức khoẻ tinh thần, nên doanh nghiệp và đơn vị vận hành cần sàng lọc <a href="https://vanban.chinhphu.vn/?docid=214590&amp;pageid=27160" rel="noopener">Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15</a> và <a href="https://vanban.chinhphu.vn/?classid=1&amp;docid=216387&amp;pageid=27160" rel="noopener">Nghị định 356/2025/NĐ-CP</a> (cùng hiệu lực từ 01/01/2026), <a href="https://vanban.chinhphu.vn/?classid=1&amp;docid=216499&amp;pageid=27160" rel="noopener">Luật An ninh mạng số 116/2025/QH15</a> (hiệu lực từ 01/07/2026) và <a href="https://chinhphu.vn/?classid=1&amp;docid=212488&amp;pageid=27160&amp;typegroupid=3" rel="noopener">Luật Dữ liệu số 60/2024/QH15</a> (hiệu lực từ 01/07/2025); <a href="https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/12/luat39.signed.pdf" rel="noopener">Luật An ninh dữ liệu số 39/2026/QH16</a> có hiệu lực từ 01/07/2027. Tham gia phải là tự nguyện, có thông báo mục đích và không dùng nội dung riêng để đánh giá nhân viên.</p>
+  <p class="note">Phần này giúp sàng lọc văn bản liên quan, không phải ý kiến pháp lý hay tuyên bố đã tuân thủ (cập nhật 22/12/2026). Xem thêm <a href="../chinh-sach-bao-ve-du-lieu-ca-nhan.html">Chính sách bảo vệ dữ liệu cá nhân</a> và <a href="../chinh-sach-bao-mat-ai-mcp.html">Chính sách bảo mật AI/MCP</a> của TORITECH.</p>
+ </section>
+
+ <section id="phan-bien">
+  <h2>Phản biện: một trang thở chậm có đáng làm không?</h2>
+  <div class="cards">
+   <div class="c"><h3>Vì sao nên làm</h3><p>Trợ lý AI đồng hành nói chuyện bằng chữ; có những lúc người ta không muốn kể thêm gì, chỉ cần dừng lại. ToriPal cho chương trình một lựa chọn không cần lời, không cần tài khoản.</p><p>Không gửi dữ liệu đi đâu nên dễ triển khai trước, trong khi phần AI và báo cáo ẩn danh còn đang chạy thử.</p></div>
+   <div class="c"><h3>Nếu không làm thì sao</h3><p>Chương trình đồng hành chỉ có một kênh là lời nhắn; nhân viên không muốn trả lời sẽ không có gì để dùng, và dễ coi lời nhắn là thêm một việc phải xử lý.</p><p>Doanh nghiệp vẫn có thể dùng ứng dụng thiền đại trà, nhưng nhân viên phải tự cài, tự đăng ký và thường không gắn với chương trình của công ty.</p></div>
+   <div class="c"><h3>Giới hạn cần nói rõ</h3><p>Trang không có AI và không cá nhân hoá; nội dung lặp lại theo vòng. Chưa đo tỷ lệ dùng hay tác động. Không thay hỗ trợ chuyên môn và không phải kênh xử lý khủng hoảng.</p></div>
+  </div>
+  <p class="note">Doanh nghiệp, đơn vị muốn hợp tác triển khai hoặc tuỳ biến, vui lòng liên hệ Công ty TORITECH: <a href="mailto:chau.nguyen@toritech.vn?subject=ToriPal%20-%20ch%C4%83m%20s%C3%B3c%20tinh%20th%E1%BA%A7n%20nh%C3%A2n%20vi%C3%AAn">chau.nguyen@toritech.vn</a> hoặc <a href="../lien-he.html?topic=mcp">trang liên hệ</a>.</p>
+ </section>
+</article>
+<footer>ToriPal · một chỗ ngồi yên vài phút. Nếu bạn đang thấy không an toàn, hãy gọi 115 hoặc nhờ một người ở gần.</footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const now=new Date(),h=now.getHours();
+const parts=[[5,'night','Khuya rồi','Mai tính tiếp.'],[10,'dawn','Buổi sáng','Ngày mới chưa cần vội.'],[13,'day','Buổi trưa','Rời bàn một chút cũng được.'],[17,'day','Buổi chiều','Sắp hết một ngày rồi.'],[20,'dusk','Chiều tối','Gập máy được rồi đó.'],[24,'night','Buổi tối','Hôm nay vậy là đủ.']];
+const p=parts.find(x=>h<x[0]);
+document.body.className=p[1];$('when').textContent=p[2];$('hi').textContent=p[3];
+const lines=['Không phải việc nào cũng cần xong trong hôm nay.','Có những thứ nằm ngoài tầm tay. Phần còn lại vẫn đủ để lo.','Bữa trưa ăn xa màn hình một chút, ngon hơn.','Một ngày làm được ba việc tử tế là ngày tốt.','Mệt thì nghỉ. Nghỉ cũng là một phần của làm.','Điều đang lo tối nay, sáng mai thường nhỏ lại.','Không cần trả lời hết mọi tin nhắn ngay.','Đi bộ mười phút, đầu óc tự gỡ được vài nút.','Mức đủ tốt nhiều khi là đủ.','Có ai đó gánh cùng thì việc nhẹ đi một nửa.','Hôm nay chậm một chút cũng không sao.','Ngủ sớm một hôm, mai trả ơn.','Kết quả của tuần này không phải là giá trị của bạn.','Tiếng gió, ly nước, vài nhịp thở. Vậy là đủ cho lúc này.'];
+const day=Math.floor((now-new Date(now.getFullYear(),0,0))/864e5);
+$('today').textContent=lines[day%lines.length];
+
+let on=false,timer=null;
+const orb=$('orb'),cue=$('cue');
+function cycle(){if(!on)return;orb.className='orb in';cue.textContent='hít vào';timer=setTimeout(()=>{if(!on)return;orb.className='orb out';cue.textContent='thở ra';timer=setTimeout(cycle,6000)},4000)}
+$('go').addEventListener('click',()=>{on=!on;$('go').textContent=on?'Dừng':'Bắt đầu';clearTimeout(timer);if(on)cycle();else{orb.className='orb';cue.textContent='sẵn sàng'}});
+
+const KEY='toripal-dong';
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||[]}catch{return[]}};
+const save=a=>{try{localStorage.setItem(KEY,JSON.stringify(a))}catch{}};
+let notes=load();
+function draw(){$('kept').innerHTML=notes.slice(-7).reverse().map(n=>`<li>${esc(n.t)}<span>${esc(n.d)}</span></li>`).join('');$('clearRow').hidden=!notes.length}
+$('keep').addEventListener('click',()=>{const t=$('note').value.trim();if(!t)return;const d=new Date();notes.push({t,d:d.toLocaleDateString('vi-VN',{weekday:'long',day:'numeric',month:'numeric'})+', '+d.toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})});save(notes);$('note').value='';draw()});
+$('clear').addEventListener('click',()=>{notes=[];save(notes);draw()});
+draw();
+}
+</script>
+<!-- toritech:foot -->
+<div id="tt-foot" role="contentinfo"><div class="tt-in"><h2>Cùng hạng mục: MCP &amp; AI Agent</h2><p class="tt-sub">Các dự án và hồ sơ khác của TORITECH trong hạng mục này.</p><ul><li><a href="van-thu-so-vi-pham-giao-thong.html"><img src="../assets/img/du-an/thumb/van-thu-so-vi-pham-giao-thong.webp" alt="" loading="lazy" width="112" height="59"><span><b>Văn thư số xử lý vi phạm giao thông</b><small>Mô phỏng 2.5D</small></span></a></li><li><a href="dvc-connector-ai.html"><img src="../assets/img/du-an/thumb/dvc-connector-ai.webp" alt="" loading="lazy" width="112" height="59"><span><b>DVC Connector – Tự động hoá dịch vụ công bằng AI</b><small>Trang sản phẩm</small></span></a></li><li><a href="claude-van-hanh-nhan-tin-cskh-mcp.html"><img src="../assets/img/du-an/thumb/claude-van-hanh-nhan-tin-cskh-mcp.webp" alt="" loading="lazy" width="112" height="59"><span><b>AI Agent vận hành hệ thống nhắn tin CSKH: Zalo OA, SMS, Email</b><small>Mô phỏng 2.5D</small></span></a></li><li><a href="tro-ly-ai-van-hanh-nen-tang-nhan-tin-sms-vmg.html"><img src="../assets/img/du-an/thumb/tro-ly-ai-van-hanh-nen-tang-nhan-tin-sms-vmg.webp" alt="" loading="lazy" width="112" height="59"><span><b>Trợ lý AI hỗ trợ vận hành Nền tảng nhắn tin SMS của VMG</b><small>Trang sản phẩm</small></span></a></li><li><a href="tu-dong-ban-bao-hiem-xe-qua-zalo.html"><img src="../assets/img/du-an/thumb/tu-dong-ban-bao-hiem-xe-qua-zalo.webp" alt="" loading="lazy" width="112" height="59"><span><b>Tự động bán bảo hiểm xe qua Zalo</b><small>Trang sản phẩm</small></span></a></li><li><a href="tro-ly-giao-thong-bao-hiem-tnds.html"><img src="../assets/img/du-an/thumb/tro-ly-giao-thong-bao-hiem-tnds.webp" alt="" loading="lazy" width="112" height="59"><span><b>Tặng gói trợ lý giao thông kèm bảo hiểm TNDS ô tô, xe máy</b><small>Mô hình tương tác</small></span></a></li><li><a href="ai-ho-tro-thu-tuc-hanh-chinh-cong.html"><img src="../assets/img/du-an/thumb/ai-ho-tro-thu-tuc-hanh-chinh-cong.webp" alt="" loading="lazy" width="112" height="59"><span><b>Mô hình AI hỗ trợ thủ tục hành chính công</b><small>Mô hình tương tác</small></span></a></li><li><a href="tro-ly-dong-hanh-tinh-than.html"><img src="../assets/img/du-an/thumb/tro-ly-dong-hanh-tinh-than.webp" alt="" loading="lazy" width="112" height="59"><span><b>Trợ lý AI đồng hành tinh thần cho người đi làm</b><small>Mô hình tương tác</small></span></a></li><li><a href="cong-chuyen-tiep-thong-bao-thue.html"><img src="../assets/img/du-an/thumb/cong-chuyen-tiep-thong-bao-thue.webp" alt="" loading="lazy" width="112" height="59"><span><b>Cổng chuyển tiếp thông báo thuế lên ứng dụng ngân hàng, ví điện tử</b><small>Mô hình tương tác</small></span></a></li><li><a href="tro-ly-ai-thue-ho-kinh-doanh.html"><img src="../assets/img/du-an/thumb/tro-ly-ai-thue-ho-kinh-doanh.webp" alt="" loading="lazy" width="112" height="59"><span><b>Trợ lý AI thuế cho hộ kinh doanh: nhắc hạn, tổng hợp doanh thu, chuẩn bị tờ khai</b><small>Mô hình tương tác</small></span></a></li><li><a href="dang-ky-kenh-nhan-thong-bao-dong-y-ky-so.html"><img src="../assets/img/du-an/thumb/dang-ky-kenh-nhan-thong-bao-dong-y-ky-so.webp" alt="" loading="lazy" width="112" height="59"><span><b>Đăng ký kênh nhận thông báo với sự đồng ý ký số, rút đồng ý trong 24 giờ</b><small>Mô hình tương tác</small></span></a></li><li><a href="dieu-phoi-lich-dang-kiem-khi-thai-xe-may.html"><img src="../assets/img/du-an/thumb/dieu-phoi-lich-dang-kiem-khi-thai-xe-may.webp" alt="" loading="lazy" width="112" height="59"><span><b>Điều phối lịch đăng kiểm ô tô và kiểm định khí thải xe máy, có AI Agent đặt lịch thay chủ xe</b><small>Mô hình tương tác</small></span></a></li><li><a href="doi-soat-hoa-don-dau-vao.html"><img src="../assets/img/du-an/thumb/doi-soat-hoa-don-dau-vao.webp" alt="" loading="lazy" width="112" height="59"><span><b>Trợ lý AI đối soát hoá đơn điện tử đầu vào với sổ mua hàng</b><small>Mô hình tương tác</small></span></a></li><li><a href="ke-toan-ai-mcp.html"><img src="../assets/img/du-an/thumb/ke-toan-ai-mcp.webp" alt="" loading="lazy" width="112" height="59"><span><b>Kế toán AI trên phần mềm MISA: chủ doanh nghiệp duyệt sổ sách trên điện thoại</b><small>Mô hình tương tác</small></span></a></li><li><a href="dvc-dvcbaohiemxahoi.html"><img src="../assets/img/du-an/thumb/dvc-dvcbaohiemxahoi.webp" alt="" loading="lazy" width="112" height="59"><span><b>Tra cứu và tải thông báo C12 BHXH bằng trợ lý AI</b><small>Trang sản phẩm</small></span></a></li><li><a href="dvc-misaketoan.html"><img src="../assets/img/du-an/thumb/dvc-misaketoan.webp" alt="" loading="lazy" width="112" height="59"><span><b>Hỏi số liệu tổng quan tài chính MISA Kế toán bằng trợ lý AI</b><small>Trang sản phẩm</small></span></a></li><li><a href="dvc-office365email.html"><img src="../assets/img/du-an/thumb/dvc-office365email.webp" alt="" loading="lazy" width="112" height="59"><span><b>Đọc, lọc và soạn email Microsoft 365 bằng trợ lý AI</b><small>Trang sản phẩm</small></span></a></li><li><a href="dvc-contentgenerator-phuong-an-ky-thuat.html"><img src="../assets/img/du-an/thumb/dvc-contentgenerator-phuong-an-ky-thuat.webp" alt="" loading="lazy" width="112" height="59"><span><b>Trợ lý AI hỗ trợ viết tài liệu trình bày phương án kỹ thuật dự án</b><small>Trang sản phẩm</small></span></a></li><li><a href="quy-chuan-trinh-bay-ban-phuong-an-ky-thuat-du-an.html"><img src="../assets/img/du-an/thumb/quy-chuan-trinh-bay-ban-phuong-an-ky-thuat-du-an.webp" alt="" loading="lazy" width="112" height="59"><span><b>Quy chuẩn trình bày bản phương án kỹ thuật dự án (HTML5) và căn cứ pháp lý</b><small>Trang sản phẩm</small></span></a></li><li><a href="dvc-portalvmg.html"><img src="../assets/img/du-an/thumb/dvc-portalvmg.webp" alt="" loading="lazy" width="112" height="59"><span><b>Tra cứu số dư, lịch sử tin nhắn SMS và nhà mạng bằng trợ lý AI</b><small>Trang sản phẩm</small></span></a></li></ul><h2 style="margin-top:28px">Khám phá hạng mục liên quan</h2><p class="tt-sub">Một số dự án ở lĩnh vực khác có thể bổ trợ cho bài toán này.</p><ul><li><a href="kien-truc-du-lieu-dang-kiem.html"><img src="../assets/img/du-an/thumb/kien-truc-du-lieu-dang-kiem.webp" alt="" loading="lazy" width="112" height="59"><span><b>Kiến trúc dữ liệu đăng kiểm cho Đô thị thông minh</b><small>AI Vision &amp; VMS · Mô hình tương tác</small></span></a></li><li><a href="dat-lich-da-kenh-phan-tan.html"><img src="../assets/img/du-an/thumb/dat-lich-da-kenh-phan-tan.webp" alt="" loading="lazy" width="112" height="59"><span><b>Đặt lịch &amp; đơn hàng đa kênh, dữ liệu phân tán</b><small>Đặt lịch &amp; Điều phối · Đề xuất kiến trúc</small></span></a></li><li><a href="tran-bong-ngau-nhien.html"><img src="../assets/img/du-an/thumb/tran-bong-ngau-nhien.webp" alt="" loading="lazy" width="112" height="59"><span><b>Trận bóng ngẫu nhiên</b><small>Game &amp; Giải trí · Ứng dụng web</small></span></a></li></ul><a class="tt-more" href="../du-an-mcp-ai-agent.html">Xem toàn bộ hạng mục MCP &amp; AI Agent →</a><div class="tt-legal"><span>© CÔNG TY TNHH TORITECH · MST 0317545179</span><span>Hotline/Zalo <a href="tel:+84343902960">0343 902 960</a> · <a href="mailto:chau.nguyen@toritech.vn">chau.nguyen@toritech.vn</a></span><a href="../">Trang chủ</a><a href="../du-an.html">Tất cả dự án</a><a href="../lien-he.html">Liên hệ</a><a href="../chinh-sach-bao-ve-du-lieu-ca-nhan.html">Bảo vệ dữ liệu cá nhân</a></div></div></div><script>(function(){function fit(){var W=document.documentElement.clientWidth;["tt-top","tt-foot"].forEach(function(id){var e=document.getElementById(id);if(!e)return;e.style.marginLeft="0";e.style.width="";var r=e.getBoundingClientRect();if(Math.abs(r.left)>.5||Math.abs(r.width-W)>.5){e.style.marginLeft=(-r.left)+"px";e.style.width=W+"px";e.style.maxWidth="none"}});var t=document.getElementById("tt-top");if(t){t.style.marginTop="0";var y=t.getBoundingClientRect().top+(window.scrollY||0);if(y>.5)t.style.marginTop=(-y)+"px"}}fit();addEventListener("resize",fit);addEventListener("load",fit)})();</script>
+<!-- /toritech:foot -->
+</body>
+</html>

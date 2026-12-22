@@ -257,6 +257,15 @@
       "title": "Tra cứu số dư, lịch sử tin nhắn SMS và nhà mạng bằng trợ lý AI",
       "desc": "Trợ lý AI hỗ trợ CSKH và kế toán tra cứu số dư, lịch sử tin đã gửi và nhà mạng của số điện thoại trên Nền tảng nhắn tin SMS của VMG. Chỉ tra cứu, không gửi tin. Bản demo miễn phí.",
       "kind": "Trang sản phẩm"
+    },
+    {
+      "artifact_slug": "41fc1af6-3c79-4b15-8516-f67ef593b0ed",
+      "href": "du-an/toripal-goc-nghi-cham-soc-tinh-than-nhan-vien.html",
+      "cat": "mcp",
+      "title": "ToriPal – góc nghỉ vài phút trong chăm sóc tinh thần nhân viên bằng AI",
+      "desc": "Nhân viên dừng lại vài phút giữa ngày làm việc: một câu nhẹ cho hôm nay, vòng thở chậm và một dòng nhật ký chỉ lưu trên trình duyệt. Góc nghỉ đi kèm chương trình trợ lý AI đồng hành tinh thần; bản demo giao diện.",
+      "kind": "Mô hình tương tác",
+      "meta_desc": "Góc nghỉ vài phút cho nhân viên: câu nhẹ mỗi ngày, vòng thở chậm, nhật ký một dòng chỉ lưu trên trình duyệt. Đi kèm trợ lý AI đồng hành tinh thần. Bản demo."
     }
   ],
   "docs": [],
@@ -330,11 +339,6 @@
       "artifact_slug": "cbf97a77-0eac-434b-a0c7-a3bc66e956fe",
       "title": "Hàng chờ đẩy lên repo ZWorld",
       "reason": "công cụ nội bộ (hàng chờ file đẩy lên repo GitHub), không phải mô hình/dự án công ty"
-    },
-    {
-      "artifact_slug": "41fc1af6-3c79-4b15-8516-f67ef593b0ed",
-      "title": "ToriPal – ngồi yên vài phút",
-      "reason": "cần chủ sở hữu duyệt: trang thư giãn cá nhân (câu nhẹ mỗi ngày, vòng thở, nhật ký một dòng), không có mô tả giải pháp/kết nối AI; chủ đề sức khoẻ tinh thần – cần xác nhận có phải mô hình của dự án Trợ lý đồng hành tinh thần trước khi đăng"
     }
   ]
 }
