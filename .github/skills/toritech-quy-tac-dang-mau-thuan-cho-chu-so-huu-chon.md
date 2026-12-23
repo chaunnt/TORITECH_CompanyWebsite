@@ -7,7 +7,7 @@ Ghi các chỗ hai quy tắc nói ngược nhau và quyết định của chủ 
 
 ## Đã chốt ngày 23/12/2026
 - **I. Tên Airbnb:** được nêu khi viết về module Airbnb của connector Dịch vụ công – xem `toritech-bao-mat-noi-dung-ten-doi-tac-va-tu-ngu-cam.md`.
-- **J. Giá connector dịch vụ công:** 10.000₫ / tháng / tác vụ (chủ sở hữu chốt). Trang nào nêu giá dịch vụ công phải dùng đúng mức này; không tự thêm ưu đãi, giá năm hay điều kiện khác khi chủ sở hữu chưa nêu.
+- **J. Giá connector dịch vụ công:** 10.000₫ / tháng / tác vụ, đã gồm VAT (chủ sở hữu chốt). Một tác vụ = một module dịch vụ cho một tài khoản; mỗi tài khoản tính riêng (thường được giao quyền riêng). Lưu trữ: thông tin đăng nhập/phiên lưu có mã hoá trong thời gian xử lý công việc; khi ngừng dùng thì xoá sau 30 ngày. Trang nào nêu giá dịch vụ công phải dùng đúng mức này; không tự thêm ưu đãi, giá năm hay điều kiện khác khi chủ sở hữu chưa nêu.
 
 ## Đã chốt ngày 22/12/2026
 - **G. Tên cơ quan/ứng dụng nhà nước trong trang ý tưởng mô hình:** được nêu (VNeTraffic, CSGT…) khi trang ghi rõ là mô hình đề xuất và có tuyên bố miễn trừ – xem `toritech-bao-mat-noi-dung-ten-doi-tac-va-tu-ngu-cam.md`. Trang dịch vụ/dự án đã triển khai vẫn dùng tên chung.
