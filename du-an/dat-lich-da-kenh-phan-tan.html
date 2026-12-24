@@ -1,13 +1,13 @@
-<!doctype html><html><head><meta charset=utf8>
+<!doctype html><html lang="vi"><head><meta charset="utf-8">
 <!-- toritech:meta -->
-<meta name="description" content="Kiến trúc Edge node tại ngân hàng/ví điện tử, Core giữ bộ đếm slot chung, sổ sự kiện ký số và đối soát cuối ngày – chịu tải cao, không chia quota."><link rel="canonical" href="https://toritech.vn/du-an/dat-lich-da-kenh-phan-tan.html">
+<meta name="description" content="Đề xuất kiến trúc của TORITECH: mở đặt lịch qua app ngân hàng, ví điện tử, mọi kênh dùng chung một sổ chỗ, đối soát cuối ngày. Chưa triển khai."><link rel="canonical" href="https://toritech.vn/du-an/dat-lich-da-kenh-phan-tan.html">
 <link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml">
 <meta property="og:type" content="article"><meta property="og:site_name" content="TORITECH"><meta property="og:locale" content="vi_VN">
-<meta property="og:title" content="Đặt lịch &amp; đơn hàng đa kênh, dữ liệu phân tán – Đặt lịch &amp; Điều phối | TORITECH"><meta property="og:description" content="Kiến trúc Edge node tại ngân hàng/ví điện tử, Core giữ bộ đếm slot chung, sổ sự kiện ký số và đối soát cuối ngày – chịu tải cao, không chia quota."><meta property="og:url" content="https://toritech.vn/du-an/dat-lich-da-kenh-phan-tan.html">
+<meta property="og:title" content="Mở đặt lịch qua ngân hàng, ví điện tử với một sổ chỗ chung – Đặt lịch &amp; Điều phối | TORITECH"><meta property="og:description" content="Đề xuất kiến trúc của TORITECH: mở đặt lịch qua app ngân hàng, ví điện tử, mọi kênh dùng chung một sổ chỗ, đối soát cuối ngày. Chưa triển khai."><meta property="og:url" content="https://toritech.vn/du-an/dat-lich-da-kenh-phan-tan.html">
 <meta property="og:image" content="https://toritech.vn/assets/img/du-an/dat-lich-da-kenh-phan-tan.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Đặt lịch &amp; đơn hàng đa kênh, dữ liệu phân tán – Đặt lịch &amp; Điều phối | TORITECH"><meta name="twitter:description" content="Kiến trúc Edge node tại ngân hàng/ví điện tử, Core giữ bộ đếm slot chung, sổ sự kiện ký số và đối soát cuối ngày – chịu tải cao, không chia quota."><meta name="twitter:image" content="https://toritech.vn/assets/img/du-an/dat-lich-da-kenh-phan-tan.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Mở đặt lịch qua ngân hàng, ví điện tử với một sổ chỗ chung – Đặt lịch &amp; Điều phối | TORITECH"><meta name="twitter:description" content="Đề xuất kiến trúc của TORITECH: mở đặt lịch qua app ngân hàng, ví điện tử, mọi kênh dùng chung một sổ chỗ, đối soát cuối ngày. Chưa triển khai."><meta name="twitter:image" content="https://toritech.vn/assets/img/du-an/dat-lich-da-kenh-phan-tan.jpg">
 <!-- /toritech:meta -->
-<meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Mở đặt lịch qua ngân hàng, ví điện tử với một sổ chỗ chung | TORITECH</title><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Mở đặt lịch qua ngân hàng, ví điện tử mà vẫn dùng chung một sổ chỗ trống","description":"Đề xuất kiến trúc của TORITECH: mở đặt lịch qua app ngân hàng, ví điện tử, mọi kênh dùng chung một sổ chỗ, đối soát cuối ngày. Chưa triển khai.","inLanguage":"vi","dateModified":"2026-12-25","mainEntityOfPage":"https://toritech.vn/du-an/dat-lich-da-kenh-phan-tan.html","author":{"@type":"Organization","name":"CÔNG TY TNHH TORITECH","url":"https://toritech.vn/"},"publisher":{"@type":"Organization","name":"CÔNG TY TNHH TORITECH","url":"https://toritech.vn/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Mô hình này đã chạy thực tế chưa?","acceptedAnswer":{"@type":"Answer","text":"Chưa. Đây là bản đề xuất kiến trúc; chưa có kênh đối tác nào triển khai và chưa có số đo hiệu năng."}},{"@type":"Question","name":"Có cần chia chỗ cho từng ngân hàng, ví không?","acceptedAnswer":{"@type":"Answer","text":"Không. Mọi kênh dùng chung một sổ chỗ; ai đặt trước được trước."}},{"@type":"Question","name":"Dữ liệu khách hàng có phải chuyển hết về đơn vị vận hành không?","acceptedAnswer":{"@type":"Answer","text":"Không. Trung tâm chỉ nhận các trường mà trạm cần để tiếp nhận xe; hồ sơ đầy đủ ở lại hệ thống của kênh."}},{"@type":"Question","name":"AI có tự đặt hay huỷ lịch không?","acceptedAnswer":{"@type":"Answer","text":"Không trong bản đề xuất này. Kết nối AI là hướng mở rộng cho tra cứu và báo cáo chỉ đọc; mọi thay đổi dữ liệu do con người duyệt."}}]}]}</script><style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;padding:0}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!-- toritech:top -->
 <style>
 #tt-top,#tt-top :not(svg,svg *),#tt-foot,#tt-foot :not(svg,svg *){all:revert;box-sizing:border-box}
@@ -39,508 +39,214 @@
 #tt-foot .tt-legal a:hover{color:#22d3ee}
 @media print{#tt-top,#tt-foot{display:none}}
 </style>
-<div id="tt-top" role="banner"><div class="tt-in"><a class="tt-brand" href="../" aria-label="TORITECH – Trang chủ"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="tt-lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#14b8a6"/></linearGradient></defs><path d="M20 3l15 8.5v17L20 37 5 28.5v-17z" fill="url(#tt-lg)"/><path d="M20 3l15 8.5L20 20 5 11.5z" fill="#a5f3fc" opacity=".55"/><path d="M13 15h14M20 15v13" stroke="#062029" stroke-width="3.2" stroke-linecap="round"/></svg>TORITECH</a><nav class="tt-crumb" aria-label="Vị trí"><a href="../du-an.html">Dự án</a> / <a href="../du-an-dat-lich.html">Đặt lịch &amp; Điều phối</a> / Đặt lịch &amp; đơn hàng đa kênh, dữ liệu phân tán</nav><a class="tt-btn" href="../du-an-dat-lich.html">← Về hạng mục Đặt lịch &amp; Điều phối</a><a class="tt-btn tt-cta" href="../lien-he.html">Liên hệ</a></div></div>
+<div id="tt-top" role="banner"><div class="tt-in"><a class="tt-brand" href="../" aria-label="TORITECH – Trang chủ"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="tt-lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#14b8a6"/></linearGradient></defs><path d="M20 3l15 8.5v17L20 37 5 28.5v-17z" fill="url(#tt-lg)"/><path d="M20 3l15 8.5L20 20 5 11.5z" fill="#a5f3fc" opacity=".55"/><path d="M13 15h14M20 15v13" stroke="#062029" stroke-width="3.2" stroke-linecap="round"/></svg>TORITECH</a><nav class="tt-crumb" aria-label="Vị trí"><a href="../du-an.html">Dự án</a> / <a href="../du-an-dat-lich.html">Đặt lịch &amp; Điều phối</a> / Mở đặt lịch qua ngân hàng, ví điện tử với một sổ chỗ chung</nav><a class="tt-btn" href="../du-an-dat-lich.html">← Về hạng mục Đặt lịch &amp; Điều phối</a><a class="tt-btn tt-cta" href="../lien-he.html">Liên hệ</a></div></div>
 <!-- /toritech:top -->
-<title>Đặt lịch đa kênh phân tán</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: một cột tài liệu kỹ thuật, sơ đồ full-width cuộn ngang riêng, bảng so sánh lõi/biên */
 :root{
-  --bg:#f6f7f9; --surface:#ffffff; --fg:#17202b; --muted:#5a6675; --line:#d9dee5;
+  --bg:#f6f7f9; --surface:#ffffff; --fg:#17202b; --muted:#4f5b6a; --line:#d9dee5;
   --accent:#0b6e6e; --accent-soft:#e2f1f0; --edge:#8a4b0f; --edge-soft:#f7ece0; --warn:#a33a2a;
-  --f-body:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --f-body:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#11161c; --surface:#18202a; --fg:#e4e9ef; --muted:#9aa6b4; --line:#2b3542;
+@media (prefers-color-scheme: dark){:root{
+  --bg:#11161c; --surface:#18202a; --fg:#e4e9ef; --muted:#a7b2bf; --line:#2b3542;
   --accent:#4fc3bd; --accent-soft:#163331; --edge:#e0a463; --edge-soft:#33261a; --warn:#ef8a78; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#11161c; --surface:#18202a; --fg:#e4e9ef; --muted:#9aa6b4; --line:#2b3542;
-  --accent:#4fc3bd; --accent-soft:#163331; --edge:#e0a463; --edge-soft:#33261a; --warn:#ef8a78; color-scheme:dark}
-body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.65;
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.65;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-main{max-width:1080px;margin:0 auto;padding-block:40px 80px;display:grid;gap:44px}
+main{max-width:920px;margin:0 auto;padding-block:36px 64px;display:grid;gap:40px}
 h1,h2,h3{text-wrap:balance;line-height:1.25;margin:0}
-h1{font-size:2rem;font-weight:700;letter-spacing:-.01em}
+h1{font-size:clamp(1.6rem,4.5vw,2.2rem);font-weight:700;letter-spacing:-.01em}
 h2{font-size:1.35rem;font-weight:700;padding-bottom:8px;border-bottom:1px solid var(--line)}
 h3{font-size:1.05rem;font-weight:600}
 p{margin:0;max-width:72ch}
-section{display:grid;gap:16px;min-width:0}
-.lede{color:var(--muted);font-size:1.05rem}
-.eyebrow{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600}
-code,.mono{font-family:var(--f-mono);font-size:.86em}
-code{background:var(--accent-soft);padding:1px 5px;border-radius:4px}
-.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
-.zone{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;display:grid;gap:10px;min-width:0}
-.zone.core{border-top:4px solid var(--accent)}
-.zone.edge{border-top:4px solid var(--edge)}
-.zone ul{margin:0;padding-left:18px;display:grid;gap:4px}
-.tag{display:inline-block;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:99px}
-.tag.core{background:var(--accent-soft);color:var(--accent)}
+a{color:var(--accent)}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--edge);outline-offset:2px}
+section{display:grid;gap:14px;min-width:0}
+.lede{font-size:1.08rem}
+.eyebrow{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.status{border:1px solid var(--line);border-left:5px solid var(--edge);background:var(--surface);border-radius:10px;padding:12px 16px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-block;padding:10px 18px;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid var(--accent)}
+.btn.pri{background:var(--accent);color:#fff}
+@media (prefers-color-scheme: dark){.btn.pri{color:#04201c}}
+.btn.sec{color:var(--accent);background:transparent}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:grid;gap:8px;align-content:start;min-width:0}
+.card.core{border-top:4px solid var(--accent)}
+.card.edge{border-top:4px solid var(--edge)}
+.tag{justify-self:start;font-size:.74rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:99px;background:var(--accent-soft);color:var(--accent)}
 .tag.edge{background:var(--edge-soft);color:var(--edge)}
-.diagram{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;overflow-x:auto}
-.diagram pre.mermaid{margin:0;min-width:640px;background:transparent}
-.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
-table{border-collapse:collapse;width:100%;min-width:620px;font-size:.92rem}
-th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
-tr:last-child td{border-bottom:0}
-.steps{margin:0;padding-left:22px;display:grid;gap:8px;max-width:80ch}
-.note{border-left:3px solid var(--warn);padding:10px 14px;background:var(--surface);border-radius:0 8px 8px 0;max-width:80ch}
+.steps{margin:0;padding-left:24px;display:grid;gap:10px;max-width:76ch}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;align-items:stretch}
+.flow .box{background:var(--surface);border:2px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:4px;min-width:0}
+.flow .box.edge{border-color:var(--edge)}
+.flow .box.core{border-color:var(--accent)}
+.flow .box b{font-size:.98rem}
+.flow .box span{font-size:.9rem;color:var(--muted)}
+.arrow{font-size:.88rem;color:var(--muted);text-align:center}
+.note{border-left:4px solid var(--warn);padding:12px 16px;background:var(--surface);border-radius:0 8px 8px 0;max-width:76ch}
 .note strong{color:var(--warn)}
+.faq h3{margin-top:6px}
+.muted{color:var(--muted)}
+.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:60px;background:var(--surface);padding:8px 12px;z-index:9}
 </style>
 
-<main>
-<header style="display:grid;gap:12px">
-  <div class="eyebrow">Đề xuất kiến trúc · Station Server · 15/11/2026</div>
-  <h1>Đặt lịch &amp; đơn hàng đa kênh, dữ liệu phân tán</h1>
-  <p class="lede">Frontend + backend chạy trên hạ tầng của từng ngân hàng / ví điện tử (gọi là <b>Edge node</b>). Server hiện tại (<b>Core</b>) chỉ giữ bộ đếm slot dùng chung, bảng tham chiếu mỏng và sổ sự kiện có ký số. Đối tác gánh phần lớn tải; Core vẫn là nơi quyết định dữ liệu cuối cùng và cấp số liệu cho dashboard.</p>
+<a class="skip" href="#noi-dung">Bỏ qua tới nội dung chính</a>
+<main id="noi-dung">
+<header style="display:grid;gap:14px">
+  <div class="eyebrow">Nền tảng đặt lịch · Đề xuất kiến trúc · Cập nhật 25/12/2026</div>
+  <h1>Mở đặt lịch qua ngân hàng, ví điện tử mà vẫn dùng chung một sổ chỗ trống</h1>
+  <p class="lede">Đơn vị vận hành trạm dịch vụ (ví dụ trạm đăng kiểm) muốn khách đặt lịch được ngay trong app ngân hàng hay ví điện tử, nhưng ngại chia chỗ cho từng kênh và khó đối soát số liệu. Bản đề xuất này của TORITECH cho mọi kênh cùng giữ chỗ trên một sổ chung, mỗi kênh tự chạy giao diện và thanh toán trên hạ tầng của mình, và cuối ngày hai bên đối soát được từng lịch hẹn.</p>
+  <p class="status"><b>Trạng thái:</b> đề xuất kiến trúc, chưa triển khai, chưa có số đo thực tế. Tên kênh trong bài ("Ngân hàng A", "Ví B") là giả định để minh hoạ; bài không nêu đơn vị nào đã tham gia.</p>
+  <div class="cta">
+    <a class="btn pri" href="../lien-he.html?topic=booking">Trao đổi về đặt lịch đa kênh</a>
+    <a class="btn sec" href="../dat-lich.html">Xem Nền tảng Đặt lịch của TORITECH</a>
+  </div>
 </header>
 
-<section>
-  <h2>1. Ý tưởng cốt lõi</h2>
-  <p>Không đồng bộ từng bản ghi giữa các nơi. Thay vào đó dùng ba cơ chế rẻ hơn nhiều:</p>
-  <ol class="steps">
-    <li><b>Một bộ đếm slot chung ở Core, không chia quota.</b> Mọi kênh, kể cả app và trạm nội bộ, cùng giữ chỗ trên một bộ đếm cho mỗi trạm/ngày/khung giờ. Ai đặt trước được trước, nên không có nơi thừa nơi thiếu. Mỗi lượt đặt chỉ tốn 1 lệnh gọi rất nhẹ: <code>UPDATE ... SET reserved = reserved + 1 WHERE reserved &lt; capacity</code>. Phần nặng (xem giờ trống, thanh toán, thông báo) vẫn ở Edge. Danh sách giờ trống lấy từ ảnh chụp (snapshot) do Core xuất sẵn mỗi 30–60 giây, Edge tự cache.</li>
-    <li><b>Đẩy sự kiện một chiều (outbox → ingest).</b> Mỗi thay đổi ở Edge ghi vào bảng outbox, gom lô rồi đẩy về Core. Mỗi sự kiện có số thứ tự liên tục và chuỗi hash, ký bằng khoá của đối tác. Core phát hiện được thiếu, trùng hoặc bị sửa mà không cần đọc DB của đối tác.</li>
-    <li><b>Đối soát cuối ngày.</b> Edge gửi tổng (số lượng, tổng tiền, hash cuối chuỗi). Core so với dữ liệu đã nhận. Lệch thì yêu cầu gửi lại đoạn thiếu. Tương thích với hướng đặc tả đối soát OpenAPI V2 hiện có trong repo.</li>
-  </ol>
-  <div class="split">
-    <div class="zone core">
-      <span class="tag core">Core · server hiện tại</span>
-      <h3>Giữ ít, nhưng là bản quyết định</h3>
-      <ul>
-        <li><code>CustomerSchedule</code>, <code>Order</code> hiện tại giữ nguyên cho kênh nội bộ (app, web, trạm).</li>
-        <li>Bảng mới <code>ChannelScheduleRef</code>, <code>ChannelOrderRef</code>: chỉ cột cần cho trạm check-in, báo cáo và đối soát.</li>
-        <li><code>SlotCapacity</code>: bộ đếm sức chứa dùng chung cho mọi kênh. <code>SlotHold</code>: từng lượt giữ chỗ của các kênh.</li>
-        <li><code>ChannelEventLog</code>: sổ sự kiện chỉ ghi thêm, có ký số.</li>
-        <li>Dashboard đọc từ bảng tham chiếu và bảng tổng hợp, không gọi sang đối tác.</li>
-      </ul>
-    </div>
-    <div class="zone edge">
-      <span class="tag edge">Edge · tại ngân hàng / ví</span>
-      <h3>Gánh tải người dùng</h3>
-      <ul>
-        <li>Toàn bộ UI, tìm trạm, chọn giờ, thanh toán, OTP, thông báo.</li>
-        <li>DB riêng: hồ sơ khách hàng đầy đủ, dữ liệu riêng của đối tác (Core không cần biết).</li>
-        <li>Cache snapshot giờ trống, chỉ gọi Core 1 lần khi khách bấm "Đặt".</li>
-        <li>Outbox + worker đẩy lô sự kiện, thử lại khi lỗi.</li>
-        <li>API tra cứu chi tiết (tuỳ chọn) để trạm xem thêm khi cần.</li>
-      </ul>
-    </div>
+<section aria-labelledby="h-bai-toan">
+  <h2 id="h-bai-toan">Bài toán: thêm kênh đặt lịch nhưng không muốn chia chỗ</h2>
+  <p>Mỗi trạm chỉ nhận được một số xe nhất định trong mỗi khung giờ. Khi mở thêm kênh đặt lịch trên app ngân hàng hay ví điện tử, cách làm quen thuộc là chia trước cho mỗi kênh một phần chỗ (quota). Cách này dễ làm nhưng thường lệch: kênh đông khách hết chỗ sớm trong khi kênh khác còn chỗ bỏ trống, khách vẫn phải đến trạm xếp hàng.</p>
+  <p>Cách ngược lại là đồng bộ toàn bộ dữ liệu khách hàng giữa các bên. Việc này tốn công tích hợp, làm hệ thống trung tâm phải giữ nhiều dữ liệu cá nhân hơn mức cần, và khi số liệu hai bên lệch nhau thì khó biết sai ở đâu.</p>
+</section>
+
+<section aria-labelledby="h-giai-phap">
+  <h2 id="h-giai-phap">Giải pháp đề xuất gồm những gì?</h2>
+  <p><b>Trả lời ngắn:</b> hệ thống trung tâm của đơn vị vận hành chỉ giữ sổ chỗ trống chung, bảng tham chiếu gọn cho trạm và sổ ghi sự kiện; mỗi kênh đối tác tự chạy phần giao diện, thanh toán, thông báo và dữ liệu khách hàng của mình. Ba cơ chế giữ cho các bên khớp nhau:</p>
+  <div class="cards">
+    <div class="card core"><span class="tag">Cơ chế 1</span><h3>Một sổ chỗ chung, không chia quota</h3><p>Mọi kênh, kể cả app và quầy của chính đơn vị, giữ chỗ trên cùng một bộ đếm cho mỗi trạm, ngày và khung giờ. Ai đặt trước được trước. Kênh chỉ hỏi hệ thống trung tâm đúng một lần khi khách bấm "Đặt"; danh sách giờ trống để xem thì lấy từ bản chụp do trung tâm phát định kỳ.</p></div>
+    <div class="card core"><span class="tag">Cơ chế 2</span><h3>Sự kiện gửi một chiều, có chữ ký</h3><p>Mỗi thay đổi ở kênh (xác nhận, huỷ, thanh toán) được ghi lại, đánh số liên tục, nối chuỗi mã kiểm tra và ký bằng khoá của kênh, rồi gửi theo lô về trung tâm. Trung tâm phát hiện được sự kiện bị thiếu, trùng hoặc bị sửa mà không cần đọc cơ sở dữ liệu của kênh.</p></div>
+    <div class="card core"><span class="tag">Cơ chế 3</span><h3>Đối soát cuối ngày</h3><p>Mỗi kênh gửi số lịch, tổng tiền và mã kiểm tra cuối chuỗi của ngày. Trung tâm so với những gì đã nhận; nếu lệch thì yêu cầu kênh gửi lại đúng đoạn thiếu. Kết quả đối soát được lưu để hai bên cùng xem lại.</p></div>
   </div>
 </section>
 
-<section>
-  <h2>2. Tổng quan triển khai</h2>
-  <div class="diagram"><pre class="mermaid">
-flowchart LR
-  subgraph BankA["Ngân hàng A (hạ tầng đối tác)"]
-    UA[Người dùng app NH A] --> FEA[Frontend]
-    FEA --> BEA[Backend Edge]
-    BEA --> DBA[(DB riêng NH A<br/>booking + PII + outbox)]
-  end
-  subgraph WalletB["Ví điện tử B (hạ tầng đối tác)"]
-    UB[Người dùng ví B] --> FEB[Frontend]
-    FEB --> BEB[Backend Edge]
-    BEB --> DBB[(DB riêng ví B)]
-  end
-  subgraph Core["Core · Station Server"]
-    QS[Slot Service<br/>bộ đếm chung + snapshot]
-    IG[Event Ingest<br/>verify chữ ký + hash chain]
-    RC[Reconciliation]
-    REF[(ChannelScheduleRef<br/>ChannelOrderRef<br/>ChannelEventLog)]
-    CS[(CustomerSchedule<br/>Order hiện tại)]
-    DASH[Dashboard giám sát]
-    ST[App trạm đăng kiểm]
-  end
-  BEA -- "1. giữ chỗ (1 lệnh / lượt đặt)" --> QS
-  BEB -- "1. giữ chỗ" --> QS
-  BEA -- "2. đẩy lô sự kiện (async)" --> IG
-  BEB -- "2. đẩy lô sự kiện" --> IG
-  BEA -- "3. tổng cuối ngày" --> RC
-  BEB -- "3. tổng cuối ngày" --> RC
-  IG --> REF
-  RC --> REF
-  QS --> CS
-  QS -. "snapshot giờ trống 30-60s" .-> BEA
-  QS -. "snapshot" .-> BEB
-  REF --> DASH
-  CS --> DASH
-  ST -- "check-in theo biển số / mã" --> REF
-  ST -. "xem chi tiết (tuỳ chọn)" .-> BEA
-  </pre></div>
+<section aria-labelledby="h-vai-tro">
+  <h2 id="h-vai-tro">Ai làm gì trong mô hình?</h2>
+  <div class="cards">
+    <div class="card edge"><span class="tag edge">Kênh đối tác</span><h3>App ngân hàng, ví điện tử</h3><p>Chạy toàn bộ giao diện: tìm trạm, chọn giờ, thanh toán, mã OTP, tin nhắn thông báo, hoá đơn. Giữ hồ sơ khách hàng đầy đủ trong cơ sở dữ liệu riêng. Gửi lô sự kiện và số liệu cuối ngày về trung tâm, tự gửi lại khi lỗi mạng.</p></div>
+    <div class="card core"><span class="tag">Hệ thống trung tâm</span><h3>Của đơn vị vận hành trạm</h3><p>Giữ sổ chỗ chung, phát bản chụp giờ trống, kiểm tra chữ ký sự kiện, lưu bảng tham chiếu cho trạm và chạy đối soát. Đây là nơi quyết định số liệu cuối cùng và cấp dữ liệu cho màn hình giám sát.</p></div>
+    <div class="card"><span class="tag">Nhân viên trạm</span><h3>Tiếp nhận xe</h3><p>Tra lịch theo biển số và ngày trên app trạm, thấy chung lịch từ mọi kênh, cập nhật "đã tiếp nhận", "đã hoàn thành". Không phải mở hệ thống của từng ngân hàng hay ví.</p></div>
+    <div class="card"><span class="tag">Bộ phận vận hành</span><h3>Giám sát và đối soát</h3><p>Xem số lịch theo kênh, trạm, ngày; tình trạng đồng bộ của từng kênh; kết quả đối soát. Con người quyết định cách xử lý khi lệch kéo dài, khi kênh gửi sai chữ ký hoặc khi cần tạm dừng một kênh.</p></div>
+  </div>
 </section>
 
-<section>
-  <h2>3. Sequence: đặt lịch qua kênh đối tác</h2>
-  <p>Xem giờ trống, thanh toán, thông báo đều ở Edge. Core chỉ nhận đúng 1 lệnh đồng bộ là giữ chỗ, mọi thứ khác về Core theo lô bất đồng bộ.</p>
-  <div class="diagram"><pre class="mermaid">
-sequenceDiagram
-  autonumber
-  actor U as Người dùng (app NH/ví)
-  participant E as Edge Backend
-  participant EDB as Edge DB (+outbox)
-  participant Q as Core · Slot Service
-  participant I as Core · Event Ingest
-  participant R as Core · Ref tables
-
-  rect rgba(11,110,110,0.08)
-  Note over E,Q: Nền: Core xuất snapshot giờ trống mỗi 30-60s
-  E->>Q: GET snapshot (ETag, chỉ tải khi có thay đổi)
-  Q-->>E: số chỗ còn theo trạm / ngày / khung giờ
-  end
-
-  U->>E: Xem trạm, ngày, giờ trống
-  E-->>U: Trả từ cache Edge (không gọi Core)
-  U->>E: Bấm Đặt (biển số, giờ)
-  E->>EDB: INSERT EdgeBooking (PENDING)
-  E->>Q: reserve(slotKey, channelBookingId, HOLD hoặc CONFIRM) - lệnh đồng bộ duy nhất
-  Q->>Q: UPDATE SlotCapacity SET reserved+1 WHERE reserved < capacity
-  alt Còn chỗ
-    Q->>Q: INSERT SlotHold(holdId, hết hạn sau 15 phút)
-    Q-->>E: OK, holdId
-    E->>EDB: thanh toán nếu có, CONFIRMED + OutboxEvent(BOOKING_CONFIRMED, holdId)
-    E-->>U: Xác nhận, mã lịch hẹn CH-NHA-xxxx
-  else Hết chỗ
-    Q-->>E: FULL + 3 khung giờ gần nhất còn chỗ
-    E-->>U: Gợi ý khung giờ khác
-  end
-
-  loop Outbox worker (mỗi vài giây, gom tối đa 500 sự kiện)
-    E->>EDB: lấy sự kiện chưa gửi theo seq
-    E->>I: POST /channel/events (lô, chữ ký Ed25519)
-    I->>I: verify chữ ký, seq liên tục, hash chain, idempotent theo eventId
-    I->>R: upsert ChannelScheduleRef, append ChannelEventLog
-    I->>Q: SlotHold chuyển CONFIRMED
-    I-->>E: ack lastSeq
-    E->>EDB: đánh dấu đã gửi đến lastSeq
-  end
-  </pre></div>
+<section aria-labelledby="h-so-do">
+  <h2 id="h-so-do">Sơ đồ luồng dữ liệu</h2>
+  <p class="muted">Sơ đồ tĩnh; nội dung bằng chữ nằm ngay trong từng ô và ở phần "Luồng đặt lịch từng bước" bên dưới.</p>
+  <div class="flow" role="list" aria-label="Luồng dữ liệu giữa kênh đối tác, hệ thống trung tâm và trạm">
+    <div class="box edge" role="listitem"><b>Khách hàng trên app Ngân hàng A, Ví B</b><span>Xem giờ trống từ bản chụp kênh đã lưu; bấm "Đặt".</span></div>
+    <div class="box edge" role="listitem"><b>Phần xử lý của kênh</b><span>Gửi 1 yêu cầu giữ chỗ; lo thanh toán, thông báo; ghi sự kiện và gửi theo lô.</span></div>
+    <div class="box core" role="listitem"><b>Hệ thống trung tâm</b><span>Sổ chỗ chung, kiểm tra chữ ký, bảng tham chiếu, đối soát cuối ngày.</span></div>
+    <div class="box" role="listitem"><b>Trạm và bộ phận vận hành</b><span>Tra lịch theo biển số; xem giám sát và kết quả đối soát.</span></div>
+  </div>
+  <p class="arrow"><b>Chiều dữ liệu:</b> kênh gửi yêu cầu giữ chỗ, lô sự kiện và số liệu cuối ngày về trung tâm; trung tâm cấp bảng tham chiếu cho trạm và số liệu cho màn hình giám sát; trung tâm báo trạng thái tiếp nhận ngược lại cho kênh.</p>
 </section>
 
-<section>
-  <h2>4. Sequence: check-in tại trạm, huỷ lịch và đối soát</h2>
-  <div class="diagram"><pre class="mermaid">
-sequenceDiagram
-  autonumber
-  participant ST as App trạm
-  participant R as Core · Ref tables
-  participant I as Core · Event Ingest
-  participant E as Edge Backend
-  participant RC as Core · Reconciliation
-  participant D as Dashboard
-
-  Note over ST,R: Trạm chỉ cần bảng tham chiếu, không gọi đối tác
-  ST->>R: Tìm lịch theo biển số + ngày (gộp nội bộ và mọi kênh)
-  R-->>ST: scheduleCode, giờ, kênh, trạng thái
-  ST->>R: Cập nhật CHECKED_IN / COMPLETED
-  R->>I: tạo sự kiện chiều ngược (Core → kênh)
-  I-->>E: webhook trạng thái (lô, có retry)
-
-  Note over E: Người dùng huỷ trên app ngân hàng
-  E->>E: Huỷ local, ghi outbox BOOKING_CANCELED
-  E->>I: đẩy trong lô kế tiếp
-  I->>R: status = CANCELED, reserved - 1 (slot trả lại cho mọi kênh)
-
-  Note over E,RC: 00:30 hằng ngày
-  E->>RC: daySummary(channel, date, count, tổng tiền, lastSeq, lastHash)
-  RC->>R: tính lại từ ChannelEventLog
-  alt Khớp
-    RC-->>E: MATCHED
-  else Lệch (thiếu seq / khác hash)
-    RC-->>E: yêu cầu gửi lại seq từ a đến b
-    E->>I: gửi lại đoạn thiếu
-  end
-  RC->>R: dọn SlotHold treo, khớp reserved với số lịch thực
-  R->>D: số liệu tổng hợp theo kênh / trạm / ngày
-  </pre></div>
-</section>
-
-<section>
-  <h2>5. Class diagram</h2>
-  <p>Phần Core thêm 6 bảng nhỏ, không sửa cấu trúc <code>CustomerSchedule</code> hiện có (đã có sẵn <code>partnerName</code>, <code>partnerTranID</code>, <code>scheduleHash</code> có thể dùng cho kênh nội bộ). Phần Edge là gợi ý tối thiểu cho đối tác, họ được thêm bảng riêng tuỳ ý.</p>
-  <div class="diagram"><pre class="mermaid">
-classDiagram
-  direction LR
-
-  class Channel {
-    +int channelId
-    +string channelCode  "NH_A, VI_B"
-    +string channelType  "BANK | EWALLET"
-    +string publicKey    "Ed25519, verify sự kiện"
-    +string webhookUrl
-    +int lastAckSeq
-    +string lastHash
-    +datetime lastHeartbeatAt
-    +int status
-  }
-
-  class SlotCapacity {
-    +bigint slotId
-    +int stationsId
-    +string dateSchedule
-    +string timeSlot
-    +int capacity
-    +int reserved
-    +int version
-    +reserve() bool
-    +release()
-  }
-
-  class SlotHold {
-    +string holdId
-    +bigint slotId
-    +int channelId
-    +string channelBookingId  "khoá idempotent"
-    +int status  "HELD | CONFIRMED | RELEASED | EXPIRED"
-    +datetime expiresAt
-  }
-
-  class ChannelScheduleRef {
-    +bigint refId
-    +int channelId
-    +string channelBookingId  "id phía đối tác"
-    +string scheduleCode
-    +int stationsId
-    +string licensePlates
-    +string dateSchedule
-    +string time
-    +int vehicleType
-    +string phoneHash  "không lưu số gốc"
-    +int status
-    +string holdId
-    +bigint lastEventSeq
-    +datetime updatedAt
-    +findByPlate(plate, date)
-  }
-
-  class ChannelOrderRef {
-    +bigint refId
-    +int channelId
-    +string channelOrderId
-    +string scheduleCode
-    +decimal totalAmount
-    +decimal channelFee
-    +string paymentRef
-    +int paymentStatus
-    +bigint lastEventSeq
-  }
-
-  class ChannelEventLog {
-    +bigint id
-    +int channelId
-    +bigint seq
-    +string eventId  "unique, chống trùng"
-    +string eventType
-    +json payload  "chỉ trường tham chiếu"
-    +string prevHash
-    +string hash
-    +string signature
-    +datetime receivedAt
-    +verify()
-  }
-
-  class ReconciliationBatch {
-    +int batchId
-    +int channelId
-    +string date
-    +int partnerCount
-    +int coreCount
-    +decimal partnerAmount
-    +decimal coreAmount
-    +string partnerLastHash
-    +int result  "MATCHED | MISMATCH | RESOLVED"
-  }
-
-  class CustomerSchedule {
-    <<hiện có>>
-    +int customerScheduleId
-    +string scheduleCode
-    +int stationsId
-    +string partnerName
-    +string partnerTranID
-  }
-
-  class Order {
-    <<hiện có>>
-    +int orderId
-  }
-
-  class EdgeBooking {
-    <<phía đối tác>>
-    +id
-    +customer PII đầy đủ
-    +dữ liệu riêng đối tác
-    +status
-  }
-
-  class OutboxEvent {
-    <<phía đối tác>>
-    +seq
-    +eventId
-    +eventType
-    +payload
-    +prevHash
-    +hash
-    +sentAt
-  }
-
-  class AvailabilityCache {
-    <<phía đối tác>>
-    +snapshot
-    +etag
-    +fetchedAt
-  }
-
-  Channel "1" --> "*" SlotHold
-  Channel "1" --> "*" ChannelScheduleRef
-  Channel "1" --> "*" ChannelOrderRef
-  Channel "1" --> "*" ChannelEventLog
-  Channel "1" --> "*" ReconciliationBatch
-  SlotCapacity "1" --> "*" SlotHold : giữ chỗ
-  SlotHold "1" --> "0..1" ChannelScheduleRef
-  ChannelScheduleRef "1" --> "0..1" ChannelOrderRef
-  ChannelEventLog ..> ChannelScheduleRef : dựng lại trạng thái
-  CustomerSchedule ..> SlotCapacity : kênh nội bộ trừ chung bộ đếm
-  ChannelOrderRef ..> Order : gộp báo cáo doanh thu
-  EdgeBooking "1" --> "*" OutboxEvent
-  AvailabilityCache ..> SlotCapacity : snapshot chỉ đọc
-  OutboxEvent ..> ChannelEventLog : đẩy lô, ký số
-  </pre></div>
-</section>
-
-<section>
-  <h2>6. Ai chịu tải gì</h2>
-  <div class="tbl"><table>
-    <thead><tr><th>Công việc</th><th>Chạy ở</th><th>Tần suất gọi Core</th></tr></thead>
-    <tbody>
-      <tr><td>Hiển thị UI, tìm trạm, xem giờ trống</td><td><span class="tag edge">Edge</span></td><td>0 (đọc snapshot giờ trống đã cache)</td></tr>
-      <tr><td>Giữ chỗ khi bấm "Đặt"</td><td><span class="tag core">Core</span></td><td>1 lệnh nhẹ / lượt đặt (vài ms)</td></tr>
-      <tr><td>Thanh toán, OTP, SMS/Zalo, hoá đơn</td><td><span class="tag edge">Edge</span></td><td>0</td></tr>
-      <tr><td>Xuất snapshot giờ trống</td><td><span class="tag core">Core</span></td><td>1 job / 30–60 giây, Edge tải theo ETag</td></tr>
-      <tr><td>Nhận sự kiện</td><td><span class="tag core">Core</span></td><td>1 request / lô (hàng trăm sự kiện)</td></tr>
-      <tr><td>Check-in tại trạm</td><td><span class="tag core">Core</span></td><td>Như hiện tại, đọc bảng tham chiếu</td></tr>
-      <tr><td>Dashboard</td><td><span class="tag core">Core</span></td><td>Đọc bảng tổng hợp, không gọi đối tác</td></tr>
-      <tr><td>Đối soát</td><td><span class="tag core">Core</span></td><td>1 lần / kênh / ngày</td></tr>
-    </tbody>
-  </table></div>
-</section>
-
-<section>
-  <h2>7. Dashboard giám sát lấy gì</h2>
-  <ul class="steps" style="list-style:disc">
-    <li>Số lịch theo kênh / trạm / ngày, tỷ lệ huỷ, tỷ lệ check-in: từ <code>ChannelScheduleRef</code>.</li>
-    <li>Doanh thu, phí kênh, trạng thái thanh toán: từ <code>ChannelOrderRef</code> + <code>Order</code>.</li>
-    <li>Sức khoẻ kênh: độ trễ đồng bộ = now − <code>lastHeartbeatAt</code>, khoảng hở seq, số lô bị từ chối chữ ký.</li>
-    <li>Tỷ lệ lấp đầy slot theo trạm và kênh, số lượt giữ chỗ hết hạn, số lần trả về FULL (nhu cầu bị từ chối).</li>
-    <li>Kết quả đối soát: số ngày MATCHED / MISMATCH theo kênh.</li>
-  </ul>
-</section>
-
-<section>
-  <h2>8. Những điểm cần quyết định</h2>
-  <div class="note"><strong>Điểm đồng bộ duy nhất là lệnh giữ chỗ.</strong> Nếu Core không phản hồi, Edge không xác nhận được lịch. Phương án dự phòng: Edge nhận yêu cầu ở trạng thái "chờ xác nhận", tự thử lại và báo khách khi có kết quả. Để Core không thành điểm nghẽn, tách lệnh giữ chỗ thành một service nhỏ riêng (Redis hoặc bảng riêng), không chạy chung tiến trình với các API nặng hiện tại.</div>
+<section aria-labelledby="h-luong">
+  <h2 id="h-luong">Luồng đặt lịch từng bước</h2>
   <ol class="steps">
-    <li><b>Thời gian giữ chỗ.</b> Bao lâu là đủ cho bước thanh toán (gợi ý 15 phút)? Lịch miễn phí thì xác nhận luôn trong 1 lệnh, không cần giữ.</li>
-    <li><b>Trường dữ liệu tối thiểu ở Core.</b> Trạm cần biển số, giờ, loại xe để check-in. Số điện thoại và họ tên có cần không, hay chỉ lưu hash và gọi sang Edge khi cần (tác động tới Nghị định 13/2023 về bảo vệ dữ liệu cá nhân và hợp đồng với ngân hàng)?</li>
-    <li><b>Ràng buộc với đối tác.</b> Phiên bản Edge do mình phát hành (bắt buộc cập nhật), đối tác có được sửa code không? Nếu có, hash chain + chữ ký vẫn đảm bảo Core phát hiện gian lận dữ liệu đã gửi, nhưng không bắt được sự kiện bị giấu từ đầu; đối soát doanh thu với cổng thanh toán là lớp kiểm tra thứ hai.</li>
-    <li><b>Độ trễ chấp nhận được.</b> Dashboard trễ vài giây đến vài phút có ổn không? Nếu cần gần thời gian thực, giảm kích thước lô.</li>
-    <li><b>Đơn hàng không gắn lịch</b> (bảo hiểm, sản phẩm khác): dùng chung <code>ChannelOrderRef</code> với <code>scheduleCode</code> rỗng.</li>
+    <li><b>Xem giờ trống.</b> Kênh hiển thị số chỗ còn theo trạm, ngày, khung giờ từ bản chụp mà trung tâm phát định kỳ (bản đề xuất gợi ý 30–60 giây; con số cần chốt khi thiết kế chi tiết). Bước này không gọi trung tâm.</li>
+    <li><b>Giữ chỗ.</b> Khách bấm "Đặt", kênh gửi một yêu cầu giữ chỗ. Nếu còn chỗ, trung tâm trừ một chỗ trên sổ chung và cấp mã giữ chỗ có thời hạn (gợi ý 15 phút cho bước thanh toán; lịch miễn phí thì xác nhận luôn).</li>
+    <li><b>Hết chỗ.</b> Trung tâm trả về "hết chỗ" kèm vài khung giờ gần nhất còn trống để kênh gợi ý cho khách.</li>
+    <li><b>Thanh toán và xác nhận.</b> Kênh xử lý thanh toán, gửi mã lịch hẹn cho khách và ghi sự kiện "đã xác nhận" để gửi về trung tâm trong lô kế tiếp.</li>
+    <li><b>Giữ chỗ hết hạn.</b> Nếu khách không hoàn tất trong thời hạn, chỗ được trả lại sổ chung cho mọi kênh.</li>
+    <li><b>Huỷ lịch.</b> Khách huỷ trên app kênh; sự kiện huỷ về trung tâm, chỗ được trả lại sổ chung.</li>
+    <li><b>Tiếp nhận tại trạm.</b> Nhân viên tra lịch theo biển số, cập nhật trạng thái; trung tâm báo trạng thái ngược lại cho kênh.</li>
+    <li><b>Đối soát.</b> Đầu ngày hôm sau (bản đề xuất gợi ý 00:30), kênh gửi số liệu ngày; trung tâm so khớp, yêu cầu gửi lại đoạn thiếu nếu lệch, dọn các chỗ giữ treo.</li>
   </ol>
+  <div class="note"><strong>Điểm cần lưu ý:</strong> giữ chỗ là bước đồng bộ, kênh phải chờ trung tâm trả lời. Nếu trung tâm không phản hồi, kênh không xác nhận được lịch. Phương án đề xuất: kênh nhận yêu cầu ở trạng thái "chờ xác nhận", tự thử lại và báo khách khi có kết quả; phần giữ chỗ được tách thành dịch vụ nhỏ riêng để không bị các tác vụ nặng khác làm chậm. Mức chịu tải thực tế chỉ biết được sau khi thử tải.</div>
+  <p><b>Khi đã thu tiền nhưng lịch không được xác nhận</b> (giữ chỗ hết hạn trước khi thanh toán xong, hoặc lô sự kiện bị trung tâm từ chối vì sai chữ ký): bản đề xuất để kênh giữ lịch ở trạng thái "cần xử lý", không tự huỷ. Bộ phận vận hành của hai bên xem lại và quyết định giữ lịch (nếu khung giờ còn chỗ) hay hoàn tiền theo chính sách của kênh. Ai chịu trách nhiệm hoàn tiền và trong bao lâu phải ghi rõ trong hợp đồng giữa đơn vị vận hành và kênh.</p>
+</section>
+
+<section aria-labelledby="h-du-lieu">
+  <h2 id="h-du-lieu">Dữ liệu cá nhân: trung tâm giữ ít nhất có thể</h2>
+  <p>Trạm chỉ cần biển số, giờ hẹn và loại xe để tiếp nhận. Vì vậy bảng tham chiếu ở trung tâm chỉ giữ các trường đó cùng mã lịch hẹn và trạng thái; nếu trạm cần đối chiếu theo số điện thoại thì trung tâm chỉ lưu bản băm có khoá bí mật (HMAC) thay cho số gốc. Bản băm vẫn được coi là dữ liệu cá nhân và được bảo vệ như dữ liệu cá nhân, vì số điện thoại có ít tổ hợp nên băm thông thường có thể bị dò ngược. Hồ sơ khách hàng đầy đủ, dữ liệu thanh toán và dữ liệu riêng của kênh ở lại cơ sở dữ liệu của kênh. Sự kiện gửi về trung tâm chỉ mang trường tham chiếu.</p>
+  <p>Có cần thêm họ tên, số điện thoại gốc ở trung tâm hay không là quyết định phải chốt cùng kênh đối tác, dựa trên mục đích xử lý và hợp đồng giữa các bên (xem phần căn cứ pháp lý bên dưới).</p>
+</section>
+
+<section aria-labelledby="h-ai">
+  <h2 id="h-ai">Kết nối AI: hướng mở rộng, chưa có trong bản đề xuất</h2>
+  <p><b>MCP – Kết nối AI với công cụ, dữ liệu và ứng dụng.</b> MCP giúp AI kết nối với phần mềm, dữ liệu và công cụ bên ngoài để thực hiện các tác vụ theo quyền được cấp.</p>
+  <p>Vì hệ thống trung tâm đã có sổ chỗ, bảng tham chiếu và kết quả đối soát ở dạng có cấu trúc, đơn vị vận hành có thể mở thêm một số công cụ chỉ đọc qua MCP để trợ lý AI hỗ trợ nhân viên: hỏi số chỗ còn theo trạm và ngày, xem kênh nào đang chậm đồng bộ, tóm tắt các ngày đối soát lệch và soạn báo cáo cho bộ phận vận hành. Những việc làm thay đổi dữ liệu như yêu cầu kênh gửi lại, huỷ lịch hay tạm dừng kênh vẫn do con người duyệt.</p>
+  <p>Phần này chưa được xây dựng và không thuộc phạm vi bản kiến trúc trên; sổ chỗ, đồng bộ sự kiện, đối soát và màn hình giám sát là phần mềm thông thường, không phải tính năng AI. Xem cách TORITECH làm các kết nối như vậy ở trang <a href="../ket-noi-ai-voi-phan-mem-va-du-lieu-mcp.html">Kết nối AI với phần mềm và dữ liệu (MCP)</a>.</p>
+</section>
+
+<section aria-labelledby="h-loi-ich">
+  <h2 id="h-loi-ich">Lợi ích và giới hạn</h2>
+  <div class="cards">
+    <div class="card"><h3>Đơn vị vận hành trạm</h3><p>Thêm kênh mới mà không phải chia lại chỗ bằng tay; thấy chung lịch từ mọi kênh ở một nơi; có sổ sự kiện có chữ ký để giải quyết khi số liệu hai bên khác nhau.</p></div>
+    <div class="card"><h3>Kênh đối tác</h3><p>Tự chủ giao diện, thanh toán và dữ liệu khách hàng của mình; chỉ phải tích hợp ba điểm: giữ chỗ, gửi sự kiện, gửi số liệu cuối ngày.</p></div>
+    <div class="card"><h3>Khách hàng</h3><p>Đặt lịch trong app quen dùng, thấy giờ trống sát thực tế hơn so với chia quota cố định, nhận gợi ý giờ khác khi khung giờ đã kín.</p></div>
+  </div>
+  <p><b>Giới hạn cần biết:</b> bản chụp giờ trống có độ trễ nên khách có thể thấy còn chỗ nhưng bị báo hết khi bấm đặt; trung tâm vẫn là điểm phụ thuộc cho bước giữ chỗ; chữ ký và chuỗi mã kiểm tra phát hiện được dữ liệu đã gửi bị sửa, nhưng không phát hiện được sự kiện bị kênh giấu ngay từ đầu, nên cần thêm đối soát doanh thu với cổng thanh toán. Mỗi kênh phải bỏ công tích hợp và vận hành phần của mình.</p>
+</section>
+
+<section aria-labelledby="h-quyet-dinh">
+  <h2 id="h-quyet-dinh">Những điểm cần quyết định trước khi triển khai</h2>
+  <ol class="steps">
+    <li><b>Thời gian giữ chỗ</b> cho bước thanh toán (gợi ý 15 phút).</li>
+    <li><b>Trường dữ liệu tối thiểu ở trung tâm:</b> chỉ biển số, giờ, loại xe, hay thêm họ tên và số điện thoại.</li>
+    <li><b>Ai phát hành phần mềm phía kênh:</b> TORITECH phát hành bản bắt buộc cập nhật, hay kênh được tự sửa mã nguồn.</li>
+    <li><b>Độ trễ chấp nhận được</b> của màn hình giám sát: vài giây hay vài phút (lô nhỏ hơn thì gần thời gian thực hơn nhưng tốn tài nguyên hơn).</li>
+    <li><b>Đơn hàng không gắn lịch</b> (ví dụ sản phẩm bảo hiểm bán kèm): đề xuất dùng chung bảng đơn hàng tham chiếu, để trống mã lịch.</li>
+  </ol>
+</section>
+
+<section aria-labelledby="h-trien-khai">
+  <h2 id="h-trien-khai">Triển khai theo giai đoạn và điều kiện cần có</h2>
+  <p><b>Giai đoạn đề xuất:</b> thí điểm với một kênh và vài trạm, chạy thử tải dịch vụ giữ chỗ và thử các tình huống lỗi (mất mạng, gửi trùng, lệch đối soát); khi kết quả ổn định mới mở thêm kênh và trạm. Số liệu đo trong thí điểm, khi có, sẽ được công bố kèm phương pháp và điều kiện thử.</p>
+  <p><b>Phía kênh cần có:</b> môi trường thử để tích hợp ba điểm kết nối, quy trình quản lý và định kỳ thay khoá ký (kèm cách thu hồi khi lộ khoá), người phụ trách kỹ thuật và đầu mối đối soát. <b>Phía đơn vị vận hành cần có:</b> dịch vụ giữ chỗ chạy tách riêng, giám sát độ trễ đồng bộ và quy trình xử lý lệch đối soát.</p>
+</section>
+
+<section aria-labelledby="h-phap-ly">
+  <h2 id="h-phap-ly">Tuân thủ pháp luật và bảo vệ dữ liệu</h2>
+  <p>Mô hình có xử lý dữ liệu cá nhân của khách đặt lịch (biển số gắn với chủ xe, số điện thoại, thanh toán) và chia sẻ dữ liệu giữa đơn vị vận hành với kênh đối tác. Các văn bản cần sàng lọc khi triển khai (cập nhật đến 25/12/2026):</p>
+  <ul class="steps" style="list-style:disc">
+    <li><a href="https://vanban.chinhphu.vn/?docid=214590&amp;pageid=27160" rel="noopener">Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15</a> và <a href="https://vanban.chinhphu.vn/?classid=1&amp;docid=216387&amp;pageid=27160" rel="noopener">Nghị định 356/2025/NĐ-CP</a> (cùng hiệu lực từ 01/01/2026; Nghị định 356 thay Nghị định 13/2023): xác định bên kiểm soát và bên xử lý dữ liệu giữa đơn vị vận hành và từng kênh, mục đích xử lý, sự đồng ý của khách và việc chỉ thu thập trường cần thiết.</li>
+    <li><a href="https://chinhphu.vn/?classid=1&amp;docid=212488&amp;pageid=27160&amp;typegroupid=3" rel="noopener">Luật Dữ liệu số 60/2024/QH15</a> (hiệu lực từ 01/07/2025): khi chia sẻ, đối soát dữ liệu giữa các hệ thống.</li>
+    <li><a href="https://vanban.chinhphu.vn/?classid=1&amp;docid=216499&amp;pageid=27160" rel="noopener">Luật An ninh mạng số 116/2025/QH15</a> (hiệu lực từ 01/07/2026): bảo vệ hệ thống trung tâm, khoá ký và kênh kết nối.</li>
+    <li><a href="https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/12/luat39.signed.pdf" rel="noopener">Luật An ninh dữ liệu số 39/2026/QH16</a>: sẽ có hiệu lực từ 01/07/2027, cần theo dõi khi lập kế hoạch dài hạn.</li>
+  </ul>
+  <p>Danh sách trên là điểm cần rà soát, không phải chứng nhận tuân thủ. Quy định chuyên ngành của lĩnh vực trạm dịch vụ và hợp đồng với ngân hàng, ví điện tử cần được đơn vị triển khai xem xét riêng. Xem thêm <a href="../chinh-sach-bao-ve-du-lieu-ca-nhan.html">Chính sách bảo vệ dữ liệu cá nhân</a> của TORITECH.</p>
+</section>
+
+<section aria-labelledby="h-ky-thuat">
+  <h2 id="h-ky-thuat">Chi tiết kỹ thuật (cho đội kỹ thuật)</h2>
+  <p><b>Phía trung tâm</b> giữ nguyên bảng lịch hẹn và đơn hàng hiện có cho kênh nội bộ, thêm sáu bảng nhỏ: danh mục kênh (khoá công khai để kiểm tra chữ ký, địa chỉ nhận thông báo, số thứ tự đã xác nhận), bộ đếm sức chứa theo trạm/ngày/khung giờ, lượt giữ chỗ (khoá chống trùng theo mã đặt của kênh, trạng thái, hạn), bảng tham chiếu lịch hẹn của kênh, bảng tham chiếu đơn hàng của kênh và sổ sự kiện chỉ ghi thêm (số thứ tự, mã sự kiện không trùng, mã kiểm tra trước/sau, chữ ký), cùng bảng kết quả đối soát theo kênh và ngày.</p>
+  <p><b>Phía kênh</b> tối thiểu có bảng đặt lịch riêng, bảng sự kiện chờ gửi (outbox) và bộ nhớ đệm bản chụp giờ trống (tải lại khi có thay đổi). Lệnh giữ chỗ chỉ thành công khi số đã giữ nhỏ hơn sức chứa, để hai kênh không cùng lấy chỗ cuối cùng. Sự kiện được gửi theo lô, trung tâm xác nhận số thứ tự cuối đã nhận để kênh đánh dấu.</p>
+  <p>Màn hình giám sát đọc từ bảng tham chiếu và bảng tổng hợp: số lịch theo kênh/trạm/ngày, tỷ lệ huỷ và tiếp nhận, doanh thu và phí kênh, độ trễ đồng bộ, khoảng hở số thứ tự, số lô bị từ chối chữ ký, tỷ lệ lấp đầy, số lần trả về "hết chỗ" và kết quả đối soát. Cấu hình và ví dụ kết nối kỹ thuật của TORITECH nằm ở trang <a href="../tai-lieu.html">Tài liệu kỹ thuật</a>.</p>
+</section>
+
+<section aria-labelledby="h-faq" class="faq">
+  <h2 id="h-faq">Câu hỏi thường gặp</h2>
+  <h3>Mô hình này đã chạy thực tế chưa?</h3>
+  <p>Chưa. Đây là bản đề xuất kiến trúc; chưa có kênh đối tác nào triển khai và chưa có số đo hiệu năng.</p>
+  <h3>Có cần chia chỗ cho từng ngân hàng, ví không?</h3>
+  <p>Không. Mọi kênh dùng chung một sổ chỗ; ai đặt trước được trước.</p>
+  <h3>Dữ liệu khách hàng có phải chuyển hết về đơn vị vận hành không?</h3>
+  <p>Không. Trung tâm chỉ nhận các trường mà trạm cần để tiếp nhận xe; hồ sơ đầy đủ ở lại hệ thống của kênh.</p>
+  <h3>AI có tự đặt hay huỷ lịch không?</h3>
+  <p>Không trong bản đề xuất này. Kết nối AI là hướng mở rộng cho tra cứu và báo cáo chỉ đọc; mọi thay đổi dữ liệu do con người duyệt.</p>
+</section>
+
+<section aria-labelledby="h-lien-he">
+  <h2 id="h-lien-he">Trao đổi với TORITECH</h2>
+  <p>Đơn vị vận hành trạm hoặc kênh phân phối muốn đánh giá mô hình cho bài toán của mình, vui lòng liên hệ Công ty TORITECH qua <a href="mailto:chau.nguyen@toritech.vn?subject=%C4%90%E1%BA%B7t%20l%E1%BB%8Bch%20%C4%91a%20k%C3%AAnh%20%E2%80%93%20TORITECH">chau.nguyen@toritech.vn</a> hoặc trang liên hệ.</p>
+  <div class="cta"><a class="btn pri" href="../lien-he.html?topic=booking">Liên hệ tư vấn</a><a class="btn sec" href="../du-an-dat-lich.html">Các dự án Đặt lịch &amp; Điều phối</a></div>
 </section>
 </main>
 
-<!--claude-mermaid-runtime-begin:3477-->
-<style>.mermaid-diagram{margin-block:4px}.mermaid-diagram svg{display:block;margin:0 auto;max-width:100%;height:auto}</style>
-<script src="vendor/mermaid.min.js"></script>
-<script>(function(){
-var CFG={"palettes":{"light":{"surface":"#f4efe4","text":"#42392e","line":"#8a7f6d","border":"#7a6c52","bg":"#fffdf8"},"dark":{"surface":"#262b34","text":"#f2f3f5","line":"#a8adb8","border":"#9aa4b8","bg":"#1f232b"}}};
-if(typeof mermaid==='undefined')return;
-var pres=Array.prototype.slice.call(document.querySelectorAll('pre.mermaid')).filter(function(p){if(p.hasAttribute('data-claude-mermaid-claimed'))return false;p.setAttribute('data-claude-mermaid-claimed','1');return true;});
-if(!pres.length)return;
-var mq=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null;
-var root=document.documentElement;
-var items=pres.map(function(pre){
-var mount=document.createElement('div');mount.className='mermaid-diagram';
-return {pre:pre,mount:mount,src:pre.textContent||''};
-});
-var seq=0;
-var renderGen=0;
-var lastKey='';
-function pageBg(fallback){
-var els=[document.body,document.documentElement];
-for(var i=0;i<els.length;i++){
-var c=els[i]&&getComputedStyle(els[i]).backgroundColor;
-if(c&&c!=='transparent'&&c!=='rgba(0, 0, 0, 0)')return c;
-}
-return fallback;
-}
-function render(){
-var theme=root.getAttribute('data-theme');
-var dark=theme==='dark'||(!!(mq&&mq.matches)&&theme!=='light');
-var pal=dark?CFG.palettes.dark:CFG.palettes.light;
-var bg=pageBg(pal.bg);
-var key=(dark?'d':'l')+'|'+bg;
-if(key===lastKey)return;
-lastKey=key;
-var gen=++renderGen;
-var font=getComputedStyle(document.body).fontFamily||'sans-serif';
-var nat={useMaxWidth:false};
-mermaid.initialize({
-startOnLoad:false,securityLevel:'strict',theme:'base',
-flowchart:nat,sequence:nat,er:nat,state:nat,class:nat,pie:nat,
-gantt:nat,journey:nat,timeline:nat,gitGraph:nat,mindmap:nat,xyChart:nat,
-quadrantChart:nat,sankey:nat,c4:nat,requirement:nat,block:nat,
-packet:nat,kanban:nat,architecture:nat,radar:nat,
-themeVariables:{background:bg,mainBkg:pal.surface,primaryColor:pal.surface,
-primaryTextColor:pal.text,lineColor:pal.line,primaryBorderColor:pal.border,
-nodeBorder:pal.border,clusterBorder:pal.border,edgeLabelBackground:bg,
-clusterBkg:'rgba(127,127,127,0.07)',titleColor:pal.text,
-darkMode:dark,rowOdd:bg,rowEven:'rgba(127,127,127,0.07)',
-attributeBackgroundColorOdd:bg,attributeBackgroundColorEven:'rgba(127,127,127,0.07)',
-fontSize:'16px',fontFamily:font},
-themeCSS:'.node rect, .node circle, .node polygon, .node path, .cluster rect { stroke-width: 2px; }'
-});
-items.forEach(function(it){
-var id='claude-mermaid-'+seq++;
-mermaid.render(id,it.src).then(function(r){
-if(gen!==renderGen)return;
-var prev=it.pre.previousElementSibling;
-if(prev&&prev.className==='mermaid-diagram'&&prev!==it.mount)return;
-it.mount.innerHTML=r.svg;
-if(!it.mount.parentNode)it.pre.parentNode.insertBefore(it.mount,it.pre);
-it.pre.style.display='none';
-},function(){
-var scratch=document.getElementById(id);
-if(scratch)scratch.parentNode.removeChild(scratch);
-scratch=document.getElementById('d'+id);
-if(scratch)scratch.parentNode.removeChild(scratch);
-if(gen!==renderGen)return;
-if(it.mount.parentNode)it.mount.parentNode.removeChild(it.mount);
-it.pre.style.display='';
-});
-});
-}
-render();
-if(mq&&mq.addEventListener)mq.addEventListener('change',render);
-if(typeof MutationObserver!=='undefined')new MutationObserver(render).observe(root,{attributes:true,attributeFilter:['data-theme']});
-})();</script>
-<!--claude-mermaid-runtime-end-->
-
 <style>
 #phan-bien,#phan-bien :not(svg,svg *){all:revert;box-sizing:border-box}
-#phan-bien{display:block;width:100%;max-width:1100px;margin:40px auto;padding:0 16px;align-self:center;justify-self:center;grid-column:1/-1;color:inherit;font-family:inherit;font-size:15.5px;line-height:1.6;position:relative;z-index:1}
-#phan-bien h2{font-size:24px;margin:0 0 6px;font-weight:700;color:inherit}
-#phan-bien p{margin:0 0 16px;opacity:.85}
-#phan-bien .pb-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
-#phan-bien .pb-c{border:1px solid rgba(127,127,127,.35);border-left:5px solid #14b8a6;border-radius:12px;padding:14px 18px;background:rgba(127,127,127,.07)}
-#phan-bien .pb-c.no{border-left-color:#f97316}
-#phan-bien h3{font-size:17px;margin:0 0 8px;font-weight:700;color:inherit}
-#phan-bien ul{margin:0;padding-left:20px}#phan-bien li{margin:0 0 6px}
+#phan-bien{display:block;width:100%;max-width:952px;margin:0 auto 40px;padding:0 16px;color:inherit;font-family:inherit;font-size:16px;line-height:1.6;position:relative;z-index:1}
+#phan-bien h2{font-size:1.35rem;margin:0 0 8px;font-weight:700;color:inherit}
+#phan-bien p{margin:0 0 14px}
+#phan-bien .pb-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+#phan-bien .pb-c{border:1px solid rgba(127,127,127,.35);border-left:5px solid #0f8a8a;border-radius:12px;padding:14px 18px;background:rgba(127,127,127,.07)}
+#phan-bien .pb-c.no{border-left-color:#c2410c}
+#phan-bien h3{font-size:1.05rem;margin:0 0 8px;font-weight:700;color:inherit}
+#phan-bien .pb-c p{margin:0 0 10px}
 </style>
-<section id="phan-bien" aria-labelledby="pb-h"><h2 id="pb-h">Phản biện: vì sao nên làm?</h2><p>Đánh giá thẳng giá trị của mô hình và cái giá nếu tiếp tục cách làm hiện tại.</p><div class="pb-g"><div class="pb-c"><h3>Vì sao nên làm</h3><ul><li>Mở đặt lịch qua nhiều kênh (ngân hàng, ví) tăng độ phủ nhưng chỉ an toàn khi có bộ đếm slot chung và đối soát rõ ràng.</li><li>Kiến trúc Edge – Core cho phép thêm kênh mới mà không phải chia quota thủ công.</li></ul></div><div class="pb-c no"><h3>Nếu không làm thì sao</h3><ul><li>Chia quota cố định cho từng kênh: kênh thiếu chỗ, kênh thừa chỗ, khách vẫn phải xếp hàng.</li><li>Không có sổ sự kiện ký số thì tranh chấp giữa các bên khi lệch số liệu rất khó giải quyết.</li></ul></div></div></section>
+<section id="phan-bien" aria-labelledby="pb-h"><h2 id="pb-h">Phản biện: có nên làm mô hình này?</h2><p>Nhận định của TORITECH về giá trị, rủi ro của bản đề xuất và cái giá nếu giữ cách làm hiện tại.</p><div class="pb-g"><div class="pb-c"><h3>Vì sao nên làm</h3><p>Khi kênh đặt lịch qua ngân hàng, ví điện tử tăng lên, việc chia quota bằng tay sẽ phải làm lại mỗi khi thêm kênh hoặc nhu cầu dịch chuyển. Một sổ chỗ chung loại bỏ việc đó và giữ cho chỗ trống không bị khoá ở kênh vắng khách.</p><p>Sổ sự kiện có chữ ký và đối soát hằng ngày cho hai bên một căn cứ chung khi số liệu khác nhau, thay vì đối chiếu bảng tính bằng tay. Việc trung tâm giữ ít dữ liệu cá nhân cũng giúp phạm vi trách nhiệm bảo vệ dữ liệu rõ hơn.</p></div><div class="pb-c no"><h3>Nếu không làm thì sao</h3><p>Nếu chia quota cố định, kênh đông khách sẽ báo hết chỗ trong khi kênh khác còn trống; khách quay về trạm xếp hàng và lợi ích của việc mở kênh mới giảm đi. Nếu đồng bộ toàn bộ dữ liệu, trung tâm phải giữ hồ sơ khách hàng của mọi kênh, chi phí tích hợp và rủi ro lộ dữ liệu tăng theo số kênh.</p><p>Cũng cần nói thẳng: mô hình này chỉ đáng làm khi có từ hai kênh ngoài trở lên và trung tâm đủ năng lực vận hành dịch vụ giữ chỗ ổn định; khi chỉ có một kênh, tích hợp trực tiếp đơn giản hơn.</p></div></div></section>
 <!-- toritech:foot -->
 <div id="tt-foot" role="contentinfo"><div class="tt-in"><h2>Cùng hạng mục: Đặt lịch &amp; Điều phối</h2><p class="tt-sub">Các dự án và hồ sơ khác của TORITECH trong hạng mục này.</p><ul><li><a href="tram-giao-thong-so.html"><img src="../assets/img/du-an/thumb/tram-giao-thong-so.webp" alt="" loading="lazy" width="112" height="59"><span><b>Trạm Giao thông số kết nối VNeTraffic và AI đa nền tảng</b><small>Mô hình tương tác</small></span></a></li><li><a href="review-tram-dang-kiem.html"><img src="../assets/img/du-an/thumb/review-tram-dang-kiem.webp" alt="" loading="lazy" width="112" height="59"><span><b>Review đơn vị dịch vụ – ví dụ: Review trạm đăng kiểm</b><small>Mô hình tương tác</small></span></a></li><li><a href="dat-lich-thu-phi-use-case.html"><img src="../assets/img/du-an/thumb/dat-lich-thu-phi-use-case.webp" alt="" loading="lazy" width="112" height="59"><span><b>Use Case – Luồng đặt lịch dịch vụ &amp; thu phí</b><small>Mô hình tương tác</small></span></a></li><li><a href="phan-mem-tra-cuu-thong-tin.html"><img src="../assets/img/du-an/thumb/phan-mem-tra-cuu-thong-tin.webp" alt="" loading="lazy" width="112" height="59"><span><b>Phần mềm tra cứu thông tin TORIFIND</b><small>Trang sản phẩm</small></span></a></li></ul><h2 style="margin-top:28px">Khám phá hạng mục liên quan</h2><p class="tt-sub">Một số dự án ở lĩnh vực khác có thể bổ trợ cho bài toán này.</p><ul><li><a href="kien-truc-du-lieu-dang-kiem.html"><img src="../assets/img/du-an/thumb/kien-truc-du-lieu-dang-kiem.webp" alt="" loading="lazy" width="112" height="59"><span><b>Kiến trúc dữ liệu đăng kiểm cho Đô thị thông minh</b><small>AI Vision &amp; VMS · Mô hình tương tác</small></span></a></li><li><a href="van-thu-so-vi-pham-giao-thong.html"><img src="../assets/img/du-an/thumb/van-thu-so-vi-pham-giao-thong.webp" alt="" loading="lazy" width="112" height="59"><span><b>Văn thư số xử lý vi phạm giao thông</b><small>MCP &amp; AI Agent · Mô phỏng 2.5D</small></span></a></li><li><a href="tran-bong-da-mo-phong-ngau-nhien-binh-luan-tieng-viet.html"><img src="../assets/img/du-an/thumb/tran-bong-da-mo-phong-ngau-nhien-binh-luan-tieng-viet.webp" alt="" loading="lazy" width="112" height="59"><span><b>Trận bóng đá mô phỏng ngẫu nhiên có bình luận tiếng Việt</b><small>Game &amp; Giải trí · Ứng dụng web</small></span></a></li></ul><a class="tt-more" href="../du-an-dat-lich.html">Xem toàn bộ hạng mục Đặt lịch &amp; Điều phối →</a><div class="tt-legal"><span>© CÔNG TY TNHH TORITECH · MST 0317545179</span><span>Hotline/Zalo <a href="tel:+84343902960">0343 902 960</a> · <a href="mailto:chau.nguyen@toritech.vn">chau.nguyen@toritech.vn</a></span><a href="../">Trang chủ</a><a href="../du-an.html">Tất cả dự án</a><a href="../lien-he.html">Liên hệ</a><a href="../chinh-sach-bao-ve-du-lieu-ca-nhan.html">Bảo vệ dữ liệu cá nhân</a></div></div></div><script>(function(){function fit(){var W=document.documentElement.clientWidth;["tt-top","tt-foot"].forEach(function(id){var e=document.getElementById(id);if(!e)return;e.style.marginLeft="0";e.style.width="";var r=e.getBoundingClientRect();if(Math.abs(r.left)>.5||Math.abs(r.width-W)>.5){e.style.marginLeft=(-r.left)+"px";e.style.width=W+"px";e.style.maxWidth="none"}});var t=document.getElementById("tt-top");if(t){t.style.marginTop="0";var y=t.getBoundingClientRect().top+(window.scrollY||0);if(y>.5)t.style.marginTop=(-y)+"px"}}fit();addEventListener("resize",fit);addEventListener("load",fit)})();</script>
 <!-- /toritech:foot -->

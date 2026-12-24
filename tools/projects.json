@@ -33,10 +33,11 @@
       "artifact_slug": "8f9f95bf-27a5-457b-9cde-205429abad61",
       "href": "du-an/dat-lich-da-kenh-phan-tan.html",
       "cat": "booking",
-      "title": "Đặt lịch & đơn hàng đa kênh, dữ liệu phân tán",
-      "desc": "Kiến trúc Edge node tại ngân hàng/ví điện tử, Core giữ bộ đếm slot chung, sổ sự kiện ký số và đối soát cuối ngày – chịu tải cao, không chia quota.",
+      "title": "Mở đặt lịch qua ngân hàng, ví điện tử với một sổ chỗ chung",
+      "desc": "Đề xuất kiến trúc cho đơn vị vận hành trạm dịch vụ: mở đặt lịch qua app ngân hàng, ví điện tử mà mọi kênh dùng chung một sổ chỗ, sự kiện gửi về có chữ ký và đối soát cuối ngày. Chưa triển khai.",
       "kind": "Đề xuất kiến trúc",
-      "old_href": "showcase/dat-lich-da-kenh-phan-tan.html"
+      "old_href": "showcase/dat-lich-da-kenh-phan-tan.html",
+      "meta_desc": "Đề xuất kiến trúc của TORITECH: mở đặt lịch qua app ngân hàng, ví điện tử, mọi kênh dùng chung một sổ chỗ, đối soát cuối ngày. Chưa triển khai."
     },
     {
       "artifact_slug": "3e53d7de-b397-4de4-a2a6-361e4f8e4db1",
@@ -369,6 +370,11 @@
       "artifact_slug": "498e77e0-13e2-4541-92c6-97bea2d9fc45",
       "title": "Quy trình onboard khách hàng mới – Văn thư AI",
       "reason": "tài liệu Docs nội bộ (quy trình làm việc với khách hàng), không phải trang mô hình/dự án; không đăng"
+    },
+    {
+      "artifact_slug": "22cd1aea-7a45-4cfc-9d95-17dec5828d33",
+      "title": "Phân loại API TTDK cho connector công khai",
+      "reason": "tài liệu làm việc nội bộ dạng bảng tính (phân loại API cho connector), không phải mô hình/dự án trình bày"
     }
   ]
 }
