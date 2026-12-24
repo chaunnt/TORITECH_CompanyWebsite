@@ -86,12 +86,15 @@
     },
     {
       "artifact_slug": "9defa8cc-e05e-493f-9f2b-0b63853437d4",
-      "href": "du-an/tran-bong-ngau-nhien.html",
+      "href": "du-an/tran-bong-da-mo-phong-ngau-nhien-binh-luan-tieng-viet.html",
       "cat": "game",
       "title": "Trận bóng đá mô phỏng ngẫu nhiên có bình luận tiếng Việt",
       "desc": "Game xem trận bóng đá 11 người chạy ngay trên trình duyệt: cầu thủ di chuyển theo luật lập trình sẵn, có thống kê trực tiếp và bình luận tiếng Việt tuỳ chọn. Bản demo giải trí; mã game không thu thập dữ liệu cá nhân.",
       "kind": "Ứng dụng web",
-      "old_href": "showcase/tran-bong-ngau-nhien.html",
+      "old_href": [
+        "showcase/tran-bong-ngau-nhien.html",
+        "du-an/tran-bong-ngau-nhien.html"
+      ],
       "meta_desc": "Game mô phỏng trận bóng đá 11 người chạy ngay trên trình duyệt: cầu thủ di chuyển theo luật lập trình sẵn, thống kê trực tiếp, bình luận tiếng Việt tuỳ chọn."
     },
     {
