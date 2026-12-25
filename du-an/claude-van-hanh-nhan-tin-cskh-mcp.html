@@ -3,17 +3,15 @@
 <head>
 <meta charset="utf-8">
 <!-- toritech:meta -->
-<meta name="description" content="So sánh vận hành thủ công với AI Agent qua MCP (Model Context Protocol): Claude lọc tệp, soạn nội dung và tạo chiến dịch Zalo OA, SMS, Email trong khi dữ liệu…"><link rel="canonical" href="https://toritech.vn/du-an/claude-van-hanh-nhan-tin-cskh-mcp.html">
+<meta name="description" content="Mô hình đề xuất: trợ lý AI lọc tệp khách trên CRM, soạn nội dung, tạo chiến dịch Zalo OA, OTT, SMS, Email qua MCP; nhân viên duyệt trước khi gửi."><link rel="canonical" href="https://toritech.vn/du-an/claude-van-hanh-nhan-tin-cskh-mcp.html">
 <link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml">
 <meta property="og:type" content="article"><meta property="og:site_name" content="TORITECH"><meta property="og:locale" content="vi_VN">
-<meta property="og:title" content="AI Agent vận hành hệ thống nhắn tin CSKH: Zalo OA, SMS, Email – MCP &amp; AI Agent | TORITECH"><meta property="og:description" content="So sánh vận hành thủ công với AI Agent qua MCP (Model Context Protocol): Claude lọc tệp, soạn nội dung và tạo chiến dịch Zalo OA, SMS, Email trong khi dữ liệu…"><meta property="og:url" content="https://toritech.vn/du-an/claude-van-hanh-nhan-tin-cskh-mcp.html">
+<meta property="og:title" content="Lên chiến dịch chăm sóc khách hàng đa kênh với trợ lý AI, dữ liệu vẫn ở CRM – MCP &amp; AI Agent | TORITECH"><meta property="og:description" content="Mô hình đề xuất: trợ lý AI lọc tệp khách trên CRM, soạn nội dung, tạo chiến dịch Zalo OA, OTT, SMS, Email qua MCP; nhân viên duyệt trước khi gửi."><meta property="og:url" content="https://toritech.vn/du-an/claude-van-hanh-nhan-tin-cskh-mcp.html">
 <meta property="og:image" content="https://toritech.vn/assets/img/du-an/claude-van-hanh-nhan-tin-cskh-mcp.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="AI Agent vận hành hệ thống nhắn tin CSKH: Zalo OA, SMS, Email – MCP &amp; AI Agent | TORITECH"><meta name="twitter:description" content="So sánh vận hành thủ công với AI Agent qua MCP (Model Context Protocol): Claude lọc tệp, soạn nội dung và tạo chiến dịch Zalo OA, SMS, Email trong khi dữ liệu…"><meta name="twitter:image" content="https://toritech.vn/assets/img/du-an/claude-van-hanh-nhan-tin-cskh-mcp.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Lên chiến dịch chăm sóc khách hàng đa kênh với trợ lý AI, dữ liệu vẫn ở CRM – MCP &amp; AI Agent | TORITECH"><meta name="twitter:description" content="Mô hình đề xuất: trợ lý AI lọc tệp khách trên CRM, soạn nội dung, tạo chiến dịch Zalo OA, OTT, SMS, Email qua MCP; nhân viên duyệt trước khi gửi."><meta name="twitter:image" content="https://toritech.vn/assets/img/du-an/claude-van-hanh-nhan-tin-cskh-mcp.jpg">
 <!-- /toritech:meta -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Claude vận hành hệ thống nhắn tin CSKH qua MCP</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>Lên chiến dịch chăm sóc khách hàng đa kênh với trợ lý AI, dữ liệu vẫn ở CRM | TORITECH</title>
 <style>
 :root{
   --bg:#0a0f1e; --panel:#111830; --panel2:#151d38; --line:rgba(255,255,255,.09);
@@ -21,7 +19,7 @@
   --staff:#60a5fa; --bad:#f87171; --warn:#fb923c;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:"Be Vietnam Pro",system-ui,sans-serif;background:radial-gradient(1200px 600px at 70% -10%,#1d2450 0%,transparent 60%),radial-gradient(900px 500px at 0% 30%,#2a1a1a55 0%,transparent 60%),var(--bg);color:var(--text);line-height:1.5;min-height:100vh}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:radial-gradient(1200px 600px at 70% -10%,#1d2450 0%,transparent 60%),radial-gradient(900px 500px at 0% 30%,#2a1a1a55 0%,transparent 60%),var(--bg);color:var(--text);line-height:1.5;min-height:100vh}
 .wrap{max-width:1280px;margin:0 auto;padding:28px 20px 60px}
 .eyebrow{display:inline-flex;gap:8px;align-items:center;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--claude);background:rgba(217,119,87,.1);border:1px solid rgba(217,119,87,.3);padding:5px 12px;border-radius:99px}
 h1{font-size:clamp(26px,3.6vw,42px);line-height:1.15;font-weight:800;margin:14px 0 10px;letter-spacing:-.01em}
@@ -119,7 +117,7 @@ body[data-mode=new] .summary{background:rgba(217,119,87,.09);border:1px solid rg
 .foot{margin-top:28px;color:var(--muted);font-size:12px}
 
 /* SVG */
-svg text{font-family:"Be Vietnam Pro",system-ui,sans-serif}
+svg text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 .lbl rect{fill:rgba(9,13,28,.88);stroke:rgba(255,255,255,.14)}
 .lbl text{fill:#f1f4fb;font-size:12.5px;font-weight:700}
 .lbl text.sub{fill:#9aa5c2;font-size:10.5px;font-weight:500}
@@ -139,6 +137,8 @@ body[data-mode=old] .newfocus{opacity:.16}
 .pulse{animation:pulse 2.4s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.35}}
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Lên chiến dịch chăm sóc khách hàng đa kênh với trợ lý AI, dữ liệu vẫn ở CRM", "description": "Mô hình đề xuất: trợ lý AI lọc tệp khách trên CRM, soạn nội dung, tạo chiến dịch Zalo OA, OTT, SMS, Email ở trạng thái chờ duyệt và tổng hợp báo cáo qua MCP; nhân viên duyệt trước khi gửi.", "inLanguage": "vi", "datePublished": "2026-11-18", "dateModified": "2026-12-26", "url": "https://toritech.vn/du-an/claude-van-hanh-nhan-tin-cskh-mcp.html", "author": {"@type": "Organization", "name": "TORITECH", "url": "https://toritech.vn/"}, "publisher": {"@type": "Organization", "name": "CÔNG TY TNHH TORITECH", "url": "https://toritech.vn/"}, "about": ["Kết nối AI qua MCP", "Chăm sóc khách hàng đa kênh", "CRM", "Bảo vệ dữ liệu khách hàng"], "isPartOf": {"@type": "WebPage", "name": "Dự án MCP & AI Agent", "url": "https://toritech.vn/du-an-mcp-ai-agent.html"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Trợ lý AI có tự gửi tin cho khách không?", "acceptedAnswer": {"@type": "Answer", "text": "Theo mô hình này thì không. Trợ lý tạo chiến dịch ở trạng thái chờ; nền tảng nhắn tin chỉ gửi sau khi nhân viên duyệt tệp khách, nội dung và lịch gửi."}}, {"@type": "Question", "name": "Danh sách khách hàng có đi qua trợ lý AI không?", "acceptedAnswer": {"@type": "Answer", "text": "Thiết kế đề xuất không chuyển danh sách chi tiết qua trợ lý: CRM lọc và chuyển thẳng sang nền tảng gửi tin. Trợ lý nhận số lượng, mã tệp và số liệu tổng hợp. Mức độ cụ thể phụ thuộc vào cách xây công cụ khi triển khai."}}, {"@type": "Question", "name": "Cần điều kiện gì để triển khai?", "acceptedAnswer": {"@type": "Answer", "text": "CRM và nền tảng nhắn tin cần có API cho các thao tác lọc tệp, tạo chiến dịch, đọc báo cáo; doanh nghiệp cần tài khoản trợ lý AI có hỗ trợ kết nối MCP và quy trình duyệt nội bộ."}}, {"@type": "Question", "name": "Đây là sản phẩm có sẵn hay phải làm riêng?", "acceptedAnswer": {"@type": "Answer", "text": "Đây là mô hình đề xuất. Máy chủ MCP được xây theo hệ thống của từng doanh nghiệp. Các module có sẵn của TORITECH được liệt kê ở trang TORITECH MCP."}}]}</script>
 </head>
 <body data-mode="new">
 <!-- toritech:top -->
@@ -172,124 +172,173 @@ body[data-mode=old] .newfocus{opacity:.16}
 #tt-foot .tt-legal a:hover{color:#22d3ee}
 @media print{#tt-top,#tt-foot{display:none}}
 </style>
-<div id="tt-top" role="banner"><div class="tt-in"><a class="tt-brand" href="../" aria-label="TORITECH – Trang chủ"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="tt-lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#14b8a6"/></linearGradient></defs><path d="M20 3l15 8.5v17L20 37 5 28.5v-17z" fill="url(#tt-lg)"/><path d="M20 3l15 8.5L20 20 5 11.5z" fill="#a5f3fc" opacity=".55"/><path d="M13 15h14M20 15v13" stroke="#062029" stroke-width="3.2" stroke-linecap="round"/></svg>TORITECH</a><nav class="tt-crumb" aria-label="Vị trí"><a href="../du-an.html">Dự án</a> / <a href="../du-an-mcp-ai-agent.html">MCP &amp; AI Agent</a> / AI Agent vận hành hệ thống nhắn tin CSKH: Zalo OA, SMS, Email</nav><a class="tt-btn" href="../du-an-mcp-ai-agent.html">← Về hạng mục MCP &amp; AI Agent</a><a class="tt-btn tt-cta" href="../lien-he.html">Liên hệ</a></div></div>
+<div id="tt-top" role="banner"><div class="tt-in"><a class="tt-brand" href="../" aria-label="TORITECH – Trang chủ"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="tt-lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#14b8a6"/></linearGradient></defs><path d="M20 3l15 8.5v17L20 37 5 28.5v-17z" fill="url(#tt-lg)"/><path d="M20 3l15 8.5L20 20 5 11.5z" fill="#a5f3fc" opacity=".55"/><path d="M13 15h14M20 15v13" stroke="#062029" stroke-width="3.2" stroke-linecap="round"/></svg>TORITECH</a><nav class="tt-crumb" aria-label="Vị trí"><a href="../du-an.html">Dự án</a> / <a href="../du-an-mcp-ai-agent.html">MCP &amp; AI Agent</a> / Lên chiến dịch chăm sóc khách hàng đa kênh với trợ lý AI, dữ liệu vẫn ở CRM</nav><a class="tt-btn" href="../du-an-mcp-ai-agent.html">← Về hạng mục MCP &amp; AI Agent</a><a class="tt-btn tt-cta" href="../lien-he.html">Liên hệ</a></div></div>
 <!-- /toritech:top -->
+<a class="skip" href="#noi-dung">Bỏ qua tới nội dung</a>
+<main id="noi-dung">
 <div class="wrap">
-  <span class="eyebrow">Giải pháp 1 · Claude Pro vận hành hệ thống nhắn tin CSKH</span>
-  <h1>Claude <em>tự vận hành</em> qua MCP<br>dữ liệu khách hàng vẫn nằm trên CRM</h1>
-  <p class="lead">Đối tác đã có sẵn nền tảng nhắn tin <b>Zalo OA · OTT · SMS · Email</b>. Thay vì nhân viên làm thủ công, Claude kết nối qua <b>MCP</b> để tự làm <b>3 trên 4 bước</b> vận hành. Nhân viên chỉ còn bước 4: đọc báo cáo, đánh giá và duyệt kế hoạch.</p>
+  <span class="eyebrow">Mô hình đề xuất · Chăm sóc khách hàng đa kênh</span>
+  <h1>Lên chiến dịch chăm sóc khách hàng qua Zalo OA, SMS, Email với trợ lý AI mà <em>không xuất danh sách khách ra file</em></h1>
+  <p class="lead">Dành cho doanh nghiệp đã có CRM và nền tảng gửi tin nhắn đa kênh (Zalo OA, OTT, SMS, Email) nhưng vẫn để nhân viên xuất danh sách khách ra Excel, lọc tay rồi nhập lại vào phần mềm gửi tin. Mô hình này để trợ lý AI <b>lọc tệp khách ngay trên CRM, soạn nội dung theo từng kênh, chuẩn bị chiến dịch và tổng hợp báo cáo</b> qua các công cụ được cấp quyền. Nhân viên duyệt tệp khách, nội dung và lịch gửi trước khi chiến dịch chạy.</p>
+  <p class="lead"><b>Trạng thái:</b> mô hình đề xuất để minh hoạ cách kết nối, chưa phải mô tả một hệ thống đang vận hành cho khách hàng cụ thể. Mức kết nối thực tế phụ thuộc vào API của CRM và nền tảng nhắn tin mà doanh nghiệp đang dùng.</p>
+  <div class="cta-row"><a class="cbtn p" href="../lien-he.html?topic=mcp">Trao đổi triển khai</a><a class="cbtn s" href="../toritech-mcp-huong-dan-ket-noi-tro-ly-ai-va-danh-sach-module.html">Xem các module TORITECH MCP</a></div>
 
   <div class="controls">
-    <div class="seg" id="seg">
-      <button data-m="old">Mô hình cũ<small>Nhân viên thủ công / bán tự động</small></button>
-      <button data-m="new" class="on">Mô hình mới<small>Claude + MCP tự vận hành</small></button>
+    <div class="seg" id="seg" role="group" aria-label="Chọn mô hình hiển thị trong cảnh minh hoạ">
+      <button type="button" data-m="old" aria-pressed="false">Mô hình cũ<small>Nhân viên thao tác tay</small></button>
+      <button type="button" data-m="new" class="on" aria-pressed="true">Mô hình đề xuất<small>Trợ lý AI qua MCP, người duyệt</small></button>
     </div>
-    <button class="btn" id="play">❚❚ Tạm dừng</button>
+    <button type="button" class="btn" id="play">Tạm dừng</button>
   </div>
 
   <div class="main">
-    <div class="card stage">
-      <div class="modetag" id="modetag">MÔ HÌNH MỚI · CLAUDE + MCP</div>
-      <svg id="scene" viewBox="60 40 880 580" aria-label="Sơ đồ 2.5D luồng vận hành"></svg>
-      <div class="caption">
+    <figure class="card stage">
+      <div class="modetag" id="modetag">MÔ HÌNH ĐỀ XUẤT · TRỢ LÝ AI + MCP</div>
+      <svg id="scene" viewBox="60 40 880 580" role="img" aria-label="Cảnh minh hoạ 2.5D: CRM, nền tảng nhắn tin, máy chủ MCP, trợ lý AI và nhân viên vận hành. Nội dung cảnh được giải thích bằng chữ ở mục Quy trình bên dưới."></svg>
+      <figcaption class="caption">
         <div class="num" id="capNum">1</div>
         <div>
-          <div class="t" id="capT"></div>
-          <div class="n" id="capN"></div>
+          <div class="t" id="capT">Trợ lý AI lọc tệp khách trên CRM qua MCP</div>
+          <div class="n" id="capN">Trợ lý gửi tiêu chí lọc và nhận về số lượng, mã tệp; không tải toàn bộ danh sách.</div>
         </div>
-      </div>
-    </div>
+      </figcaption>
+    </figure>
 
-    <aside class="card side">
-      <h3>Quy trình 4 bước</h3>
-      <ol class="steps" id="steps"></ol>
-      <div class="summary" id="summary"></div>
-      <div class="legend">
-        <span><i style="background:#a78bfa;transform:rotate(45deg) scale(.8)"></i>Lệnh MCP (nhỏ)</span>
+    <aside class="card side" aria-label="Quy trình trong cảnh minh hoạ">
+      <p class="sidettl"><b>Quy trình 4 bước</b></p>
+      <ol class="steps" id="steps">
+        <li><span class="k">1</span><span class="d">Trợ lý AI lập kế hoạch, lọc tệp khách trên CRM qua MCP</span></li>
+        <li><span class="k">2</span><span class="d">Trợ lý soạn nội dung từng kênh, tạo chiến dịch ở trạng thái chờ duyệt</span></li>
+        <li><span class="k">3</span><span class="d">Nhân viên duyệt, nền tảng nhắn tin gửi Zalo OA, OTT, SMS, Email</span></li>
+        <li><span class="k">4</span><span class="d">Trợ lý tổng hợp báo cáo; nhân viên đánh giá và duyệt kế hoạch kế tiếp</span></li>
+      </ol>
+      <div class="summary" id="summary"><b>Mô hình đề xuất:</b> trợ lý AI chuẩn bị bước 1, 2 và 4; nhân viên duyệt trước khi gửi và quyết định kế hoạch.</div>
+      <div class="legend" aria-hidden="true">
+        <span><i style="background:#a78bfa;transform:rotate(45deg) scale(.8)"></i>Lệnh MCP</span>
         <span><i style="background:#ddd6fe"></i>Kết quả tổng hợp</span>
-        <span><i style="background:#34d399"></i>Dữ liệu KH (nội bộ)</span>
-        <span><i style="background:#fb923c"></i>Dữ liệu KH xuất tay</span>
+        <span><i style="background:#34d399"></i>Dữ liệu khách (nội bộ)</span>
+        <span><i style="background:#fb923c"></i>Dữ liệu xuất tay</span>
         <span><i style="background:#60a5fa"></i>Báo cáo</span>
         <span><i style="background:#ef4444"></i>Rò rỉ / bị chặn</span>
       </div>
     </aside>
   </div>
+  <p class="note">Cảnh minh hoạ mô hình, dữ liệu giả lập. Mọi thông tin trong cảnh đều có bằng chữ ở các mục dưới đây.</p>
 
-  <div class="kpis">
-    <div class="card kpi"><div class="v">3/4</div><div class="l">bước vận hành do Claude tự làm qua MCP</div></div>
-    <div class="card kpi"><div class="v">~90%</div><div class="l">token tiết kiệm: chỉ gửi lệnh và nhận kết quả tổng hợp</div></div>
-    <div class="card kpi"><div class="v">0</div><div class="l">bản ghi khách hàng lưu tại Claude. Dữ liệu ở nguồn (CRM)</div></div>
-    <div class="card kpi"><div class="v">Ổn định</div><div class="l">thao tác qua API chuẩn, phân quyền rõ, có log từng lệnh</div></div>
-  </div>
+  <section class="sec" id="van-de">
+    <h2>Vấn đề: chiến dịch nào cũng bắt đầu bằng một file Excel</h2>
+    <p>Ở nhiều doanh nghiệp, nền tảng gửi tin đã tự động phần gửi. Phần còn lại vẫn làm tay: nhân viên vào CRM xuất danh sách khách, lọc theo điều kiện trên máy cá nhân, soạn tin cho từng kênh, nhập danh sách vào phần mềm gửi tin, rồi sau đó đọc báo cáo và tự rút kết luận.</p>
+    <p>Cách làm này có ba cái giá. Chậm và dễ sai: lọc nhầm điều kiện, sót hoặc trùng khách, sai định dạng số điện thoại. Lộ dữ liệu: mỗi file xuất ra là một bản sao danh sách khách hàng nằm ngoài CRM, có thể đi qua USB, email hay ứng dụng nhắn tin cá nhân. Báo cáo bị động: kết quả chiến dịch chỉ được xem khi có người hỏi.</p>
+    <p>Một cách "nhanh" khác là dán cả danh sách khách vào một công cụ AI để nhờ lọc và soạn tin. Cách đó đưa dữ liệu cá nhân ra khỏi hệ thống của doanh nghiệp, và với danh sách lớn còn dễ vượt giới hạn ngữ cảnh của mô hình.</p>
+  </section>
 
-  <div class="card token">
-    <h2>Vì sao MCP tiết kiệm ~90% token và ổn định hơn?</h2>
-    <p class="s">AI không cần “đọc” toàn bộ danh sách khách hàng. Claude ra lệnh, CRM và nền tảng nhắn tin tự xử lý dữ liệu trong hạ tầng của đối tác.</p>
-    <div class="bar a"><div class="lab"><b>Cách thường: dán / tải toàn bộ danh sách KH vào AI</b><span>100% token · dữ liệu rời khỏi hệ thống</span></div><div class="track"><div class="fill" data-w="100">Tên · SĐT · lịch sử · … × toàn bộ khách hàng</div></div></div>
-    <div class="bar b"><div class="lab"><b>Qua MCP: chỉ lệnh + kết quả tổng hợp</b><span>~10% token · dữ liệu ở nguồn</span></div><div class="track"><div class="fill" data-w="10">lệnh</div></div></div>
-    <p class="s" style="margin:14px 0 0;font-size:12.5px">Ví dụ lệnh: <code style="color:#c4b5fd">loc_khach_hang(tieu_chi) → {so_luong, ma_tep}</code> · <code style="color:#c4b5fd">tao_chien_dich(ma_tep, kenh, noi_dung)</code> · <code style="color:#c4b5fd">bao_cao(ma_chien_dich) → {da_gui, da_doc, phan_hoi}</code>. Danh sách chi tiết không bao giờ đi qua Claude.</p>
-  </div>
-
-  <div class="sec">
-    <h2>Ba luồng vấn đề và cách mô hình mới giải quyết</h2>
-    <p class="s">So sánh mô hình cũ (nhân viên thao tác) và mô hình mới (Claude vận hành qua MCP, dữ liệu lưu tại nguồn).</p>
-    <div class="flows">
-      <div class="card flow">
-        <div class="hd">
-          <svg class="ic" viewBox="0 0 46 46"><rect width="46" height="46" rx="12" fill="rgba(96,165,250,.14)"/><circle cx="23" cy="24" r="11" fill="none" stroke="#60a5fa" stroke-width="2.5"/><path d="M23 17v7l5 3" stroke="#60a5fa" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
-          <h3><small>Luồng 1 · Hiệu suất</small>Nhân viên chậm, dễ sai, thiếu chuyên môn</h3>
-        </div>
-        <div class="box bad"><b class="tag">Mô hình cũ</b><ul>
-          <li>Lấy & lọc danh sách, soạn tin bằng tay: <span class="em">chậm, dễ sai sót</span></li>
-          <li>Thiếu chuyên môn đánh giá kết quả chiến dịch</li>
-          <li>Không chủ động báo cáo, chờ được hỏi mới làm</li></ul></div>
-        <div class="arrow">▼</div>
-        <div class="box good"><b class="tag">Claude đáp ứng hết</b><ul>
-          <li>Tự lập kế hoạch, lọc tệp, soạn nội dung theo từng kênh, tạo chiến dịch: <span class="em">nhanh và nhất quán</span></li>
-          <li>Phân tích tỉ lệ gửi, đọc, phản hồi; đề xuất kế hoạch kế tiếp</li>
-          <li>Chủ động gửi báo cáo định kỳ. Nhân viên chỉ duyệt và ra quyết định</li></ul></div>
-      </div>
-
-      <div class="card flow">
-        <div class="hd">
-          <svg class="ic" viewBox="0 0 46 46"><rect width="46" height="46" rx="12" fill="rgba(139,124,246,.16)"/><ellipse cx="23" cy="15" rx="10" ry="4" fill="none" stroke="#a78bfa" stroke-width="2.5"/><path d="M13 15v16c0 2.2 4.5 4 10 4s10-1.8 10-4V15M13 23c0 2.2 4.5 4 10 4s10-1.8 10-4" fill="none" stroke="#a78bfa" stroke-width="2.5"/></svg>
-          <h3><small>Luồng 2 · Rò rỉ khi dùng AI</small>Đưa hết dữ liệu cho AI là rò rỉ</h3>
-        </div>
-        <div class="box bad"><b class="tag">Rủi ro</b><ul>
-          <li>Dán / tải toàn bộ danh sách KH vào Claude Pro (hay bất kỳ model AI nào): <span class="em">dữ liệu rời khỏi hệ thống</span></li>
-          <li>Tốn token, chậm, dễ vượt giới hạn ngữ cảnh</li></ul></div>
-        <div class="arrow">▼</div>
-        <div class="box good"><b class="tag">Mô hình lưu trữ dữ liệu tại nguồn</b><ul>
-          <li>Dữ liệu <span class="em">luôn nằm trên CRM</span> và nền tảng nhắn tin của đối tác</li>
-          <li>Claude (hay AI model khác) <span class="em">chỉ thao tác</span>: gửi lệnh qua MCP, nhận kết quả tổng hợp</li>
-          <li>MCP có thể che SĐT/tên trong kết quả trả về. Đổi model AI vẫn giữ nguyên mô hình</li></ul></div>
-      </div>
-
-      <div class="card flow">
-        <div class="hd">
-          <svg class="ic" viewBox="0 0 46 46"><rect width="46" height="46" rx="12" fill="rgba(52,211,153,.14)"/><path d="M23 10l11 4v8c0 7-4.7 12-11 14-6.3-2-11-7-11-14v-8z" fill="none" stroke="#34d399" stroke-width="2.5" stroke-linejoin="round"/><path d="M18 23l4 4 7-8" fill="none" stroke="#34d399" stroke-width="2.5" stroke-linecap="round"/></svg>
-          <h3><small>Luồng 3 · Đánh cắp dữ liệu</small>Rủi ro nhân viên mang dữ liệu đi</h3>
-        </div>
-        <div class="box bad"><b class="tag">Mô hình cũ</b><ul>
-          <li>Nhân viên phải <span class="em">xuất Excel</span> danh sách KH về máy để lọc và nhập</li>
-          <li>Dễ mang ra ngoài qua USB, email, Zalo cá nhân. Khó phát hiện</li></ul></div>
-        <div class="arrow">▼</div>
-        <div class="box good"><b class="tag">Claude không đánh cắp, dữ liệu ở nguồn</b><ul>
-          <li>Không ai cần xuất file. Dữ liệu không rời CRM</li>
-          <li>Claude không có động cơ đánh cắp, không lưu dữ liệu, chỉ gọi đúng các công cụ MCP được cấp</li>
-          <li><span class="em">Claude không có quyền truy cập internet hay hệ thống khác khi chưa được cấp quyền</span>. Mọi lệnh có log, thu hồi quyền tức thì</li></ul></div>
-      </div>
+  <section class="sec" id="giai-phap">
+    <h2>Giải pháp: trợ lý AI gọi công cụ, dữ liệu khách ở lại CRM</h2>
+    <p>TORITECH đề xuất xây máy chủ <b>MCP – Kết nối AI với công cụ, dữ liệu và ứng dụng</b> nối với CRM và nền tảng nhắn tin của doanh nghiệp. MCP giúp AI kết nối với phần mềm, dữ liệu và công cụ bên ngoài để thực hiện các tác vụ theo quyền được cấp. Trợ lý AI (ví dụ Claude, ứng dụng có hỗ trợ kết nối MCP) không nhận cả danh sách khách; nó gọi một số công cụ được thiết kế riêng và nhận về kết quả tổng hợp.</p>
+    <div class="cards">
+      <div class="c"><h3>Lọc tệp khách theo tiêu chí</h3><p>Trợ lý gửi điều kiện (ví dụ khách mua trong 6 tháng, chưa quay lại); CRM lọc, loại khách đã từ chối nhận tin hoặc chưa đồng ý, rồi trả về số lượng cùng mã tệp. Máy chủ MCP có thể được cấu hình để che tên, số điện thoại trong mẫu kết quả.</p></div>
+      <div class="c"><h3>Soạn nội dung theo kênh</h3><p>Trợ lý soạn bản tin phù hợp độ dài và cách trình bày của Zalo OA, SMS, Email. Nhân viên sửa và duyệt nội dung.</p></div>
+      <div class="c"><h3>Tạo chiến dịch chờ duyệt</h3><p>Trợ lý gắn mã tệp và nội dung vào chiến dịch trên nền tảng nhắn tin ở trạng thái chờ. Danh sách đi thẳng từ CRM sang nền tảng gửi trong hạ tầng của doanh nghiệp, không qua trợ lý.</p></div>
+      <div class="c"><h3>Tổng hợp báo cáo và đề xuất</h3><p>Trợ lý đọc số tin đã gửi, đã đọc, phản hồi, tóm tắt kết quả và đề xuất kế hoạch kế tiếp để nhân viên quyết định.</p></div>
     </div>
+    <p>Không phải công cụ nào cũng có sẵn: các thao tác trên chỉ dùng được khi CRM và nền tảng nhắn tin có API tương ứng và được tích hợp vào máy chủ MCP. Mỗi công cụ chỉ làm đúng việc đã được lập trình và phân quyền.</p>
+  </section>
 
-    <div class="principles">
-      <span>Dữ liệu ở nguồn (CRM)</span><span>AI chỉ thao tác, không lưu trữ</span><span>Quyền do doanh nghiệp cấp và thu hồi</span><span>Mọi thao tác MCP đều có log</span><span>Nhân viên tập trung ra quyết định</span>
+  <section class="sec" id="quy-trinh">
+    <h2>Quy trình: ai làm bước nào</h2>
+    <h3>Mô hình cũ</h3>
+    <ol class="flow">
+      <li><span class="who u">Nhân viên</span>Lập kế hoạch, xuất danh sách từ CRM ra Excel, lọc tay, soạn tin.</li>
+      <li><span class="who u">Nhân viên</span>Nhập danh sách và nội dung vào phần mềm nhắn tin.</li>
+      <li><span class="who s">Hệ thống</span>Nền tảng nhắn tin gửi Zalo OA, OTT, SMS, Email (phần này đã tự động sẵn).</li>
+      <li><span class="who u">Nhân viên</span>Đọc báo cáo, đánh giá, lập kế hoạch mới.</li>
+    </ol>
+    <h3>Mô hình đề xuất</h3>
+    <ol class="flow">
+      <li><span class="who a">Trợ lý AI</span>Nhận yêu cầu bằng lời, lập kế hoạch, gọi công cụ lọc tệp trên CRM và báo lại số lượng khách phù hợp.</li>
+      <li><span class="who a">Trợ lý AI</span>Soạn nội dung từng kênh, tạo chiến dịch ở trạng thái chờ duyệt.</li>
+      <li><span class="who u">Nhân viên</span>Kiểm tra tệp khách, nội dung, kênh và lịch gửi rồi bấm duyệt; chỉ sau đó nền tảng nhắn tin mới gửi.</li>
+      <li><span class="who a">Trợ lý AI</span>Theo dõi tiến độ, tổng hợp báo cáo khi được yêu cầu hoặc theo lịch (cần nền tảng AI có tính năng chạy định kỳ và gói sử dụng cho phép); <span class="who u">Nhân viên</span>đánh giá và duyệt kế hoạch kế tiếp.</li>
+    </ol>
+    <h3>Khi có lỗi</h3>
+    <p>Nếu công cụ lọc trả về số lượng bất thường (quá ít, quá nhiều) hoặc lỗi kết nối, trợ lý báo lại và dừng, không tạo chiến dịch. Nếu nền tảng nhắn tin báo tin gửi lỗi (số không hợp lệ, hết hạn mức), trợ lý tổng hợp lỗi trong báo cáo để nhân viên quyết định gửi lại hay bỏ qua; việc gửi lại vẫn cần duyệt. Quyền của trợ lý có thể thu hồi bất cứ lúc nào bằng cách vô hiệu khoá kết nối.</p>
+  </section>
+
+  <section class="sec" id="du-lieu">
+    <h2>Dữ liệu đi qua đâu</h2>
+    <ol class="dflow" aria-label="Sơ đồ đường đi dữ liệu, giải thích bằng chữ ở đoạn ngay dưới">
+      <li><b>Nhân viên</b><span>giao việc, duyệt chiến dịch</span></li>
+      <li><b>Trợ lý AI</b><span>nhận lệnh và kết quả tổng hợp</span></li>
+      <li><b>Máy chủ MCP</b><span>kiểm quyền, ghi nhật ký từng lệnh</span></li>
+      <li><b>CRM và nền tảng nhắn tin</b><span>giữ danh sách khách, gửi tin</span></li>
+    </ol>
+    <p>Danh sách khách hàng chi tiết nằm ở CRM và được chuyển sang nền tảng gửi tin trong hạ tầng của doanh nghiệp. Những gì đi qua trợ lý AI là yêu cầu của nhân viên, tiêu chí lọc, nội dung tin, số lượng và số liệu báo cáo; các nội dung này được lưu trong lịch sử hội thoại theo chính sách của nhà cung cấp trợ lý. Mức che dữ liệu trong kết quả, thời gian lưu nhật ký và nơi đặt máy chủ MCP được thống nhất khi thiết kế triển khai. MCP là giao thức kết nối, bản thân nó không bảo đảm an toàn; an toàn phụ thuộc vào cách xây công cụ, phân quyền và cấu hình.</p>
+  </section>
+
+  <section class="sec" id="loi-ich">
+    <h2>Lợi ích theo vai trò</h2>
+    <div class="cards">
+      <div class="c"><h3>Nhân viên chăm sóc khách hàng</h3><p>Bớt các bước xuất file, lọc tay và nhập lại; dành thời gian cho việc duyệt nội dung và xử lý phản hồi của khách.</p></div>
+      <div class="c"><h3>Quản lý</h3><p>Nhận báo cáo tóm tắt khi cần, hoặc theo lịch nếu nền tảng AI hỗ trợ chạy định kỳ; mỗi chiến dịch có nhật ký ai yêu cầu, ai duyệt.</p></div>
+      <div class="c"><h3>Người phụ trách dữ liệu</h3><p>Giảm số bản sao danh sách khách nằm ngoài CRM; quyền truy cập của trợ lý được giới hạn theo từng công cụ.</p></div>
     </div>
-    <p class="foot">Hình minh hoạ mô hình vận hành. Con số tiết kiệm token là mức ước tính, tuỳ khối lượng dữ liệu và thiết kế công cụ MCP.</p>
-  </div>
+    <p class="note">TORITECH chưa đo thời gian hay chi phí cho mô hình này nên trang không nêu số liệu tiết kiệm. Nếu có kết quả đo, kết quả sẽ được công bố riêng kèm phương pháp và điều kiện thử.</p>
+  </section>
+
+  <section class="sec" id="tuan-thu">
+    <h2>Tuân thủ pháp luật và bảo vệ dữ liệu</h2>
+    <p>Danh sách khách hàng, số điện thoại, lịch sử mua hàng là dữ liệu cá nhân; tin nhắn chăm sóc có thể là tin quảng cáo. Doanh nghiệp vẫn là bên quyết định mục đích xử lý và chịu trách nhiệm về việc gửi tin. Các văn bản dưới đây cần được sàng lọc theo cách triển khai thực tế (cập nhật ngày 26/12/2026):</p>
+    <div class="cards">
+      <div class="c law"><h3>Dữ liệu cá nhân</h3><p><a href="https://vanban.chinhphu.vn/?docid=214590&amp;pageid=27160" rel="noopener">Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15</a> và <a href="https://vanban.chinhphu.vn/?classid=1&amp;docid=216387&amp;pageid=27160" rel="noopener">Nghị định 356/2025/NĐ-CP</a>, hiệu lực từ 01/01/2026: căn cứ xử lý, sự đồng ý của khách, vai trò bên kiểm soát và bên xử lý (doanh nghiệp, TORITECH, nhà cung cấp trợ lý AI).</p></div>
+      <div class="c law"><h3>Tin nhắn, thư điện tử quảng cáo</h3><p><a href="https://vanban.chinhphu.vn/default.aspx?pageid=27160&amp;docid=200773" rel="noopener">Nghị định 91/2020/NĐ-CP về chống tin nhắn rác, thư điện tử rác, cuộc gọi rác</a> (hiệu lực 01/10/2020): gửi tin quảng cáo cần sự đồng ý của người nhận và cơ chế từ chối. Đang có dự thảo nghị định thay thế; cần kiểm tra văn bản hiện hành khi triển khai.</p></div>
+      <div class="c law"><h3>An ninh mạng và dữ liệu</h3><p><a href="https://vanban.chinhphu.vn/?classid=1&amp;docid=216499&amp;pageid=27160" rel="noopener">Luật An ninh mạng số 116/2025/QH15</a> (hiệu lực 01/07/2026) và <a href="https://chinhphu.vn/?classid=1&amp;docid=212488&amp;pageid=27160&amp;typegroupid=3" rel="noopener">Luật Dữ liệu số 60/2024/QH15</a> (hiệu lực 01/07/2025): bảo vệ hệ thống, nhật ký và dữ liệu khi kết nối CRM với dịch vụ bên ngoài.</p></div>
+      <div class="c law"><h3>Sắp có hiệu lực</h3><p><a href="https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/12/luat39.signed.pdf" rel="noopener">Luật An ninh dữ liệu số 39/2026/QH16</a> có hiệu lực từ 01/07/2027, chưa áp dụng tại thời điểm viết.</p></div>
+    </div>
+    <p class="note">Phần này giúp sàng lọc văn bản liên quan, không phải ý kiến pháp lý hay tuyên bố đã tuân thủ. Xem thêm <a href="../chinh-sach-bao-mat-ai-mcp.html">Chính sách bảo mật AI/MCP</a> và <a href="../chinh-sach-bao-ve-du-lieu-ca-nhan.html">Chính sách bảo vệ dữ liệu cá nhân</a> của TORITECH.</p>
+  </section>
+
+  <section class="sec faq" id="hoi-dap">
+    <h2>Câu hỏi thường gặp</h2>
+    <details><summary>Trợ lý AI có tự gửi tin cho khách không?</summary><p>Theo mô hình này thì không. Trợ lý tạo chiến dịch ở trạng thái chờ; nền tảng nhắn tin chỉ gửi sau khi nhân viên duyệt tệp khách, nội dung và lịch gửi.</p></details>
+    <details><summary>Danh sách khách hàng có đi qua trợ lý AI không?</summary><p>Thiết kế đề xuất không chuyển danh sách chi tiết qua trợ lý: CRM lọc và chuyển thẳng sang nền tảng gửi tin. Trợ lý nhận số lượng, mã tệp và số liệu tổng hợp. Mức độ cụ thể phụ thuộc vào cách xây công cụ khi triển khai.</p></details>
+    <details><summary>Cần điều kiện gì để triển khai?</summary><p>CRM và nền tảng nhắn tin cần có API cho các thao tác lọc tệp, tạo chiến dịch, đọc báo cáo; doanh nghiệp cần tài khoản trợ lý AI có hỗ trợ kết nối MCP và quy trình duyệt nội bộ.</p></details>
+    <details><summary>Đây là sản phẩm có sẵn hay phải làm riêng?</summary><p>Đây là mô hình đề xuất. Máy chủ MCP được xây theo hệ thống của từng doanh nghiệp. Các module có sẵn của TORITECH được liệt kê ở trang <a href="../toritech-mcp-huong-dan-ket-noi-tro-ly-ai-va-danh-sach-module.html">TORITECH MCP</a>.</p></details>
+  </section>
+
+  <section id="phan-bien" aria-labelledby="pb-h">
+    <h2 id="pb-h">Phản biện: có nên làm không?</h2>
+    <div class="cards">
+      <div class="c yes"><h3>Vì sao nên làm</h3><p>Chiến dịch chăm sóc khách hàng lặp lại hằng tuần với cùng các bước; đây là loại việc dễ chuẩn hoá thành công cụ, khác với việc nhờ AI đoán thao tác trên giao diện.</p><p>Bỏ được bước xuất file là bỏ đi một nguồn rò rỉ dữ liệu thường gặp ở bộ phận chăm sóc khách hàng, đồng thời giữ người duyệt ở điểm quan trọng nhất: trước khi tin đến tay khách.</p></div>
+      <div class="c no"><h3>Nếu không làm thì sao</h3><p>Mỗi chiến dịch tiếp tục sinh thêm file danh sách trên máy nhân viên, khó biết ai đang giữ bản sao nào. Nhân viên mất thời gian vào thao tác thay vì đọc phản hồi của khách.</p><p>Nhân viên có thể tự dán danh sách vào công cụ AI cá nhân để làm nhanh hơn, khi đó dữ liệu ra ngoài mà doanh nghiệp không kiểm soát được.</p></div>
+      <div class="c lim"><h3>Giới hạn cần nói rõ</h3><p>Cần CRM và nền tảng nhắn tin có API; nếu không có, phải tích hợp thêm hoặc mô hình không áp dụng được.</p><p>Nội dung do AI soạn có thể sai hoặc không phù hợp; báo cáo và đề xuất chỉ để tham khảo, không thay người hiểu khách hàng và thị trường.</p><p>Phụ thuộc dịch vụ trợ lý AI và hệ thống bên ngoài: có thể chậm, lỗi, đổi chính sách hoặc giới hạn sử dụng.</p></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="disc" role="note" aria-label="Tuyên bố miễn trừ trách nhiệm">
+      <h2>Tuyên bố miễn trừ trách nhiệm</h2>
+      <ul>
+        <li>Trang trình bày mô hình đề xuất và cảnh minh hoạ với dữ liệu giả lập, không phải kết quả vận hành thực tế.</li>
+        <li>TORITECH không cam kết về tính sẵn sàng, tính chính xác hay tính liên tục khi chưa có thoả thuận triển khai cụ thể.</li>
+        <li>Doanh nghiệp tự chịu trách nhiệm về dữ liệu khách hàng, sự đồng ý nhận tin và nội dung gửi đi.</li>
+        <li>Tên Zalo OA, Claude và các tên gọi, nhãn hiệu khác thuộc chủ sở hữu tương ứng, chỉ dùng để mô tả khả năng tích hợp; không có nghĩa các đơn vị đó hợp tác hay xác nhận mô hình này.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="hop-tac">
+    <div class="ctab">
+      <h2>Bàn cách kết nối CRM và nền tảng nhắn tin của bạn với trợ lý AI</h2>
+      <p>Mô tả hệ thống đang dùng, TORITECH sẽ trao đổi phạm vi công cụ, bước duyệt và cách bảo vệ dữ liệu phù hợp.</p>
+      <div class="cta-row"><a class="cbtn p" href="../lien-he.html?topic=mcp">Trao đổi triển khai</a><a class="cbtn s" href="../ket-noi-ai-voi-phan-mem-va-du-lieu-mcp.html">Tìm hiểu kết nối AI với phần mềm</a></div>
+    </div>
+  </section>
 </div>
+</main>
 
 <script>
 (()=>{
+document.documentElement.classList.add('js');
 const NS='http://www.w3.org/2000/svg';
 const S=34,O={x:470,y:120};
 const P=(x,y,z=0)=>[O.x+(x-y)*S*0.866,O.y+(x+y)*S*0.5-z*S];
@@ -388,7 +437,7 @@ for(let k=1;k<5;k++)el('line',{x1:P(3.3,7.8+k*.86,0)[0],y1:P(3.3,7.8+k*.86,0)[1]
 // internet cloud
 const cloud=el('g',{},Lobj);
 {const[a,b]=P(1.0,11.5,1.9);[[0,0,22],[-22,6,15],[22,6,16],[-10,-12,15],[12,-10,14]].forEach(([dx,dy,r])=>el('circle',{cx:a+dx,cy:b+dy,r,fill:'#334155'},cloud));
- const t=el('text',{x:a,y:b+6,'text-anchor':'middle','font-size':18,fill:'#94a3b8'},cloud);t.textContent='🌐';}
+ }
 // Claude
 actors.claude=el('g',{class:'actor newfocus',style:'--glow:#D97757'},Lobj);
 box(actors.claude,4.6,8.6,0,2.3,2.3,.45,'#3b2a25');
@@ -410,11 +459,11 @@ const old=el('g',{class:'oldonly'},Lobj);
 box(old,13.4,11.2,0,.6,.4,.25,'#ef4444');
 
 /* labels */
-label(Llbl,[2.25,2.25,2.95],'CRM · Dữ liệu khách hàng','Hạ tầng đối tác · lưu trữ tại nguồn');
-label(Llbl,[10.5,2,2.25],'Nền tảng nhắn tin của đối tác','Tạo & gửi chiến dịch');
+label(Llbl,[2.25,2.25,2.95],'CRM · Dữ liệu khách hàng','Hạ tầng doanh nghiệp · lưu tại nguồn');
+label(Llbl,[10.5,2,2.25],'Nền tảng nhắn tin','Tạo & gửi chiến dịch');
 label(Llbl,[7.3,6.4,0],'MCP Server','Cổng có phân quyền · ghi log','newfocus');
 CH.forEach(([n],i)=>label(Llbl,[9.45+i*1.4,5.45,2.05],n,'','small'));
-label(Llbl,[5.75,9.75,3.15],'Claude','Chỉ thao tác · không lưu dữ liệu','newfocus');
+label(Llbl,[5.75,9.75,3.15],'Trợ lý AI','Chỉ gọi công cụ được cấp','newfocus');
 label(Llbl,[11.1,9.8,2.35],'Nhân viên vận hành','');
 label(Llbl,[12.85,9.15,1.55],'Excel xuất tay','','small oldonly');
 label(Llbl,[13.7,11.4,.95],'USB · Email · Zalo cá nhân','Nguy cơ mang dữ liệu đi','oldonly');
@@ -424,21 +473,21 @@ label(Llbl,[6.2,1.6,.75],'Dữ liệu đi nội bộ CRM → nền tảng gửi'
 
 /* model */
 const STEPS={
- old:{dur:5200,spawn:800,speed:70,summary:'<b>Mô hình cũ:</b> nhân viên làm 3/4 bước. Dữ liệu bị xuất ra Excel, thao tác chậm, dễ sai, báo cáo bị động.',steps:[
+ old:{dur:5200,spawn:800,speed:70,summary:'<b>Mô hình cũ:</b> nhân viên làm bước 1, 2 và 4 bằng tay. Danh sách khách bị xuất ra Excel, dễ sai và báo cáo bị động.',steps:[
   {t:'Lập kế hoạch, vào CRM lấy & lọc danh sách KH, soạn tin nhắn',a:['staff','Nhân viên'],act:['crm','staff'],n:'Xuất Excel về máy cá nhân, lọc thủ công, dễ sai sót. Dữ liệu có thể bị mang ra ngoài.',r:[['o1','data'],['leak','leak']]},
   {t:'Thao tác vào phần mềm nhắn tin, nhập danh sách cần gửi',a:['staff','Nhân viên'],act:['staff','msg'],n:'Nhập liệu tay, sai định dạng, trùng hoặc sót khách hàng.',r:[['o2','data'],['leak','leak']]},
-  {t:'Hệ thống tự động gửi Email · SMS · Zalo OA · OTT',a:['sys','Hệ thống'],act:['msg','ch'],n:'Phần này đã tự động sẵn trên nền tảng của đối tác.',r:[['c0','m0'],['c1','m1'],['c2','m2'],['c3','m3']]},
-  {t:'Đọc báo cáo, theo dõi, đánh giá, lập kế hoạch mới, lặp lại bước 1',a:['staff','Nhân viên'],act:['staff'],n:'Thiếu chuyên môn phân tích, không chủ động báo cáo.',r:[['o4','report']]}
+  {t:'Hệ thống tự động gửi Email · SMS · Zalo OA · OTT',a:['sys','Hệ thống'],act:['msg','ch'],n:'Phần này đã tự động sẵn trên nền tảng nhắn tin.',r:[['c0','m0'],['c1','m1'],['c2','m2'],['c3','m3']]},
+  {t:'Đọc báo cáo, theo dõi, đánh giá, lập kế hoạch mới, lặp lại bước 1',a:['staff','Nhân viên'],act:['staff'],n:'Báo cáo chỉ được xem khi có người hỏi.',r:[['o4','report']]}
  ]},
- new:{dur:3800,spawn:260,speed:170,summary:'<b>Mô hình mới:</b> Claude tự làm bước 1–3 qua MCP và chủ động báo cáo. Nhân viên chỉ làm bước 4: đánh giá & duyệt. Dữ liệu không rời CRM.',steps:[
-  {t:'Claude lập kế hoạch, truy vấn & lọc tệp khách hàng trên CRM qua MCP',a:['claude','Claude · MCP'],act:['claude','mcp','crm'],n:'Claude chỉ gửi lệnh lọc và nhận về số lượng, mã tệp. Không tải toàn bộ danh sách.',r:[['n1a','cmd'],['n1b','cmd'],['n1b','sum',1],['n1a','sum',1]]},
-  {t:'Claude soạn nội dung theo từng kênh và tạo chiến dịch qua MCP',a:['claude','Claude · MCP'],act:['claude','mcp','msg','crm'],n:'Danh sách KH đi thẳng CRM → nền tảng gửi, nằm trong hạ tầng đối tác, không qua Claude.',r:[['n1a','cmd'],['n2a','cmd'],['n2b','data']]},
-  {t:'Hệ thống gửi đa kênh: Zalo OA · OTT · SMS · Email',a:['sys','Hệ thống ← Claude kích hoạt'],act:['msg','ch','mcp'],n:'Claude theo dõi tiến độ gửi qua MCP, tự xử lý lỗi gửi.',r:[['c0','m0'],['c1','m1'],['c2','m2'],['c3','m3'],['n2a','cmd']]},
-  {t:'Claude tổng hợp báo cáo, chủ động gửi. Nhân viên đánh giá & duyệt kế hoạch mới',a:['staff','Nhân viên (bước duy nhất)'],act:['claude','staff'],n:'Nhân viên chỉ còn bước 4: đọc báo cáo, ra quyết định. Claude bắt đầu vòng mới.',r:[['n2a','sum',1],['n1a','sum',1],['n4c','report']]}
+ new:{dur:3800,spawn:260,speed:170,summary:'<b>Mô hình đề xuất:</b> trợ lý AI chuẩn bị bước 1, 2 và 4; nhân viên duyệt trước khi gửi và quyết định kế hoạch.',steps:[
+  {t:'Trợ lý AI lập kế hoạch, lọc tệp khách trên CRM qua MCP',a:['claude','Trợ lý AI · MCP'],act:['claude','mcp','crm'],n:'Trợ lý gửi tiêu chí lọc và nhận về số lượng, mã tệp; không tải toàn bộ danh sách.',r:[['n1a','cmd'],['n1b','cmd'],['n1b','sum',1],['n1a','sum',1]]},
+  {t:'Trợ lý soạn nội dung từng kênh, tạo chiến dịch ở trạng thái chờ duyệt',a:['claude','Trợ lý AI · MCP'],act:['claude','mcp','msg','crm'],n:'Danh sách khách đi thẳng từ CRM sang nền tảng gửi trong hạ tầng doanh nghiệp, không qua trợ lý.',r:[['n1a','cmd'],['n2a','cmd'],['n2b','data']]},
+  {t:'Nhân viên duyệt, nền tảng nhắn tin gửi Zalo OA, OTT, SMS, Email',a:['staff','Nhân viên duyệt'],act:['msg','ch','mcp','staff'],n:'Chỉ sau khi nhân viên duyệt tệp, nội dung và lịch gửi, nền tảng mới gửi. Tin lỗi được ghi vào báo cáo.',r:[['c0','m0'],['c1','m1'],['c2','m2'],['c3','m3'],['n2a','cmd']]},
+  {t:'Trợ lý tổng hợp báo cáo; nhân viên đánh giá và duyệt kế hoạch kế tiếp',a:['staff','Nhân viên quyết định'],act:['claude','staff'],n:'Báo cáo khi được yêu cầu hoặc theo lịch nếu nền tảng AI hỗ trợ; kế hoạch mới chỉ chạy khi nhân viên duyệt.',r:[['n2a','sum',1],['n1a','sum',1],['n4c','report']]}
  ]}
 };
 
-let mode='new',step=0,el_t=0,playing=true,last=performance.now();
+let mode='new',step=0,el_t=0,playing=!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches),last=performance.now();
 const spawnT={};let blkT=0,leakT=0;
 const packets=[];
 const PK={cmd:'#a78bfa',sum:'#ddd6fe',report:'#60a5fa',leak:'#ef4444',m0:CH[0][1],m1:CH[1][1],m2:CH[2][1],m3:CH[3][1]};
@@ -469,7 +518,7 @@ function renderList(){
   STEPS[mode].steps.forEach((s,i)=>{
     const li=document.createElement('li');
     li.innerHTML=`<span class="k">${i+1}</span><span class="d">${s.t}<div><span class="chip ${s.a[0]}">${s.a[1]}</span></div></span>`;
-    li.onclick=()=>{setStep(i);};
+    li.tabIndex=0;li.setAttribute('role','button');li.onclick=()=>{setStep(i);};li.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setStep(i);}};
     stepsOl.appendChild(li);
   });
   document.getElementById('summary').innerHTML=STEPS[mode].summary;
@@ -489,14 +538,14 @@ function setStep(i){
 }
 function setMode(m){
   mode=m;document.body.dataset.mode=m;
-  document.querySelectorAll('#seg button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
-  document.getElementById('modetag').textContent=m==='new'?'MÔ HÌNH MỚI · CLAUDE + MCP':'MÔ HÌNH CŨ · NHÂN VIÊN THỦ CÔNG';
+  document.querySelectorAll('#seg button').forEach(b=>{b.classList.toggle('on',b.dataset.m===m);b.setAttribute('aria-pressed',b.dataset.m===m);});
+  document.getElementById('modetag').textContent=m==='new'?'MÔ HÌNH ĐỀ XUẤT · TRỢ LÝ AI + MCP':'MÔ HÌNH CŨ · NHÂN VIÊN THAO TÁC TAY';
   packets.forEach(p=>p.node.remove());packets.length=0;
   renderList();setStep(0);
 }
 document.querySelectorAll('#seg button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
 const playBtn=document.getElementById('play');
-playBtn.onclick=()=>{playing=!playing;playBtn.textContent=playing?'❚❚ Tạm dừng':'▶ Chạy tiếp';};
+playBtn.onclick=()=>{playing=!playing;playBtn.textContent=playing?'Tạm dừng':'Chạy tiếp';};
 
 function tick(now){
   const dt=Math.min(.05,(now-last)/1000);last=now;
@@ -512,9 +561,9 @@ function tick(now){
       const p=packets[i];p.s+=p.speed*dt;const t=p.s/p.len;
       const pt=p.path.getPointAtLength(p.rev?Math.max(0,p.len-p.s):Math.min(p.len,p.s));
       p.node.setAttribute('transform',`translate(${pt.x.toFixed(1)},${pt.y.toFixed(1)})`);
-      if(p.err&&t>.5){p.node.querySelector('rect').setAttribute('fill','#ef4444');floatText(pt.x,pt.y-12,'✕ Sai sót','#fca5a5');p.node.remove();packets.splice(i,1);continue;}
+      if(p.err&&t>.5){p.node.querySelector('rect').setAttribute('fill','#ef4444');floatText(pt.x,pt.y-12,'Sai sót','#fca5a5');p.node.remove();packets.splice(i,1);continue;}
       if(t>=1){
-        if(p.kind==='block')floatText(pt.x,pt.y-10,'⛔ Bị chặn','#fca5a5');
+        if(p.kind==='block')floatText(pt.x,pt.y-10,'Bị chặn','#fca5a5');
         if(p.kind==='leak')floatText(pt.x,pt.y-12,'Rò rỉ!','#fca5a5');
         p.node.remove();packets.splice(i,1);}
     }
@@ -524,25 +573,52 @@ function tick(now){
 fitLabels();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitLabels);
 setMode('new');
+if(!playing)playBtn.textContent='Chạy tiếp';
 requestAnimationFrame(tick);
 
-/* token bars */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%');io.disconnect();}}),{threshold:.3});
-io.observe(document.querySelector('.token'));
+
 })();
 </script>
 <style>
-#phan-bien,#phan-bien :not(svg,svg *){all:revert;box-sizing:border-box}
-#phan-bien{display:block;width:100%;max-width:1100px;margin:40px auto;padding:0 16px;align-self:center;justify-self:center;grid-column:1/-1;color:inherit;font-family:inherit;font-size:15.5px;line-height:1.6;position:relative;z-index:1}
-#phan-bien h2{font-size:24px;margin:0 0 6px;font-weight:700;color:inherit}
-#phan-bien p{margin:0 0 16px;opacity:.85}
-#phan-bien .pb-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
-#phan-bien .pb-c{border:1px solid rgba(127,127,127,.35);border-left:5px solid #14b8a6;border-radius:12px;padding:14px 18px;background:rgba(127,127,127,.07)}
-#phan-bien .pb-c.no{border-left-color:#f97316}
-#phan-bien h3{font-size:17px;margin:0 0 8px;font-weight:700;color:inherit}
-#phan-bien ul{margin:0;padding-left:20px}#phan-bien li{margin:0 0 6px}
+.skip{position:absolute;left:-9999px;top:0}.skip:focus{left:8px;top:8px;z-index:2147483647;background:#fff;color:#0f172a;padding:8px 12px;border-radius:8px}
+main a{color:#93c5fd}
+.lead{margin-top:10px;font-size:16.5px;line-height:1.65}
+.note{color:var(--muted);font-size:13.5px;margin-top:10px}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.cbtn{display:inline-block;padding:11px 18px;border-radius:12px;font-weight:700;text-decoration:none;font-size:15px}
+main a.cbtn.p{background:#14b8a6;color:#04201c}
+main a.cbtn.s{border:1px solid rgba(255,255,255,.3);color:var(--text)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+figure.stage{margin:0}
+.sec{margin-top:44px;max-width:900px}
+.sec h2,#phan-bien h2{font-size:clamp(21px,2.6vw,26px);font-weight:800;margin-bottom:10px;line-height:1.3}
+.sec h3{font-size:17px;margin:18px 0 8px}
+.sec p{margin-bottom:12px;line-height:1.7;color:#d6dbea}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:14px 0}
+.cards .c{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.cards .c h3{margin:0 0 6px;font-size:16.5px}
+.cards .c p{margin:0 0 8px;font-size:15px;line-height:1.6;color:#d6dbea}.cards .c p:last-child{margin-bottom:0}
+.cards .c.law{border-top:4px solid #8b7cf6}
+.cards .c.yes{border-left:5px solid #14b8a6}.cards .c.no{border-left:5px solid #f97316}.cards .c.lim{border-left:5px solid #94a3b8}
+.flow{counter-reset:f;list-style:none;display:grid;gap:8px;margin:10px 0}
+.flow li{position:relative;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:12px;padding:10px 14px 10px 50px;font-size:15px;line-height:1.6}
+.flow li:before{counter-increment:f;content:counter(f);position:absolute;left:12px;top:10px;width:26px;height:26px;border-radius:50%;background:#8b7cf6;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:14px}
+.who{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;margin-right:6px}
+.who.u{background:rgba(96,165,250,.18);color:#bfdbfe}.who.a{background:rgba(217,119,87,.2);color:#ffd2bf}.who.s{background:rgba(52,211,153,.16);color:#a7f3d0}
+.dflow{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.dflow li{flex:1 1 160px;background:rgba(255,255,255,.03);border:1px solid var(--line);border-top:4px solid #34d399;border-radius:12px;padding:10px 12px;font-size:14.5px}
+.dflow li b{display:block}.dflow li span{color:var(--muted)}
+.faq details{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0}
+.faq summary{font-weight:700;cursor:pointer}.faq details p{margin:8px 0 0}
+#phan-bien{margin-top:44px;max-width:900px}
+.disc{background:rgba(245,158,11,.08);border:2px solid #f59e0b;border-radius:14px;padding:18px 20px}
+.disc h2{color:#fbbf24;font-size:20px}.disc ul{padding-left:20px}.disc li{margin-bottom:6px;line-height:1.6}
+.ctab{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:20px}
+html:not(.js) .controls,html:not(.js) .legend{display:none}
+.sidettl{font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:12px}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:560px){.seg button{padding:9px 10px;font-size:13px}.lead{font-size:16px}}
 </style>
-<section id="phan-bien" aria-labelledby="pb-h"><h2 id="pb-h">Phản biện: vì sao nên làm?</h2><p>Đánh giá thẳng giá trị của mô hình và cái giá nếu tiếp tục cách làm hiện tại.</p><div class="pb-g"><div class="pb-c"><h3>Vì sao nên làm</h3><ul><li>Chiến dịch CSKH đa kênh là việc lặp lại nhiều bước; AI Agent qua MCP làm nhanh mà dữ liệu khách hàng vẫn nằm trong CRM của doanh nghiệp.</li><li>Mọi thao tác có nhật ký và bước duyệt của nhân viên.</li></ul></div><div class="pb-c no"><h3>Nếu không làm thì sao</h3><ul><li>Nhân viên tự lọc file, soạn nội dung, tạo chiến dịch từng kênh: chậm, dễ gửi nhầm tệp khách.</li><li>Xuất dữ liệu khách hàng ra file rời để làm thủ công làm tăng rủi ro lộ dữ liệu cá nhân.</li></ul></div></div></section>
 <!-- toritech:foot -->
 <div id="tt-foot" role="contentinfo"><div class="tt-in"><h2>Cùng hạng mục: MCP &amp; AI Agent</h2><p class="tt-sub">Các dự án và hồ sơ khác của TORITECH trong hạng mục này.</p><ul><li><a href="van-thu-so-vi-pham-giao-thong.html"><img src="../assets/img/du-an/thumb/van-thu-so-vi-pham-giao-thong.webp" alt="" loading="lazy" width="112" height="59"><span><b>Văn thư số xử lý vi phạm giao thông</b><small>Mô phỏng 2.5D</small></span></a></li><li><a href="dvc-connector-ai.html"><img src="../assets/img/du-an/thumb/dvc-connector-ai.webp" alt="" loading="lazy" width="112" height="59"><span><b>Tra cứu, tải C12 BHXH bằng trợ lý AI – connector Dịch vụ công</b><small>Trang sản phẩm</small></span></a></li><li><a href="tro-ly-ai-van-hanh-nen-tang-nhan-tin-sms-vmg.html"><img src="../assets/img/du-an/thumb/tro-ly-ai-van-hanh-nen-tang-nhan-tin-sms-vmg.webp" alt="" loading="lazy" width="112" height="59"><span><b>Trợ lý AI hỗ trợ vận hành Nền tảng nhắn tin SMS của VMG</b><small>Trang sản phẩm</small></span></a></li><li><a href="tu-dong-ban-bao-hiem-xe-qua-zalo.html"><img src="../assets/img/du-an/thumb/tu-dong-ban-bao-hiem-xe-qua-zalo.webp" alt="" loading="lazy" width="112" height="59"><span><b>Tự động bán bảo hiểm xe qua Zalo</b><small>Trang sản phẩm</small></span></a></li><li><a href="tro-ly-giao-thong-bao-hiem-tnds.html"><img src="../assets/img/du-an/thumb/tro-ly-giao-thong-bao-hiem-tnds.webp" alt="" loading="lazy" width="112" height="59"><span><b>Tặng gói trợ lý giao thông kèm bảo hiểm TNDS ô tô, xe máy</b><small>Mô hình tương tác</small></span></a></li><li><a href="ai-ho-tro-thu-tuc-hanh-chinh-cong.html"><img src="../assets/img/du-an/thumb/ai-ho-tro-thu-tuc-hanh-chinh-cong.webp" alt="" loading="lazy" width="112" height="59"><span><b>Mô hình AI hỗ trợ thủ tục hành chính công</b><small>Mô hình tương tác</small></span></a></li><li><a href="tro-ly-dong-hanh-tinh-than.html"><img src="../assets/img/du-an/thumb/tro-ly-dong-hanh-tinh-than.webp" alt="" loading="lazy" width="112" height="59"><span><b>Trợ lý AI đồng hành tinh thần cho người đi làm</b><small>Mô hình tương tác</small></span></a></li><li><a href="cong-chuyen-tiep-thong-bao-thue.html"><img src="../assets/img/du-an/thumb/cong-chuyen-tiep-thong-bao-thue.webp" alt="" loading="lazy" width="112" height="59"><span><b>Cổng chuyển tiếp thông báo thuế lên ứng dụng ngân hàng, ví điện tử</b><small>Mô hình tương tác</small></span></a></li><li><a href="tro-ly-ai-thue-ho-kinh-doanh.html"><img src="../assets/img/du-an/thumb/tro-ly-ai-thue-ho-kinh-doanh.webp" alt="" loading="lazy" width="112" height="59"><span><b>Trợ lý AI thuế cho hộ kinh doanh: nhắc hạn, tổng hợp doanh thu, chuẩn bị tờ khai</b><small>Mô hình tương tác</small></span></a></li><li><a href="dang-ky-kenh-nhan-thong-bao-dong-y-ky-so.html"><img src="../assets/img/du-an/thumb/dang-ky-kenh-nhan-thong-bao-dong-y-ky-so.webp" alt="" loading="lazy" width="112" height="59"><span><b>Đăng ký kênh nhận thông báo với sự đồng ý ký số, rút đồng ý trong 24 giờ</b><small>Mô hình tương tác</small></span></a></li><li><a href="dieu-phoi-lich-dang-kiem-khi-thai-xe-may.html"><img src="../assets/img/du-an/thumb/dieu-phoi-lich-dang-kiem-khi-thai-xe-may.webp" alt="" loading="lazy" width="112" height="59"><span><b>Điều phối lịch đăng kiểm ô tô và kiểm định khí thải xe máy, có AI Agent đặt lịch thay chủ xe</b><small>Mô hình tương tác</small></span></a></li><li><a href="doi-soat-hoa-don-dau-vao.html"><img src="../assets/img/du-an/thumb/doi-soat-hoa-don-dau-vao.webp" alt="" loading="lazy" width="112" height="59"><span><b>Trợ lý AI đối soát hoá đơn điện tử đầu vào với sổ mua hàng</b><small>Mô hình tương tác</small></span></a></li><li><a href="ke-toan-ai-mcp.html"><img src="../assets/img/du-an/thumb/ke-toan-ai-mcp.webp" alt="" loading="lazy" width="112" height="59"><span><b>Kế toán AI trên phần mềm MISA: chủ doanh nghiệp duyệt sổ sách trên điện thoại</b><small>Mô hình tương tác</small></span></a></li><li><a href="dvc-dvcbaohiemxahoi.html"><img src="../assets/img/du-an/thumb/dvc-dvcbaohiemxahoi.webp" alt="" loading="lazy" width="112" height="59"><span><b>Tra cứu và tải thông báo C12 BHXH bằng trợ lý AI</b><small>Trang sản phẩm</small></span></a></li><li><a href="dvc-misaketoan.html"><img src="../assets/img/du-an/thumb/dvc-misaketoan.webp" alt="" loading="lazy" width="112" height="59"><span><b>Hỏi số liệu tổng quan tài chính MISA Kế toán bằng trợ lý AI</b><small>Trang sản phẩm</small></span></a></li><li><a href="dvc-office365email.html"><img src="../assets/img/du-an/thumb/dvc-office365email.webp" alt="" loading="lazy" width="112" height="59"><span><b>Đọc, lọc và soạn email Microsoft 365 bằng trợ lý AI</b><small>Trang sản phẩm</small></span></a></li><li><a href="dvc-contentgenerator-phuong-an-ky-thuat.html"><img src="../assets/img/du-an/thumb/dvc-contentgenerator-phuong-an-ky-thuat.webp" alt="" loading="lazy" width="112" height="59"><span><b>Soạn phương án kỹ thuật dự án CNTT theo quy chuẩn bằng trợ lý AI</b><small>Trang sản phẩm</small></span></a></li><li><a href="quy-chuan-trinh-bay-ban-phuong-an-ky-thuat-du-an.html"><img src="../assets/img/du-an/thumb/quy-chuan-trinh-bay-ban-phuong-an-ky-thuat-du-an.webp" alt="" loading="lazy" width="112" height="59"><span><b>Quy chuẩn trình bày bản phương án kỹ thuật dự án (HTML5) và căn cứ pháp lý</b><small>Trang sản phẩm</small></span></a></li><li><a href="dvc-portalvmg.html"><img src="../assets/img/du-an/thumb/dvc-portalvmg.webp" alt="" loading="lazy" width="112" height="59"><span><b>Tra cứu số dư, lịch sử tin nhắn SMS và nhà mạng bằng trợ lý AI</b><small>Trang sản phẩm</small></span></a></li><li><a href="toripal-goc-nghi-cham-soc-tinh-than-nhan-vien.html"><img src="../assets/img/du-an/thumb/toripal-goc-nghi-cham-soc-tinh-than-nhan-vien.webp" alt="" loading="lazy" width="112" height="59"><span><b>ToriPal – góc nghỉ chăm sóc tinh thần nhân viên bằng AI</b><small>Mô hình tương tác</small></span></a></li><li><a href="mo-hinh-cong-chuyen-tiep-van-ban-thong-bao-da-kenh.html"><img src="../assets/img/du-an/thumb/mo-hinh-cong-chuyen-tiep-van-ban-thong-bao-da-kenh.webp" alt="" loading="lazy" width="112" height="59"><span><b>Gửi văn bản thông báo đến người dân qua ví điện tử và ngân hàng số</b><small>Đề xuất kiến trúc</small></span></a></li><li><a href="dvc-gptcontentwriter-soan-bai-dang-theo-nganh-bang-tro-ly-ai.html"><img src="../assets/img/du-an/thumb/dvc-gptcontentwriter-soan-bai-dang-theo-nganh-bang-tro-ly-ai.webp" alt="" loading="lazy" width="112" height="59"><span><b>Soạn bài đăng theo ngành đăng kiểm, bảo dưỡng xe, bảo hiểm bằng trợ lý AI</b><small>Trang sản phẩm</small></span></a></li><li><a href="tra-cuu-giay-to-xe-va-giay-phep-lai-xe-bang-tro-ly-ai.html"><img src="../assets/img/du-an/thumb/tra-cuu-giay-to-xe-va-giay-phep-lai-xe-bang-tro-ly-ai.webp" alt="" loading="lazy" width="112" height="59"><span><b>Tra cứu giấy tờ xe và giấy phép lái xe bằng trợ lý AI</b><small>Trang sản phẩm</small></span></a></li></ul><h2 style="margin-top:28px">Khám phá hạng mục liên quan</h2><p class="tt-sub">Một số dự án ở lĩnh vực khác có thể bổ trợ cho bài toán này.</p><ul><li><a href="kien-truc-du-lieu-dang-kiem.html"><img src="../assets/img/du-an/thumb/kien-truc-du-lieu-dang-kiem.webp" alt="" loading="lazy" width="112" height="59"><span><b>Kiến trúc dữ liệu đăng kiểm cho Đô thị thông minh</b><small>AI Vision &amp; VMS · Mô hình tương tác</small></span></a></li><li><a href="dat-lich-da-kenh-phan-tan.html"><img src="../assets/img/du-an/thumb/dat-lich-da-kenh-phan-tan.webp" alt="" loading="lazy" width="112" height="59"><span><b>Mở đặt lịch qua ngân hàng, ví điện tử với một sổ chỗ chung</b><small>Đặt lịch &amp; Điều phối · Đề xuất kiến trúc</small></span></a></li><li><a href="tran-bong-da-mo-phong-ngau-nhien-binh-luan-tieng-viet.html"><img src="../assets/img/du-an/thumb/tran-bong-da-mo-phong-ngau-nhien-binh-luan-tieng-viet.webp" alt="" loading="lazy" width="112" height="59"><span><b>Trận bóng đá mô phỏng ngẫu nhiên có bình luận tiếng Việt</b><small>Game &amp; Giải trí · Ứng dụng web</small></span></a></li></ul><a class="tt-more" href="../du-an-mcp-ai-agent.html">Xem toàn bộ hạng mục MCP &amp; AI Agent →</a><div class="tt-legal"><span>© CÔNG TY TNHH TORITECH · MST 0317545179</span><span>Hotline/Zalo <a href="tel:+84343902960">0343 902 960</a> · <a href="mailto:chau.nguyen@toritech.vn">chau.nguyen@toritech.vn</a></span><a href="../">Trang chủ</a><a href="../du-an.html">Tất cả dự án</a><a href="../lien-he.html">Liên hệ</a><a href="../chinh-sach-bao-ve-du-lieu-ca-nhan.html">Bảo vệ dữ liệu cá nhân</a></div></div></div><script>(function(){function fit(){var W=document.documentElement.clientWidth;["tt-top","tt-foot"].forEach(function(id){var e=document.getElementById(id);if(!e)return;e.style.marginLeft="0";e.style.width="";var r=e.getBoundingClientRect();if(Math.abs(r.left)>.5||Math.abs(r.width-W)>.5){e.style.marginLeft=(-r.left)+"px";e.style.width=W+"px";e.style.maxWidth="none"}});var t=document.getElementById("tt-top");if(t){t.style.marginTop="0";var y=t.getBoundingClientRect().top+(window.scrollY||0);if(y>.5)t.style.marginTop=(-y)+"px"}}fit();addEventListener("resize",fit);addEventListener("load",fit)})();</script>
 <!-- /toritech:foot -->

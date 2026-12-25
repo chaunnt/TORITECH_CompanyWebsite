@@ -67,11 +67,12 @@
       "artifact_slug": "80e89c26-304a-4bc1-ae49-d0aa06bb63d8",
       "href": "du-an/claude-van-hanh-nhan-tin-cskh-mcp.html",
       "cat": "mcp",
-      "title": "AI Agent vận hành hệ thống nhắn tin CSKH: Zalo OA, SMS, Email",
-      "desc": "So sánh vận hành thủ công với AI Agent qua MCP (Model Context Protocol): Claude lọc tệp, soạn nội dung và tạo chiến dịch Zalo OA, SMS, Email trong khi dữ liệu khách hàng vẫn nằm trên CRM.",
+      "title": "Lên chiến dịch chăm sóc khách hàng đa kênh với trợ lý AI, dữ liệu vẫn ở CRM",
+      "desc": "Mô hình đề xuất: trợ lý AI lọc tệp khách ngay trên CRM, soạn nội dung, tạo chiến dịch Zalo OA, OTT, SMS, Email ở trạng thái chờ duyệt và tổng hợp báo cáo qua MCP. Nhân viên duyệt trước khi gửi; không cần xuất danh sách khách ra file.",
       "kind": "Mô phỏng 2.5D",
       "old_href": "showcase/claude-van-hanh-nhan-tin-cskh-mcp.html",
-      "date": "2026-11-18"
+      "date": "2026-11-18",
+      "meta_desc": "Mô hình đề xuất: trợ lý AI lọc tệp khách trên CRM, soạn nội dung, tạo chiến dịch Zalo OA, OTT, SMS, Email qua MCP; nhân viên duyệt trước khi gửi."
     },
     {
       "artifact_slug": "d6eca5f0-8cd0-49f8-84fb-d31c0c6531b5",
