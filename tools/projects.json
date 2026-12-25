@@ -325,6 +325,15 @@
       "kind": "Trang sản phẩm",
       "meta_desc": "Trợ lý AI soạn bản nháp bài đăng về đăng kiểm, bảo dưỡng xe, bảo hiểm theo danh mục cấu hình sẵn qua MCP; người phụ trách duyệt trước khi đăng. Demo miễn phí.",
       "date": "2026-12-23"
+    },
+    {
+      "artifact_slug": "mcp-giao-thong",
+      "href": "du-an/tra-cuu-giay-to-xe-va-giay-phep-lai-xe-bang-tro-ly-ai.html",
+      "cat": "mcp",
+      "title": "Tra cứu giấy tờ xe và giấy phép lái xe bằng trợ lý AI",
+      "desc": "Chủ xe hỏi trợ lý AI về danh sách xe, giấy đăng ký, hạn đăng kiểm, bảo hiểm, giấy phép lái xe và lịch sử vi phạm trên tài khoản giao thông của chính mình. Chỉ đọc; người dùng tự nhập tài khoản trên biểu mẫu liên kết, trợ lý không thấy mật khẩu.",
+      "kind": "Trang sản phẩm",
+      "date": "2026-12-26"
     }
   ],
   "docs": [],

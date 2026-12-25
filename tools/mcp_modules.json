@@ -95,10 +95,12 @@
    "ten": "Tiện ích giao thông cho chủ xe",
    "mo_ta": "Tra cứu thông tin phương tiện và giấy tờ trên tài khoản giao thông của chính người dùng.",
    "tinh_nang": [
+    "Kiểm tra kết nối tài khoản",
     "Danh sách xe, giấy đăng ký xe",
     "Thời hạn đăng kiểm và bảo hiểm của xe",
     "Thông tin giấy phép lái xe",
-    "Lịch sử vi phạm và biên bản, quyết định liên quan"
+    "Lịch sử vi phạm và biên bản, quyết định liên quan",
+    "Tra thông tin vi phạm theo biển số (giới hạn lượt mỗi ngày)"
    ],
    "quyen": "Chỉ đọc",
    "bai": [
@@ -108,9 +110,9 @@
      "uu_tien": 2,
      "tieu_de": "Tra cứu giấy tờ xe và giấy phép lái xe bằng trợ lý AI",
      "slug": "tra-cuu-giay-to-xe-va-giay-phep-lai-xe-bang-tro-ly-ai",
-     "trang_thai": "cho_viet",
-     "href": null,
-     "ngay": null,
+     "trang_thai": "da_dang",
+     "href": "du-an/tra-cuu-giay-to-xe-va-giay-phep-lai-xe-bang-tro-ly-ai.html",
+     "ngay": "2026-12-26",
      "ghi_chu": "Dùng tên chung, không nêu tên ứng dụng của cơ quan; không dùng từ cấm."
     },
     {
