@@ -56,6 +56,12 @@ Gom từ `tools/SITE_GUIDE.md` mục 0b, 2, 4, 9, 10 và `AGENTS.md` mục 7 (20
 - Agent-specific instruction files must point to the shared skills; do not create parallel SEO/editorial standards in CLAUDE.md, GEMINI.md or other agent-specific files.
 
 
+## 9b. Trang MCP Dịch vụ công và bài theo tính năng (chủ sở hữu 25/12/2026)
+- Một trang duy nhất `mcp-dich-vu-cong-ket-noi-tro-ly-ai.html` (tham khảo cách trình bày trang MCP của SePay): hướng dẫn cài đặt từng bước cho Claude, ChatGPT, Claude Code; nút CTA mở trang Connectors của Claude và đăng ký khoá; danh sách module và tính năng; bảo mật; tóm tắt điều khoản kèm link trang pháp lý; phản biện; FAQ.
+- Mỗi tính năng có thể là một bài riêng (không bắt buộc gộp cả module). Bài hướng dẫn và bài giải pháp đều theo chuẩn bài viết chung ở skill này (vấn đề → giải pháp → tính năng → cách hoạt động → lợi ích → bảo mật, pháp lý → phản biện → CTA). Danh sách và lịch viết: `tools/mcp_dich_vu_cong.json`.
+- Không đưa địa chỉ máy chủ thật, apikey, credentialHash, tài khoản hay dữ liệu khách hàng lên trang; địa chỉ kết nối ghi dạng `https://<máy chủ>/mcp?apikey=<khoá riêng>`.
+- Giá dùng đúng mức ở quyết định J (`toritech-quy-tac-dang-mau-thuan-cho-chu-so-huu-chon.md`). Tên VNeTraffic, Saladin chưa được phép nêu trên trang dịch vụ: dùng "ứng dụng giao thông của cơ quan quản lý", "nền tảng bảo hiểm".
+
 ## 10. Thứ tự nội dung và cách trình bày bài giải pháp (chủ sở hữu 20/12/2026)  _(chuyển từ SITE_GUIDE mục 10)_
 - Ưu tiên người đọc: Vấn đề → Giải pháp → Tính năng/công việc có thể thực hiện → Cách hoạt động → Lợi ích → Bảo mật và căn cứ pháp lý → Triển khai → Chi tiết kỹ thuật → Benchmark tham khảo → FAQ/CTA.
 - Các phần kỹ thuật, kiến trúc chi tiết và số liệu benchmark đặt sau nội dung giải pháp. Bài giải pháp chỉ có một đoạn giới thiệu và link sang trang benchmark riêng benchmark-danh-gia-hieu-qua-mcp.html; không chép lại phương pháp, nhóm đối chứng hoặc kết quả vào bài.

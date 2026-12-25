@@ -11,6 +11,7 @@ Lưu ý phạm vi: danh mục tích hợp (ngân hàng, ví điện tử, cổng
 - [AI Camera Vision & VMS](https://toritech.vn/ai-vision-vms.html): phân tích video thời gian thực, quản lý tập trung camera/đầu ghi (ONVIF/RTSP), cảnh báo, báo cáo.
 - [Nền tảng Đặt lịch & Điều phối](https://toritech.vn/dat-lich.html): bộ đếm slot chung chịu tải cao, đa kênh qua ngân hàng/ví điện tử, thông báo, thanh toán, đối soát ký số.
 - [Kết nối AI với phần mềm và dữ liệu (MCP)](https://toritech.vn/ket-noi-ai-voi-phan-mem-va-du-lieu-mcp.html): AI cho dịch vụ công, AI cho phần mềm doanh nghiệp (ERP/CRM/kế toán/thuế), trợ lý AI cho nhân viên – thực hiện tác vụ theo quyền được cấp; RBAC, OAuth, Audit Log, Human-in-the-loop, Zero Data Training.
+- [MCP Dịch vụ công](https://toritech.vn/mcp-dich-vu-cong-ket-noi-tro-ly-ai.html): connector cho trợ lý AI (Claude, ChatGPT) tra cứu và làm việc trên cổng BHXH, MISA Kế toán, Microsoft 365, nền tảng SMS, Zalo OA, CapRover, Portainer, Airbnb… theo quyền người dùng cấp; hướng dẫn cài đặt, danh sách module, giá 10.000₫/tháng/tác vụ.
 
 ## Tin cậy & pháp lý
 - [Trust Center](https://toritech.vn/trust-center.html)

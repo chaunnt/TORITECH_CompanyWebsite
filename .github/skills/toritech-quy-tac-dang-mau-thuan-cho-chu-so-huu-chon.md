@@ -3,7 +3,7 @@
 Ghi các chỗ hai quy tắc nói ngược nhau và quyết định của chủ sở hữu. Khi gặp mâu thuẫn mới: ghi vào mục "Đang chờ", hỏi chủ sở hữu, không tự chọn; khi có quyết định, sửa mọi skill liên quan cho khớp và chuyển mục sang "Đã chốt".
 
 ## Đang chờ
-(Không có.)
+- **K. Hướng dẫn cấu hình trên trang MCP Dịch vụ công (25/12/2026):** mục 0b/10 của skill cấu trúc trang nói hướng dẫn cấu hình, endpoint đặt ở `tai-lieu.html#thu-nghiem-mcp`, không đặt trong bài giới thiệu. Chủ sở hữu yêu cầu trang MCP Dịch vụ công "cần hướng dẫn setup để người dùng biết cách setup" ngay trên trang. Tạm làm theo yêu cầu trực tiếp: trang này có các bước cài đặt bằng lời, dạng địa chỉ kết nối và một dòng lệnh Claude Code; ví dụ gọi API chi tiết vẫn dẫn sang tài liệu kỹ thuật. Chờ chủ sở hữu xác nhận đây là ngoại lệ cho trang sản phẩm/cài đặt.
 
 ## Đã chốt ngày 23/12/2026
 - **I. Tên Airbnb:** được nêu khi viết về module Airbnb của connector Dịch vụ công – xem `toritech-bao-mat-noi-dung-ten-doi-tac-va-tu-ngu-cam.md`.

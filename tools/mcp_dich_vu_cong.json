@@ -1,0 +1,470 @@
+{
+  "_note": "Danh mục module, tính năng và LỊCH VIẾT BÀI của connector MCP Dịch vụ công (nguồn: list_modules/search_api ngày 25/12/2026). build.py đọc file này để dựng trang mcp-dich-vu-cong-ket-noi-tro-ly-ai.html. Khi đăng xong bài của một tính năng: đổi 'bai_du_kien' thành 'bai' (đường dẫn thật), xoá 'ngay_du_kien', chạy python3 tools/build.py. Mỗi tính năng một bài, theo chuẩn bài viết chung trong .github/skills. Không đưa apikey, tài khoản, dữ liệu khách hàng vào bài.",
+  "cap_nhat": "2026-12-25",
+  "nhip": "1 bài mỗi ngày, bắt đầu 26/12/2026",
+  "nhom": {
+    "nen-tang": "Nền tảng chung",
+    "dich-vu-cong": "Dịch vụ công và tra cứu công khai",
+    "doanh-nghiep": "Kế toán, văn phòng và nội dung",
+    "zalo": "Kênh Zalo",
+    "ha-tang": "Hạ tầng máy chủ",
+    "luu-tru": "Lưu trú và bảo hiểm"
+  },
+  "modules": [
+    {
+      "ma": "CredentialVault",
+      "ten": "Form đăng nhập chung",
+      "nhom": "nen-tang",
+      "nen_tang": "Mọi module có tài khoản",
+      "mo_ta": "Một biểu mẫu đăng nhập dùng chung cho mọi module: người dùng tự nhập thông tin trên trang riêng, đánh dấu đồng ý uỷ quyền, trợ lý chỉ nhận mã tham chiếu đã mã hoá.",
+      "tinh_nang": [
+        {
+          "ten": "Tạo link đăng nhập cho người dùng tự nhập",
+          "mo_ta": "Trợ lý gửi link biểu mẫu, người dùng tự nhập tài khoản và đồng ý uỷ quyền; mật khẩu không đi qua khung chat.",
+          "loai": "doc",
+          "bai_du_kien": "du-an/form-dang-nhap-chung-tro-ly-ai-khong-hoi-mat-khau.html",
+          "ngay_du_kien": "2026-12-26"
+        },
+        {
+          "ten": "Kiểm tra đăng nhập trước khi lưu",
+          "mo_ta": "Hệ thống thử đăng nhập một lần theo đúng module; sai thông tin thì báo nhập lại, không lưu.",
+          "loai": "doc"
+        },
+        {
+          "ten": "Tự đăng nhập lại khi phiên hết hạn",
+          "mo_ta": "Thông tin đã lưu được dùng để đăng nhập lại khi cổng hoặc phần mềm hết phiên, người dùng không phải nhập lại.",
+          "loai": "doc"
+        }
+      ]
+    },
+    {
+      "ma": "DVCBaoHiemXaHoi",
+      "ten": "BHXH – thông báo C12",
+      "nhom": "dich-vu-cong",
+      "nen_tang": "Cổng BHXH điện tử",
+      "mo_ta": "Tra cứu danh sách thông báo C12 (kết quả đóng BHXH, BHYT, BHTN) theo năm và tạo link tải file PDF theo kỳ.",
+      "tinh_nang": [
+        {
+          "ten": "Tra cứu danh sách thông báo C12 theo năm",
+          "mo_ta": "Liệt kê các kỳ đã có thông báo của đơn vị.",
+          "loai": "doc",
+          "bai": "du-an/dvc-dvcbaohiemxahoi.html"
+        },
+        {
+          "ten": "Tải file PDF thông báo C12 theo kỳ",
+          "mo_ta": "Tạo link tải có hạn cho kỳ được chọn.",
+          "loai": "doc",
+          "bai": "du-an/dvc-dvcbaohiemxahoi.html"
+        },
+        {
+          "ten": "Tải C12 hằng tháng theo lịch",
+          "mo_ta": "Kết hợp tác vụ theo lịch của nền tảng AI để tải và lưu thông báo mỗi tháng.",
+          "loai": "doc",
+          "bai_du_kien": "du-an/tai-thong-bao-c12-bhxh-hang-thang-theo-lich-bang-tro-ly-ai.html",
+          "ngay_du_kien": "2027-01-27"
+        }
+      ]
+    },
+    {
+      "ma": "TraCuuThongTinDoanhNghiep",
+      "ten": "Tra cứu thông tin doanh nghiệp",
+      "nhom": "dich-vu-cong",
+      "nen_tang": "Nguồn thông tin doanh nghiệp công khai",
+      "mo_ta": "Tra cứu công ty theo mã số thuế và hướng dẫn trợ lý đọc danh sách công ty mới thành lập từ nguồn công khai.",
+      "tinh_nang": [
+        {
+          "ten": "Tra cứu công ty theo mã số thuế",
+          "mo_ta": "Trả tên, địa chỉ, tình trạng hoạt động theo mã số thuế.",
+          "loai": "doc",
+          "bai_du_kien": "du-an/tra-cuu-thong-tin-cong-ty-theo-ma-so-thue-bang-tro-ly-ai.html",
+          "ngay_du_kien": "2026-12-29"
+        },
+        {
+          "ten": "Đọc danh sách công ty mới thành lập",
+          "mo_ta": "Hướng dẫn trợ lý đọc danh sách doanh nghiệp mới đăng ký và xem chi tiết từng công ty.",
+          "loai": "doc",
+          "bai_du_kien": "du-an/tim-danh-sach-cong-ty-moi-thanh-lap-bang-tro-ly-ai.html",
+          "ngay_du_kien": "2026-12-30"
+        }
+      ]
+    },
+    {
+      "ma": "TraCuuCanhBaoThue",
+      "ten": "Tra cứu cảnh báo thuế công khai",
+      "nhom": "dich-vu-cong",
+      "nen_tang": "Thông tin cảnh báo thuế công khai",
+      "mo_ta": "Tra cứu thông tin cảnh báo thuế được công khai theo mã số thuế trước khi giao dịch với khách hàng, nhà cung cấp.",
+      "tinh_nang": [
+        {
+          "ten": "Tra cứu cảnh báo thuế công khai theo mã số thuế",
+          "mo_ta": "Kiểm tra doanh nghiệp có nằm trong các danh sách cảnh báo công khai hay không.",
+          "loai": "doc",
+          "bai_du_kien": "du-an/tra-cuu-canh-bao-thue-cong-khai-theo-ma-so-thue.html",
+          "ngay_du_kien": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "ma": "TraCuuThongTinXe",
+      "ten": "Tra cứu thông tin xe từ mã QR",
+      "nhom": "dich-vu-cong",
+      "nen_tang": "Trang tra cứu công khai qua mã QR",
+      "mo_ta": "Đọc giấy chứng nhận đăng kiểm và phù hiệu xe từ đường dẫn trong mã QR in trên giấy tờ.",
+      "tinh_nang": [
+        {
+          "ten": "Tra cứu giấy chứng nhận đăng kiểm từ mã QR",
+          "mo_ta": "Đọc hạn đăng kiểm và thông tin phương tiện từ link QR.",
+          "loai": "doc",
+          "bai_du_kien": "du-an/tra-cuu-giay-chung-nhan-dang-kiem-xe-tu-ma-qr.html",
+          "ngay_du_kien": "2027-01-01"
+        },
+        {
+          "ten": "Tra cứu phù hiệu xe từ mã QR",
+          "mo_ta": "Đọc thông tin phù hiệu xe kinh doanh vận tải từ link QR.",
+          "loai": "doc",
+          "bai_du_kien": "du-an/tra-cuu-phu-hieu-xe-kinh-doanh-van-tai-tu-ma-qr.html",
+          "ngay_du_kien": "2027-01-02"
+        }
+      ]
+    },
+    {
+      "ma": "VNeTraffic",
+      "ten": "Tài khoản ứng dụng giao thông của chủ xe",
+      "nhom": "dich-vu-cong",
+      "nen_tang": "Ứng dụng giao thông của cơ quan quản lý",
+      "mo_ta": "Xem thông tin trên tài khoản ứng dụng giao thông mà chủ xe đã đăng ký: giấy phép lái xe, phương tiện, giấy đăng ký xe, lịch sử và thông báo vi phạm.",
+      "tinh_nang": [
+        {
+          "ten": "Xem giấy phép lái xe",
+          "mo_ta": "Số, hạng, hạn, trạng thái và điểm của giấy phép lái xe.",
+          "loai": "doc",
+          "bai_du_kien": "du-an/tra-cuu-giay-phep-lai-xe-tren-ung-dung-giao-thong-bang-tro-ly-ai.html",
+          "ngay_du_kien": "2027-01-11"
+        },
+        {
+          "ten": "Xem danh sách xe và giấy đăng ký xe",
+          "mo_ta": "Phương tiện đứng tên tài khoản và giấy đăng ký của từng xe.",
+          "loai": "doc",
+          "bai_du_kien": "du-an/xem-danh-sach-xe-va-giay-dang-ky-xe-bang-tro-ly-ai.html",
+          "ngay_du_kien": "2027-01-12"
+        },
+        {
+          "ten": "Xem lịch sử và thông báo vi phạm",
+          "mo_ta": "Lịch sử vi phạm, thông báo, quyết định xử lý gắn với tài khoản; tra theo biển số khi người dùng yêu cầu (giới hạn lượt mỗi ngày).",
+          "loai": "doc",
+          "bai_du_kien": "du-an/xem-lich-su-va-thong-bao-vi-pham-giao-thong-bang-tro-ly-ai.html",
+          "ngay_du_kien": "2027-01-13"
+        },
+        {
+          "ten": "Xem đăng kiểm và bảo hiểm theo số khung",
+          "mo_ta": "Đang thử nghiệm: phụ thuộc quyền của tài khoản trên ứng dụng.",
+          "loai": "doc"
+        }
+      ]
+    },
+    {
+      "ma": "MISAKETOAN",
+      "ten": "MISA Kế toán",
+      "nhom": "doanh-nghiep",
+      "nen_tang": "MISA Kế toán",
+      "mo_ta": "Chọn đúng cơ sở dữ liệu kế toán và lấy số liệu tổng quan tài chính theo chi nhánh, theo kỳ. Chỉ đọc, không ghi chứng từ.",
+      "tinh_nang": [
+        {
+          "ten": "Lấy số liệu tổng quan tài chính theo chi nhánh, kỳ",
+          "mo_ta": "Doanh thu, chi phí, tiền và các chỉ tiêu tổng quan.",
+          "loai": "doc",
+          "bai": "du-an/dvc-misaketoan.html"
+        },
+        {
+          "ten": "Chọn đúng sổ dữ liệu kế toán trước khi lấy số liệu",
+          "mo_ta": "Liệt kê và chuyển sang đúng pháp nhân, năm tài chính.",
+          "loai": "doc",
+          "bai_du_kien": "du-an/chon-dung-so-du-lieu-ke-toan-misa-truoc-khi-lay-so-lieu.html",
+          "ngay_du_kien": "2027-01-25"
+        }
+      ]
+    },
+    {
+      "ma": "Office365Email",
+      "ten": "Email Microsoft 365",
+      "nhom": "doanh-nghiep",
+      "nen_tang": "Microsoft 365",
+      "mo_ta": "Đọc, lọc, xem chi tiết email và gửi email HTML từ hộp thư Microsoft 365 doanh nghiệp. Gửi thư luôn cần người dùng xác nhận.",
+      "tinh_nang": [
+        {
+          "ten": "Đọc, lọc và xem chi tiết email",
+          "mo_ta": "Danh sách thư mục, tìm thư theo điều kiện, đọc nội dung và tệp đính kèm.",
+          "loai": "doc",
+          "bai": "du-an/dvc-office365email.html"
+        },
+        {
+          "ten": "Đăng nhập bằng mã thiết bị của Microsoft",
+          "mo_ta": "Người dùng tự xác nhận trên trang Microsoft, không đưa mật khẩu cho trợ lý.",
+          "loai": "doc",
+          "bai_du_kien": "du-an/dang-nhap-email-microsoft-365-bang-ma-thiet-bi-cho-tro-ly-ai.html",
+          "ngay_du_kien": "2027-01-23"
+        },
+        {
+          "ten": "Gửi email có xác nhận",
+          "mo_ta": "Trợ lý soạn, người dùng duyệt rồi mới gửi.",
+          "loai": "ghi",
+          "bai_du_kien": "du-an/gui-email-microsoft-365-co-xac-nhan-bang-tro-ly-ai.html",
+          "ngay_du_kien": "2027-01-24"
+        }
+      ]
+    },
+    {
+      "ma": "PortalVMG",
+      "ten": "Nền tảng nhắn tin SMS của VMG",
+      "nhom": "doanh-nghiep",
+      "nen_tang": "Nền tảng nhắn tin SMS của VMG",
+      "mo_ta": "Tra cứu tài khoản, phân quyền, số dư, lịch sử tin đã gửi và nhà mạng của số điện thoại. Không gửi tin.",
+      "tinh_nang": [
+        {
+          "ten": "Tra cứu số dư và lịch sử tin đã gửi",
+          "mo_ta": "Số dư, phân quyền và tin đã gửi theo khoảng thời gian.",
+          "loai": "doc",
+          "bai": "du-an/dvc-portalvmg.html"
+        },
+        {
+          "ten": "Tra cứu nhà mạng theo số điện thoại",
+          "mo_ta": "Biết số thuộc nhà mạng nào trước khi gửi tin.",
+          "loai": "doc",
+          "bai_du_kien": "du-an/tra-cuu-nha-mang-theo-so-dien-thoai-bang-tro-ly-ai.html",
+          "ngay_du_kien": "2027-01-26"
+        }
+      ]
+    },
+    {
+      "ma": "ContentGenerator",
+      "ten": "Soạn tài liệu và tạo ảnh",
+      "nhom": "doanh-nghiep",
+      "nen_tang": "Quy chuẩn của TORITECH",
+      "mo_ta": "Trả quy chuẩn để trợ lý soạn phương án kỹ thuật, sắp xếp hồ sơ văn bản doanh nghiệp, và tạo ảnh đăng mạng xã hội có chữ, logo.",
+      "tinh_nang": [
+        {
+          "ten": "Soạn phương án kỹ thuật dự án CNTT theo quy chuẩn",
+          "mo_ta": "Khung mục, mẫu trang và căn cứ pháp lý tham khảo.",
+          "loai": "doc",
+          "bai": "du-an/dvc-contentgenerator-phuong-an-ky-thuat.html"
+        },
+        {
+          "ten": "Tạo ảnh đăng mạng xã hội có chữ và logo",
+          "mo_ta": "Nền màu, gradient hoặc ảnh, kèm logo và chữ theo bố cục.",
+          "loai": "doc",
+          "bai_du_kien": "du-an/tao-anh-dang-mang-xa-hoi-co-chu-va-logo-bang-tro-ly-ai.html",
+          "ngay_du_kien": "2026-12-27"
+        },
+        {
+          "ten": "Sắp xếp hồ sơ văn bản doanh nghiệp",
+          "mo_ta": "Quy trình từng bước dựng cấu trúc thư mục chuẩn, phân loại và đặt tên hồ sơ.",
+          "loai": "doc",
+          "bai_du_kien": "du-an/sap-xep-ho-so-van-ban-doanh-nghiep-bang-tro-ly-ai.html",
+          "ngay_du_kien": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "ma": "GPTContentWriter",
+      "ten": "Soạn bài đăng theo ngành",
+      "nhom": "doanh-nghiep",
+      "nen_tang": "Danh mục nội dung cấu hình sẵn",
+      "mo_ta": "Soạn bản nháp bài đăng về đăng kiểm, bảo dưỡng xe, bảo hiểm theo danh mục cấu hình sẵn. Không tự đăng.",
+      "tinh_nang": [
+        {
+          "ten": "Soạn bài đăng theo danh mục ngành",
+          "mo_ta": "Bản nháp cho người phụ trách nội dung duyệt.",
+          "loai": "doc",
+          "bai": "du-an/dvc-gptcontentwriter-soan-bai-dang-theo-nganh-bang-tro-ly-ai.html"
+        }
+      ]
+    },
+    {
+      "ma": "ZaloOA",
+      "ten": "Zalo Official Account",
+      "nhom": "zalo",
+      "nen_tang": "Zalo Official Account",
+      "mo_ta": "Kết nối OA bằng Access Token, đăng và gửi bài viết, đọc hội thoại, trả lời tin tư vấn, quản lý mẫu tin ZNS, người quan tâm và nhãn. Mọi thao tác gửi, đăng cần người dùng xác nhận.",
+      "tinh_nang": [
+        {
+          "ten": "Kết nối OA bằng Access Token",
+          "mo_ta": "Chủ OA tự nhập token qua form chung; không cần duyệt OAuth.",
+          "loai": "doc",
+          "bai_du_kien": "du-an/ket-noi-zalo-official-account-voi-tro-ly-ai-bang-access-token.html",
+          "ngay_du_kien": "2027-01-03"
+        },
+        {
+          "ten": "Đăng bài viết lên OA",
+          "mo_ta": "Bài văn bản, ảnh, video, kèm bài liên quan; người dùng duyệt trước.",
+          "loai": "ghi",
+          "bai_du_kien": "du-an/dang-bai-viet-len-zalo-official-account-bang-tro-ly-ai.html",
+          "ngay_du_kien": "2027-01-04"
+        },
+        {
+          "ten": "Gửi bài tới người quan tâm",
+          "mo_ta": "Gửi trong khung 6:00–20:00 giờ Việt Nam theo quy định của Zalo, có trừ hạn mức.",
+          "loai": "ghi",
+          "bai_du_kien": "du-an/gui-bai-viet-toi-nguoi-quan-tam-zalo-oa-dung-khung-gio.html",
+          "ngay_du_kien": "2027-01-05"
+        },
+        {
+          "ten": "Đọc hội thoại và trả lời tin tư vấn",
+          "mo_ta": "Danh sách hội thoại, lịch sử tin và trả lời khách theo tin nhắn.",
+          "loai": "ghi",
+          "bai_du_kien": "du-an/doc-hoi-thoai-va-tra-loi-tin-tu-van-zalo-oa-bang-tro-ly-ai.html",
+          "ngay_du_kien": "2027-01-06"
+        },
+        {
+          "ten": "Quản lý mẫu tin ZNS và hạn mức",
+          "mo_ta": "Xem, đăng ký, gửi mẫu tin và kiểm tra hạn mức, chất lượng gửi.",
+          "loai": "ghi",
+          "bai_du_kien": "du-an/quan-ly-mau-tin-zns-va-han-muc-gui-bang-tro-ly-ai.html",
+          "ngay_du_kien": "2027-01-07"
+        },
+        {
+          "ten": "Xem thông tin trang, người quan tâm và nhãn",
+          "mo_ta": "Thông tin OA, người quan tâm, trạng thái theo dõi, gắn nhãn.",
+          "loai": "doc",
+          "bai_du_kien": "du-an/xem-thong-tin-trang-va-nguoi-quan-tam-zalo-oa.html",
+          "ngay_du_kien": "2027-01-08"
+        }
+      ]
+    },
+    {
+      "ma": "ZaloBotGroup",
+      "ten": "Zalo Bot cho nhóm",
+      "nhom": "zalo",
+      "nen_tang": "Zalo Bot",
+      "mo_ta": "Kết nối bot Zalo, lưu tin nhắn nhóm và hội thoại để trợ lý đọc, trả lời khi được người dùng duyệt.",
+      "tinh_nang": [
+        {
+          "ten": "Kết nối bot và đọc tin nhắn nhóm",
+          "mo_ta": "Lấy tin định kỳ, danh sách nhóm, tin chờ trả lời.",
+          "loai": "doc",
+          "bai_du_kien": "du-an/ket-noi-zalo-bot-doc-tin-nhan-nhom-bang-tro-ly-ai.html",
+          "ngay_du_kien": "2027-01-09"
+        },
+        {
+          "ten": "Trả lời tin nhắn có người duyệt",
+          "mo_ta": "Bot gửi tin vào nhóm hoặc hội thoại sau khi người dùng xác nhận nội dung và nơi gửi.",
+          "loai": "ghi",
+          "bai_du_kien": "du-an/tra-loi-tin-nhan-nhom-zalo-bang-bot-co-nguoi-duyet.html",
+          "ngay_du_kien": "2027-01-10"
+        }
+      ]
+    },
+    {
+      "ma": "CapRover",
+      "ten": "CapRover",
+      "nhom": "ha-tang",
+      "nen_tang": "CapRover",
+      "mo_ta": "Liệt kê ứng dụng, tên miền, kho mã và nhánh triển khai trên máy chủ CapRover. Không trả mật khẩu, khoá SSH.",
+      "tinh_nang": [
+        {
+          "ten": "Liệt kê ứng dụng, tên miền và nhánh triển khai",
+          "mo_ta": "Biết app nào chạy nhánh nào, ở tên miền nào.",
+          "loai": "doc",
+          "bai_du_kien": "du-an/liet-ke-ung-dung-ten-mien-nhanh-trien-khai-caprover-bang-tro-ly-ai.html",
+          "ngay_du_kien": "2027-01-14"
+        }
+      ]
+    },
+    {
+      "ma": "Portainer",
+      "ten": "Portainer",
+      "nhom": "ha-tang",
+      "nen_tang": "Portainer",
+      "mo_ta": "Liệt kê môi trường và container; xoá container chỉ khi người dùng xác nhận.",
+      "tinh_nang": [
+        {
+          "ten": "Xem môi trường và container",
+          "mo_ta": "Danh sách môi trường, container đang chạy và đã dừng.",
+          "loai": "doc",
+          "bai_du_kien": "du-an/xem-moi-truong-va-container-portainer-bang-tro-ly-ai.html",
+          "ngay_du_kien": "2027-01-15"
+        },
+        {
+          "ten": "Xoá container có xác nhận",
+          "mo_ta": "Thao tác phá huỷ, luôn hỏi trước; mặc định không xoá dữ liệu đi kèm.",
+          "loai": "ghi"
+        }
+      ]
+    },
+    {
+      "ma": "Airbnb",
+      "ten": "Airbnb cho chủ nhà",
+      "nhom": "luu-tru",
+      "nen_tang": "Airbnb",
+      "mo_ta": "Xem chỗ ở và tóm tắt giá của chủ nhà, cập nhật giá theo ngày, giá thông minh, giảm giá tuần/tháng, số đêm tối thiểu, và tìm chỗ ở.",
+      "tinh_nang": [
+        {
+          "ten": "Xem danh sách chỗ ở và tóm tắt giá",
+          "mo_ta": "Chỗ ở của chủ nhà, giá, giảm giá và quy tắc lưu trú.",
+          "loai": "doc",
+          "bai_du_kien": "du-an/xem-danh-sach-cho-o-va-gia-airbnb-bang-tro-ly-ai.html",
+          "ngay_du_kien": "2027-01-16"
+        },
+        {
+          "ten": "Cập nhật giá theo ngày và giá thông minh",
+          "mo_ta": "Đặt giá cho khoảng ngày, bật/tắt giá thông minh với mức tối thiểu, tối đa.",
+          "loai": "ghi",
+          "bai_du_kien": "du-an/cap-nhat-gia-theo-ngay-va-gia-thong-minh-airbnb-bang-tro-ly-ai.html",
+          "ngay_du_kien": "2027-01-17"
+        },
+        {
+          "ten": "Đặt giảm giá tuần, tháng và số đêm tối thiểu",
+          "mo_ta": "Hệ số giảm giá lưu trú dài ngày và quy tắc số đêm theo khoảng ngày.",
+          "loai": "ghi",
+          "bai_du_kien": "du-an/dat-giam-gia-tuan-thang-va-so-dem-toi-thieu-airbnb.html",
+          "ngay_du_kien": "2027-01-18"
+        },
+        {
+          "ten": "Tìm chỗ ở theo địa điểm và thời gian",
+          "mo_ta": "Tìm chỗ ở công khai để tham khảo giá khu vực.",
+          "loai": "doc",
+          "bai_du_kien": "du-an/tim-kiem-cho-o-airbnb-theo-dia-diem-va-thoi-gian.html",
+          "ngay_du_kien": "2027-01-19"
+        }
+      ]
+    },
+    {
+      "ma": "SaladinPro",
+      "ten": "Nền tảng bảo hiểm – cộng tác viên",
+      "nhom": "luu-tru",
+      "nen_tang": "Nền tảng bảo hiểm",
+      "mo_ta": "Tra cứu tổng quan cộng tác viên, sản phẩm được tư vấn và tạo yêu cầu tư vấn khi người dùng xác nhận.",
+      "tinh_nang": [
+        {
+          "ten": "Tra cứu tổng quan cộng tác viên và sản phẩm",
+          "mo_ta": "Số liệu tổng quan và sản phẩm được phép tư vấn.",
+          "loai": "doc",
+          "bai_du_kien": "du-an/tra-cuu-tong-quan-cong-tac-vien-va-san-pham-bao-hiem-bang-tro-ly-ai.html",
+          "ngay_du_kien": "2027-01-20"
+        },
+        {
+          "ten": "Tạo yêu cầu tư vấn có xác nhận",
+          "mo_ta": "Gửi yêu cầu thật tới bộ phận chăm sóc khách hàng sau khi người dùng duyệt.",
+          "loai": "ghi",
+          "bai_du_kien": "du-an/tao-yeu-cau-tu-van-bao-hiem-co-xac-nhan-bang-tro-ly-ai.html",
+          "ngay_du_kien": "2027-01-21"
+        }
+      ]
+    },
+    {
+      "ma": "SaladinBoiThuong",
+      "ten": "Hướng dẫn bồi thường bảo hiểm",
+      "nhom": "luu-tru",
+      "nen_tang": "Bài viết công khai của nền tảng bảo hiểm",
+      "mo_ta": "Tìm và đọc hướng dẫn hồ sơ, quy trình bồi thường từ bài viết công khai đã tổng hợp.",
+      "tinh_nang": [
+        {
+          "ten": "Tra cứu hướng dẫn hồ sơ bồi thường",
+          "mo_ta": "Tóm tắt chủ đề, tìm bài và đọc đúng phần cần.",
+          "loai": "doc",
+          "bai_du_kien": "du-an/tra-cuu-huong-dan-ho-so-boi-thuong-bao-hiem-bang-tro-ly-ai.html",
+          "ngay_du_kien": "2027-01-22"
+        }
+      ]
+    }
+  ]
+}
