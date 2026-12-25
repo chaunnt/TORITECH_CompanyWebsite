@@ -8,7 +8,8 @@
       "title": "Kiến trúc dữ liệu đăng kiểm cho Đô thị thông minh",
       "desc": "Bộ mô hình 2.5D: cơ quan quản lý địa phương tiếp nhận, giám sát và điều hành dữ liệu đăng kiểm theo thời gian thực; trung tâm điều hành (IOC) phát hiện xe hết hạn, điều phối hạ tầng.",
       "kind": "Mô hình tương tác",
-      "old_href": "showcase/kien-truc-du-lieu-dang-kiem.html"
+      "old_href": "showcase/kien-truc-du-lieu-dang-kiem.html",
+      "date": "2026-11-16"
     },
     {
       "artifact_slug": "13b1771e-3ae0-4dc2-8348-407a0d1b4338",
@@ -17,7 +18,8 @@
       "title": "Văn thư số xử lý vi phạm giao thông",
       "desc": "Mô phỏng 2.5D luồng vượt đèn đỏ → camera → quyết định xử phạt → văn thư; so sánh AI Agent gửi qua cổng đa kênh với gửi bưu cục và nhập tay lên ứng dụng giao thông.",
       "kind": "Mô phỏng 2.5D",
-      "old_href": "showcase/van-thu-so-vi-pham-giao-thong.html"
+      "old_href": "showcase/van-thu-so-vi-pham-giao-thong.html",
+      "date": "2026-11-16"
     },
     {
       "artifact_slug": "f85e473d-4fe9-4ae0-84ee-0dd97e3bcc2c",
@@ -27,7 +29,8 @@
       "desc": "Trợ lý AI hỗ trợ kế toán, nhân sự, đại lý BHXH tra cứu và tải thông báo C12 trên cổng BHXH điện tử sau khi người dùng đồng ý và đăng nhập; các dịch vụ khác đang dự kiến. Giá 10.000₫/tháng/tác vụ (một module cho một tài khoản), đã gồm VAT.",
       "kind": "Trang sản phẩm",
       "old_href": "showcase/dvc-connector-ai.html",
-      "meta_desc": "Connector Dịch vụ công giúp trợ lý AI tra cứu, tải thông báo C12 BHXH sau khi người dùng đồng ý và đăng nhập. Giá 10.000₫/tháng/tác vụ, đã gồm VAT."
+      "meta_desc": "Connector Dịch vụ công giúp trợ lý AI tra cứu, tải thông báo C12 BHXH sau khi người dùng đồng ý và đăng nhập. Giá 10.000₫/tháng/tác vụ, đã gồm VAT.",
+      "date": "2026-11-16"
     },
     {
       "artifact_slug": "8f9f95bf-27a5-457b-9cde-205429abad61",
@@ -37,7 +40,8 @@
       "desc": "Đề xuất kiến trúc cho đơn vị vận hành trạm dịch vụ: mở đặt lịch qua app ngân hàng, ví điện tử mà mọi kênh dùng chung một sổ chỗ, sự kiện gửi về có chữ ký và đối soát cuối ngày. Chưa triển khai.",
       "kind": "Đề xuất kiến trúc",
       "old_href": "showcase/dat-lich-da-kenh-phan-tan.html",
-      "meta_desc": "Đề xuất kiến trúc của TORITECH: mở đặt lịch qua app ngân hàng, ví điện tử, mọi kênh dùng chung một sổ chỗ, đối soát cuối ngày. Chưa triển khai."
+      "meta_desc": "Đề xuất kiến trúc của TORITECH: mở đặt lịch qua app ngân hàng, ví điện tử, mọi kênh dùng chung một sổ chỗ, đối soát cuối ngày. Chưa triển khai.",
+      "date": "2026-11-16"
     },
     {
       "artifact_slug": "3e53d7de-b397-4de4-a2a6-361e4f8e4db1",
@@ -46,7 +50,8 @@
       "title": "Kết nối dữ liệu sản xuất tin tức giao thông",
       "desc": "Mô phỏng 2.5D trung tâm tổng hợp thu thập 7 luồng dữ liệu hiện trường (ETC vùng phát thải thấp, kiểm định, ùn tắc, camera AI) và liên thông cơ quan quản lý, xử lý thành bản tin phân phối đa kênh.",
       "kind": "Mô phỏng 2.5D",
-      "old_href": "showcase/ket-noi-du-lieu-tin-tuc-giao-thong.html"
+      "old_href": "showcase/ket-noi-du-lieu-tin-tuc-giao-thong.html",
+      "date": "2026-11-18"
     },
     {
       "artifact_slug": "ef8c2752-7487-4815-b67e-299c30df20a7",
@@ -55,7 +60,8 @@
       "title": "Giám sát bãi giữ xe học đường",
       "desc": "Cổng trường kết hợp trụ ETC và camera AI nhận dạng biển số: tự động tra cứu đăng ký xe, ghi nhận lịch sử ra vào và cảnh báo phương tiện vi phạm. Dữ liệu minh hoạ.",
       "kind": "Mô phỏng 2.5D",
-      "old_href": "showcase/giam-sat-bai-xe-hoc-duong.html"
+      "old_href": "showcase/giam-sat-bai-xe-hoc-duong.html",
+      "date": "2026-11-18"
     },
     {
       "artifact_slug": "80e89c26-304a-4bc1-ae49-d0aa06bb63d8",
@@ -64,7 +70,8 @@
       "title": "AI Agent vận hành hệ thống nhắn tin CSKH: Zalo OA, SMS, Email",
       "desc": "So sánh vận hành thủ công với AI Agent qua MCP (Model Context Protocol): Claude lọc tệp, soạn nội dung và tạo chiến dịch Zalo OA, SMS, Email trong khi dữ liệu khách hàng vẫn nằm trên CRM.",
       "kind": "Mô phỏng 2.5D",
-      "old_href": "showcase/claude-van-hanh-nhan-tin-cskh-mcp.html"
+      "old_href": "showcase/claude-van-hanh-nhan-tin-cskh-mcp.html",
+      "date": "2026-11-18"
     },
     {
       "artifact_slug": "d6eca5f0-8cd0-49f8-84fb-d31c0c6531b5",
@@ -73,7 +80,8 @@
       "title": "Giám sát giao thông & phát thải đô thị",
       "desc": "Mô hình lấy cơ quan quản lý đô thị làm trung tâm dữ liệu, kết nối trụ ETC và camera AI với dữ liệu đăng ký xe, vi phạm và đăng kiểm qua 7 luồng: vùng phát thải thấp (LEZ), thu phí phát thải, nhắc kiểm định, xe hết hạn đăng kiểm, xe tải vào nội đô sai giờ. Dữ liệu và biển số minh hoạ.",
       "kind": "Mô phỏng 2.5D",
-      "old_href": "showcase/giam-sat-giao-thong-phat-thai.html"
+      "old_href": "showcase/giam-sat-giao-thong-phat-thai.html",
+      "date": "2026-11-19"
     },
     {
       "artifact_slug": "df02dad6-49d6-48c4-b872-29c944021053",
@@ -83,7 +91,8 @@
       "desc": "Mô hình đề xuất kết nối VNeTraffic, kiosk tại siêu thị/trường học/chung cư và trợ lý AI tương thích để tra cứu, đặt lịch, nhắc lịch, chuẩn bị và kiểm tra hồ sơ; quy trình video call với CSGT phụ thuộc phối hợp và phê duyệt nghiệp vụ.",
       "kind": "Mô hình tương tác",
       "old_href": "showcase/tram-giao-thong-so.html",
-      "meta_desc": "Mô hình đề xuất: kiosk tại siêu thị, trường học, chung cư và trợ lý AI giúp người dân tra cứu, đặt lịch, nhắc hẹn, chuẩn bị hồ sơ theo quyền được cấp."
+      "meta_desc": "Mô hình đề xuất: kiosk tại siêu thị, trường học, chung cư và trợ lý AI giúp người dân tra cứu, đặt lịch, nhắc hẹn, chuẩn bị hồ sơ theo quyền được cấp.",
+      "date": "2026-11-20"
     },
     {
       "artifact_slug": "9defa8cc-e05e-493f-9f2b-0b63853437d4",
@@ -96,7 +105,8 @@
         "showcase/tran-bong-ngau-nhien.html",
         "du-an/tran-bong-ngau-nhien.html"
       ],
-      "meta_desc": "Game mô phỏng trận bóng đá 11 người chạy ngay trên trình duyệt: cầu thủ di chuyển theo luật lập trình sẵn, thống kê trực tiếp, bình luận tiếng Việt tuỳ chọn."
+      "meta_desc": "Game mô phỏng trận bóng đá 11 người chạy ngay trên trình duyệt: cầu thủ di chuyển theo luật lập trình sẵn, thống kê trực tiếp, bình luận tiếng Việt tuỳ chọn.",
+      "date": "2026-11-20"
     },
     {
       "artifact_slug": "site-vmgportal",
@@ -105,7 +115,8 @@
       "cat": "mcp",
       "title": "Trợ lý AI hỗ trợ vận hành Nền tảng nhắn tin SMS của VMG",
       "desc": "Trợ lý AI tra cứu số dư, lịch sử tin đã gửi, nhà mạng trên Nền tảng nhắn tin SMS của VMG và hỗ trợ soạn tin, lọc tệp, lập báo cáo; gửi tin vẫn làm trên nền tảng VMG. Bản demo.",
-      "kind": "Trang sản phẩm"
+      "kind": "Trang sản phẩm",
+      "date": "2026-11-20"
     },
     {
       "artifact_slug": "site-bao-hiem-zns",
@@ -113,7 +124,8 @@
       "cat": "mcp",
       "title": "Tự động bán bảo hiểm xe qua Zalo",
       "desc": "AI Agent mỗi ngày chọn chủ xe sắp đến hạn đăng kiểm, gửi ưu đãi bảo hiểm xe qua Zalo ZNS, tự kiểm tra lịch hẹn và đơn hàng, rồi báo cáo chuyển đổi. Ai cũng triển khai được (đại lý, đăng kiểm, garage, nền tảng) và bán được sản phẩm của nhiều hãng bảo hiểm.",
-      "kind": "Trang sản phẩm"
+      "kind": "Trang sản phẩm",
+      "date": "2026-11-20"
     },
     {
       "artifact_slug": "118514e3-a56a-4982-a413-e37c40be1cf4",
@@ -125,7 +137,8 @@
       "old_href": [
         "showcase/danh-ba-dang-kiem-ttdk.html",
         "du-an/danh-ba-dang-kiem-ttdk.html"
-      ]
+      ],
+      "date": "2026-11-16"
     },
     {
       "artifact_slug": "5fb07d09-0c0e-48ae-8279-456526268702",
@@ -133,7 +146,8 @@
       "cat": "mcp",
       "title": "Tặng gói trợ lý giao thông kèm bảo hiểm TNDS ô tô, xe máy",
       "desc": "Mô hình hợp tác giúp hãng bảo hiểm tăng tỷ lệ gia hạn và có khách mới bằng quà tặng gói trợ lý giao thông (phạt nguội, nhắc đăng kiểm, hỗ trợ bồi thường); chỉ trả tiền khi khách kích hoạt, không chia phí bảo hiểm. Có bảng dự toán 4 phương án sửa được và giả lập trên điện thoại.",
-      "kind": "Mô hình tương tác"
+      "kind": "Mô hình tương tác",
+      "date": "2026-11-21"
     },
     {
       "artifact_slug": "545d6f71-46f1-4825-b3e1-29cecf9dc02d",
@@ -141,7 +155,8 @@
       "cat": "mcp",
       "title": "Mô hình AI hỗ trợ thủ tục hành chính công",
       "desc": "AI Model đọc hiểu thủ tục trên Cổng Dịch vụ công, chỉ truy cập hồ sơ được người dân, doanh nghiệp cấp quyền rồi điền form và nộp hồ sơ thay con người. Mô hình gồm cầu nối (connector/skill) chuẩn hoá từng cổng, phân công trách nhiệm và hướng kinh doanh.",
-      "kind": "Mô hình tương tác"
+      "kind": "Mô hình tương tác",
+      "date": "2026-11-22"
     },
     {
       "artifact_slug": "7f4928b0-743d-402b-857d-cfa5b2691f67",
@@ -149,7 +164,8 @@
       "cat": "booking",
       "title": "Use Case – Luồng đặt lịch dịch vụ & thu phí",
       "desc": "Sơ đồ use case hệ thống đặt lịch với hai luồng: thu phí trước rồi mới tạo lịch hẹn, hoặc tạo lịch trước và thu phí online/tại cơ sở sau. Kèm vòng đời trạng thái lịch hẹn và gợi ý triển khai cho developer, đối tác.",
-      "kind": "Mô hình tương tác"
+      "kind": "Mô hình tương tác",
+      "date": "2026-11-24"
     },
     {
       "artifact_slug": "site-tro-ly-dong-hanh-tinh-than",
@@ -157,7 +173,8 @@
       "cat": "mcp",
       "title": "Trợ lý AI đồng hành tinh thần cho người đi làm",
       "desc": "AI Agent gửi mỗi tuần vài lời nhắn ngắn, nhớ chuyện từng người kể và dẫn họ theo lộ trình micro-coaching 60–90 ngày. Doanh nghiệp chỉ nhận báo cáo ẩn danh của cả nhóm; tình huống nguy hiểm luôn có người thật xử lý.",
-      "kind": "Mô hình tương tác"
+      "kind": "Mô hình tương tác",
+      "date": "2026-11-29"
     },
     {
       "artifact_slug": "105125e9-f981-421c-8462-85a4784a5b59",
@@ -165,7 +182,8 @@
       "cat": "mcp",
       "title": "Cổng chuyển tiếp thông báo thuế lên ứng dụng ngân hàng, ví điện tử",
       "desc": "Thông báo thuế đã ký số được chuyển tới mini app trên ứng dụng ngân hàng, ví điện tử mà hộ kinh doanh mở hằng ngày. Nội dung được mã hoá đầu-cuối và nộp được ngay trên cùng ứng dụng. Trợ lý AI của người dùng đọc, kiểm tra chữ ký và nhắc hạn qua MCP.",
-      "kind": "Mô hình tương tác"
+      "kind": "Mô hình tương tác",
+      "date": "2026-12-02"
     },
     {
       "artifact_slug": "3ea15c75-b69a-4ef0-9b80-a96cd37b251e",
@@ -173,7 +191,8 @@
       "cat": "mcp",
       "title": "Trợ lý AI thuế cho hộ kinh doanh: nhắc hạn, tổng hợp doanh thu, chuẩn bị tờ khai",
       "desc": "AI Agent nhắc hạn kê khai, gom doanh thu từ hoá đơn và sao kê mà chủ hộ tự kết nối, dựng nháp tờ khai và giải thích từng chỉ tiêu. Chủ hộ duyệt và tự nộp. Gói tự nguyện, không tự gia hạn thu phí, dùng được qua Zalo, mini app hoặc trợ lý AI riêng qua MCP.",
-      "kind": "Mô hình tương tác"
+      "kind": "Mô hình tương tác",
+      "date": "2026-12-02"
     },
     {
       "artifact_slug": "6e980770-5e84-43b6-b827-674db3882f8b",
@@ -181,7 +200,8 @@
       "cat": "mcp",
       "title": "Đăng ký kênh nhận thông báo với sự đồng ý ký số, rút đồng ý trong 24 giờ",
       "desc": "Lớp nền cho mọi mô hình chuyển tiếp thông báo: xác thực định danh mức 2, đồng ý trên màn hình riêng, bản ghi đồng ý ký số để cơ quan phát hành xác minh. Người dùng rút đồng ý bằng một chạm hoặc một câu với trợ lý AI, và hệ thống ngừng gửi trong 24 giờ.",
-      "kind": "Mô hình tương tác"
+      "kind": "Mô hình tương tác",
+      "date": "2026-12-02"
     },
     {
       "artifact_slug": "648d4479-8b54-4f62-971c-367a718e7968",
@@ -189,7 +209,8 @@
       "cat": "mcp",
       "title": "Điều phối lịch đăng kiểm ô tô và kiểm định khí thải xe máy, có AI Agent đặt lịch thay chủ xe",
       "desc": "Một kho lịch hẹn dùng chung cho đăng kiểm ô tô và kiểm định khí thải xe máy: đặt trên ứng dụng sẵn có, cảnh báo phạt nguội trước khi đi, giữ chỗ 10 phút, QR tiếp nhận, bảng điều hành cho cơ quan quản lý. Trợ lý AI của chủ xe và đội xe doanh nghiệp đặt lịch qua MCP theo đúng quy tắc.",
-      "kind": "Mô hình tương tác"
+      "kind": "Mô hình tương tác",
+      "date": "2026-12-02"
     },
     {
       "artifact_slug": "site-doi-soat-hoa-don-dau-vao",
@@ -197,7 +218,8 @@
       "cat": "mcp",
       "title": "Trợ lý AI đối soát hoá đơn điện tử đầu vào với sổ mua hàng",
       "desc": "AI Agent dùng công cụ MCP chỉ đọc để đối chiếu hoá đơn đầu vào trên cổng hoá đơn điện tử với sổ mua hàng, phát hiện hoá đơn sót, bị thay thế, người bán ngừng hoạt động hay khoản lớn trả tiền mặt, rồi tạo chứng từ nháp chờ kế toán trưởng duyệt.",
-      "kind": "Mô hình tương tác"
+      "kind": "Mô hình tương tác",
+      "date": "2026-12-05"
     },
     {
       "artifact_slug": "280b3e45-4a12-43fd-bd73-f46f4c12bc0e",
@@ -205,7 +227,8 @@
       "cat": "mcp",
       "title": "Kế toán AI trên phần mềm MISA: chủ doanh nghiệp duyệt sổ sách trên điện thoại",
       "desc": "AI Agent kết nối phần mềm kế toán MISA qua MCP để hỗ trợ hạch toán hoá đơn, đối chiếu ngân hàng, nhắc công nợ, lập tờ khai nháp và báo dòng tiền mỗi ngày; mọi khoản chi vẫn cần người duyệt. Kèm mô phỏng thông báo và máy tính so sánh chi phí với thuê kế toán hoặc đại lý thuế.",
-      "kind": "Mô hình tương tác"
+      "kind": "Mô hình tương tác",
+      "date": "2026-12-06"
     },
     {
       "artifact_slug": "dvc-dvcbaohiemxahoi",
@@ -214,7 +237,8 @@
       "title": "Tra cứu và tải thông báo C12 BHXH bằng trợ lý AI",
       "desc": "Trợ lý AI hỗ trợ kế toán, nhân sự tra cứu danh sách thông báo C12 theo năm và tải file PDF từng kỳ trên cổng BHXH, sau khi người dùng đồng ý và đăng nhập. Bản demo miễn phí.",
       "kind": "Trang sản phẩm",
-      "meta_desc": "Trợ lý AI hỗ trợ kế toán, nhân sự tra cứu danh sách thông báo C12 theo năm và tải file PDF từng kỳ trên cổng BHXH, sau khi người dùng đồng ý. Bản demo miễn phí."
+      "meta_desc": "Trợ lý AI hỗ trợ kế toán, nhân sự tra cứu danh sách thông báo C12 theo năm và tải file PDF từng kỳ trên cổng BHXH, sau khi người dùng đồng ý. Bản demo miễn phí.",
+      "date": "2026-12-11"
     },
     {
       "artifact_slug": "dvc-misaketoan",
@@ -223,7 +247,8 @@
       "title": "Hỏi số liệu tổng quan tài chính MISA Kế toán bằng trợ lý AI",
       "desc": "Trợ lý AI hỗ trợ chủ doanh nghiệp, kế toán xem số liệu tổng quan tài chính theo chi nhánh và kỳ trên MISA Kế toán, chỉ đọc, sau khi người dùng đồng ý và đăng nhập. Bản demo miễn phí.",
       "meta_desc": "Trợ lý AI giúp chủ doanh nghiệp, kế toán xem số liệu tổng quan tài chính theo chi nhánh, kỳ trên MISA Kế toán; chỉ đọc, cần người dùng đồng ý. Demo miễn phí.",
-      "kind": "Trang sản phẩm"
+      "kind": "Trang sản phẩm",
+      "date": "2026-12-14"
     },
     {
       "artifact_slug": "site-phan-mem-tra-cuu-thong-tin",
@@ -231,7 +256,8 @@
       "cat": "booking",
       "title": "Phần mềm tra cứu thông tin TORIFIND",
       "desc": "Sản phẩm phần mềm do Toritech tự phát triển: người dùng khai báo đối tượng cần theo dõi, phần mềm tự tra cứu theo lịch từ nguồn chính thức, lưu lịch sử và cảnh báo khi có thay đổi.",
-      "kind": "Trang sản phẩm"
+      "kind": "Trang sản phẩm",
+      "date": "2026-12-14"
     },
     {
       "artifact_slug": "dvc-office365email",
@@ -239,7 +265,8 @@
       "cat": "mcp",
       "title": "Đọc, lọc và soạn email Microsoft 365 bằng trợ lý AI",
       "desc": "Trợ lý AI hỗ trợ tìm, đọc, tóm tắt email và soạn thư từ hộp thư Microsoft 365 doanh nghiệp; trợ lý được hướng dẫn xin xác nhận trước khi gửi. Bản demo miễn phí.",
-      "kind": "Trang sản phẩm"
+      "kind": "Trang sản phẩm",
+      "date": "2026-12-17"
     },
     {
       "artifact_slug": "site-dvc-contentgenerator-phuong-an-ky-thuat",
@@ -248,7 +275,8 @@
       "title": "Soạn phương án kỹ thuật dự án CNTT theo quy chuẩn bằng trợ lý AI",
       "desc": "Trợ lý AI hỗ trợ nhóm viết hồ sơ soạn phương án kỹ thuật, thuyết minh giải pháp kỹ thuật cho dự án công nghệ thông tin, chuyển đổi số theo một quy chuẩn lấy qua MCP: khung 11 mục, mẫu trang A4, căn cứ pháp lý có kiểm tra. Người phụ trách duyệt. Bản demo miễn phí.",
       "kind": "Trang sản phẩm",
-      "meta_desc": "Trợ lý AI lấy quy chuẩn trình bày qua MCP để soạn phương án kỹ thuật dự án CNTT, chuyển đổi số: khung 11 mục, mẫu A4, căn cứ pháp lý có kiểm tra. Demo miễn phí."
+      "meta_desc": "Trợ lý AI lấy quy chuẩn trình bày qua MCP để soạn phương án kỹ thuật dự án CNTT, chuyển đổi số: khung 11 mục, mẫu A4, căn cứ pháp lý có kiểm tra. Demo miễn phí.",
+      "date": "2026-12-18"
     },
     {
       "artifact_slug": "ad15b749-9c3d-4b97-b880-3cb6ca61974c",
@@ -256,7 +284,8 @@
       "cat": "mcp",
       "title": "Quy chuẩn trình bày bản phương án kỹ thuật dự án (HTML5) và căn cứ pháp lý",
       "desc": "Mẫu quy chuẩn HTML5 để soạn bản phương án kỹ thuật dự án: khung 11 mục theo Nghị định 45/2026, khối nội dung A4, giọng văn và danh mục 20 văn bản căn cứ pháp lý có ghi mức độ đã kiểm tra.",
-      "kind": "Trang sản phẩm"
+      "kind": "Trang sản phẩm",
+      "date": "2026-12-18"
     },
     {
       "artifact_slug": "dvc-portalvmg",
@@ -264,7 +293,8 @@
       "cat": "mcp",
       "title": "Tra cứu số dư, lịch sử tin nhắn SMS và nhà mạng bằng trợ lý AI",
       "desc": "Trợ lý AI hỗ trợ CSKH và kế toán tra cứu số dư, lịch sử tin đã gửi và nhà mạng của số điện thoại trên Nền tảng nhắn tin SMS của VMG. Chỉ tra cứu, không gửi tin. Bản demo miễn phí.",
-      "kind": "Trang sản phẩm"
+      "kind": "Trang sản phẩm",
+      "date": "2026-12-20"
     },
     {
       "artifact_slug": "41fc1af6-3c79-4b15-8516-f67ef593b0ed",
@@ -273,7 +303,8 @@
       "title": "ToriPal – góc nghỉ chăm sóc tinh thần nhân viên bằng AI",
       "desc": "Nhân viên dừng lại vài phút giữa ngày làm việc: một câu nhẹ cho hôm nay, vòng thở chậm và một dòng nhật ký chỉ lưu trên trình duyệt. Góc nghỉ đi kèm chương trình trợ lý AI đồng hành tinh thần; bản demo giao diện.",
       "kind": "Mô hình tương tác",
-      "meta_desc": "Góc nghỉ vài phút cho nhân viên: câu nhẹ mỗi ngày, vòng thở chậm, nhật ký một dòng chỉ lưu trên trình duyệt. Đi kèm trợ lý AI đồng hành tinh thần. Bản demo."
+      "meta_desc": "Góc nghỉ vài phút cho nhân viên: câu nhẹ mỗi ngày, vòng thở chậm, nhật ký một dòng chỉ lưu trên trình duyệt. Đi kèm trợ lý AI đồng hành tinh thần. Bản demo.",
+      "date": "2026-12-22"
     },
     {
       "artifact_slug": "570e350b-7ab4-43d3-86ac-14c7295c7434",
@@ -282,7 +313,8 @@
       "title": "Gửi văn bản thông báo đến người dân qua ví điện tử và ngân hàng số",
       "desc": "Mô hình đề xuất: cơ quan gửi văn bản một lần, cổng chuyển tiếp so khớp số căn cước và đưa văn bản đến ứng dụng ví điện tử hoặc ngân hàng số mà người dân đã tự đăng ký nhận. Mã hoá hai chặng, cán bộ theo dõi trạng thái đã tiếp nhận, đã xem trên dashboard đối soát.",
       "kind": "Đề xuất kiến trúc",
-      "meta_desc": "Mô hình đề xuất: cơ quan gửi văn bản một lần, cổng chuyển tiếp so khớp số căn cước và đưa đến ví điện tử, ngân hàng số mà người dân đã đăng ký nhận."
+      "meta_desc": "Mô hình đề xuất: cơ quan gửi văn bản một lần, cổng chuyển tiếp so khớp số căn cước và đưa đến ví điện tử, ngân hàng số mà người dân đã đăng ký nhận.",
+      "date": "2026-12-23"
     },
     {
       "artifact_slug": "dvc-gptcontentwriter",
@@ -291,7 +323,8 @@
       "title": "Soạn bài đăng theo ngành đăng kiểm, bảo dưỡng xe, bảo hiểm bằng trợ lý AI",
       "desc": "Trợ lý AI hỗ trợ người phụ trách nội dung của trung tâm đăng kiểm, xưởng bảo dưỡng, đại lý bảo hiểm soạn bản nháp bài đăng theo danh mục cấu hình sẵn; chỉ soạn, không tự đăng, người dùng duyệt trước khi đăng. Bản demo miễn phí.",
       "kind": "Trang sản phẩm",
-      "meta_desc": "Trợ lý AI soạn bản nháp bài đăng về đăng kiểm, bảo dưỡng xe, bảo hiểm theo danh mục cấu hình sẵn qua MCP; người phụ trách duyệt trước khi đăng. Demo miễn phí."
+      "meta_desc": "Trợ lý AI soạn bản nháp bài đăng về đăng kiểm, bảo dưỡng xe, bảo hiểm theo danh mục cấu hình sẵn qua MCP; người phụ trách duyệt trước khi đăng. Demo miễn phí.",
+      "date": "2026-12-23"
     }
   ],
   "docs": [],

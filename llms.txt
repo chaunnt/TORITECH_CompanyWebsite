@@ -24,6 +24,7 @@ Lưu ý phạm vi: danh mục tích hợp (ngân hàng, ví điện tử, cổng
 - [Chính sách Cookie](https://toritech.vn/chinh-sach-cookie.html)
 
 ## Tài nguyên
+- [TORITECH MCP – Hướng dẫn kết nối trợ lý AI và danh sách module](https://toritech.vn/toritech-mcp-huong-dan-ket-noi-tro-ly-ai-va-danh-sach-module.html): Cách kết nối Claude, Claude Code và ứng dụng AI hỗ trợ MCP với dịch vụ công, kế toán, email, Zalo OA qua TORITECH MCP; danh sách module, quyền và cách bảo vệ dữ liệu.
 - [Tài liệu kỹ thuật](https://toritech.vn/tai-lieu.html)
 - [Hồ sơ năng lực & tiêu chuẩn kỹ thuật](https://toritech.vn/ho-so-nang-luc.html)
 - [Dự án & mô hình](https://toritech.vn/du-an.html)

@@ -18,6 +18,8 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - name: Cập nhật tin mới trên trang chủ
+        run: python3 tools/tin_moi.py
       - name: Prepare artifact
         run: |
           mkdir -p _site

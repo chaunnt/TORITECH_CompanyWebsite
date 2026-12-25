@@ -71,7 +71,10 @@ NAV = [
     ]),
     ("Dự án", [("du-an.html", "Tất cả dự án & mô hình", "Toàn bộ theo hạng mục")] + [(c["page"], c["name"], c["lead"].split(":")[0].split(",")[0]) for c in CATS.values() if not c.get("noindex")]),
     ("trust-center.html", "Bảo mật & Tuân thủ"),
-    ("tai-lieu.html", "Tài liệu kỹ thuật"),
+    ("Tài liệu kỹ thuật", [
+        ("toritech-mcp-huong-dan-ket-noi-tro-ly-ai-va-danh-sach-module.html", "TORITECH MCP", "Cài đặt cho trợ lý AI, danh sách module"),
+        ("tai-lieu.html", "Tài liệu MCP / API", "Kiến trúc, ví dụ thử nghiệm, API"),
+    ]),
     ("ve-chung-toi.html", "Về chúng tôi"),
 ]
 LEGAL_LINKS = [
@@ -123,7 +126,7 @@ def footer():
   <li><a href="ket-noi-ai-voi-phan-mem-va-du-lieu-mcp.html#dvc">AI cho dịch vụ công</a></li><li><a href="ket-noi-ai-voi-phan-mem-va-du-lieu-mcp.html#doanh-nghiep">AI cho phần mềm doanh nghiệp</a></li><li><a href="ket-noi-ai-voi-phan-mem-va-du-lieu-mcp.html#nhan-su">Trợ lý AI cho nhân viên</a></li>
   <li><a href="du-an.html">Dự án &amp; Mô hình</a></li></ul></div>
  <div><h4>Tài nguyên</h4><ul>
-  <li><a href="tai-lieu.html#api">Tài liệu API / MCP</a></li><li><a href="tai-lieu.html#kien-truc">Kiến trúc hệ thống</a></li>
+  <li><a href="{trang_mcp.PATH}">Cài đặt TORITECH MCP</a></li><li><a href="tai-lieu.html#api">Tài liệu API / MCP</a></li><li><a href="tai-lieu.html#kien-truc">Kiến trúc hệ thống</a></li>
   <li><a href="tai-lieu.html#trang-thai">Trạng thái dịch vụ</a></li><li><a href="tai-lieu.html#faq">Câu hỏi thường gặp</a></li>
   <li><a href="ho-so-nang-luc.html">Hồ sơ năng lực</a></li><li><a href="trust-center.html">Trust Center</a></li></ul></div>
  <div><h4>Pháp lý &amp; Chính sách</h4><ul>{legal_li}</ul></div>
@@ -231,6 +234,8 @@ def cta_band(h="Sẵn sàng đánh giá giải pháp cho đơn vị của bạn?
 
 # ---------------------------------------------------------------- dự án (tools/projects.json)
 import du_an  # noqa: E402
+import tin_moi  # noqa: E402
+import trang_mcp  # noqa: E402
 
 with open(os.path.join(os.path.dirname(__file__), "projects.json"), encoding="utf-8") as _f:
     _PRJ = json.load(_f)
@@ -366,6 +371,8 @@ def p_index():
 <section><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">Phục vụ đa tệp khách hàng</span><h2>Một nền tảng cho cơ quan quản lý, doanh nghiệp và người dân</h2></div>{audience}</div></section>
 
 <section style="padding-top:0"><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">Hệ sinh thái giải pháp</span><h2>Ba trụ cột công nghệ</h2><p class="lead">Mỗi trụ cột dùng được độc lập, kết hợp lại thành một luồng vận hành khép kín: camera phát hiện, nền tảng điều phối, AI Agent xử lý và thông báo.</p></div>{pillars}</div></section>
+
+{tin_moi.khoi_tin(PUBLIC, CATS)}
 
 <section class="dark" id="van-de-giai-phap"><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">Vấn đề → Giải pháp</span><h2>Bốn bài toán thực tế và cách TORITECH giải quyết</h2><p class="lead">Mỗi khối nêu vấn đề đang gặp và giải pháp tương ứng.</p></div>
 <div class="stack">{scenes}</div></div></section>
@@ -583,6 +590,14 @@ def p_benchmark():
 
 
 
+def p_toritech_mcp():
+    body, faq = trang_mcp.noi_dung(sys.modules[__name__])
+    url = SITE_URL + trang_mcp.PATH
+    ld = [{"@context": "https://schema.org", "@type": "TechArticle", "headline": trang_mcp.TITLE, "description": trang_mcp.DESC, "inLanguage": "vi", "url": url,
+           "datePublished": "2026-12-25", "author": {"@type": "Organization", "name": CO["short"], "url": SITE_URL}, "publisher": {"@type": "Organization", "name": CO["legal_name"], "url": SITE_URL}}, faq_ld(faq)]
+    return layout(trang_mcp.PATH, trang_mcp.TITLE, trang_mcp.DESC, body, jsonld=ld, scenes=False)
+
+
 def p_trust():
     pol = "".join(f'<a class="card reveal" style="text-decoration:none" href="{h}"><h3>{t} →</h3><p>{d}</p></a>' for h, t, d in [
         ("chinh-sach-bao-ve-du-lieu-ca-nhan.html", "Bảo vệ dữ liệu cá nhân & sinh trắc học", "Mục đích xử lý, thời hạn lưu video/ảnh, ẩn danh hoá, quy trình tiếp nhận yêu cầu xoá dữ liệu."),
@@ -647,6 +662,9 @@ def p_category(k):
                   og_image=SITE_URL + du_an.img_rel(first) if first else None, noindex=bool(c.get("noindex")))
 
 
+MCP_LINK = f'<p>Cần cài đặt cho Claude, Claude Code hoặc xem danh sách module dịch vụ công, kế toán, email, Zalo? Xem trang <a href="{trang_mcp.PATH}">TORITECH MCP – Hướng dẫn kết nối và danh sách module</a>.</p>'
+
+
 def p_docs():
     body = page_hero("Tài liệu kỹ thuật", "Tài liệu kết nối và thử nghiệm", "Tài liệu kỹ thuật",
                      "Dành cho đội triển khai và kỹ thuật: hướng dẫn kết nối AI với phần mềm, ví dụ thử nghiệm MCP/API, API đặt lịch, sự kiện VMS và thông tin vận hành.", title="Tài liệu kỹ thuật – TORITECH") + f'''
@@ -659,6 +677,7 @@ def p_docs():
 <p>MCP Server NOVARIACE × TORITECH sử dụng địa chỉ <a href="https://novariace.toritech.vn/MCP" rel="noopener">https://novariace.toritech.vn/MCP</a>. Trợ lý AI hỗ trợ kết nối MCP có thể sử dụng địa chỉ được cấp sau khi kích hoạt dịch vụ và hoàn tất cấu hình quyền.</p>
 <p>TORITECH đồng thời cung cấp API chung cho ứng dụng, hệ thống phía máy chủ và đối tác. MCP phù hợp khi trợ lý AI cần tìm và sử dụng công cụ; API phù hợp khi ứng dụng cần kết nối trực tiếp. Hai cách kết nối có thể bổ trợ nhau.</p>
 <p>Thông tin xác thực được cấp theo từng khách hàng và phạm vi sử dụng. Không gửi mật khẩu, mã xác minh hoặc khóa truy cập trong cuộc trò chuyện, tài liệu công khai hay ví dụ mã nguồn. Khi nghi ngờ thông tin truy cập bị lộ, cần thu hồi và cấp lại theo quy trình quản trị.</p>
+{MCP_LINK}
 <h2 id="thu-nghiem-mcp">3. Tài liệu thử nghiệm MCP / API</h2>
 <p>Phần này dành cho đội kỹ thuật kiểm tra kết nối trong môi trường được phép. Các ví dụ chỉ minh họa cách trao đổi thông tin; tên công cụ, quyền và phản hồi thực tế phụ thuộc cấu hình đã được cấp.</p>
 <h3>Kiểm tra danh sách công cụ MCP</h3>
@@ -824,7 +843,7 @@ def p_legal(path, title, desc, sections, intro):
     secs = "".join(f'<h2 id="s{i+1}">{i+1}. {h}</h2>{c}' for i, (h, c) in enumerate(sections))
     body = page_hero("Pháp lý / " + title, "Pháp lý &amp; Chính sách", title, intro, title=title) + f'''
 <section><div class="wrap legal"><aside><b>Mục lục</b>{toc}<hr style="border:0;border-top:1px solid #e2e8f0;margin:12px 0">{"".join(f'<a href="{h}">{t}</a>' for h, t in LEGAL_LINKS if h != path)}</aside>
-<div class="prose"><p class="meta-line">Phiên bản {VERSION} · Hiệu lực từ {EFFECTIVE} · Áp dụng cho website và dịch vụ của {CO["legal_name"]}</p>{secs}
+<div class="prose"><p class="meta-line">Phiên bản {legal.PHIEN_BAN.get(path, (VERSION, EFFECTIVE))[0]} · Hiệu lực từ {legal.PHIEN_BAN.get(path, (VERSION, EFFECTIVE))[1]} · Áp dụng cho website và dịch vụ của {CO["legal_name"]}</p>{secs}
 <div class="note">Trường hợp hợp đồng hoặc phụ lục đã ký với khách hàng có quy định khác, quy định trong hợp đồng được ưu tiên áp dụng.</div></div></div></section>'''
     return layout(path, title, desc, body, scenes=False)
 
@@ -863,7 +882,7 @@ def main():
     pages = {
         "index.html": p_index(), "ai-vision-vms.html": p_vision(), "dat-lich.html": p_booking(), "ket-noi-ai-voi-phan-mem-va-du-lieu-mcp.html": p_mcp(),
         "benchmark-danh-gia-hieu-qua-mcp.html": p_benchmark(),
-        "trust-center.html": p_trust(), "du-an.html": p_projects(), "tai-lieu.html": p_docs(), "ve-chung-toi.html": p_about(),
+        trang_mcp.PATH: p_toritech_mcp(), "trust-center.html": p_trust(), "du-an.html": p_projects(), "tai-lieu.html": p_docs(), "ve-chung-toi.html": p_about(),
         "ho-so-nang-luc.html": p_profile(), "lien-he.html": p_contact(), "404.html": p_404(),
     }
     for path, title, desc, intro, sections in legal.pages(CO):
@@ -908,6 +927,7 @@ Lưu ý phạm vi: danh mục tích hợp (ngân hàng, ví điện tử, cổng
 - [Trust Center]({SITE_URL}trust-center.html)
 """ + "".join(f"- [{t}]({SITE_URL}{h})\n" for h, t in LEGAL_LINKS) + f"""
 ## Tài nguyên
+- [{trang_mcp.TITLE}]({SITE_URL}{trang_mcp.PATH}): {trang_mcp.DESC}
 - [Tài liệu kỹ thuật]({SITE_URL}tai-lieu.html)
 - [Hồ sơ năng lực & tiêu chuẩn kỹ thuật]({SITE_URL}ho-so-nang-luc.html)
 - [Dự án & mô hình]({SITE_URL}du-an.html)

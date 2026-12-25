@@ -21,6 +21,7 @@ All agents working on this repository must read the shared skills before creatin
 - [Cấu trúc trang và tiêu chuẩn biên tập](./toritech-cau-truc-trang-va-tieu-chuan-bien-tap-bai-viet.md) — kiến trúc nội dung, checklist biên tập, thứ tự bài giải pháp, trang MCP (gom từ SITE_GUIDE 0b, 2, 4, 9, 10 và AGENTS.md mục 7).
 - [Build bằng script, thêm dự án/artifact và deploy](./toritech-build-script-them-du-an-artifact-va-deploy.md) — `tools/build.py`, `add_work.py`, đổi URL, đồng bộ artifact hằng ngày, agent không chạy được Python và workflow "Kiểm tra build website" (gom từ SITE_GUIDE 0, 1, 5, 6).
 - [Trang pháp lý và căn cứ pháp luật](./toritech-trang-phap-ly-va-can-cu-phap-luat-bai-viet.md) — trang pháp lý bắt buộc, đoạn tuân thủ trong bài (gom từ SITE_GUIDE 3, 10).
+- [Trang TORITECH MCP, lịch viết bài và tin mới](./toritech-lich-viet-bai-mcp-va-tin-moi-trang-chu.md) — tên miền torimcp.toritech.vn, danh sách module, lịch mỗi ngày một bài, khối "Bài viết mới nhất" trên trang chủ.
 - [Quy tắc mâu thuẫn và quyết định của chủ sở hữu](./toritech-quy-tac-dang-mau-thuan-cho-chu-so-huu-chon.md) — các quyết định đã chốt và mục đang chờ; đọc trước khi làm.
 
 ## Shared editorial principle

@@ -6,9 +6,11 @@ python3 tools/add_work.py --src <file.html tải từ artifact> --name <ten-khon
 python3 tools/add_work.py --doc --slug ... --title ...                           # công văn/đề xuất: CƠ MẬT → chỉ ghi vào skipped, không đăng
 python3 tools/add_work.py --skip --slug ... --title ... --reason "..."           # đã xét, không đăng
 
+Lệnh ghi sẵn ngày đăng ("date") nên bài mới tự lên khối "Bài viết mới nhất" ở trang chủ (tools/tin_moi.py).
 Sau đó chạy: python3 tools/build.py  (tự chụp ảnh, tạo thumbnail, chèn header/chân trang/meta).
 """
 import argparse
+import datetime
 import json
 import os
 import re
@@ -44,7 +46,8 @@ else:
     if os.path.exists(os.path.join(ROOT, href)):
         raise SystemExit(f"{href} đã tồn tại")
     shutil.copyfile(a.src, os.path.join(ROOT, href))
-    d["works"].append({"artifact_slug": a.slug, "href": href, "cat": a.cat, "title": a.title, "desc": a.desc, "kind": a.kind})
+    d["works"].append({"artifact_slug": a.slug, "href": href, "cat": a.cat, "title": a.title, "desc": a.desc, "kind": a.kind,
+                       "date": datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=7))).strftime("%Y-%m-%d")})
 
 with open(DATA, "w", encoding="utf-8") as f:
     f.write(json.dumps(d, ensure_ascii=False, indent=2))

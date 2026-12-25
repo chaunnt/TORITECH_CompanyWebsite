@@ -5,6 +5,15 @@ LAWS = ("Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15 (hiệu lực
         "quy định chi tiết, thay thế Nghị định 13/2023/NĐ-CP")
 
 
+# Trang đã cập nhật riêng: đường dẫn -> (phiên bản, ngày hiệu lực). Trang khác dùng VERSION, EFFECTIVE trong site_config.py.
+PHIEN_BAN = {
+    "dieu-khoan-su-dung.html": ("1.1", "25/12/2026"),
+    "chinh-sach-bao-ve-du-lieu-ca-nhan.html": ("1.1", "25/12/2026"),
+    "chinh-sach-bao-mat-ai-mcp.html": ("1.1", "25/12/2026"),
+}
+TRANG_MCP = '<a href="toritech-mcp-huong-dan-ket-noi-tro-ly-ai-va-danh-sach-module.html">TORITECH MCP</a>'
+
+
 def ul(*xs):
     return "<ul>" + "".join(f"<li>{x}</li>" for x in xs) + "</ul>"
 
@@ -27,6 +36,14 @@ def pages(CO):
         ("Dịch vụ", ul("AI Camera Vision &amp; VMS: phân tích video, quản lý camera và đầu ghi tập trung.", "Nền tảng đặt lịch hẹn &amp; điều phối dịch vụ, thông báo, thanh toán, đối soát.", "MCP Server &amp; AI Agent: kết nối mô hình AI với dịch vụ công và hệ thống của Khách hàng.") + "<p>Phạm vi, cấu hình và mức dịch vụ cụ thể được xác định trong hợp đồng, đơn đặt hàng hoặc gói dịch vụ đã đăng ký.</p>"),
         ("Tài khoản, API key và bảo mật", ul("Khách hàng chịu trách nhiệm bảo mật tài khoản, API key, token do TORITECH cấp và mọi hoạt động phát sinh từ đó.", "Phải thông báo ngay cho TORITECH khi nghi ngờ bị lộ để thu hồi key.", "Không chia sẻ, bán lại hoặc cho bên thứ ba sử dụng key khi chưa có chấp thuận bằng văn bản.")),
         ("Sử dụng được phép", ul("Không dùng dịch vụ để truy cập trái phép hệ thống, dữ liệu của người khác hoặc vượt quá quyền được cấp trên cổng dịch vụ công.", "Không dùng dịch vụ để giám sát, theo dõi cá nhân trái pháp luật.", "Không can thiệp, dò quét, tấn công hoặc làm quá tải hạ tầng.", "Khách hàng chịu trách nhiệm về tính hợp pháp của dữ liệu mình đưa vào hệ thống và về việc có căn cứ xử lý dữ liệu cá nhân.")),
+        ("Điều khoản riêng cho TORITECH MCP", f"<p>Áp dụng khi Khách hàng kết nối trợ lý AI với {TRANG_MCP} (torimcp.toritech.vn).</p>" + ul(
+            "Mã kết nối (apikey) cấp riêng cho từng Khách hàng. Khách hàng không đăng công khai, không dùng chung với bên ngoài đơn vị và báo ngay khi nghi bị lộ để thu hồi.",
+            "Khách hàng chỉ liên kết tài khoản của mình hoặc tài khoản được chủ sở hữu uỷ quyền hợp lệ, và tự nhập thông tin đăng nhập trên biểu mẫu của TORITECH.",
+            "Khi đồng ý trên biểu mẫu, Khách hàng uỷ quyền cho hệ thống dùng tài khoản đó để thực hiện yêu cầu của mình. Khách hàng có thể rút lại bằng cách xoá tài khoản đã liên kết hoặc gửi yêu cầu cho TORITECH.",
+            "Khách hàng kiểm tra nội dung trước khi xác nhận thao tác gửi, tạo, sửa, xoá hoặc phát sinh chi phí, và chịu trách nhiệm về thao tác đã xác nhận.",
+            "Khách hàng tuân thủ điều khoản của hệ thống được kết nối và của nhà cung cấp trợ lý AI. Tên, nhãn hiệu của các hệ thống thuộc chủ sở hữu tương ứng.",
+            "Kết quả phụ thuộc hệ thống nguồn và có thể chậm, gián đoạn hoặc thay đổi. Khách hàng đối chiếu với hệ thống nguồn trước khi kê khai, thanh toán hoặc ra quyết định.",
+            "Module, giới hạn sử dụng và phí áp dụng theo thông tin TORITECH xác nhận khi cấp mã kết nối.")),
         ("Sở hữu trí tuệ", "<p>Phần mềm, mã nguồn, mô hình, giao diện, tài liệu và thương hiệu TORITECH thuộc quyền sở hữu của TORITECH hoặc bên cấp phép. Khách hàng được cấp quyền sử dụng không độc quyền, không chuyển nhượng trong thời hạn dịch vụ. Dữ liệu của Khách hàng thuộc về Khách hàng.</p>"),
         ("Giới hạn trách nhiệm", "<p>TORITECH nỗ lực duy trì dịch vụ theo Cam kết chất lượng dịch vụ (SLA). Trong phạm vi pháp luật cho phép, TORITECH không chịu trách nhiệm đối với thiệt hại gián tiếp, mất lợi nhuận, hoặc thiệt hại phát sinh từ dữ liệu của cơ quan, hệ thống bên thứ ba (bao gồm cổng dịch vụ công) không chính xác hay gián đoạn. Tổng trách nhiệm bồi thường không vượt quá phí dịch vụ Khách hàng đã thanh toán trong 12 tháng gần nhất, trừ khi hợp đồng quy định khác.</p>"),
         ("Tạm ngừng và chấm dứt", ul("TORITECH có thể tạm ngừng dịch vụ khi Khách hàng vi phạm nghiêm trọng Điều khoản, có dấu hiệu lộ key, hoặc theo yêu cầu của cơ quan có thẩm quyền.", "Khi chấm dứt, dữ liệu được trả lại hoặc xoá theo Thỏa thuận xử lý dữ liệu (DPA).")),
@@ -45,11 +62,18 @@ def pages(CO):
             ["AI Camera &amp; VMS", "Hình ảnh, video phương tiện, biển số; hình ảnh khuôn mặt, hành vi (dữ liệu nhạy cảm) nếu có trong khung hình", "Giám sát an ninh, vận hành, phát hiện vi phạm theo yêu cầu của bên kiểm soát"],
             ["MCP / AI Agent", "Dữ liệu truy xuất từ hệ thống khách hàng hoặc cổng dịch vụ công trong phạm vi quyền được cấp; nhật ký lệnh", "Thực hiện tác vụ người dùng yêu cầu, kiểm toán"],
         ]) + "<p>Dữ liệu khuôn mặt, sinh trắc học chỉ được xử lý khi bên kiểm soát có căn cứ pháp lý và đã thông báo/thu thập sự đồng ý theo quy định đối với dữ liệu cá nhân nhạy cảm.</p>"),
+        ("Dữ liệu khi dùng TORITECH MCP", f"<p>Áp dụng cho kết nối qua {TRANG_MCP}.</p>" + ul(
+            "<b>Dữ liệu xử lý:</b> thông tin đăng nhập do người dùng tự nhập, thời điểm đồng ý uỷ quyền, phiên đăng nhập, nội dung yêu cầu và dữ liệu hệ thống nguồn trả về.",
+            "<b>Mục đích:</b> đăng nhập hệ thống nguồn và thực hiện yêu cầu của người dùng. Không dùng cho quảng cáo, không dùng để huấn luyện mô hình AI.",
+            "<b>Bên nhận:</b> hệ thống nguồn mà người dùng kết nối và nhà cung cấp trợ lý AI do người dùng chọn. Nhà cung cấp AI có thể xử lý dữ liệu ngoài Việt Nam theo điều khoản của họ; người dùng cân nhắc trước khi yêu cầu dữ liệu nhạy cảm.",
+            "<b>Rút lại sự đồng ý:</b> xoá tài khoản đã liên kết qua trợ lý AI hoặc gửi yêu cầu theo mục “Quy trình tiếp nhận yêu cầu xoá dữ liệu”. Việc rút lại không ảnh hưởng thao tác đã thực hiện trước đó.")),
         ("Thời hạn lưu trữ (Data Retention)", tbl(["Dữ liệu", "Thời hạn mặc định"], [
             ["Video giám sát thô", "Theo cấu hình của bên kiểm soát và quy chuẩn chuyên ngành; mặc định 30 ngày rồi ghi đè"],
             ["Ảnh/clip sự kiện đã trích", "Đến khi hồ sơ nghiệp vụ liên quan được xử lý xong, tối đa theo yêu cầu bên kiểm soát"],
             ["Dữ liệu đặt lịch", "Trong thời gian cung cấp dịch vụ và thời hạn lưu chứng từ kế toán theo luật"],
             ["Yêu cầu liên hệ", "Tối đa 24 tháng kể từ lần trao đổi cuối"],
+            ["Thông tin đăng nhập, phiên đã liên kết qua TORITECH MCP", "Lưu có mã hoá trong thời gian sử dụng; xoá sau 30 ngày kể từ khi ngừng dùng, hoặc sớm hơn khi người dùng tự xoá"],
+            ["Liên kết biểu mẫu nhập tài khoản", "Dùng một lần, hết hạn sau 30 phút"],
             ["Audit Log MCP", "Tối thiểu 12 tháng hoặc theo hợp đồng"],
         ])),
         ("Ẩn danh hoá và làm mờ (Anonymization)", ul("Tự động làm mờ khuôn mặt, biển số trong ảnh/clip khi chia sẻ ra ngoài phạm vi nghiệp vụ, khi trình diễn hoặc đào tạo.", "Báo cáo thống kê chỉ dùng dữ liệu tổng hợp, không nhận dạng được cá nhân.", "Tài liệu, ảnh chụp màn hình công bố trên website dùng dữ liệu giả lập.")),
@@ -67,6 +91,13 @@ def pages(CO):
         ("Nguyên tắc", ul("AI Agent chỉ làm những gì người dùng yêu cầu, trong phạm vi quyền được cấp.", "Mặc định chỉ đọc; quyền ghi được cấp riêng, có thời hạn, có phê duyệt.", "Mọi hành động đều truy vết được.")),
         ("Zero Data Training", "<p>Dữ liệu của khách hàng, dữ liệu truy xuất qua MCP, nội dung hội thoại và nhật ký <b>không được TORITECH dùng để huấn luyện, tinh chỉnh hay đánh giá mô hình AI</b>. Khi khách hàng dùng dịch vụ LLM của bên thứ ba (Claude, ChatGPT, Gemini, Copilot…), việc xử lý phía nhà cung cấp LLM tuân theo điều khoản của nhà cung cấp đó và cấu hình tài khoản của khách hàng; TORITECH khuyến nghị dùng gói doanh nghiệp có cam kết không huấn luyện trên dữ liệu.</p>"),
         ("Xác thực và phân quyền", ul("OAuth 2.0 hoặc API key riêng cho từng khách hàng/người dùng; có thể thu hồi tức thì.", "RBAC theo từng công cụ (tool) và phạm vi dữ liệu (đơn vị, mã số, kho, kỳ).", "Không lưu mật khẩu cổng dịch vụ công dạng đọc được; ưu tiên cơ chế phiên/uỷ quyền do người dùng cấp.", "Giới hạn tần suất gọi để ngăn lạm dụng.")),
+        ("Bảo vệ tài khoản liên kết qua TORITECH MCP", f"<p>Áp dụng cho {TRANG_MCP} tại địa chỉ torimcp.toritech.vn.</p>" + ul(
+            "Người dùng tự nhập tài khoản trên biểu mẫu chung, sau khi đọc và đồng ý nội dung uỷ quyền. Không gửi mật khẩu, mã xác minh trong cuộc trò chuyện.",
+            "Thông tin đăng nhập được mã hoá AES-256-GCM trước khi lưu. Trợ lý AI nhận mã định danh tài khoản, không nhận mật khẩu.",
+            "Kho tài khoản tách riêng theo từng mã kết nối. Mã kết nối của khách hàng này không mở được dữ liệu của khách hàng khác.",
+            "Khi hệ thống nguồn từ chối tài khoản, hệ thống ngừng tự đăng nhập lại để hạn chế nguy cơ khoá tài khoản.",
+            "Mã kết nối nên gửi trong header, không đặt trong đường dẫn vì đường dẫn có thể bị lưu trong nhật ký.",
+            "Không có biện pháp nào loại trừ hoàn toàn rủi ro. Khách hàng nên cấp tài khoản có quyền vừa đủ và bật xác nhận công cụ trong ứng dụng AI.")),
         ("Human-in-the-loop", "<p>Các lệnh có tác động – ghi, sửa, xoá dữ liệu ERP/kế toán, gửi văn bản ra ngoài, thanh toán, nộp hồ sơ – phải được người có thẩm quyền xác nhận trước khi thực thi. Khách hàng cấu hình danh mục lệnh cần duyệt và người duyệt.</p>"),
         ("Nhật ký kiểm toán (Audit Log)", ul("Ghi lại: người dùng, AI client, công cụ được gọi, tham số (đã che thông tin nhạy cảm), kết quả, thời điểm, người phê duyệt.", "Nhật ký chỉ ghi thêm, không sửa; khách hàng được truy xuất và xuất báo cáo.")),
         ("Phòng chống rủi ro đặc thù AI", ul("Lọc chỉ dẫn độc hại trong dữ liệu đầu vào (prompt injection); nội dung lấy từ nguồn ngoài được coi là dữ liệu, không phải mệnh lệnh.", "Không trả về key, token, mật khẩu trong kết quả.", "Phân tách dữ liệu giữa các khách hàng (multi-tenant isolation).")),

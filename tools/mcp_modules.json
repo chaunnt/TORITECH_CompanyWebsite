@@ -1,0 +1,676 @@
+{
+ "_note": "Nguồn duy nhất cho danh sách module TORITECH MCP và lịch viết bài. Mỗi ngày 1 bài: lấy bài đầu tiên của lệnh `python3 tools/lich_bai_mcp.py`. Trang toritech-mcp-*.html tự đọc file này khi build. Không ghi tài khoản, mật khẩu, khoá kết nối vào đây.",
+ "dia_chi_mcp": "https://torimcp.toritech.vn/mcp",
+ "dang_hoat_dong": false,
+ "nhom": {
+  "dvc": "Dịch vụ công và tra cứu",
+  "vanphong": "Kế toán, văn phòng và nội dung",
+  "khachhang": "Tin nhắn và chăm sóc khách hàng",
+  "kinhdoanh": "Kinh doanh và bảo hiểm",
+  "kythuat": "Kết nối tài khoản và vận hành hệ thống"
+ },
+ "khong_cong_bo": [
+  "SampleModule",
+  "SystemLog"
+ ],
+ "huong_dan": [
+  {
+   "id": "hd-claude",
+   "loai": "huong_dan",
+   "uu_tien": 1,
+   "tieu_de": "Hướng dẫn kết nối TORITECH MCP với Claude",
+   "slug": "huong-dan-ket-noi-toritech-mcp-voi-claude",
+   "trang_thai": "cho_viet",
+   "href": null,
+   "ngay": null
+  },
+  {
+   "id": "hd-claude-code",
+   "loai": "huong_dan",
+   "uu_tien": 1,
+   "tieu_de": "Hướng dẫn cài TORITECH MCP cho Claude Code",
+   "slug": "huong-dan-cai-toritech-mcp-cho-claude-code",
+   "trang_thai": "cho_viet",
+   "href": null,
+   "ngay": null
+  },
+  {
+   "id": "hd-ung-dung-khac",
+   "loai": "huong_dan",
+   "uu_tien": 1,
+   "tieu_de": "Kết nối TORITECH MCP với ChatGPT và ứng dụng AI khác",
+   "slug": "ket-noi-toritech-mcp-voi-chatgpt-va-ung-dung-ai-khac",
+   "trang_thai": "cho_viet",
+   "href": null,
+   "ngay": null
+  },
+  {
+   "id": "hd-loi",
+   "loai": "huong_dan",
+   "uu_tien": 1,
+   "tieu_de": "Xử lý lỗi thường gặp khi kết nối TORITECH MCP",
+   "slug": "xu-ly-loi-thuong-gap-khi-ket-noi-toritech-mcp",
+   "trang_thai": "cho_viet",
+   "href": null,
+   "ngay": null
+  }
+ ],
+ "modules": [
+  {
+   "module": "DVCBaoHiemXaHoi",
+   "nhom": "dvc",
+   "ten": "Bảo hiểm xã hội – thông báo C12",
+   "mo_ta": "Tra cứu và tải thông báo kết quả đóng bảo hiểm xã hội của doanh nghiệp.",
+   "tinh_nang": [
+    "Tra cứu danh sách C12 theo năm",
+    "Tạo liên kết tải tệp PDF C12 theo từng kỳ"
+   ],
+   "quyen": "Chỉ đọc",
+   "bai": [
+    {
+     "id": "dvc-bhxh",
+     "loai": "module",
+     "uu_tien": 0,
+     "tieu_de": "Tra cứu và tải thông báo C12 BHXH bằng trợ lý AI",
+     "slug": "dvc-dvcbaohiemxahoi",
+     "trang_thai": "da_dang",
+     "href": "du-an/dvc-dvcbaohiemxahoi.html",
+     "ngay": "2026-12-11"
+    },
+    {
+     "id": "dvc-bhxh-nhieu-don-vi",
+     "loai": "tinh_nang",
+     "uu_tien": 3,
+     "tieu_de": "Tải thông báo C12 định kỳ cho nhiều đơn vị bằng trợ lý AI",
+     "slug": "tai-thong-bao-c12-dinh-ky-cho-nhieu-don-vi-bang-tro-ly-ai",
+     "trang_thai": "cho_viet",
+     "href": null,
+     "ngay": null
+    }
+   ]
+  },
+  {
+   "module": "VNeTraffic",
+   "nhom": "dvc",
+   "ten": "Tiện ích giao thông cho chủ xe",
+   "mo_ta": "Tra cứu thông tin phương tiện và giấy tờ trên tài khoản giao thông của chính người dùng.",
+   "tinh_nang": [
+    "Danh sách xe, giấy đăng ký xe",
+    "Thời hạn đăng kiểm và bảo hiểm của xe",
+    "Thông tin giấy phép lái xe",
+    "Lịch sử vi phạm và biên bản, quyết định liên quan"
+   ],
+   "quyen": "Chỉ đọc",
+   "bai": [
+    {
+     "id": "giao-thong",
+     "loai": "module",
+     "uu_tien": 2,
+     "tieu_de": "Tra cứu giấy tờ xe và giấy phép lái xe bằng trợ lý AI",
+     "slug": "tra-cuu-giay-to-xe-va-giay-phep-lai-xe-bang-tro-ly-ai",
+     "trang_thai": "cho_viet",
+     "href": null,
+     "ngay": null,
+     "ghi_chu": "Dùng tên chung, không nêu tên ứng dụng của cơ quan; không dùng từ cấm."
+    },
+    {
+     "id": "giao-thong-han",
+     "loai": "tinh_nang",
+     "uu_tien": 3,
+     "tieu_de": "Theo dõi hạn đăng kiểm và bảo hiểm xe bằng trợ lý AI",
+     "slug": "theo-doi-han-dang-kiem-va-bao-hiem-xe-bang-tro-ly-ai",
+     "trang_thai": "cho_viet",
+     "href": null,
+     "ngay": null
+    }
+   ],
+   "an_ten_ky_thuat": true
+  },
+  {
+   "module": "TraCuuThongTinXe",
+   "nhom": "dvc",
+   "ten": "Giấy chứng nhận đăng kiểm và phù hiệu xe",
+   "mo_ta": "Đọc thông tin từ liên kết trong mã QR trên giấy tờ xe.",
+   "tinh_nang": [
+    "Tra cứu giấy chứng nhận đăng kiểm từ liên kết QR",
+    "Tra cứu phù hiệu xe từ liên kết QR"
+   ],
+   "quyen": "Chỉ đọc",
+   "bai": [
+    {
+     "id": "qr-xe",
+     "loai": "module",
+     "uu_tien": 2,
+     "tieu_de": "Đọc giấy chứng nhận đăng kiểm, phù hiệu xe từ mã QR bằng trợ lý AI",
+     "slug": "doc-giay-chung-nhan-dang-kiem-phu-hieu-xe-tu-ma-qr-bang-tro-ly-ai",
+     "trang_thai": "cho_viet",
+     "href": null,
+     "ngay": null
+    }
+   ]
+  },
+  {
+   "module": "TraCuuCanhBaoThue",
+   "nhom": "dvc",
+   "ten": "Cảnh báo thuế công khai",
+   "mo_ta": "Kiểm tra mã số thuế trong các danh sách cảnh báo đã công khai.",
+   "tinh_nang": [
+    "Tra cứu theo nhóm trạng thái công khai 03, 05, 06",
+    "Tra cứu tất cả cảnh báo của một mã số thuế"
+   ],
+   "quyen": "Chỉ đọc",
+   "bai": [
+    {
+     "id": "canh-bao-thue",
+     "loai": "module",
+     "uu_tien": 2,
+     "tieu_de": "Kiểm tra cảnh báo thuế của nhà cung cấp bằng trợ lý AI",
+     "slug": "kiem-tra-canh-bao-thue-cua-nha-cung-cap-bang-tro-ly-ai",
+     "trang_thai": "cho_viet",
+     "href": null,
+     "ngay": null
+    }
+   ]
+  },
+  {
+   "module": "TraCuuThongTinDoanhNghiep",
+   "nhom": "dvc",
+   "ten": "Thông tin doanh nghiệp",
+   "mo_ta": "Tra cứu thông tin công ty theo mã số thuế.",
+   "tinh_nang": [
+    "Tra cứu công ty theo mã số thuế",
+    "Hướng dẫn trợ lý AI đọc danh sách công ty mới thành lập và trang chi tiết công ty"
+   ],
+   "quyen": "Chỉ đọc",
+   "bai": [
+    {
+     "id": "doanh-nghiep",
+     "loai": "module",
+     "uu_tien": 2,
+     "tieu_de": "Tra cứu thông tin công ty theo mã số thuế bằng trợ lý AI",
+     "slug": "tra-cuu-thong-tin-cong-ty-theo-ma-so-thue-bang-tro-ly-ai",
+     "trang_thai": "cho_viet",
+     "href": null,
+     "ngay": null
+    }
+   ]
+  },
+  {
+   "module": "MISAKETOAN",
+   "nhom": "vanphong",
+   "ten": "MISA Kế toán",
+   "mo_ta": "Hỏi số liệu tổng quan tài chính ngay trong cuộc trò chuyện.",
+   "tinh_nang": [
+    "Xem danh sách và chọn cơ sở dữ liệu kế toán",
+    "Lấy số liệu tổng quan: doanh thu, chi phí, số dư quỹ, công nợ"
+   ],
+   "quyen": "Đọc số liệu; có thao tác chọn cơ sở dữ liệu làm việc",
+   "bai": [
+    {
+     "id": "misa",
+     "loai": "module",
+     "uu_tien": 0,
+     "tieu_de": "Hỏi số liệu tổng quan tài chính MISA Kế toán bằng trợ lý AI",
+     "slug": "dvc-misaketoan",
+     "trang_thai": "da_dang",
+     "href": "du-an/dvc-misaketoan.html",
+     "ngay": "2026-12-14"
+    },
+    {
+     "id": "misa-nhieu-so",
+     "loai": "tinh_nang",
+     "uu_tien": 3,
+     "tieu_de": "Chọn đúng sổ kế toán khi doanh nghiệp có nhiều cơ sở dữ liệu MISA",
+     "slug": "chon-dung-so-ke-toan-khi-co-nhieu-co-so-du-lieu-misa",
+     "trang_thai": "cho_viet",
+     "href": null,
+     "ngay": null
+    }
+   ]
+  },
+  {
+   "module": "Office365Email",
+   "nhom": "vanphong",
+   "ten": "Email Microsoft 365",
+   "mo_ta": "Tìm, đọc và gửi email công việc theo yêu cầu.",
+   "tinh_nang": [
+    "Xem thư mục và số thư chưa đọc",
+    "Tìm, lọc email theo người gửi, tiêu đề, ngày",
+    "Đọc nội dung một email",
+    "Gửi email sau khi người dùng duyệt"
+   ],
+   "quyen": "Đọc và ghi, thao tác ghi cần người dùng xác nhận",
+   "bai": [
+    {
+     "id": "email",
+     "loai": "module",
+     "uu_tien": 0,
+     "tieu_de": "Đọc, lọc và soạn email Microsoft 365 bằng trợ lý AI",
+     "slug": "dvc-office365email",
+     "trang_thai": "da_dang",
+     "href": "du-an/dvc-office365email.html",
+     "ngay": "2026-12-17"
+    },
+    {
+     "id": "email-loc",
+     "loai": "tinh_nang",
+     "uu_tien": 3,
+     "tieu_de": "Tìm và tổng hợp email theo khách hàng bằng trợ lý AI",
+     "slug": "tim-va-tong-hop-email-theo-khach-hang-bang-tro-ly-ai",
+     "trang_thai": "cho_viet",
+     "href": null,
+     "ngay": null
+    },
+    {
+     "id": "email-gui",
+     "loai": "tinh_nang",
+     "uu_tien": 3,
+     "tieu_de": "Gửi email công việc qua trợ lý AI có bước duyệt trước",
+     "slug": "gui-email-cong-viec-qua-tro-ly-ai-co-buoc-duyet-truoc",
+     "trang_thai": "cho_viet",
+     "href": null,
+     "ngay": null
+    }
+   ]
+  },
+  {
+   "module": "ContentGenerator",
+   "nhom": "vanphong",
+   "ten": "Tài liệu, hồ sơ và ảnh nội dung",
+   "mo_ta": "Hướng dẫn trợ lý AI soạn tài liệu theo quy chuẩn và tạo ảnh bài đăng.",
+   "tinh_nang": [
+    "Soạn phương án kỹ thuật, thuyết minh dự án",
+    "Sắp xếp, chuẩn hoá hồ sơ văn bản của doanh nghiệp",
+    "Tạo ảnh bài đăng từ nền, logo và chữ"
+   ],
+   "quyen": "Tạo nội dung, người dùng duyệt trước khi dùng",
+   "bai": [
+    {
+     "id": "phuong-an",
+     "loai": "tinh_nang",
+     "uu_tien": 0,
+     "tieu_de": "Soạn phương án kỹ thuật dự án CNTT theo quy chuẩn bằng trợ lý AI",
+     "slug": "dvc-contentgenerator-phuong-an-ky-thuat",
+     "trang_thai": "da_dang",
+     "href": "du-an/dvc-contentgenerator-phuong-an-ky-thuat.html",
+     "ngay": "2026-12-18"
+    },
+    {
+     "id": "ho-so",
+     "loai": "tinh_nang",
+     "uu_tien": 2,
+     "tieu_de": "Sắp xếp, chuẩn hoá hồ sơ văn bản doanh nghiệp bằng trợ lý AI",
+     "slug": "sap-xep-chuan-hoa-ho-so-van-ban-doanh-nghiep-bang-tro-ly-ai",
+     "trang_thai": "cho_viet",
+     "href": null,
+     "ngay": null
+    },
+    {
+     "id": "anh-bai-dang",
+     "loai": "tinh_nang",
+     "uu_tien": 3,
+     "tieu_de": "Tạo ảnh bài đăng có logo và chữ theo bố cục bằng trợ lý AI",
+     "slug": "tao-anh-bai-dang-co-logo-va-chu-theo-bo-cuc-bang-tro-ly-ai",
+     "trang_thai": "cho_viet",
+     "href": null,
+     "ngay": null
+    }
+   ]
+  },
+  {
+   "module": "GPTContentWriter",
+   "nhom": "vanphong",
+   "ten": "Soạn bài đăng theo ngành",
+   "mo_ta": "Soạn bản nháp bài đăng theo danh mục đã cấu hình sẵn.",
+   "tinh_nang": [
+    "Bài đăng về đăng kiểm",
+    "Bài đăng về bảo dưỡng xe",
+    "Bài đăng về bảo hiểm"
+   ],
+   "quyen": "Chỉ soạn bản nháp, không tự đăng",
+   "bai": [
+    {
+     "id": "bai-dang",
+     "loai": "module",
+     "uu_tien": 0,
+     "tieu_de": "Soạn bài đăng theo ngành đăng kiểm, bảo dưỡng xe, bảo hiểm bằng trợ lý AI",
+     "slug": "dvc-gptcontentwriter-soan-bai-dang-theo-nganh-bang-tro-ly-ai",
+     "trang_thai": "da_dang",
+     "href": "du-an/dvc-gptcontentwriter-soan-bai-dang-theo-nganh-bang-tro-ly-ai.html",
+     "ngay": "2026-12-23"
+    }
+   ]
+  },
+  {
+   "module": "PortalVMG",
+   "nhom": "khachhang",
+   "ten": "Tin nhắn SMS của VMG",
+   "mo_ta": "Theo dõi tài khoản nhắn tin SMS thương hiệu.",
+   "tinh_nang": [
+    "Xem thông tin tài khoản, quyền và số dư",
+    "Xem lịch sử, báo cáo tin đã gửi",
+    "Tra cứu nhà mạng theo số điện thoại"
+   ],
+   "quyen": "Chỉ đọc",
+   "bai": [
+    {
+     "id": "vmg",
+     "loai": "module",
+     "uu_tien": 0,
+     "tieu_de": "Tra cứu số dư, lịch sử tin nhắn SMS và nhà mạng bằng trợ lý AI",
+     "slug": "dvc-portalvmg",
+     "trang_thai": "da_dang",
+     "href": "du-an/dvc-portalvmg.html",
+     "ngay": "2026-12-20"
+    },
+    {
+     "id": "vmg-bao-cao",
+     "loai": "tinh_nang",
+     "uu_tien": 3,
+     "tieu_de": "Làm báo cáo tin nhắn SMS đã gửi theo ngày bằng trợ lý AI",
+     "slug": "lam-bao-cao-tin-nhan-sms-da-gui-theo-ngay-bang-tro-ly-ai",
+     "trang_thai": "cho_viet",
+     "href": null,
+     "ngay": null
+    }
+   ]
+  },
+  {
+   "module": "ZaloOAMessage",
+   "nhom": "khachhang",
+   "ten": "Tin nhắn Zalo OA",
+   "mo_ta": "Đọc hội thoại, gửi tin và quản lý mẫu tin của Zalo OA.",
+   "tinh_nang": [
+    "Xem hội thoại gần đây và nội dung tin",
+    "Gửi tin văn bản, ảnh, tệp, tin giao dịch",
+    "Tạo, sửa và gửi theo mẫu tin",
+    "Xem hạn mức và chất lượng gửi tin"
+   ],
+   "quyen": "Đọc và ghi, thao tác ghi cần người dùng xác nhận",
+   "bai": [
+    {
+     "id": "zalo-tin",
+     "loai": "module",
+     "uu_tien": 2,
+     "tieu_de": "Quản lý tin nhắn Zalo OA bằng trợ lý AI",
+     "slug": "quan-ly-tin-nhan-zalo-oa-bang-tro-ly-ai",
+     "trang_thai": "cho_viet",
+     "href": null,
+     "ngay": null
+    },
+    {
+     "id": "zalo-tra-loi",
+     "loai": "tinh_nang",
+     "uu_tien": 3,
+     "tieu_de": "Trả lời khách hàng trên Zalo OA với bản nháp do AI soạn",
+     "slug": "tra-loi-khach-hang-tren-zalo-oa-voi-ban-nhap-do-ai-soan",
+     "trang_thai": "cho_viet",
+     "href": null,
+     "ngay": null
+    },
+    {
+     "id": "zalo-mau-tin",
+     "loai": "tinh_nang",
+     "uu_tien": 3,
+     "tieu_de": "Tạo mẫu tin và theo dõi hạn mức gửi tin Zalo bằng trợ lý AI",
+     "slug": "tao-mau-tin-va-theo-doi-han-muc-gui-tin-zalo-bang-tro-ly-ai",
+     "trang_thai": "cho_viet",
+     "href": null,
+     "ngay": null
+    }
+   ]
+  },
+  {
+   "module": "ZaloOAArticle",
+   "nhom": "khachhang",
+   "ten": "Bài viết Zalo OA",
+   "mo_ta": "Soạn, cập nhật và gửi bài viết trên Zalo OA.",
+   "tinh_nang": [
+    "Tạo bài viết và bài video",
+    "Xem danh sách, chi tiết bài viết",
+    "Cập nhật, đổi trạng thái hoặc xoá bài",
+    "Gửi bài tới người quan tâm"
+   ],
+   "quyen": "Đọc và ghi, thao tác ghi cần người dùng xác nhận",
+   "bai": [
+    {
+     "id": "zalo-bai",
+     "loai": "module",
+     "uu_tien": 2,
+     "tieu_de": "Soạn và đăng bài viết Zalo OA bằng trợ lý AI",
+     "slug": "soan-va-dang-bai-viet-zalo-oa-bang-tro-ly-ai",
+     "trang_thai": "cho_viet",
+     "href": null,
+     "ngay": null
+    }
+   ]
+  },
+  {
+   "module": "ZaloOAPageInfo",
+   "nhom": "khachhang",
+   "ten": "Người quan tâm và nhãn Zalo OA",
+   "mo_ta": "Quản lý thông tin OA, người quan tâm và nhãn phân loại.",
+   "tinh_nang": [
+    "Xem, cập nhật thông tin OA",
+    "Xem danh sách, chi tiết người quan tâm",
+    "Gắn và gỡ nhãn khách hàng"
+   ],
+   "quyen": "Đọc và ghi, thao tác ghi cần người dùng xác nhận",
+   "bai": [
+    {
+     "id": "zalo-khach",
+     "loai": "module",
+     "uu_tien": 2,
+     "tieu_de": "Phân loại khách quan tâm Zalo OA theo nhãn bằng trợ lý AI",
+     "slug": "phan-loai-khach-quan-tam-zalo-oa-theo-nhan-bang-tro-ly-ai",
+     "trang_thai": "cho_viet",
+     "href": null,
+     "ngay": null
+    }
+   ]
+  },
+  {
+   "module": "ZaloOAAuthentication",
+   "nhom": "khachhang",
+   "ten": "Kết nối tài khoản Zalo OA",
+   "mo_ta": "Cấp quyền, kiểm tra và ngắt kết nối Zalo OA.",
+   "tinh_nang": [
+    "Kết nối OA theo quyền do chủ OA cấp",
+    "Kiểm tra thời hạn quyền truy cập",
+    "Ngắt kết nối và xoá mã truy cập đã lưu"
+   ],
+   "quyen": "Quản lý kết nối",
+   "bai": [
+    {
+     "id": "zalo-ket-noi",
+     "loai": "module",
+     "uu_tien": 2,
+     "tieu_de": "Kết nối và ngắt kết nối Zalo OA với trợ lý AI an toàn",
+     "slug": "ket-noi-va-ngat-ket-noi-zalo-oa-voi-tro-ly-ai-an-toan",
+     "trang_thai": "cho_viet",
+     "href": null,
+     "ngay": null
+    }
+   ]
+  },
+  {
+   "module": "ZaloBotGroup",
+   "nhom": "khachhang",
+   "ten": "Zalo Bot trong nhóm",
+   "mo_ta": "Theo dõi tin trong nhóm có Zalo Bot và trả lời khi được duyệt.",
+   "tinh_nang": [
+    "Kết nối, ngắt kết nối và xem trạng thái bot",
+    "Xem danh sách nhóm và tin nhắn bot đã nhận",
+    "Gửi tin trả lời sau khi người dùng xác nhận"
+   ],
+   "quyen": "Đọc và ghi, thao tác ghi cần người dùng xác nhận",
+   "bai": [
+    {
+     "id": "zalo-bot",
+     "loai": "module",
+     "uu_tien": 2,
+     "tieu_de": "Theo dõi và trả lời tin nhóm Zalo Bot bằng trợ lý AI",
+     "slug": "theo-doi-va-tra-loi-tin-nhom-zalo-bot-bang-tro-ly-ai",
+     "trang_thai": "cho_viet",
+     "href": null,
+     "ngay": null
+    }
+   ]
+  },
+  {
+   "module": "Airbnb",
+   "nhom": "kinhdoanh",
+   "ten": "Quản lý chỗ ở Airbnb",
+   "mo_ta": "Hỗ trợ chủ nhà xem và cập nhật thông tin chỗ ở.",
+   "tinh_nang": [
+    "Xem danh sách, chi tiết chỗ ở và giá",
+    "Cập nhật giá theo ngày, giảm giá lưu trú, số đêm tối thiểu",
+    "Tìm chỗ ở theo địa điểm và thời gian"
+   ],
+   "quyen": "Đọc và ghi, thao tác ghi cần người dùng xác nhận",
+   "bai": [
+    {
+     "id": "airbnb",
+     "loai": "module",
+     "uu_tien": 2,
+     "tieu_de": "Quản lý chỗ ở Airbnb bằng trợ lý AI cho chủ nhà",
+     "slug": "quan-ly-cho-o-airbnb-bang-tro-ly-ai-cho-chu-nha",
+     "trang_thai": "cho_viet",
+     "href": null,
+     "ngay": null
+    },
+    {
+     "id": "airbnb-gia",
+     "loai": "tinh_nang",
+     "uu_tien": 3,
+     "tieu_de": "Cập nhật giá phòng Airbnb theo ngày với trợ lý AI",
+     "slug": "cap-nhat-gia-phong-airbnb-theo-ngay-voi-tro-ly-ai",
+     "trang_thai": "cho_viet",
+     "href": null,
+     "ngay": null
+    }
+   ]
+  },
+  {
+   "module": "SaladinPro",
+   "nhom": "kinhdoanh",
+   "ten": "Cộng tác viên bảo hiểm",
+   "mo_ta": "Theo dõi hoạt động và sản phẩm trên nền tảng bán bảo hiểm.",
+   "tinh_nang": [
+    "Xem tổng quan đội nhóm, thu nhập, đơn hàng",
+    "Xem sản phẩm được phép tư vấn",
+    "Tạo yêu cầu tư vấn cho khách cá nhân"
+   ],
+   "quyen": "Đọc và ghi, thao tác ghi cần người dùng xác nhận",
+   "bai": [
+    {
+     "id": "bao-hiem-ctv",
+     "loai": "module",
+     "uu_tien": 2,
+     "tieu_de": "Theo dõi đơn hàng và sản phẩm bảo hiểm cho cộng tác viên bằng trợ lý AI",
+     "slug": "theo-doi-don-hang-san-pham-bao-hiem-cho-cong-tac-vien-bang-ai",
+     "trang_thai": "cho_viet",
+     "href": null,
+     "ngay": null,
+     "ghi_chu": "Dùng tên chung \"nền tảng bảo hiểm\", không nêu tên hãng khi chủ sở hữu chưa cho phép."
+    }
+   ],
+   "an_ten_ky_thuat": true
+  },
+  {
+   "module": "SaladinBoiThuong",
+   "nhom": "kinhdoanh",
+   "ten": "Kiến thức bồi thường bảo hiểm",
+   "mo_ta": "Tìm bài hướng dẫn bồi thường đã công khai để trả lời khách.",
+   "tinh_nang": [
+    "Tìm bài viết theo từ khoá, chủ đề",
+    "Đọc nội dung một bài",
+    "Lấy bản tóm tắt và hướng dẫn bồi thường"
+   ],
+   "quyen": "Chỉ đọc; có thao tác yêu cầu cập nhật nguồn bài",
+   "bai": [
+    {
+     "id": "boi-thuong",
+     "loai": "module",
+     "uu_tien": 2,
+     "tieu_de": "Tìm hướng dẫn bồi thường bảo hiểm bằng trợ lý AI",
+     "slug": "tim-huong-dan-boi-thuong-bao-hiem-bang-tro-ly-ai",
+     "trang_thai": "cho_viet",
+     "href": null,
+     "ngay": null,
+     "ghi_chu": "Dùng tên chung, không nêu tên hãng khi chủ sở hữu chưa cho phép."
+    }
+   ],
+   "an_ten_ky_thuat": true
+  },
+  {
+   "module": "CapRover",
+   "nhom": "kythuat",
+   "ten": "Ứng dụng trên CapRover",
+   "mo_ta": "Xem các ứng dụng đang triển khai trên máy chủ CapRover.",
+   "tinh_nang": [
+    "Liệt kê ứng dụng, tên miền và nhánh mã nguồn triển khai"
+   ],
+   "quyen": "Chỉ đọc",
+   "bai": [
+    {
+     "id": "caprover",
+     "loai": "module",
+     "uu_tien": 3,
+     "tieu_de": "Xem danh sách ứng dụng CapRover đang chạy bằng trợ lý AI",
+     "slug": "xem-danh-sach-ung-dung-caprover-dang-chay-bang-tro-ly-ai",
+     "trang_thai": "cho_viet",
+     "href": null,
+     "ngay": null
+    }
+   ]
+  },
+  {
+   "module": "Portainer",
+   "nhom": "kythuat",
+   "ten": "Container trên Portainer",
+   "mo_ta": "Kiểm tra môi trường và container của hệ thống.",
+   "tinh_nang": [
+    "Liệt kê môi trường và container",
+    "Xoá container sau khi người dùng xác nhận"
+   ],
+   "quyen": "Đọc và ghi, thao tác ghi cần người dùng xác nhận",
+   "bai": [
+    {
+     "id": "portainer",
+     "loai": "module",
+     "uu_tien": 3,
+     "tieu_de": "Kiểm tra container Portainer bằng trợ lý AI",
+     "slug": "kiem-tra-container-portainer-bang-tro-ly-ai",
+     "trang_thai": "cho_viet",
+     "href": null,
+     "ngay": null
+    }
+   ]
+  },
+  {
+   "module": "CredentialVault",
+   "nhom": "kythuat",
+   "ten": "Liên kết tài khoản an toàn",
+   "mo_ta": "Biểu mẫu dùng chung để người dùng tự nhập tài khoản, không gửi mật khẩu trong cuộc trò chuyện.",
+   "tinh_nang": [
+    "Tạo liên kết biểu mẫu dùng một lần",
+    "Xem danh sách tài khoản đã liên kết, không hiện mật khẩu",
+    "Xoá tài khoản đã liên kết"
+   ],
+   "quyen": "Quản lý kết nối",
+   "bai": [
+    {
+     "id": "lien-ket-tai-khoan",
+     "loai": "huong_dan",
+     "uu_tien": 1,
+     "tieu_de": "Liên kết tài khoản với trợ lý AI mà không gửi mật khẩu trong chat",
+     "slug": "lien-ket-tai-khoan-voi-tro-ly-ai-khong-gui-mat-khau-trong-chat",
+     "trang_thai": "cho_viet",
+     "href": null,
+     "ngay": null
+    }
+   ]
+  }
+ ]
+}
