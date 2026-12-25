@@ -10,6 +10,7 @@ from html import escape
 sys.path.insert(0, os.path.dirname(__file__))
 from site_config import SITE_URL, COMPANY, EFFECTIVE, VERSION  # noqa: E402
 import legal  # noqa: E402
+import tin_moi_nhat  # noqa: E402  – mục Tin tức mới nhất trên trang chủ
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 CO = COMPANY
@@ -358,10 +359,12 @@ def p_index():
 </div>
 <aside class="hero-facts" aria-label="Tóm tắt TORITECH"><h2>TORITECH đang làm gì</h2><ul>
 <li><b>Đang vận hành:</b> <a href="ve-chung-toi.html#nang-luc">TTDK – Đặt lịch đăng kiểm</a> kết nối nhiều trung tâm đăng kiểm trên cả nước; TAMOVE – nền tảng giao thông số cho chủ xe.</li>
-<li><b>Demo miễn phí:</b> <a href="ket-noi-ai-voi-phan-mem-va-du-lieu-mcp.html">connector Dịch vụ công</a> cho trợ lý AI tra cứu BHXH, MISA Kế toán, email Microsoft 365, nền tảng nhắn tin SMS.</li>
+<li><b>Connector cho trợ lý AI:</b> <a href="mcp-dich-vu-cong-ket-noi-tro-ly-ai.html">MCP Dịch vụ công</a> giúp Claude, ChatGPT tra cứu BHXH, MISA Kế toán, email Microsoft 365, Zalo OA… theo quyền người dùng cấp.</li>
 <li><b>Mô hình &amp; kiến trúc tham chiếu:</b> camera AI cho đăng kiểm và giao thông đô thị, văn thư số – xem <a href="du-an.html">Dự án &amp; Mô hình</a>.</li>
 </ul></aside>
 </div></section>
+
+{tin_moi_nhat.render(WORKS, CATS)}
 
 <section><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">Phục vụ đa tệp khách hàng</span><h2>Một nền tảng cho cơ quan quản lý, doanh nghiệp và người dân</h2></div>{audience}</div></section>
 
@@ -549,6 +552,123 @@ def p_mcp():
 {cta_band("Bắt đầu từ một quy trình cần tự động hóa", "Trao đổi với TORITECH để xác định phần mềm, dữ liệu, quyền truy cập và cách triển khai phù hợp.")}
 '''
     return layout("ket-noi-ai-voi-phan-mem-va-du-lieu-mcp.html", "Kết nối AI với phần mềm và dữ liệu (MCP / API)", "Kết nối trợ lý AI với phần mềm, dữ liệu và quy trình hiện có qua MCP hoặc API để tra cứu, tổng hợp và thực hiện công việc theo quyền được cấp.", body, jsonld=[faq_ld(FAQ_MCP), {"@context": "https://schema.org", "@type": "TechArticle", "headline": "Kết nối AI với phần mềm và dữ liệu qua MCP / API", "description": "Giải pháp kết nối AI với phần mềm và dữ liệu qua MCP hoặc API của NOVARIACE và TORITECH.", "inLanguage": "vi-VN", "author": [{"@type": "Organization", "name": "NOVARIACE", "url": "https://novariace.toritech.vn/"}, {"@type": "Organization", "name": "TORITECH", "url": "https://toritech.vn/"}], "publisher": {"@type": "Organization", "name": "TORITECH", "url": "https://toritech.vn/"}, "mainEntityOfPage": SITE_URL + "ket-noi-ai-voi-phan-mem-va-du-lieu-mcp.html"}])
+
+
+# ---------------------------------------------------------------- trang MCP Dịch vụ công (một trang: cài đặt, module, bảo mật, điều khoản)
+MCP_DVC_PAGE = "mcp-dich-vu-cong-ket-noi-tro-ly-ai.html"
+with open(os.path.join(os.path.dirname(__file__), "mcp_dich_vu_cong.json"), encoding="utf-8") as _f:
+    MCP_DVC = json.load(_f)  # danh mục module, tính năng và lịch viết bài (xem _note trong file)
+
+FAQ_MCP_DVC = [
+    ("MCP Dịch vụ công dùng được với trợ lý AI nào?", "Với trợ lý AI cho phép thêm máy chủ MCP tuỳ chỉnh qua HTTPS, ví dụ Claude (web, máy tính, điện thoại, Claude Code) và ChatGPT ở gói có quyền tạo tiện ích MCP. Quyền thêm connector tuỳ gói và quyền quản trị của từng nền tảng."),
+    ("Tôi có phải gửi mật khẩu cho trợ lý AI không?", "Không. Trợ lý gửi cho bạn một link biểu mẫu đăng nhập chung; bạn tự nhập tài khoản trên trang đó và đánh dấu đồng ý uỷ quyền. Trợ lý chỉ nhận một mã tham chiếu, không thấy mật khẩu."),
+    ("Thông tin đăng nhập được lưu bao lâu?", "Thông tin đăng nhập và phiên làm việc được lưu có mã hoá trong thời gian bạn dùng dịch vụ để trợ lý tự đăng nhập lại khi phiên hết hạn. Khi ngừng dùng, dữ liệu được xoá sau 30 ngày. Bạn có thể yêu cầu xoá sớm qua trang liên hệ."),
+    ("Trợ lý có tự gửi email, đăng bài hay xoá dữ liệu không?", "Các thao tác ghi như gửi email, đăng bài, gửi tin, cập nhật giá hay xoá container đều được đánh dấu trong mô tả công cụ là phải hỏi bạn trước. Nền tảng AI cũng thường hiện hộp xác nhận trước khi gọi công cụ ghi. Phần lớn module chỉ đọc."),
+    ("Giá dịch vụ thế nào?", "10.000₫ một tháng cho mỗi tác vụ, đã gồm VAT. Một tác vụ là một module dùng cho một tài khoản; mỗi tài khoản tính riêng."),
+    ("Đây có phải kênh chính thức của cơ quan nhà nước hay của các nền tảng được kết nối không?", "Không. TORITECH cung cấp công cụ kết nối kỹ thuật trên tài khoản mà chính người dùng được cấp. Dữ liệu gốc vẫn thuộc cổng, phần mềm nguồn; tên và nhãn hiệu thuộc chủ sở hữu tương ứng."),
+]
+
+
+def p_mcp_dvc():
+    groups = MCP_DVC["nhom"]
+    def feat_li(f):
+        tag = '<span class="tag d">Có thao tác ghi, hỏi trước</span> ' if f["loai"] == "ghi" else ""
+        if f.get("bai"):
+            link = f' <a href="{f["bai"]}">Đọc bài →</a>'
+        elif f.get("ngay_du_kien"):
+            y, m, d = f["ngay_du_kien"].split("-")
+            link = f' <small style="color:#64748b">Bài viết dự kiến {d}/{m}/{y}</small>'
+        else:
+            link = ""
+        return f'<li><b>{escape(f["ten"])}.</b> {tag}{escape(f["mo_ta"])}{link}</li>'
+    mod_html = []
+    for g, gname in groups.items():
+        cards = "".join(
+            f'<article class="card" id="module-{m["ma"].lower()}"><span class="eyebrow">{escape(m["nen_tang"])}</span><h3>{escape(m["ten"])}</h3>'
+            f'<p>{escape(m["mo_ta"])}</p><ul class="check">{"".join(feat_li(f) for f in m["tinh_nang"])}</ul></article>'
+            for m in MCP_DVC["modules"] if m["nhom"] == g)
+        if cards:
+            mod_html.append(f'<h3 style="margin:28px 0 12px">{escape(gname)}</h3><div class="grid g2">{cards}</div>')
+    n_bai = sum(1 for m in MCP_DVC["modules"] for f in m["tinh_nang"] if f.get("bai_du_kien"))
+
+    body = page_hero("Giải pháp / MCP Dịch vụ công", "MCP – Kết nối AI với công cụ, dữ liệu và ứng dụng",
+                     'MCP Dịch vụ công: để <span class="hl">trợ lý AI tra cứu và làm việc</span> trên cổng dịch vụ công, phần mềm doanh nghiệp theo quyền bạn cấp',
+                     "Kế toán, nhân sự, chủ doanh nghiệp vẫn đang tự đăng nhập nhiều cổng và phần mềm để tra một con số, tải một thông báo, trả lời một tin nhắn. Kết nối MCP Dịch vụ công một lần vào Claude hoặc ChatGPT, rồi giao việc bằng lời: trợ lý tra C12 BHXH, xem số liệu MISA, đọc email, trả lời tin Zalo OA… chỉ trên tài khoản bạn tự đăng nhập và đồng ý.",
+                     extra='<div class="actions" style="margin-top:16px"><a class="btn btn-primary btn-sm" href="lien-he.html?topic=mcp">Đăng ký nhận khoá kết nối</a> '
+                           '<a class="btn btn-ghost btn-sm" href="https://claude.ai/settings/connectors" target="_blank" rel="noopener">Mở cài đặt Connector trên Claude</a> '
+                           '<a class="btn btn-ghost btn-sm" href="#cai-dat">Xem cách cài đặt</a></div>'
+                           '<p class="meta-line" style="margin-top:12px;color:#cbd5e1"><b>Giá:</b> 10.000₫ / tháng / tác vụ, đã gồm VAT · Dùng với Claude, ChatGPT và trợ lý AI hỗ trợ MCP qua HTTPS.</p>',
+                     title="MCP Dịch vụ công – kết nối trợ lý AI với dịch vụ công và phần mềm doanh nghiệp") + f'''
+<section id="van-de"><div class="wrap"><div class="sec-head"><span class="eyebrow">Vấn đề và giải pháp</span><h2>Việc lặp lại nằm rải rác trên nhiều cổng và phần mềm</h2>
+<p class="lead">Mỗi kỳ, kế toán mở cổng BHXH tải thông báo C12, vào MISA xem số liệu, mở hộp thư tìm thư của đối tác; người phụ trách kênh Zalo OA trả lời tin khách, đăng bài, kiểm tra hạn mức gửi tin. Từng việc không khó, nhưng cộng lại chiếm nhiều giờ và dễ sót.</p></div>
+<div class="stack">{scene_block("mcp", "van-de-giai-phap", "Một connector, nhiều module, một cách cấp quyền",
+    "Mỗi hệ thống một lần đăng nhập, một giao diện; nhân viên phải tự ghép kết quả và dễ quên kỳ, tải nhầm file, chép sai số.",
+    "MCP Dịch vụ công đóng gói thao tác của từng hệ thống thành công cụ cho trợ lý AI. Người dùng đăng nhập một lần qua biểu mẫu chung, trợ lý gọi đúng công cụ khi được giao việc và trả kết quả ngay trong cuộc trò chuyện.",
+    ["Mỗi module ứng với một dịch vụ, chỉ làm thao tác đã định nghĩa sẵn", "Thao tác ghi (gửi, đăng, sửa, xoá) luôn hỏi người dùng trước", "Kết quả lấy trực tiếp từ hệ thống nguồn tại thời điểm hỏi"])}</div></div></section>
+
+<section id="cai-dat" style="background:#eef3fa"><div class="wrap"><div class="sec-head"><span class="eyebrow">Hướng dẫn cài đặt</span><h2>Kết nối MCP Dịch vụ công với trợ lý AI trong 3 bước</h2>
+<p class="lead">Bạn chỉ cài một lần. Sau đó mọi module (BHXH, MISA, Microsoft 365, Zalo OA…) dùng chung một connector.</p></div>
+<div class="grid g3">
+<article class="card"><div class="num">01</div><h3>Nhận địa chỉ và khoá kết nối</h3><p>Đăng ký với TORITECH, nêu module cần dùng. Bạn nhận một <b>địa chỉ kết nối</b> dạng <code style="overflow-wrap:anywhere">https://&lt;máy chủ&gt;/mcp?apikey=&lt;khoá riêng&gt;</code>. Khoá là của riêng đơn vị bạn, không chia sẻ cho người khác.</p><p><a class="btn btn-primary btn-sm" href="lien-he.html?topic=mcp">Đăng ký nhận khoá</a></p></article>
+<article class="card"><div class="num">02</div><h3>Thêm connector vào trợ lý AI</h3><p>Trên Claude: mở <b>Cài đặt → Connectors → Add custom connector</b>, đặt tên “Dịch vụ công”, dán địa chỉ kết nối rồi bấm <b>Add</b>. Các trợ lý khác làm theo hướng dẫn bên dưới.</p><p><a class="btn btn-ghost btn-sm" style="color:inherit" href="https://claude.ai/settings/connectors" target="_blank" rel="noopener">Mở trang Connectors của Claude</a></p></article>
+<article class="card"><div class="num">03</div><h3>Đăng nhập một lần và giao việc</h3><p>Hỏi bằng lời, ví dụ “Tải thông báo C12 tháng 11 của công ty”. Lần đầu, trợ lý gửi link <b>biểu mẫu đăng nhập chung</b>: bạn tự nhập tài khoản của hệ thống đó, đánh dấu đồng ý uỷ quyền, rồi trợ lý làm tiếp.</p></article>
+</div>
+<div class="grid g2" style="margin-top:22px">
+<details><summary>Claude trên web, máy tính và điện thoại</summary><p>1. Mở claude.ai, bấm tên tài khoản → <b>Cài đặt</b> → <b>Connectors</b>. 2. Bấm <b>Add custom connector</b>. 3. Tên: Dịch vụ công; URL: địa chỉ kết nối TORITECH gửi. 4. Bấm <b>Add</b>, rồi bật connector trong cuộc trò chuyện (nút công cụ). Connector thêm trên web dùng được cả trên ứng dụng điện thoại. Gói Team, Enterprise cần chủ sở hữu tổ chức thêm trước.</p></details>
+<details><summary>ChatGPT (gói có quyền tạo tiện ích MCP)</summary><p>1. Trên ChatGPT bản web, vào <b>Tiện ích</b>, bấm dấu cộng, chọn <b>Thêm máy chủ MCP tùy chỉnh</b>. 2. Nhập tên, mô tả. 3. Ở mục <b>Kết nối</b>, dán địa chỉ kết nối HTTPS; xác thực chọn không dùng OAuth vì khoá đã nằm trong địa chỉ. 4. Đọc cảnh báo, đánh dấu đồng ý, bấm <b>Tạo dưới dạng tiện ích</b>. Gói doanh nghiệp: thường chỉ quản trị viên được tạo và phát hành.</p></details>
+<details><summary>Claude Code (dòng lệnh)</summary><p>Chạy <code style="overflow-wrap:anywhere">claude mcp add --transport http dich-vu-cong https://&lt;máy chủ&gt;/mcp --header "apikey: &lt;khoá riêng&gt;"</code>, sau đó <code style="overflow-wrap:anywhere">claude mcp list</code> để kiểm tra. Cách này gửi khoá qua header, không đặt trong địa chỉ.</p></details>
+<details><summary>Trợ lý AI khác hỗ trợ MCP</summary><p>Connector dùng giao thức MCP Streamable HTTP tại đường dẫn <code style="overflow-wrap:anywhere">/mcp</code>, khoá gửi qua header <code style="overflow-wrap:anywhere">apikey</code> hoặc tham số <code style="overflow-wrap:anywhere">apikey</code> trên địa chỉ. Trợ lý dùng 4 công cụ: <code style="overflow-wrap:anywhere">list_modules</code>, <code style="overflow-wrap:anywhere">search_api</code>, <code style="overflow-wrap:anywhere">get_api_schema</code>, <code style="overflow-wrap:anywhere">call_api</code>. Ví dụ chi tiết ở <a href="tai-lieu.html#thu-nghiem-mcp">tài liệu kỹ thuật</a>.</p></details>
+</div></div></section>
+
+<section id="module"><div class="wrap"><div class="sec-head"><span class="eyebrow">Module và tính năng</span><h2>Trợ lý AI làm được gì với MCP Dịch vụ công</h2>
+<p class="lead">Danh sách theo công cụ thật của connector (đối chiếu ngày 25/12/2026). Mỗi tính năng có một bài hướng dẫn riêng; bài chưa đăng ghi ngày dự kiến. Hiện còn {n_bai} bài đang được viết dần.</p></div>
+{"".join(mod_html)}
+<div class="card" style="margin-top:26px"><h3>Cần thêm hệ thống khác?</h3><p>Connector được mở rộng theo nhu cầu: mỗi hệ thống mới thành một module, dùng chung biểu mẫu đăng nhập và cách cấp quyền. <a href="lien-he.html?topic=mcp">Gửi yêu cầu module mới</a>.</p></div>
+</div></section>
+
+<section id="bao-mat" class="dark"><div class="wrap"><div class="sec-head"><span class="eyebrow">Bảo mật và quyền truy cập</span><h2>Bạn cấp quyền đến đâu, trợ lý làm đến đó</h2></div>
+<div class="grid g3">
+<article class="card"><h3>Không gửi mật khẩu trong khung chat</h3><p>Thông tin đăng nhập được nhập trên biểu mẫu riêng của connector, kèm ô đồng ý uỷ quyền không tick sẵn. Hệ thống thử đăng nhập một lần; sai thông tin thì không lưu.</p></article>
+<article class="card"><h3>Lưu có mã hoá, xoá khi ngừng dùng</h3><p>Thông tin đăng nhập và phiên làm việc được mã hoá, tách theo khoá kết nối của từng đơn vị. Khi ngừng dùng, dữ liệu được xoá sau 30 ngày; có thể yêu cầu xoá sớm.</p></article>
+<article class="card"><h3>Thao tác ghi luôn hỏi trước</h3><p>Gửi email, đăng bài, gửi tin, cập nhật giá, xoá container… được đánh dấu bắt buộc hỏi người dùng. Phần lớn module chỉ đọc: tra cứu, liệt kê, tải file.</p></article>
+<article class="card"><h3>Khoá riêng, thu hồi được</h3><p>Mỗi đơn vị một khoá kết nối. Nghi lộ khoá thì báo TORITECH để thu hồi và cấp khoá mới.</p></article>
+<article class="card"><h3>Không thay người quyết định</h3><p>Connector không nộp hồ sơ, không kê khai, không thanh toán thay người dùng. Số liệu dùng cho kê khai, nộp tiền cần được đối chiếu với cổng chính thức.</p></article>
+<article class="card"><h3>Dữ liệu gốc ở hệ thống nguồn</h3><p>Kết quả lấy từ cổng, phần mềm nguồn tại thời điểm hỏi. Nội dung hội thoại được lưu theo chính sách của nhà cung cấp trợ lý AI bạn dùng.</p></article>
+</div></div></section>
+
+<section id="dieu-khoan"><div class="wrap" style="max-width:900px"><div class="sec-head"><span class="eyebrow">Điều khoản sử dụng và bảo mật dữ liệu</span><h2>Điều khoản áp dụng cho MCP Dịch vụ công</h2></div>
+<p>Khi dùng MCP Dịch vụ công, bạn đồng ý với <a href="dieu-khoan-su-dung.html#s3">Điều khoản sử dụng</a> (mục “Dịch vụ MCP Dịch vụ công”), <a href="chinh-sach-bao-mat-ai-mcp.html">Chính sách bảo mật &amp; quản trị AI / MCP</a>, <a href="chinh-sach-bao-ve-du-lieu-ca-nhan.html">Chính sách bảo vệ dữ liệu cá nhân</a> và <a href="mien-tru-trach-nhiem-dich-vu-cong.html">Tuyên bố miễn trừ trách nhiệm dữ liệu dịch vụ công</a>. Tóm tắt các điểm chính:</p>
+<ul class="check">
+<li>Chỉ kết nối tài khoản mà bạn hoặc đơn vị bạn được cấp hợp pháp; không dùng để truy cập tài khoản, dữ liệu của người khác.</li>
+<li>Bạn chịu trách nhiệm giữ khoá kết nối, kiểm tra kết quả trước khi dùng cho kê khai, nộp tiền, quyết định kinh doanh.</li>
+<li>TORITECH là bên xử lý dữ liệu thay cho bạn: chỉ dùng thông tin đăng nhập để thực hiện thao tác bạn yêu cầu, không bán, không dùng để huấn luyện mô hình AI.</li>
+<li>Thông tin đăng nhập, phiên làm việc lưu có mã hoá trong thời gian sử dụng; xoá sau 30 ngày kể từ khi ngừng dùng.</li>
+<li>Cổng dịch vụ công, phần mềm bên thứ ba có thể bảo trì, thay đổi hoặc giới hạn truy cập; khi đó module có thể tạm không dùng được cho tới khi cập nhật.</li>
+<li>Tên, nhãn hiệu MISA, Microsoft 365, VMG, Zalo, Airbnb, CapRover, Portainer và các hệ thống khác thuộc chủ sở hữu tương ứng; việc nêu tên chỉ để mô tả chức năng, không có nghĩa các bên đó hợp tác hay xác nhận dịch vụ.</li>
+</ul>
+<h3 id="can-cu-phap-ly" style="margin-top:26px">Tuân thủ pháp luật và bảo vệ dữ liệu</h3>
+<p>Việc xử lý thông tin đăng nhập và dữ liệu truy xuất qua connector được rà soát theo <a href="https://vanban.chinhphu.vn/?docid=214590&amp;pageid=27160" rel="noopener">Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15</a> và <a href="https://vanban.chinhphu.vn/?classid=1&amp;docid=216387&amp;pageid=27160" rel="noopener">Nghị định 356/2025/NĐ-CP</a> (cùng hiệu lực từ 01/01/2026), <a href="https://vanban.chinhphu.vn/?classid=1&amp;docid=216499&amp;pageid=27160" rel="noopener">Luật An ninh mạng số 116/2025/QH15</a> (hiệu lực từ 01/07/2026) và <a href="https://chinhphu.vn/?classid=1&amp;docid=212488&amp;pageid=27160&amp;typegroupid=3" rel="noopener">Luật Dữ liệu số 60/2024/QH15</a>. Việc liệt kê căn cứ không thay thế đánh giá pháp lý cho từng trường hợp và không đồng nghĩa dịch vụ đã được chứng nhận tuân thủ.</p>
+</div></section>
+
+<section id="phan-bien" style="background:#eef3fa"><div class="wrap" style="max-width:900px"><div class="sec-head"><span class="eyebrow">Phản biện</span><h2>Có nên kết nối trợ lý AI vào các hệ thống đang dùng?</h2></div>
+<h3>Vì sao nên làm</h3><p>Phần lớn thời gian của kế toán, nhân sự hay người chạy kênh Zalo OA không nằm ở việc khó mà ở thao tác lặp lại: đăng nhập, chọn kỳ, tải file, chép số. Đưa phần này cho trợ lý qua công cụ có sẵn giúp người làm giữ phần kiểm tra và quyết định. Chi phí tính theo từng tác vụ nên có thể bắt đầu với một module, một tài khoản rồi mới mở rộng.</p>
+<h3>Nếu không làm thì sao</h3><p>Nếu vẫn để trợ lý AI “đoán” bằng cách đọc ảnh chụp màn hình hoặc nhân viên tự chép số vào khung chat, kết quả phụ thuộc vào thứ người dùng dán vào và dễ sai kỳ, sai sổ. Nếu dùng công cụ tự viết không có biểu mẫu đăng nhập và quy tắc hỏi trước, mật khẩu dễ bị dán thẳng vào cuộc trò chuyện và thao tác ghi có thể chạy mà không ai duyệt.</p>
+<h3>Giới hạn cần biết</h3><p>Connector chỉ làm thao tác đã định nghĩa trong từng module. Cổng dịch vụ công hoặc phần mềm nguồn thay đổi thì module cần cập nhật; một số thao tác phụ thuộc quyền của tài khoản. Chạy theo lịch nghĩa là không có người bấm đồng ý ở từng lần, nên cần duyệt trước nội dung lịch và nơi nhận kết quả.</p>
+</div></section>
+
+<section><div class="wrap" style="max-width:880px"><div class="sec-head"><span class="eyebrow">Câu hỏi thường gặp</span><h2>Giải đáp về MCP Dịch vụ công</h2></div>{faq_html(FAQ_MCP_DVC)}
+<p style="margin-top:18px">Muốn hiểu chung về MCP và các cách kết nối AI với phần mềm: xem <a href="ket-noi-ai-voi-phan-mem-va-du-lieu-mcp.html">Kết nối AI với phần mềm và dữ liệu</a> · <a href="du-an-mcp-ai-agent.html">Các mô hình MCP &amp; AI Agent</a>.</p></div></section>
+<section><div class="wrap"><div class="band reveal"><div><h2>Bắt đầu với một module</h2><p>Gửi tên module và số tài khoản cần kết nối, TORITECH gửi địa chỉ và khoá kết nối kèm hướng dẫn.</p></div>
+<div class="actions"><a class="btn btn-dark" href="lien-he.html?topic=mcp">Đăng ký nhận khoá kết nối</a><a class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.5)" href="#cai-dat">Xem lại cách cài đặt</a></div></div></div></section>
+'''
+    ld = {"@context": "https://schema.org", "@type": "TechArticle", "headline": "MCP Dịch vụ công – kết nối trợ lý AI với dịch vụ công và phần mềm doanh nghiệp",
+          "description": "Hướng dẫn cài đặt, danh sách module và tính năng, bảo mật và điều khoản của connector MCP Dịch vụ công.", "inLanguage": "vi-VN",
+          "publisher": {"@type": "Organization", "name": "TORITECH", "url": SITE_URL}, "mainEntityOfPage": SITE_URL + MCP_DVC_PAGE,
+          "offers": {"@type": "Offer", "price": "10000", "priceCurrency": "VND", "description": "Mỗi tháng cho mỗi tác vụ (một module cho một tài khoản), đã gồm VAT"}}
+    return layout(MCP_DVC_PAGE, "MCP Dịch vụ công – kết nối trợ lý AI với dịch vụ công và phần mềm doanh nghiệp",
+                  "Kết nối Claude, ChatGPT với cổng BHXH, MISA, Microsoft 365, Zalo OA… qua MCP Dịch vụ công: hướng dẫn cài đặt 3 bước, danh sách module, bảo mật và điều khoản.",
+                  body, active="ket-noi-ai-voi-phan-mem-va-du-lieu-mcp.html", jsonld=[faq_ld(FAQ_MCP_DVC), ld])
+
 
 
 def p_benchmark():
@@ -862,7 +982,7 @@ def main():
     du_an.ensure_images(WORKS)
     pages = {
         "index.html": p_index(), "ai-vision-vms.html": p_vision(), "dat-lich.html": p_booking(), "ket-noi-ai-voi-phan-mem-va-du-lieu-mcp.html": p_mcp(),
-        "benchmark-danh-gia-hieu-qua-mcp.html": p_benchmark(),
+        "benchmark-danh-gia-hieu-qua-mcp.html": p_benchmark(), MCP_DVC_PAGE: p_mcp_dvc(),
         "trust-center.html": p_trust(), "du-an.html": p_projects(), "tai-lieu.html": p_docs(), "ve-chung-toi.html": p_about(),
         "ho-so-nang-luc.html": p_profile(), "lien-he.html": p_contact(), "404.html": p_404(),
     }
@@ -903,6 +1023,7 @@ Lưu ý phạm vi: danh mục tích hợp (ngân hàng, ví điện tử, cổng
 - [AI Camera Vision & VMS]({SITE_URL}ai-vision-vms.html): phân tích video thời gian thực, quản lý tập trung camera/đầu ghi (ONVIF/RTSP), cảnh báo, báo cáo.
 - [Nền tảng Đặt lịch & Điều phối]({SITE_URL}dat-lich.html): bộ đếm slot chung chịu tải cao, đa kênh qua ngân hàng/ví điện tử, thông báo, thanh toán, đối soát ký số.
 - [Kết nối AI với phần mềm và dữ liệu (MCP)]({SITE_URL}ket-noi-ai-voi-phan-mem-va-du-lieu-mcp.html): AI cho dịch vụ công, AI cho phần mềm doanh nghiệp (ERP/CRM/kế toán/thuế), trợ lý AI cho nhân viên – thực hiện tác vụ theo quyền được cấp; RBAC, OAuth, Audit Log, Human-in-the-loop, Zero Data Training.
+- [MCP Dịch vụ công]({SITE_URL}mcp-dich-vu-cong-ket-noi-tro-ly-ai.html): connector cho trợ lý AI (Claude, ChatGPT) tra cứu và làm việc trên cổng BHXH, MISA Kế toán, Microsoft 365, nền tảng SMS, Zalo OA, CapRover, Portainer, Airbnb… theo quyền người dùng cấp; hướng dẫn cài đặt, danh sách module, giá 10.000₫/tháng/tác vụ.
 
 ## Tin cậy & pháp lý
 - [Trust Center]({SITE_URL}trust-center.html)

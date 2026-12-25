@@ -6,9 +6,11 @@ python3 tools/add_work.py --src <file.html tải từ artifact> --name <ten-khon
 python3 tools/add_work.py --doc --slug ... --title ...                           # công văn/đề xuất: CƠ MẬT → chỉ ghi vào skipped, không đăng
 python3 tools/add_work.py --skip --slug ... --title ... --reason "..."           # đã xét, không đăng
 
-Sau đó chạy: python3 tools/build.py  (tự chụp ảnh, tạo thumbnail, chèn header/chân trang/meta).
+Sau đó chạy: python3 tools/build.py  (tự chụp ảnh, tạo thumbnail, chèn header/chân trang/meta,
+và đưa bài mới lên mục "Tin tức mới nhất" ở trang chủ theo trường "date" – xem tools/tin_moi_nhat.py).
 """
 import argparse
+import datetime
 import json
 import os
 import re
@@ -23,6 +25,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--src"); ap.add_argument("--name"); ap.add_argument("--cat", choices=CATS)
 ap.add_argument("--slug", required=True); ap.add_argument("--title", required=True); ap.add_argument("--desc")
 ap.add_argument("--kind", default="Mô hình tương tác")
+ap.add_argument("--date", help="Ngày đăng YYYY-MM-DD (mặc định: hôm nay, giờ Việt Nam) – dùng cho mục Tin tức mới nhất trên trang chủ")
 ap.add_argument("--doc", action="store_true"); ap.add_argument("--skip", action="store_true"); ap.add_argument("--reason")
 a = ap.parse_args()
 
@@ -44,7 +47,8 @@ else:
     if os.path.exists(os.path.join(ROOT, href)):
         raise SystemExit(f"{href} đã tồn tại")
     shutil.copyfile(a.src, os.path.join(ROOT, href))
-    d["works"].append({"artifact_slug": a.slug, "href": href, "cat": a.cat, "title": a.title, "desc": a.desc, "kind": a.kind})
+    d["works"].append({"artifact_slug": a.slug, "href": href, "cat": a.cat, "title": a.title, "desc": a.desc, "kind": a.kind,
+                       "date": a.date or (datetime.datetime.utcnow() + datetime.timedelta(hours=7)).date().isoformat()})
 
 with open(DATA, "w", encoding="utf-8") as f:
     f.write(json.dumps(d, ensure_ascii=False, indent=2))
