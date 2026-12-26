@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<!-- toritech:meta -->
+<meta name="description" content="Dán liên kết trong mã QR của giấy chứng nhận đăng kiểm hoặc phù hiệu xe, trợ lý AI đọc thông tin từ trang tra cứu và tóm tắt để bạn đối chiếu với giấy tờ."><link rel="canonical" href="https://toritech.vn/du-an/doc-giay-chung-nhan-dang-kiem-phu-hieu-xe-tu-ma-qr-bang-tro-ly-ai.html">
+<link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml">
+<meta property="og:type" content="article"><meta property="og:site_name" content="TORITECH"><meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Đọc giấy chứng nhận đăng kiểm, phù hiệu xe từ mã QR bằng trợ lý AI – MCP &amp; AI Agent | TORITECH"><meta property="og:description" content="Dán liên kết trong mã QR của giấy chứng nhận đăng kiểm hoặc phù hiệu xe, trợ lý AI đọc thông tin từ trang tra cứu và tóm tắt để bạn đối chiếu với giấy tờ."><meta property="og:url" content="https://toritech.vn/du-an/doc-giay-chung-nhan-dang-kiem-phu-hieu-xe-tu-ma-qr-bang-tro-ly-ai.html">
+<meta property="og:image" content="https://toritech.vn/assets/img/du-an/doc-giay-chung-nhan-dang-kiem-phu-hieu-xe-tu-ma-qr-bang-tro-ly-ai.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Đọc giấy chứng nhận đăng kiểm, phù hiệu xe từ mã QR bằng trợ lý AI – MCP &amp; AI Agent | TORITECH"><meta name="twitter:description" content="Dán liên kết trong mã QR của giấy chứng nhận đăng kiểm hoặc phù hiệu xe, trợ lý AI đọc thông tin từ trang tra cứu và tóm tắt để bạn đối chiếu với giấy tờ."><meta name="twitter:image" content="https://toritech.vn/assets/img/du-an/doc-giay-chung-nhan-dang-kiem-phu-hieu-xe-tu-ma-qr-bang-tro-ly-ai.jpg">
+<!-- /toritech:meta -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đọc giấy chứng nhận đăng kiểm, phù hiệu xe từ mã QR bằng trợ lý AI | TORITECH</title>
+<style>
+:root{--ink:#0f172a;--muted:#475569;--line:#e2e8f0;--bg:#f6f8fb;--brand:#0e7490;--brand2:#14b8a6;--warn:#b45309;--warnbg:#fffbeb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+.hero{background:linear-gradient(150deg,#0b1426,#12305a 60%,#0e7490);color:#e2e8f0;padding:48px 0 40px}
+.eyebrow{display:inline-block;font-size:13px;letter-spacing:.02em;background:rgba(255,255,255,.1);color:#67e8f9;padding:4px 12px;border-radius:99px}
+.hero h1{color:#fff;font-size:clamp(26px,4vw,40px);line-height:1.2;margin:14px 0 10px}
+.hero p{color:#cbd5e1;margin:0 0 12px;max-width:760px}
+.hero a{color:#67e8f9}
+section{padding:40px 0}
+section.alt{background:#eef3fa}
+h2{font-size:clamp(22px,3vw,28px);line-height:1.3;margin:0 0 12px}
+h3{font-size:18px;margin:22px 0 6px}
+p{margin:0 0 14px}
+a{color:var(--brand)}
+.steps{list-style:none;padding:0;margin:16px 0;display:grid;gap:10px}
+.steps li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.steps b{color:var(--brand)}
+.chat{background:#0b1426;border-radius:16px;padding:16px;display:grid;gap:10px;margin:18px 0}
+.bub{max-width:88%;padding:10px 13px;border-radius:14px;font-size:15px;line-height:1.5}
+.bub.u{justify-self:end;background:var(--brand2);color:#04201c}
+.bub.a{background:#1e2a44;color:#e2e8f0}
+.tool{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;color:#a5f3fc;background:#111c33;border:1px solid #1e2a44;border-radius:10px;padding:7px 10px;justify-self:start;max-width:100%;overflow-wrap:anywhere}
+.note{font-size:14px;color:var(--muted)}
+.skip{position:absolute;left:-9999px;top:0}.skip:focus{left:8px;top:8px;z-index:2147483647;background:#fff;color:var(--ink);padding:8px 12px;border-radius:8px}
+.dflow{list-style:none;padding:0;margin:14px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
+.dflow li{flex:1 1 150px;background:#fff;border:1px solid var(--line);border-top:4px solid var(--brand2);border-radius:12px;padding:10px 12px;font-size:14.5px}
+.dflow li b{display:block;color:var(--brand)}
+.dflow li span{color:var(--muted)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.card p{margin:0 0 8px}.card p:last-child{margin-bottom:0}
+.card.law{border-top:4px solid var(--brand)}
+.card.yes{border-left:5px solid var(--brand2)}
+.card.no{border-left:5px solid #f97316}
+.card.lim{border-left:5px solid #64748b}
+.card h3{margin-top:0}
+.card h4{margin:0 0 6px;font-size:17px}
+.disc{background:var(--warnbg);border:2px solid #f59e0b;border-radius:14px;padding:18px 20px;margin:0}
+.disc h2{color:var(--warn);font-size:20px}
+.disc ul{margin:0;padding-left:20px}
+.disc li{margin-bottom:6px}
+.cta{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.btn{display:inline-block;padding:10px 18px;border-radius:10px;text-decoration:none;font-weight:600}
+.btn.p{background:var(--brand);color:#fff}
+.btn.s{border:1px solid var(--brand);color:var(--brand);background:#fff}
+.hero .btn.s{background:transparent;color:#fff;border-color:#67e8f9}
+.btn:focus-visible,a:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.flow{counter-reset:f;list-style:none;padding:0;margin:14px 0;display:grid;gap:8px}
+.flow li{position:relative;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px 10px 50px}
+.flow li:before{counter-increment:f;content:counter(f);position:absolute;left:12px;top:10px;width:26px;height:26px;border-radius:50%;background:var(--brand);color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:14px}
+.flow .who{display:inline-block;font-size:12.5px;font-weight:700;padding:1px 8px;border-radius:99px;margin-right:6px}
+.who.u{background:#ccfbf1;color:#134e4a}.who.a{background:#e0e7ff;color:#3730a3}.who.s{background:#f1f5f9;color:#334155}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0}
+.faq summary{font-weight:600;cursor:pointer}
+.faq details p{margin:8px 0 0}
+@media (max-width:560px){body{font-size:16px}.bub{max-width:96%}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Đọc giấy chứng nhận đăng kiểm, phù hiệu xe từ mã QR bằng trợ lý AI", "description": "Dán liên kết trong mã QR của giấy chứng nhận đăng kiểm hoặc phù hiệu xe vào cuộc trò chuyện, trợ lý AI đọc thông tin từ trang tra cứu mà mã QR dẫn tới qua TORITECH MCP. Chỉ đọc, không cần đăng nhập.", "inLanguage": "vi", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "url": "https://toritech.vn/du-an/doc-giay-chung-nhan-dang-kiem-phu-hieu-xe-tu-ma-qr-bang-tro-ly-ai.html", "author": {"@type": "Organization", "name": "TORITECH", "url": "https://toritech.vn/"}, "publisher": {"@type": "Organization", "name": "CÔNG TY TNHH TORITECH", "url": "https://toritech.vn/"}, "about": ["Kết nối AI qua MCP", "Giấy chứng nhận đăng kiểm", "Phù hiệu xe", "Tra cứu thông tin phương tiện"], "isPartOf": {"@type": "WebPage", "name": "Dự án MCP & AI Agent", "url": "https://toritech.vn/du-an-mcp-ai-agent.html"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Tôi có phải đăng nhập tài khoản nào để dùng module này không?", "acceptedAnswer": {"@type": "Answer", "text": "Không. Hai thao tác của module chỉ cần liên kết đọc được từ mã QR. Bạn chỉ cần trợ lý AI đã kết nối TORITECH MCP bằng mã kết nối của mình."}}, {"@type": "Question", "name": "Trợ lý AI có tự quét mã QR trong ảnh không?", "acceptedAnswer": {"@type": "Answer", "text": "Module nhận đầu vào là liên kết, không nhận ảnh. Cách chắc chắn nhất là quét mã bằng camera điện thoại, sao chép liên kết rồi dán vào cuộc trò chuyện."}}, {"@type": "Question", "name": "Kết quả có chứng minh giấy tờ là thật không?", "acceptedAnswer": {"@type": "Answer", "text": "Không tự động chứng minh. Module đọc nội dung trang mà liên kết dẫn tới. Bạn cần xem tên miền của liên kết có đúng trang tra cứu chính thức không và đối chiếu nội dung với giấy tờ, với cơ quan cấp khi cần."}}, {"@type": "Question", "name": "Module có gia hạn đăng kiểm hay cấp phù hiệu không?", "acceptedAnswer": {"@type": "Answer", "text": "Không. Module chỉ đọc. Không có thao tác đặt lịch, nộp hồ sơ, gia hạn hay sửa thông tin."}}]}</script>
+</head>
+<body>
+<!-- toritech:top -->
+<style>
+#tt-top,#tt-top :not(svg,svg *),#tt-foot,#tt-foot :not(svg,svg *){all:revert;box-sizing:border-box}
+#tt-top{display:block;width:100%;align-self:stretch;justify-self:stretch;grid-column:1/-1;margin:0;background:#0b1426;color:#e2e8f0;font:500 14px/1.4 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;border-bottom:1px solid #1e2a44;position:relative;z-index:2147483000}
+#tt-top .tt-in{max-width:1200px;margin:0 auto;padding:9px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#tt-top a{color:inherit;text-decoration:none}
+#tt-top .tt-brand{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.04em;color:#fff}
+#tt-top .tt-brand svg{width:26px;height:26px;display:block}
+#tt-top .tt-crumb{flex:1;min-width:0;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+#tt-top .tt-crumb a{color:#cbd5e1}#tt-top .tt-crumb a:hover{color:#22d3ee}
+#tt-top .tt-btn{display:inline-block;padding:6px 12px;border-radius:999px;border:1px solid #334155;font-size:13px;font-weight:600;white-space:nowrap}
+#tt-top .tt-btn:hover{border-color:#22d3ee;color:#22d3ee}
+#tt-top .tt-cta{background:#14b8a6;border-color:#14b8a6;color:#04201c}
+#tt-top .tt-cta:hover{background:#2dd4bf;color:#04201c}
+#tt-foot{display:block;width:100%;align-self:stretch;justify-self:stretch;grid-column:1/-1;margin:0;background:#0b1426;color:#cbd5e1;font:400 14px/1.55 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;position:relative;z-index:2}
+#tt-foot .tt-in{max-width:1200px;margin:0 auto;padding:32px 16px 22px}
+#tt-foot h2{margin:0 0 4px;font-size:20px;font-weight:700;color:#fff}
+#tt-foot .tt-sub{margin:0 0 18px;color:#94a3b8;font-size:13.5px}
+#tt-foot a{color:inherit;text-decoration:none}
+#tt-foot ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+#tt-foot li{margin:0;padding:0}
+#tt-foot li a{display:flex;gap:12px;align-items:flex-start;padding:10px;border:1px solid #1e2a44;border-radius:12px;background:#111c33;height:100%}
+#tt-foot li a:hover{border-color:#22d3ee}
+#tt-foot li img{width:112px;height:59px;object-fit:cover;border-radius:6px;flex:none;background:#1e2a44;display:block}
+#tt-foot li b{display:block;color:#fff;font-size:14px;font-weight:600;line-height:1.35}
+#tt-foot li small{display:block;color:#94a3b8;font-size:12px;margin-top:3px}
+#tt-foot .tt-more{display:inline-block;margin-top:16px;color:#22d3ee;font-weight:600}
+#tt-foot .tt-legal{margin-top:24px;padding-top:14px;border-top:1px solid #1e2a44;font-size:12.5px;color:#94a3b8;display:flex;gap:6px 16px;flex-wrap:wrap}
+#tt-foot .tt-legal a:hover{color:#22d3ee}
+@media print{#tt-top,#tt-foot{display:none}}
+</style>
+<div id="tt-top" role="banner"><div class="tt-in"><a class="tt-brand" href="../" aria-label="TORITECH – Trang chủ"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="tt-lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#14b8a6"/></linearGradient></defs><path d="M20 3l15 8.5v17L20 37 5 28.5v-17z" fill="url(#tt-lg)"/><path d="M20 3l15 8.5L20 20 5 11.5z" fill="#a5f3fc" opacity=".55"/><path d="M13 15h14M20 15v13" stroke="#062029" stroke-width="3.2" stroke-linecap="round"/></svg>TORITECH</a><nav class="tt-crumb" aria-label="Vị trí"><a href="../du-an.html">Dự án</a> / <a href="../du-an-mcp-ai-agent.html">MCP &amp; AI Agent</a> / Đọc giấy chứng nhận đăng kiểm, phù hiệu xe từ mã QR bằng trợ lý AI</nav><a class="tt-btn" href="../du-an-mcp-ai-agent.html">← Về hạng mục MCP &amp; AI Agent</a><a class="tt-btn tt-cta" href="../lien-he.html">Liên hệ</a></div></div>
+<!-- /toritech:top -->
+<a class="skip" href="#noi-dung">Bỏ qua tới nội dung</a>
+
+<main id="noi-dung">
+<div class="hero"><div class="wrap">
+  <span class="eyebrow">TORITECH MCP · Giấy chứng nhận đăng kiểm và phù hiệu xe</span>
+  <h1>Đọc giấy chứng nhận đăng kiểm, phù hiệu xe từ mã QR bằng trợ lý AI</h1>
+  <p>Dành cho người mua bán xe cũ, doanh nghiệp vận tải và người quản lý đội xe. Bạn quét mã QR in trên giấy chứng nhận đăng kiểm hoặc phù hiệu xe, dán liên kết vào cuộc trò chuyện, trợ lý AI đọc thông tin từ trang tra cứu mà mã QR dẫn tới và tóm tắt lại để bạn đối chiếu với tờ giấy đang cầm.</p>
+  <p>Module chỉ đọc và không cần đăng nhập tài khoản nào. Đây là một module của <a href="../toritech-mcp-huong-dan-ket-noi-tro-ly-ai-va-danh-sach-module.html">TORITECH MCP</a>, thuộc hướng kết nối AI với dịch vụ công.</p>
+  <div class="btns"><a class="btn p" href="../toritech-mcp-huong-dan-ket-noi-tro-ly-ai-va-danh-sach-module.html#cai-dat">Xem cách cài đặt</a><a class="btn s" href="../lien-he.html?topic=mcp">Trao đổi triển khai</a></div>
+</div></div>
+
+<section><div class="wrap">
+  <h2>Tình huống: một tờ giấy, một mã QR và câu hỏi "có khớp không?"</h2>
+  <p class="note">Tình huống giả định để minh hoạ.</p>
+  <p>Chị Lan đi xem một chiếc ô tô cũ. Người bán đưa giấy chứng nhận đăng kiểm, trên đó có mã QR. Chị quét mã, điện thoại mở ra một trang tra cứu đầy chữ nhỏ. Đứng giữa bãi xe, chị phải tự so từng dòng: biển số, số khung, hạn kiểm định, rồi tự đánh giá có gì bất thường.</p>
+  <p>Ở một doanh nghiệp vận tải nhỏ, anh Tùng nhận thêm năm xe thuê ngoài cho mùa cao điểm. Mỗi xe có phù hiệu kèm mã QR. Anh muốn biết phù hiệu của từng xe còn hiệu lực không, loại phù hiệu gì, trước khi xếp lịch chạy. Quét và đọc năm trang tra cứu, ghi chép lại, mất thời gian và dễ nhầm xe này với xe kia.</p>
+  <p>Cả hai cùng một nhu cầu: đọc nhanh nội dung mà mã QR dẫn tới, rồi đối chiếu với giấy tờ thật. Module này giúp trợ lý AI làm phần đọc và tóm tắt.</p>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <h2>Module làm được gì?</h2>
+  <p>Module nối trợ lý AI với trang tra cứu giấy tờ xe qua <b>MCP – Kết nối AI với công cụ, dữ liệu và ứng dụng</b>. MCP giúp AI kết nối với phần mềm, dữ liệu và công cụ bên ngoài để thực hiện các tác vụ theo quyền được cấp (tên đầy đủ: Model Context Protocol). Tại ngày viết, connector có đúng hai thao tác, cả hai đều là thao tác đọc:</p>
+  <ol class="steps">
+    <li><b>1. Tra cứu giấy chứng nhận đăng kiểm từ liên kết QR.</b> Đầu vào là liên kết đọc được khi quét mã QR trên giấy chứng nhận đăng kiểm. Trợ lý nhận lại thông tin mà trang tra cứu công bố cho giấy đó, rồi trình bày gọn để bạn so với tờ giấy.</li>
+    <li><b>2. Tra cứu phù hiệu xe từ liên kết QR.</b> Đầu vào là liên kết trong mã QR của phù hiệu. Trợ lý nhận lại thông tin phù hiệu mà trang tra cứu công bố và tóm tắt các điểm cần xem.</li>
+  </ol>
+  <p>Mỗi thao tác chỉ nhận một liên kết hợp lệ, dài tối đa 500 ký tự. Module không nhận ảnh, không đăng nhập, không đặt lịch, không gia hạn và không sửa dữ liệu. Mô tả của thao tác yêu cầu trợ lý chỉ gọi khi người dùng cho phép.</p>
+  <p>Nếu bạn cần tra hạn đăng kiểm, bảo hiểm hay giấy phép lái xe trên tài khoản giao thông của chính mình, hãy xem bài <a href="tra-cuu-giay-to-xe-va-giay-phep-lai-xe-bang-tro-ly-ai.html">tra cứu giấy tờ xe và giấy phép lái xe bằng trợ lý AI</a>. Hai module bổ sung cho nhau: một module đọc theo tài khoản, module này đọc theo tờ giấy đang có trong tay.</p>
+
+  <h3>Ví dụ hội thoại</h3>
+  <div class="chat" role="group" aria-label="Ví dụ hội thoại minh hoạ">
+    <div class="bub u">Đây là liên kết tôi quét được từ mã QR trên giấy chứng nhận đăng kiểm của xe đang xem mua: https://… Giấy ghi biển 51X-XXX.XX, hạn kiểm định tháng 9 năm sau. Kiểm tra giúp tôi có khớp không.</div>
+    <div class="tool">Tra cứu giấy chứng nhận đăng kiểm từ liên kết QR</div>
+    <div class="bub a">Trang tra cứu trả về giấy chứng nhận cho xe biển 51X-XXX.XX, hạn kiểm định khớp với tờ giấy chị đang cầm. Số khung trên trang kết thúc bằng …1234, chị nên so với số khung đóng trên xe. Liên kết dẫn tới tên miền … chị kiểm tra lại có đúng trang tra cứu chính thức không nhé.</div>
+    <div class="bub u">Còn đây là liên kết trên phù hiệu xe tải: https://…</div>
+    <div class="tool">Tra cứu phù hiệu xe từ liên kết QR</div>
+  </div>
+  <p class="note">Hội thoại minh hoạ, liên kết, biển số và kết quả là dữ liệu giả lập. Khung chữ nhỏ cho biết trợ lý gọi thao tác nào. Các mục thông tin thực tế phụ thuộc nội dung trang tra cứu nguồn.</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Cách hoạt động từng bước</h2>
+  <ol class="flow">
+    <li><span class="who u">Người dùng</span>Quét mã QR trên giấy chứng nhận đăng kiểm hoặc phù hiệu bằng camera điện thoại, sao chép liên kết và dán vào cuộc trò chuyện. Có thể kèm câu hỏi cụ thể: so biển số, xem hạn, xem loại phù hiệu.</li>
+    <li><span class="who a">Trợ lý AI</span>Nhận ra đây là giấy đăng kiểm hay phù hiệu, gọi đúng thao tác tra cứu. Việc bạn dán liên kết và yêu cầu kiểm tra là bước cho phép.</li>
+    <li><span class="who s">Máy chủ connector</span>Mở liên kết, đọc thông tin mà trang tra cứu trả về và chuyển lại cho trợ lý.</li>
+    <li><span class="who a">Trợ lý AI</span>Tóm tắt, chỉ ra điểm khớp hoặc chưa khớp với điều bạn mô tả, nhắc bạn kiểm tra tên miền của liên kết.</li>
+    <li><span class="who u">Người dùng</span>Tự đối chiếu với giấy tờ, với xe và quyết định: mua hay không, xếp xe chạy hay chưa.</li>
+  </ol>
+  <h3>Khi có lỗi thì sao</h3>
+  <p>Liên kết không đúng định dạng hoặc quá dài thì thao tác bị từ chối ngay, trợ lý nhờ bạn quét lại. Liên kết không dẫn tới trang tra cứu giấy tờ xe, hoặc trang nguồn chậm, bảo trì, đổi cấu trúc, thì trợ lý báo không đọc được và không đoán nội dung. Bạn có thể mở thẳng liên kết trên điện thoại để xem, hoặc thử lại sau.</p>
+
+  <h3>Dữ liệu đi qua đâu</h3>
+  <ol class="dflow" aria-label="Sơ đồ đường đi dữ liệu, giải thích bằng chữ ở đoạn ngay dưới">
+    <li><b>Người dùng</b><span>quét mã, dán liên kết</span></li>
+    <li><b>Nền tảng trợ lý AI</b><span>lưu hội thoại theo chính sách nhà cung cấp</span></li>
+    <li><b>Máy chủ TORITECH MCP</b><span>mở liên kết, đọc kết quả tra cứu</span></li>
+    <li><b>Trang tra cứu nguồn</b><span>nơi công bố thông tin giấy tờ</span></li>
+  </ol>
+  <p>Liên kết bạn dán đi qua nền tảng trợ lý AI đang dùng, tới máy chủ TORITECH MCP. Máy chủ mở liên kết trên trang tra cứu nguồn, nơi vẫn là nơi công bố dữ liệu gốc, rồi trả kết quả về trợ lý. Kết quả nằm trong lịch sử hội thoại theo chính sách của nhà cung cấp trợ lý đó.</p>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <h2>Lợi ích khi sử dụng</h2>
+  <h3>Ai hưởng lợi</h3>
+  <p><b>Người mua xe cũ</b> có thêm một bước kiểm tra nhanh tại chỗ, được nhắc những điểm nên so như biển số, số khung, hạn kiểm định. <b>Doanh nghiệp vận tải</b> và <b>người điều phối đội xe</b> đọc phù hiệu của nhiều xe trong một cuộc trò chuyện và nhờ trợ lý gom thành danh sách. <b>Nhân viên tiếp nhận xe</b> ở cơ sở dịch vụ có thể kiểm tra giấy tờ khách mang tới mà không phải đọc từng trang nhỏ trên điện thoại.</p>
+  <h3>Bớt bước nào</h3>
+  <p>Phần lặp lại là đọc trang tra cứu, tìm đúng dòng cần xem và ghi chép cho từng xe. Trợ lý làm phần đọc và tóm tắt. Bước quét mã, kiểm tra tên miền và quyết định cuối cùng vẫn là của bạn.</p>
+  <h3>Làm tay và dùng module khác nhau ở đâu</h3>
+  <div class="grid2">
+    <div class="card"><h4>Kiểm tra một xe đang xem mua</h4><p>Làm tay: quét mã, đọc trang tra cứu, tự so từng dòng. Dùng module: dán liên kết kèm điều giấy đang ghi, trợ lý chỉ ra chỗ khớp và chỗ cần xem lại.</p></div>
+    <div class="card"><h4>Nhận nhiều xe thuê ngoài</h4><p>Làm tay: mở từng trang, chép loại phù hiệu và thời hạn vào sổ. Dùng module: dán lần lượt các liên kết, nhờ trợ lý lập danh sách theo biển số.</p></div>
+    <div class="card"><h4>Giải thích cho người không quen</h4><p>Làm tay: tự hiểu các mục trên trang tra cứu. Dùng module: hỏi trợ lý mục nào nghĩa là gì, cần lưu ý gì trước khi ký hợp đồng.</p></div>
+  </div>
+  <p class="note">TORITECH chưa đo thời gian thực tế cho module này nên bài không nêu số phút tiết kiệm. Kết quả đo, khi có, sẽ được công bố ở trang benchmark riêng kèm phương pháp.</p>
+</div></section>
+
+<section id="bao-mat"><div class="wrap">
+  <h2>Bảo mật dữ liệu và căn cứ pháp luật</h2>
+  <p>Module này không cần đăng nhập, nên bạn không phải cung cấp tài khoản, mật khẩu hay số căn cước. Với các module khác của TORITECH MCP cần tài khoản, bạn luôn tự nhập trên biểu mẫu liên kết tài khoản, không gửi mật khẩu trong cuộc trò chuyện. Thông tin trên giấy chứng nhận đăng kiểm, phù hiệu như biển số, số khung có thể gắn với một chủ xe cụ thể, vì vậy chỉ tra giấy tờ bạn có quyền xem, ví dụ xe của mình, xe được người bán đưa cho kiểm tra hoặc xe doanh nghiệp quản lý. Cách TORITECH xử lý dữ liệu được nêu trong <a href="../chinh-sach-bao-mat-ai-mcp.html">Chính sách bảo mật AI/MCP</a> và <a href="../dieu-khoan-su-dung.html">Điều khoản sử dụng</a>.</p>
+  <p>Các văn bản dưới đây cần được sàng lọc theo cách dùng thực tế (cập nhật ngày 27/12/2026):</p>
+  <div class="grid2">
+    <div class="card law"><h3>Dữ liệu cá nhân</h3><p><a href="https://vanban.chinhphu.vn/?docid=214590&amp;pageid=27160" rel="noopener">Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15</a> và <a href="https://vanban.chinhphu.vn/?classid=1&amp;docid=216387&amp;pageid=27160" rel="noopener">Nghị định 356/2025/NĐ-CP</a>, hiệu lực từ 01/01/2026. Liên quan khi thông tin xe gắn được với một người cụ thể, nhất là khi doanh nghiệp lưu danh sách xe của bên khác.</p></div>
+    <div class="card law"><h3>Giao thông và vận tải đường bộ</h3><p><a href="https://thuvienphapluat.vn/van-ban/Giao-thong-Van-tai/Luat-trat-tu-an-toan-giao-thong-duong-bo-2024-so-36-2024-QH15-444251.aspx" rel="noopener">Luật Trật tự, an toàn giao thông đường bộ số 36/2024/QH15</a> quy định điều kiện xe tham gia giao thông, trong đó có kiểm định. <a href="https://chilinh.haiduong.gov.vn/vi-vn/2025/Documents/35-2024-qh15.pdf" rel="noopener">Luật Đường bộ số 35/2024/QH15</a> quy định hoạt động vận tải đường bộ, lĩnh vực dùng phù hiệu xe. Cả hai có hiệu lực từ 01/01/2025. Module chỉ đọc lại thông tin, không thay văn bản hay cơ quan có thẩm quyền.</p></div>
+    <div class="card law"><h3>An ninh mạng và dữ liệu</h3><p><a href="https://vanban.chinhphu.vn/?classid=1&amp;docid=216499&amp;pageid=27160" rel="noopener">Luật An ninh mạng số 116/2025/QH15</a> (hiệu lực 01/07/2026) và <a href="https://chinhphu.vn/?classid=1&amp;docid=212488&amp;pageid=27160&amp;typegroupid=3" rel="noopener">Luật Dữ liệu số 60/2024/QH15</a> (hiệu lực 01/07/2025). Liên quan tới cách truyền và lưu kết quả tra cứu.</p></div>
+    <div class="card law"><h3>Sắp có hiệu lực</h3><p><a href="https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/12/luat39.signed.pdf" rel="noopener">Luật An ninh dữ liệu số 39/2026/QH16</a> có hiệu lực từ 01/07/2027, chưa áp dụng tại thời điểm viết.</p></div>
+  </div>
+  <p class="note">Phần này giúp sàng lọc văn bản liên quan, không phải ý kiến pháp lý hay tuyên bố đã tuân thủ.</p>
+</div></section>
+
+<section class="alt" id="phan-bien"><div class="wrap">
+  <h2>Phản biện: có thật sự cần module này?</h2>
+  <div class="grid2">
+    <div class="card yes">
+      <h3>Vì sao nên dùng</h3>
+      <p>Mã QR đã có sẵn trên giấy tờ nhưng ít người đọc kỹ trang mà nó dẫn tới. Khi trợ lý tóm tắt và nhắc điểm cần so, việc đối chiếu trở thành thói quen thay vì bị bỏ qua.</p>
+      <p>Với đội xe, đọc nhiều phù hiệu trong một cuộc trò chuyện rồi nhận lại danh sách theo biển số giúp tránh nhầm giữa các xe.</p>
+      <p>Không cần đăng nhập và chỉ có thao tác đọc, nên module không chạm vào tài khoản hay dữ liệu của ai.</p>
+    </div>
+    <div class="card no">
+      <h3>Nếu không dùng thì sao</h3>
+      <p>Bạn vẫn quét mã và đọc trang tra cứu được, chỉ là tự làm. Khi vội, nhiều người chỉ nhìn tờ giấy mà không mở mã QR, hoặc mở ra nhưng không so số khung, hạn kiểm định. Sai sót kiểu đó thường chỉ lộ ra sau khi đã trả tiền hoặc đã cho xe chạy.</p>
+    </div>
+    <div class="card lim">
+      <h3>Giới hạn cần nói rõ</h3>
+      <p>Module đọc nội dung trang mà liên kết dẫn tới. Mã QR giả có thể dẫn tới trang giả, vì vậy bạn phải tự kiểm tra tên miền của liên kết; kết quả không tự động chứng minh giấy tờ là thật.</p>
+      <p>Phụ thuộc trang tra cứu nguồn: khi nguồn chậm, bảo trì hoặc đổi cấu trúc, module có thể lỗi hoặc không đọc được.</p>
+      <p>Cần trợ lý AI đã kết nối TORITECH MCP bằng mã kết nối hợp lệ. Module nhận liên kết, không nhận ảnh mã QR.</p>
+      <p>Không thay ý kiến của cơ quan cấp giấy, đơn vị kiểm định hay người có chuyên môn khi mua bán xe, ký hợp đồng vận tải.</p>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="disc" role="note" aria-label="Tuyên bố miễn trừ trách nhiệm">
+    <h2>Tuyên bố miễn trừ trách nhiệm</h2>
+    <ul>
+      <li>TORITECH không cam kết về tính sẵn sàng, tính chính xác hay tính liên tục của module và của dữ liệu lấy từ trang tra cứu nguồn.</li>
+      <li>Người dùng tự kiểm tra kết quả trước khi dùng cho việc quan trọng và tự chịu trách nhiệm về dữ liệu, giấy tờ và quyết định của mình.</li>
+      <li>Đây không phải sản phẩm hay dịch vụ chính thức của cơ quan nhà nước hay của nhà cung cấp nền tảng, trang tra cứu được kết nối.</li>
+      <li>Các tên gọi, nhãn hiệu được nhắc đến thuộc về chủ sở hữu tương ứng và chỉ dùng để mô tả chức năng.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="faq"><div class="wrap">
+  <h2>Câu hỏi thường gặp</h2>
+  <details><summary>Tôi có phải đăng nhập tài khoản nào để dùng module này không?</summary><p>Không. Hai thao tác của module chỉ cần liên kết đọc được từ mã QR. Bạn chỉ cần trợ lý AI đã kết nối TORITECH MCP bằng mã kết nối của mình.</p></details>
+  <details><summary>Trợ lý AI có tự quét mã QR trong ảnh không?</summary><p>Module nhận đầu vào là liên kết, không nhận ảnh. Cách chắc chắn nhất là quét mã bằng camera điện thoại, sao chép liên kết rồi dán vào cuộc trò chuyện.</p></details>
+  <details><summary>Kết quả có chứng minh giấy tờ là thật không?</summary><p>Không tự động chứng minh. Module đọc nội dung trang mà liên kết dẫn tới. Bạn cần xem tên miền của liên kết có đúng trang tra cứu chính thức không và đối chiếu nội dung với giấy tờ, với cơ quan cấp khi cần.</p></details>
+  <details><summary>Module có gia hạn đăng kiểm hay cấp phù hiệu không?</summary><p>Không. Module chỉ đọc. Không có thao tác đặt lịch, nộp hồ sơ, gia hạn hay sửa thông tin.</p></details>
+  <p style="margin-top:14px">Xem thêm: <a href="../toritech-mcp-huong-dan-ket-noi-tro-ly-ai-va-danh-sach-module.html">danh sách module TORITECH MCP</a> và bài <a href="tra-cuu-giay-to-xe-va-giay-phep-lai-xe-bang-tro-ly-ai.html">tra cứu giấy tờ xe và giấy phép lái xe bằng trợ lý AI</a>.</p>
+</div></section>
+
+<section class="alt" id="hop-tac"><div class="wrap">
+  <div class="cta">
+    <h2>Bắt đầu dùng hoặc trao đổi triển khai</h2>
+    <p>Xem hướng dẫn kết nối trợ lý AI với TORITECH MCP, hoặc liên hệ TORITECH nếu doanh nghiệp vận tải muốn đưa việc kiểm tra giấy tờ xe vào quy trình tiếp nhận xe.</p>
+    <div class="btns">
+      <a class="btn p" href="../toritech-mcp-huong-dan-ket-noi-tro-ly-ai-va-danh-sach-module.html#cai-dat">Xem cách cài đặt</a>
+      <a class="btn s" href="../lien-he.html?topic=mcp">Trao đổi triển khai</a>
+    </div>
+  </div>
+</div></section>
+
+</main>
+<!-- toritech:foot -->
+<div id="tt-foot" role="contentinfo"><div class="tt-in"><h2>Cùng hạng mục: MCP &amp; AI Agent</h2><p class="tt-sub">Các dự án và hồ sơ khác của TORITECH trong hạng mục này.</p><ul><li><a href="van-thu-so-vi-pham-giao-thong.html"><img src="../assets/img/du-an/thumb/van-thu-so-vi-pham-giao-thong.webp" alt="" loading="lazy" width="112" height="59"><span><b>Văn thư số xử lý vi phạm giao thông</b><small>Mô phỏng 2.5D</small></span></a></li><li><a href="dvc-connector-ai.html"><img src="../assets/img/du-an/thumb/dvc-connector-ai.webp" alt="" loading="lazy" width="112" height="59"><span><b>Tra cứu, tải C12 BHXH bằng trợ lý AI – connector Dịch vụ công</b><small>Trang sản phẩm</small></span></a></li><li><a href="claude-van-hanh-nhan-tin-cskh-mcp.html"><img src="../assets/img/du-an/thumb/claude-van-hanh-nhan-tin-cskh-mcp.webp" alt="" loading="lazy" width="112" height="59"><span><b>Lên chiến dịch chăm sóc khách hàng đa kênh với trợ lý AI, dữ liệu vẫn ở CRM</b><small>Mô phỏng 2.5D</small></span></a></li><li><a href="tro-ly-ai-van-hanh-nen-tang-nhan-tin-sms-vmg.html"><img src="../assets/img/du-an/thumb/tro-ly-ai-van-hanh-nen-tang-nhan-tin-sms-vmg.webp" alt="" loading="lazy" width="112" height="59"><span><b>Trợ lý AI hỗ trợ vận hành Nền tảng nhắn tin SMS của VMG</b><small>Trang sản phẩm</small></span></a></li><li><a href="tu-dong-ban-bao-hiem-xe-qua-zalo.html"><img src="../assets/img/du-an/thumb/tu-dong-ban-bao-hiem-xe-qua-zalo.webp" alt="" loading="lazy" width="112" height="59"><span><b>Tự động bán bảo hiểm xe qua Zalo</b><small>Trang sản phẩm</small></span></a></li><li><a href="tro-ly-giao-thong-bao-hiem-tnds.html"><img src="../assets/img/du-an/thumb/tro-ly-giao-thong-bao-hiem-tnds.webp" alt="" loading="lazy" width="112" height="59"><span><b>Tặng gói trợ lý giao thông kèm bảo hiểm TNDS ô tô, xe máy</b><small>Mô hình tương tác</small></span></a></li><li><a href="ai-ho-tro-thu-tuc-hanh-chinh-cong.html"><img src="../assets/img/du-an/thumb/ai-ho-tro-thu-tuc-hanh-chinh-cong.webp" alt="" loading="lazy" width="112" height="59"><span><b>Mô hình AI hỗ trợ thủ tục hành chính công</b><small>Mô hình tương tác</small></span></a></li><li><a href="tro-ly-dong-hanh-tinh-than.html"><img src="../assets/img/du-an/thumb/tro-ly-dong-hanh-tinh-than.webp" alt="" loading="lazy" width="112" height="59"><span><b>Trợ lý AI đồng hành tinh thần cho người đi làm</b><small>Mô hình tương tác</small></span></a></li><li><a href="cong-chuyen-tiep-thong-bao-thue.html"><img src="../assets/img/du-an/thumb/cong-chuyen-tiep-thong-bao-thue.webp" alt="" loading="lazy" width="112" height="59"><span><b>Cổng chuyển tiếp thông báo thuế lên ứng dụng ngân hàng, ví điện tử</b><small>Mô hình tương tác</small></span></a></li><li><a href="tro-ly-ai-thue-ho-kinh-doanh.html"><img src="../assets/img/du-an/thumb/tro-ly-ai-thue-ho-kinh-doanh.webp" alt="" loading="lazy" width="112" height="59"><span><b>Trợ lý AI thuế cho hộ kinh doanh: nhắc hạn, tổng hợp doanh thu, chuẩn bị tờ khai</b><small>Mô hình tương tác</small></span></a></li><li><a href="dang-ky-kenh-nhan-thong-bao-dong-y-ky-so.html"><img src="../assets/img/du-an/thumb/dang-ky-kenh-nhan-thong-bao-dong-y-ky-so.webp" alt="" loading="lazy" width="112" height="59"><span><b>Đăng ký kênh nhận thông báo với sự đồng ý ký số, rút đồng ý trong 24 giờ</b><small>Mô hình tương tác</small></span></a></li><li><a href="dieu-phoi-lich-dang-kiem-khi-thai-xe-may.html"><img src="../assets/img/du-an/thumb/dieu-phoi-lich-dang-kiem-khi-thai-xe-may.webp" alt="" loading="lazy" width="112" height="59"><span><b>Điều phối lịch đăng kiểm ô tô và kiểm định khí thải xe máy, có AI Agent đặt lịch thay chủ xe</b><small>Mô hình tương tác</small></span></a></li><li><a href="doi-soat-hoa-don-dau-vao.html"><img src="../assets/img/du-an/thumb/doi-soat-hoa-don-dau-vao.webp" alt="" loading="lazy" width="112" height="59"><span><b>Trợ lý AI đối soát hoá đơn điện tử đầu vào với sổ mua hàng</b><small>Mô hình tương tác</small></span></a></li><li><a href="ke-toan-ai-mcp.html"><img src="../assets/img/du-an/thumb/ke-toan-ai-mcp.webp" alt="" loading="lazy" width="112" height="59"><span><b>Kế toán AI trên phần mềm MISA: chủ doanh nghiệp duyệt sổ sách trên điện thoại</b><small>Mô hình tương tác</small></span></a></li><li><a href="dvc-dvcbaohiemxahoi.html"><img src="../assets/img/du-an/thumb/dvc-dvcbaohiemxahoi.webp" alt="" loading="lazy" width="112" height="59"><span><b>Tra cứu và tải thông báo C12 BHXH bằng trợ lý AI</b><small>Trang sản phẩm</small></span></a></li><li><a href="dvc-misaketoan.html"><img src="../assets/img/du-an/thumb/dvc-misaketoan.webp" alt="" loading="lazy" width="112" height="59"><span><b>Hỏi số liệu tổng quan tài chính MISA Kế toán bằng trợ lý AI</b><small>Trang sản phẩm</small></span></a></li><li><a href="dvc-office365email.html"><img src="../assets/img/du-an/thumb/dvc-office365email.webp" alt="" loading="lazy" width="112" height="59"><span><b>Đọc, lọc và soạn email Microsoft 365 bằng trợ lý AI</b><small>Trang sản phẩm</small></span></a></li><li><a href="dvc-contentgenerator-phuong-an-ky-thuat.html"><img src="../assets/img/du-an/thumb/dvc-contentgenerator-phuong-an-ky-thuat.webp" alt="" loading="lazy" width="112" height="59"><span><b>Soạn phương án kỹ thuật dự án CNTT theo quy chuẩn bằng trợ lý AI</b><small>Trang sản phẩm</small></span></a></li><li><a href="quy-chuan-trinh-bay-ban-phuong-an-ky-thuat-du-an.html"><img src="../assets/img/du-an/thumb/quy-chuan-trinh-bay-ban-phuong-an-ky-thuat-du-an.webp" alt="" loading="lazy" width="112" height="59"><span><b>Quy chuẩn trình bày bản phương án kỹ thuật dự án (HTML5) và căn cứ pháp lý</b><small>Trang sản phẩm</small></span></a></li><li><a href="dvc-portalvmg.html"><img src="../assets/img/du-an/thumb/dvc-portalvmg.webp" alt="" loading="lazy" width="112" height="59"><span><b>Tra cứu số dư, lịch sử tin nhắn SMS và nhà mạng bằng trợ lý AI</b><small>Trang sản phẩm</small></span></a></li><li><a href="toripal-goc-nghi-cham-soc-tinh-than-nhan-vien.html"><img src="../assets/img/du-an/thumb/toripal-goc-nghi-cham-soc-tinh-than-nhan-vien.webp" alt="" loading="lazy" width="112" height="59"><span><b>ToriPal – góc nghỉ chăm sóc tinh thần nhân viên bằng AI</b><small>Mô hình tương tác</small></span></a></li><li><a href="mo-hinh-cong-chuyen-tiep-van-ban-thong-bao-da-kenh.html"><img src="../assets/img/du-an/thumb/mo-hinh-cong-chuyen-tiep-van-ban-thong-bao-da-kenh.webp" alt="" loading="lazy" width="112" height="59"><span><b>Gửi văn bản thông báo đến người dân qua ví điện tử và ngân hàng số</b><small>Đề xuất kiến trúc</small></span></a></li><li><a href="dvc-gptcontentwriter-soan-bai-dang-theo-nganh-bang-tro-ly-ai.html"><img src="../assets/img/du-an/thumb/dvc-gptcontentwriter-soan-bai-dang-theo-nganh-bang-tro-ly-ai.webp" alt="" loading="lazy" width="112" height="59"><span><b>Soạn bài đăng theo ngành đăng kiểm, bảo dưỡng xe, bảo hiểm bằng trợ lý AI</b><small>Trang sản phẩm</small></span></a></li><li><a href="tra-cuu-giay-to-xe-va-giay-phep-lai-xe-bang-tro-ly-ai.html"><img src="../assets/img/du-an/thumb/tra-cuu-giay-to-xe-va-giay-phep-lai-xe-bang-tro-ly-ai.webp" alt="" loading="lazy" width="112" height="59"><span><b>Tra cứu giấy tờ xe và giấy phép lái xe bằng trợ lý AI</b><small>Trang sản phẩm</small></span></a></li></ul><h2 style="margin-top:28px">Khám phá hạng mục liên quan</h2><p class="tt-sub">Một số dự án ở lĩnh vực khác có thể bổ trợ cho bài toán này.</p><ul><li><a href="kien-truc-du-lieu-dang-kiem.html"><img src="../assets/img/du-an/thumb/kien-truc-du-lieu-dang-kiem.webp" alt="" loading="lazy" width="112" height="59"><span><b>Kiến trúc dữ liệu đăng kiểm cho Đô thị thông minh</b><small>AI Vision &amp; VMS · Mô hình tương tác</small></span></a></li><li><a href="dat-lich-da-kenh-phan-tan.html"><img src="../assets/img/du-an/thumb/dat-lich-da-kenh-phan-tan.webp" alt="" loading="lazy" width="112" height="59"><span><b>Mở đặt lịch qua ngân hàng, ví điện tử với một sổ chỗ chung</b><small>Đặt lịch &amp; Điều phối · Đề xuất kiến trúc</small></span></a></li><li><a href="tran-bong-da-mo-phong-ngau-nhien-binh-luan-tieng-viet.html"><img src="../assets/img/du-an/thumb/tran-bong-da-mo-phong-ngau-nhien-binh-luan-tieng-viet.webp" alt="" loading="lazy" width="112" height="59"><span><b>Trận bóng đá mô phỏng ngẫu nhiên có bình luận tiếng Việt</b><small>Game &amp; Giải trí · Ứng dụng web</small></span></a></li></ul><a class="tt-more" href="../du-an-mcp-ai-agent.html">Xem toàn bộ hạng mục MCP &amp; AI Agent →</a><div class="tt-legal"><span>© CÔNG TY TNHH TORITECH · MST 0317545179</span><span>Hotline/Zalo <a href="tel:+84343902960">0343 902 960</a> · <a href="mailto:chau.nguyen@toritech.vn">chau.nguyen@toritech.vn</a></span><a href="../">Trang chủ</a><a href="../du-an.html">Tất cả dự án</a><a href="../lien-he.html">Liên hệ</a><a href="../chinh-sach-bao-ve-du-lieu-ca-nhan.html">Bảo vệ dữ liệu cá nhân</a></div></div></div><script>(function(){function fit(){var W=document.documentElement.clientWidth;["tt-top","tt-foot"].forEach(function(id){var e=document.getElementById(id);if(!e)return;e.style.marginLeft="0";e.style.width="";var r=e.getBoundingClientRect();if(Math.abs(r.left)>.5||Math.abs(r.width-W)>.5){e.style.marginLeft=(-r.left)+"px";e.style.width=W+"px";e.style.maxWidth="none"}});var t=document.getElementById("tt-top");if(t){t.style.marginTop="0";var y=t.getBoundingClientRect().top+(window.scrollY||0);if(y>.5)t.style.marginTop=(-y)+"px"}}fit();addEventListener("resize",fit);addEventListener("load",fit)})();</script>
+<!-- /toritech:foot -->
+</body>
+</html>

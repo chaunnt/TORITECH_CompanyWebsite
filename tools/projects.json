@@ -335,6 +335,15 @@
       "desc": "Chủ xe hỏi trợ lý AI về danh sách xe, giấy đăng ký, hạn đăng kiểm, bảo hiểm, giấy phép lái xe và lịch sử vi phạm trên tài khoản giao thông của chính mình. Chỉ đọc; người dùng tự nhập tài khoản trên biểu mẫu liên kết, trợ lý không thấy mật khẩu.",
       "kind": "Trang sản phẩm",
       "date": "2026-12-26"
+    },
+    {
+      "artifact_slug": "mcp-qr-xe",
+      "href": "du-an/doc-giay-chung-nhan-dang-kiem-phu-hieu-xe-tu-ma-qr-bang-tro-ly-ai.html",
+      "cat": "mcp",
+      "title": "Đọc giấy chứng nhận đăng kiểm, phù hiệu xe từ mã QR bằng trợ lý AI",
+      "desc": "Dán liên kết trong mã QR của giấy chứng nhận đăng kiểm hoặc phù hiệu xe, trợ lý AI đọc thông tin từ trang tra cứu và tóm tắt để bạn đối chiếu với giấy tờ. Qua TORITECH MCP, chỉ đọc, không cần đăng nhập.",
+      "kind": "Trang sản phẩm",
+      "date": "2026-12-27"
     }
   ],
   "docs": [],
@@ -418,6 +427,11 @@
       "artifact_slug": "22cd1aea-7a45-4cfc-9d95-17dec5828d33",
       "title": "Phân loại API TTDK cho connector công khai",
       "reason": "tài liệu làm việc nội bộ dạng bảng tính (phân loại API cho connector), không phải mô hình/dự án trình bày"
+    },
+    {
+      "artifact_slug": "776f9015-4bff-4df2-bc14-2f9c848a4908",
+      "title": "100 sản phẩm",
+      "reason": "danh mục sản phẩm lấy từ sàn thương mại điện tử bên thứ ba (tên, giá, ảnh hàng hoá của các hãng) – quảng bá thuần cho bên thứ ba, không phải mô hình/dự án của công ty"
     }
   ]
 }
