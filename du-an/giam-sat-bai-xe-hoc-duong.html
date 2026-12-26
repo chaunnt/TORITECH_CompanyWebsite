@@ -3,17 +3,15 @@
 <head>
 <meta charset="utf-8">
 <!-- toritech:meta -->
-<meta name="description" content="Cổng trường kết hợp trụ ETC và camera AI nhận dạng biển số: tự động tra cứu đăng ký xe, ghi nhận lịch sử ra vào và cảnh báo phương tiện vi phạm. Dữ liệu minh hoạ."><link rel="canonical" href="https://toritech.vn/du-an/giam-sat-bai-xe-hoc-duong.html">
+<meta name="description" content="Mô hình đề xuất cho nhà trường: nhận dạng biển số ở cổng bãi xe, đối chiếu xe học sinh đã đăng ký, đề xuất nhắc phụ huynh; cán bộ duyệt trước mọi xử lý."><link rel="canonical" href="https://toritech.vn/du-an/giam-sat-bai-xe-hoc-duong.html">
 <link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml">
 <meta property="og:type" content="article"><meta property="og:site_name" content="TORITECH"><meta property="og:locale" content="vi_VN">
-<meta property="og:title" content="Giám sát bãi giữ xe học đường – AI Vision &amp; VMS | TORITECH"><meta property="og:description" content="Cổng trường kết hợp trụ ETC và camera AI nhận dạng biển số: tự động tra cứu đăng ký xe, ghi nhận lịch sử ra vào và cảnh báo phương tiện vi phạm. Dữ liệu minh hoạ."><meta property="og:url" content="https://toritech.vn/du-an/giam-sat-bai-xe-hoc-duong.html">
+<meta property="og:title" content="Kiểm soát xe ra vào bãi giữ xe trường học bằng camera nhận dạng biển số – AI Vision &amp; VMS | TORITECH"><meta property="og:description" content="Mô hình đề xuất cho nhà trường: nhận dạng biển số ở cổng bãi xe, đối chiếu xe học sinh đã đăng ký, đề xuất nhắc phụ huynh; cán bộ duyệt trước mọi xử lý."><meta property="og:url" content="https://toritech.vn/du-an/giam-sat-bai-xe-hoc-duong.html">
 <meta property="og:image" content="https://toritech.vn/assets/img/du-an/giam-sat-bai-xe-hoc-duong.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Giám sát bãi giữ xe học đường – AI Vision &amp; VMS | TORITECH"><meta name="twitter:description" content="Cổng trường kết hợp trụ ETC và camera AI nhận dạng biển số: tự động tra cứu đăng ký xe, ghi nhận lịch sử ra vào và cảnh báo phương tiện vi phạm. Dữ liệu minh hoạ."><meta name="twitter:image" content="https://toritech.vn/assets/img/du-an/giam-sat-bai-xe-hoc-duong.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Kiểm soát xe ra vào bãi giữ xe trường học bằng camera nhận dạng biển số – AI Vision &amp; VMS | TORITECH"><meta name="twitter:description" content="Mô hình đề xuất cho nhà trường: nhận dạng biển số ở cổng bãi xe, đối chiếu xe học sinh đã đăng ký, đề xuất nhắc phụ huynh; cán bộ duyệt trước mọi xử lý."><meta name="twitter:image" content="https://toritech.vn/assets/img/du-an/giam-sat-bai-xe-hoc-duong.jpg">
 <!-- /toritech:meta -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mô hình giám sát bãi xe học đường</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>Kiểm soát xe ra vào bãi giữ xe trường học | TORITECH</title>
 <style>
 :root{--bg:#0b1220;--panel:#121b2f;--panel2:#18233b;--line:#25324f;--text:#e7edf7;--muted:#93a3c0;--ok:#22c55e;--warn:#f59e0b;--bad:#ef4444;--acc:#38bdf8;--rec:#dc2626}
 *{box-sizing:border-box}
@@ -72,15 +70,29 @@ ol.steps li.warnc.active{border-color:var(--warn)} ol.steps li.warnc.active .n{b
 @media (max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}}
 .st{background:#0e1628;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
 .st b{display:block;font-size:20px}.st span{color:var(--muted);font-size:12px}
-table{width:100%;min-width:600px;border-collapse:collapse;font-size:13px}
-th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line)}
-th{color:var(--muted);font-weight:600;font-size:12px}
+.hlist{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.hlist li{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#0e1628;font-size:13px}
+.hlist .tm{color:var(--muted);font-variant-numeric:tabular-nums}
 .pill{display:inline-block;white-space:nowrap;padding:2px 8px;border-radius:99px;font-size:11.5px;font-weight:700}
 .pill.ok{background:#14532d;color:#bbf7d0}.pill.bad{background:#7f1d1d;color:#fecaca}.pill.etc{background:#0c4a6e;color:#bae6fd}.pill.warn{background:#78350f;color:#fde68a}.pill.rec{background:#450a0a;color:#fca5a5;border:1px solid #dc2626}
-tr.new{animation:slide .5s ease}
+li.new{animation:slide .5s ease}
 .foot{color:var(--muted);font-size:12px;margin-top:14px}
-.scroll{overflow-x:auto}
+.status{background:#10203a;border:1px solid var(--line);border-radius:10px;padding:8px 12px;color:var(--text)!important}
+.status a,.art a{color:var(--acc)}
+.art{max-width:900px;margin:34px auto 0;font-size:16px;line-height:1.65}
+.art h2{font-size:clamp(20px,2.6vw,25px);line-height:1.3;margin:34px 0 10px}
+.art h3{font-size:17px;margin:18px 0 6px}
+.art p{margin:0 0 12px}
+.art .note{color:var(--muted);font-size:14px}
+.art .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:12px 0}
+.art .c{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.art .c h3{margin-top:0}.art .c p:last-child{margin-bottom:0}
+.art ol.flow{margin:10px 0;padding-left:22px}.art ol.flow li{margin-bottom:8px}
+.art .who{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;background:#1d2c4c;color:#bae6fd;margin-right:6px}
+a:focus-visible,.btn:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
 </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Kiểm soát xe ra vào bãi giữ xe trường học, nhắc nhở đúng người khi xe không phù hợp","description":"Mô hình đề xuất cho nhà trường: nhận dạng biển số ở cổng bãi xe, đối chiếu xe học sinh đã đăng ký, đề xuất nhắc phụ huynh; cán bộ duyệt trước mọi xử lý.","inLanguage":"vi","dateModified":"2026-12-27","url":"https://toritech.vn/du-an/giam-sat-bai-xe-hoc-duong.html","author":{"@type":"Organization","name":"TORITECH","url":"https://toritech.vn/"},"publisher":{"@type":"Organization","name":"CÔNG TY TNHH TORITECH","url":"https://toritech.vn/"},"about":["Camera nhận dạng biển số","An toàn giao thông học đường","Bãi giữ xe trường học"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Hệ thống có tự phạt hay tự báo cơ quan chức năng không?","acceptedAnswer":{"@type":"Answer","text":"Không. Hệ thống chỉ ghi nhận và lập đề xuất. Cán bộ nhà trường duyệt trước mọi thông báo; xử phạt thuộc thẩm quyền cơ quan nhà nước."}},{"@type":"Question","name":"Xe không dán thẻ thu phí tự động có vào được không?","acceptedAnswer":{"@type":"Answer","text":"Có. Camera nhận dạng biển số thay thế; thẻ chỉ giúp nhận diện nhanh hơn khi có thoả thuận với đơn vị phát hành thẻ."}},{"@type":"Question","name":"Dữ liệu học sinh được lưu bao lâu, ai xem được?","acceptedAnswer":{"@type":"Answer","text":"Do nhà trường quyết định và công bố khi triển khai, có sự đồng ý của cha mẹ hoặc người giám hộ; mô hình đề xuất chỉ cán bộ được phân quyền xem."}}]}</script>
 </head>
 <body>
 <!-- toritech:top -->
@@ -114,103 +126,154 @@ tr.new{animation:slide .5s ease}
 #tt-foot .tt-legal a:hover{color:#22d3ee}
 @media print{#tt-top,#tt-foot{display:none}}
 </style>
-<div id="tt-top" role="banner"><div class="tt-in"><a class="tt-brand" href="../" aria-label="TORITECH – Trang chủ"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="tt-lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#14b8a6"/></linearGradient></defs><path d="M20 3l15 8.5v17L20 37 5 28.5v-17z" fill="url(#tt-lg)"/><path d="M20 3l15 8.5L20 20 5 11.5z" fill="#a5f3fc" opacity=".55"/><path d="M13 15h14M20 15v13" stroke="#062029" stroke-width="3.2" stroke-linecap="round"/></svg>TORITECH</a><nav class="tt-crumb" aria-label="Vị trí"><a href="../du-an.html">Dự án</a> / <a href="../du-an-ai-vision-vms.html">AI Vision &amp; VMS</a> / Giám sát bãi giữ xe học đường</nav><a class="tt-btn" href="../du-an-ai-vision-vms.html">← Về hạng mục AI Vision &amp; VMS</a><a class="tt-btn tt-cta" href="../lien-he.html">Liên hệ</a></div></div>
+<div id="tt-top" role="banner"><div class="tt-in"><a class="tt-brand" href="../" aria-label="TORITECH – Trang chủ"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="tt-lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#14b8a6"/></linearGradient></defs><path d="M20 3l15 8.5v17L20 37 5 28.5v-17z" fill="url(#tt-lg)"/><path d="M20 3l15 8.5L20 20 5 11.5z" fill="#a5f3fc" opacity=".55"/><path d="M13 15h14M20 15v13" stroke="#062029" stroke-width="3.2" stroke-linecap="round"/></svg>TORITECH</a><nav class="tt-crumb" aria-label="Vị trí"><a href="../du-an.html">Dự án</a> / <a href="../du-an-ai-vision-vms.html">AI Vision &amp; VMS</a> / Kiểm soát xe ra vào bãi giữ xe trường học bằng camera nhận dạng biển số</nav><a class="tt-btn" href="../du-an-ai-vision-vms.html">← Về hạng mục AI Vision &amp; VMS</a><a class="tt-btn tt-cta" href="../lien-he.html">Liên hệ</a></div></div>
 <!-- /toritech:top -->
 <div class="wrap">
 <header>
-  <div class="tag">Mô hình 2.5D · Trụ ETC + Camera AI + CSDL đăng ký xe</div>
-  <h1>Giám sát bãi giữ xe học đường</h1>
-  <p>Xe chạy qua trụ ETC tại cổng không cần dừng: quét thẻ ETC + nhận dạng biển số, tự động tra cứu dữ liệu đăng ký xe và gửi cảnh báo khi phát hiện vi phạm.</p>
+  <div class="tag">Mô hình đề xuất · An toàn giao thông học đường</div>
+  <h1>Kiểm soát xe ra vào bãi giữ xe trường học, nhắc nhở đúng người khi xe không phù hợp</h1>
+  <p>Dành cho ban giám hiệu, bộ phận bảo vệ và phụ huynh. Ở cổng bãi giữ xe, camera nhận dạng biển số (và đầu đọc thẻ thu phí tự động nếu xe có thẻ) ghi nhận xe vào mà không cần dừng, đối chiếu với danh sách xe học sinh đã đăng ký gửi, rồi đề xuất nhắc nhở khi xe không phù hợp độ tuổi hoặc hết hạn đăng kiểm, bảo hiểm. Cán bộ nhà trường xem và duyệt trước khi gửi bất kỳ thông báo nào.</p>
+  <p class="status"><b>Trạng thái:</b> mô hình đề xuất, chưa triển khai. Cảnh 2.5D bên dưới là mô phỏng với dữ liệu giả lập; mọi nội dung chính có sẵn bằng chữ ở các phần sau. <a href="#giai-phap">Đọc giải pháp</a> · <a href="../lien-he.html?topic=vision">Trao đổi triển khai</a></p>
 </header>
 
 <div class="stage">
-  <div class="capbar"><div class="capdot" id="capdot"></div><div id="cap">Đang khởi tạo…</div></div>
-  <canvas id="cv"></canvas>
+  <div class="capbar"><div class="capdot" id="capdot"></div><div id="cap">Mô phỏng: xe đi qua cổng, camera đọc biển số, đối chiếu danh sách, đề xuất chờ cán bộ duyệt</div></div>
+  <canvas id="cv" role="img" aria-label="Mô phỏng 2.5D cổng bãi giữ xe trường học: xe đi qua cổng, camera đọc biển số, hệ thống đối chiếu danh sách xe đã đăng ký và đưa đề xuất nhắc nhở vào hàng chờ cán bộ duyệt. Nội dung được mô tả bằng chữ ở phần Giải pháp và Quy trình."></canvas>
   <div class="controls" id="ctrls">
-    <button class="btn" data-k="ok"><span class="d" style="background:var(--ok)"></span>Luồng cơ bản</button>
-    <button class="btn" data-k="v1"><span class="d" style="background:var(--bad)"></span>VP1 · Mô tô phân khối lớn</button>
-    <button class="btn" data-k="v2"><span class="d" style="background:var(--rec)"></span>VP2 · Tái phạm → phạt nguội</button>
-    <button class="btn" data-k="v3"><span class="d" style="background:var(--warn)"></span>VP3 · Ô tô hết hạn ĐK/BH</button>
-    <button class="btn" data-k="v4"><span class="d" style="background:#0ea5e9"></span>Chưa có thẻ ETC</button>
+    <button class="btn" data-k="ok" aria-pressed="false"><span class="d" style="background:var(--ok)"></span>Luồng cơ bản</button>
+    <button class="btn" data-k="v1" aria-pressed="false"><span class="d" style="background:var(--bad)"></span>Học sinh đi mô tô trên 50 cm³</button>
+    <button class="btn" data-k="v2" aria-pressed="false"><span class="d" style="background:var(--rec)"></span>Lần thứ ba → hồ sơ chờ duyệt</button>
+    <button class="btn" data-k="v3" aria-pressed="false"><span class="d" style="background:var(--warn)"></span>Ô tô hết hạn đăng kiểm, bảo hiểm</button>
+    <button class="btn" data-k="v4" aria-pressed="false"><span class="d" style="background:#0ea5e9"></span>Xe chưa đăng ký gửi</button>
     <div class="spacer"></div>
-    <button class="btn" id="replay">⟲ Chạy lại</button>
-    <button class="btn" id="auto">▶ Tự động</button>
+    <button class="btn" id="replay">Chạy lại</button>
+    <button class="btn" id="auto">Tự chạy</button>
     <button class="btn" id="spd">Tốc độ 1×</button>
   </div>
 </div>
 
 <div class="grid">
-  <section class="card"><h3>Các bước xử lý</h3><ol class="steps" id="steps"></ol></section>
-  <section class="card"><h3>Kết quả tra cứu CSDL đăng ký xe / CSGT</h3><div id="lookup" class="lk"></div></section>
-  <section class="card"><h3>Thông báo đã gửi</h3><div id="notifs" class="notifs"></div></section>
+  <section class="card"><h3>Các bước xử lý</h3><ol class="steps" id="steps"><li><span class="n">1</span><span>Xe đến cổng bãi giữ xe</span></li><li><span class="n">2</span><span>Camera đọc biển số (ô tô có thẻ thu phí tự động thì đọc thêm thẻ)</span></li><li><span class="n">3</span><span>Đối chiếu danh sách xe đã đăng ký gửi tại trường</span></li><li><span class="n">4</span><span>Xe phù hợp: chỉ ghi nhận. Không phù hợp: lập đề xuất</span></li><li><span class="n">5</span><span>Cán bộ nhà trường duyệt trước khi gửi thông báo</span></li></ol></section>
+  <section class="card"><h3>Kết quả đối chiếu thông tin xe</h3><div id="lookup" class="lk"><div class="placeholder">Bật JavaScript để xem từng kịch bản; nội dung đầy đủ có ở phần Giải pháp bên dưới.</div></div></section>
+  <section class="card"><h3>Thông báo sau khi cán bộ duyệt</h3><div id="notifs" class="notifs"><div class="placeholder">Chỉ gửi sau khi cán bộ duyệt.</div></div></section>
 </div>
 
 <section class="card" style="margin-top:12px">
-  <h3>Lịch sử ra vào bãi xe · hôm nay</h3>
+  <h3>Lịch sử ra vào bãi xe · dữ liệu giả lập</h3>
   <div class="stats">
-    <div class="st"><b id="sTotal">0</b><span>Lượt xe vào</span></div>
-    <div class="st"><b id="sOk" style="color:#4ade80">0</b><span>Hợp lệ</span></div>
-    <div class="st"><b id="sWarn" style="color:#fbbf24">0</b><span>Cảnh báo / nhắc nhở</span></div>
-    <div class="st"><b id="sRec" style="color:#f87171">0</b><span>Biên bản phạt nguội</span></div>
+    <div class="st"><b id="sTotal">317</b><span>Lượt xe vào</span></div>
+    <div class="st"><b id="sOk" style="color:#4ade80">314</b><span>Hợp lệ</span></div>
+    <div class="st"><b id="sWarn" style="color:#fbbf24">3</b><span>Cảnh báo / nhắc nhở</span></div>
+    <div class="st"><b id="sRec" style="color:#f87171">0</b><span>Hồ sơ chờ cán bộ duyệt</span></div>
   </div>
-  <div class="scroll"><table><thead><tr><th>Giờ</th><th>Biển số</th><th>Phương tiện</th><th>Người điều khiển</th><th>Kết quả</th></tr></thead><tbody id="hist"></tbody></table></div>
+  <ul class="hlist" id="hist" aria-label="Lịch sử ra vào, dữ liệu giả lập"><li><span class="tm">06:38</span><span class="plate" style="font-size:12px">51G-245.17</span><span>Ô tô con</span><span>Giáo viên</span><span class="pill ok">Hợp lệ · ghi nhận</span></li><li><span class="tm">06:35</span><span class="plate" style="font-size:12px">59-AA 102.45</span><span>Xe gắn máy 49 cm³</span><span>Học sinh lớp 12</span><span class="pill ok">Hợp lệ · ghi nhận</span></li><li><span class="tm">06:32</span><span class="plate" style="font-size:12px">59-MĐ1 778.20</span><span>Xe đạp điện</span><span>Học sinh lớp 10</span><span class="pill ok">Hợp lệ · ghi nhận</span></li></ul>
 </section>
-<div class="foot">Mô phỏng minh hoạ. Tên người, biển số, mốc thời gian và số liệu đều là dữ liệu giả định.</div>
+<div class="foot">Mô phỏng minh hoạ. Biển số, mốc thời gian và số liệu đều là dữ liệu giả lập, không phải kết quả vận hành.</div>
+<article class="art" aria-label="Nội dung mô hình">
+  <h2>Nhà trường đang gặp khó gì ở bãi giữ xe?</h2>
+  <p>Giờ vào lớp, hàng trăm xe đi qua cổng bãi giữ xe trong vài chục phút. Bảo vệ khó vừa giữ trật tự vừa để ý xe nào là mô tô phân khối lớn do học sinh chưa đủ tuổi điều khiển, xe nào của phụ huynh đã hết hạn đăng kiểm hay bảo hiểm. Ghi vé, ghi sổ bằng tay gây ùn ở cổng, và khi có sự cố như mất xe hay xe lạ vào bãi thì khó tra lại ai vào lúc nào.</p>
+  <p>Nhắc nhở cũng thường đến muộn hoặc sai người: học sinh bị nhắc trước bạn bè, còn phụ huynh, người đứng tên xe và có quyền quyết định cho con đi xe gì, lại không biết.</p>
+
+  <h2 id="giai-phap">Giải pháp đề xuất: ghi nhận xe tại cổng, đối chiếu danh sách, cán bộ duyệt nhắc nhở</h2>
+  <p>TORITECH đề xuất một hệ thống kiểm soát ra vào cho bãi giữ xe trường học, dựa trên năng lực camera nhận dạng biển số trong giải pháp <a href="../ai-vision-vms.html">AI Vision &amp; VMS</a>. Hệ thống làm bốn việc:</p>
+  <div class="cards">
+    <div class="c"><h3>Ghi nhận xe không cần dừng</h3><p>Camera đọc biển số khi xe đi qua cổng. Với ô tô đã dán thẻ thu phí tự động không dừng (ETC), đầu đọc thẻ có thể giúp nhận diện nhanh hơn nếu nhà trường thoả thuận được với đơn vị phát hành thẻ; xe hai bánh và xe không có thẻ được nhận dạng bằng camera.</p></div>
+    <div class="c"><h3>Đối chiếu danh sách đã đăng ký</h3><p>Phụ huynh đăng ký trước xe con mình dùng khi gửi tại trường: biển số, loại xe, dung tích. Hệ thống so xe vào với danh sách này và quy định của nhà trường về loại xe học sinh được đi.</p></div>
+    <div class="c"><h3>Đề xuất nhắc nhở, không tự xử lý</h3><p>Khi xe không khớp danh sách, không phù hợp độ tuổi hoặc (nếu nhà trường chọn bật và phụ huynh đồng ý) ô tô đưa đón có hạn đăng kiểm, bảo hiểm phụ huynh khai đã qua, hệ thống tạo một đề xuất kèm ảnh và thời điểm. Cán bộ nhà trường xem rồi mới quyết định gửi nhắc nhở hay không.</p></div>
+    <div class="c"><h3>Lưu lịch sử ra vào</h3><p>Mỗi lượt vào được lưu theo biển số và thời điểm, giúp tra lại khi mất xe hay có xe lạ, trong thời hạn lưu trữ nhà trường công bố.</p></div>
+  </div>
+  <p>Nhận dạng biển số là phần dùng thị giác máy tính. Đối chiếu danh sách, đếm số lần và gửi nhắc nhở là quy tắc nghiệp vụ thông thường, không phải AI. Việc tra dữ liệu đăng ký xe của cơ quan quản lý chỉ là hướng mở rộng, chỉ làm khi được cơ quan có thẩm quyền cho phép; mô hình hiện dùng danh sách do phụ huynh đăng ký.</p>
+
+  <h2>Quy trình từng bước, ai quyết định ở đâu</h2>
+  <ol class="flow">
+    <li><span class="who">Phụ huynh</span>Đăng ký xe con dùng khi gửi tại trường và đồng ý cho nhà trường xử lý thông tin đó, gồm biển số và hình ảnh tại cổng.</li>
+    <li><span class="who">Hệ thống</span>Xe qua cổng: đọc biển số (và thẻ nếu có), ghi lịch sử ra vào.</li>
+    <li><span class="who">Hệ thống</span>Đối chiếu với danh sách và quy định của trường. Xe phù hợp thì chỉ ghi nhận, không gửi gì.</li>
+    <li><span class="who">Hệ thống</span>Xe không phù hợp thì lập đề xuất nhắc nhở; đến ngưỡng nhà trường đặt ra (ví dụ lần thứ ba) thì lập hồ sơ gồm các lần ghi nhận và ảnh.</li>
+    <li><span class="who">Cán bộ nhà trường</span>Xem đề xuất, kiểm tra ảnh, loại bỏ trường hợp nhận dạng sai, rồi quyết định: gửi nhắc nhở cho phụ huynh, mời phụ huynh trao đổi, hay không làm gì. Đây là bước duyệt bắt buộc.</li>
+    <li><span class="who">Phụ huynh, học sinh</span>Nhận thông báo qua kênh liên lạc nhà trường đang dùng, có thể phản hồi nếu thông tin sai.</li>
+  </ol>
+  <h3>Khi có lỗi thì sao</h3>
+  <p>Biển số bẩn, che khuất hoặc ánh sáng kém có thể làm camera đọc sai hoặc không đọc được. Khi đó hệ thống đánh dấu "cần kiểm tra" để bảo vệ xem trực tiếp, không tự kết luận vi phạm. Mất mạng thì cổng vẫn mở theo cách thủ công, dữ liệu được ghi bù sau.</p>
+
+  <h2>Lợi ích cho từng bên</h2>
+  <div class="cards">
+    <div class="c"><h3>Ban giám hiệu</h3><p>Có danh sách đề xuất kèm bằng chứng để quyết định, thay cho phản ánh miệng. Nhìn được xu hướng theo tuần để nhắc nhở chung trong buổi chào cờ hay họp phụ huynh.</p></div>
+    <div class="c"><h3>Bảo vệ</h3><p>Không phải ghi vé, ghi sổ cho từng xe; tập trung giữ trật tự ở cổng và kiểm tra trường hợp hệ thống đánh dấu.</p></div>
+    <div class="c"><h3>Phụ huynh</h3><p>Biết sớm khi con đi xe không phù hợp hoặc xe hết hạn giấy tờ, được nhắc riêng thay vì nghe kể lại.</p></div>
+  </div>
+  <p class="note">So với ghi sổ tay: làm tay cần một người ghi từng xe và tự nhớ ai đã bị nhắc mấy lần; với mô hình này, việc ghi và đếm do hệ thống làm, còn quyết định vẫn thuộc cán bộ. TORITECH chưa đo thời gian thực tế cho mô hình này nên bài không nêu số phút tiết kiệm.</p>
+
+  <h2>Kết nối với trợ lý AI (hướng mở rộng)</h2>
+  <p><b>MCP – Kết nối AI với công cụ, dữ liệu và ứng dụng.</b> MCP giúp AI kết nối với phần mềm, dữ liệu và công cụ bên ngoài để thực hiện các tác vụ theo quyền được cấp. Khi hệ thống bãi xe có kết nối này, cán bộ được phân quyền có thể hỏi trợ lý AI bằng lời thường, ví dụ "tuần này có những xe nào cần nhắc nhở" hay "xe biển số này vào trường lúc nào hôm qua", và nhận câu trả lời tổng hợp. Kết nối chỉ đọc; gửi thông báo vẫn qua bước cán bộ duyệt. Đây là đề xuất, chưa triển khai. Cách TORITECH kết nối trợ lý AI với phần mềm được giới thiệu ở trang <a href="../toritech-mcp-huong-dan-ket-noi-tro-ly-ai-va-danh-sach-module.html">TORITECH MCP</a>.</p>
+
+  <h2>Bảo vệ dữ liệu học sinh và căn cứ pháp luật</h2>
+  <p>Hình ảnh tại cổng, biển số gắn với học sinh và phụ huynh là dữ liệu cá nhân; học sinh phần lớn là trẻ em nên cần mức bảo vệ cao hơn. Mô hình đề xuất: chỉ thu thập thông tin cần cho việc giữ xe, có sự đồng ý của cha mẹ hoặc người giám hộ, công bố thời hạn lưu trữ, giới hạn người được xem, không công khai danh sách vi phạm và không dùng hình ảnh cho mục đích khác. Hệ thống đặt trên hạ tầng do nhà trường quyết định; khi dùng trợ lý AI, câu hỏi và kết quả đi qua nhà cung cấp trợ lý theo chính sách của họ. Xem thêm <a href="../chinh-sach-bao-ve-du-lieu-ca-nhan.html">Chính sách bảo vệ dữ liệu cá nhân</a> và <a href="../dieu-khoan-su-dung.html">Điều khoản sử dụng</a>.</p>
+  <p>Các văn bản cần sàng lọc khi triển khai (cập nhật ngày 27/12/2026):</p>
+  <div class="cards">
+    <div class="c"><h3>Dữ liệu cá nhân</h3><p><a href="https://vanban.chinhphu.vn/?docid=214590&amp;pageid=27160" rel="noopener">Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15</a> và <a href="https://vanban.chinhphu.vn/?classid=1&amp;docid=216387&amp;pageid=27160" rel="noopener">Nghị định 356/2025/NĐ-CP</a>, hiệu lực từ 01/01/2026: hình ảnh, biển số, dữ liệu của trẻ em và sự đồng ý của cha mẹ, người giám hộ.</p></div>
+    <div class="c"><h3>Giao thông đường bộ</h3><p><a href="https://songoaivu.hatinh.gov.vn/imagess/seoworld/36-2024-qh15.pdf" rel="noopener">Luật Trật tự, an toàn giao thông đường bộ số 36/2024/QH15</a>, hiệu lực từ 01/01/2025, quy định độ tuổi, giấy phép của người điều khiển từng loại xe. Nhà trường nhắc nhở theo nội quy; xử phạt thuộc cơ quan có thẩm quyền.</p></div>
+    <div class="c"><h3>An ninh mạng và dữ liệu</h3><p><a href="https://vanban.chinhphu.vn/?classid=1&amp;docid=216499&amp;pageid=27160" rel="noopener">Luật An ninh mạng số 116/2025/QH15</a> (hiệu lực 01/07/2026) và <a href="https://chinhphu.vn/?classid=1&amp;docid=212488&amp;pageid=27160&amp;typegroupid=3" rel="noopener">Luật Dữ liệu số 60/2024/QH15</a> (hiệu lực 01/07/2025). <a href="https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/12/luat39.signed.pdf" rel="noopener">Luật An ninh dữ liệu số 39/2026/QH16</a> có hiệu lực từ 01/07/2027, chưa áp dụng tại thời điểm viết.</p></div>
+  </div>
+  <p class="note">Phần này giúp sàng lọc văn bản liên quan, không phải ý kiến pháp lý hay tuyên bố đã tuân thủ.</p>
+
+  <h2>Điều kiện triển khai và giới hạn</h2>
+  <p>Cần camera đặt đúng góc ở cổng, đường truyền ổn định, danh sách xe do phụ huynh đăng ký và nội quy nhà trường về loại xe học sinh được đi. Đọc thẻ thu phí tự động cần thoả thuận riêng với đơn vị phát hành thẻ. Mô hình không thay bảo vệ, không xác định ai đang ngồi trên xe (chỉ biết biển số), không lập biên bản và không gửi dữ liệu cho cơ quan nào khi chưa có quyết định của nhà trường và căn cứ pháp lý.</p>
+</article>
+
 </div>
 
 <script>
 /* ================= DỮ LIỆU KỊCH BẢN ================= */
 const SC={
  ok:{key:'ok',v:'ebike',color:'#14b8a6',helmet:'#facc15',plate:['59-MĐ1','012.34'],plateText:'59-MĐ1 012.34',clock:'06:41',
-  vehicleName:'Xe máy điện',driver:'HS Nguyễn Minh An · 11A3',verdict:'ok',badge:'Hợp lệ',
-  tag:'3416 1F0A 0001 2234',p1:[[2.3,7.6],[2.3,9.6],[8.3,9.6]],pB:[[8.3,9.6],[11,9.6]],p2:[[11,9.6],[12.2,9.6],[12.2,7.6]],
-  rows:[['Chủ xe','Nguyễn Văn Hùng (phụ huynh)',''],['Loại phương tiện','Xe máy điện (xe gắn máy)',''],['Công suất','1,2 kW · ≤ 4 kW','ok'],['HS đăng ký gửi xe','Nguyễn Minh An · 11A3 · 16 tuổi',''],['Đối chiếu quy định','Được phép điều khiển','ok']],
+  vehicleName:'Xe máy điện',driver:'Học sinh lớp 11',verdict:'ok',badge:'Hợp lệ',
+  tag:null,p1:[[2.3,7.6],[2.3,9.6],[8.3,9.6]],pB:[[8.3,9.6],[11,9.6]],p2:[[11,9.6],[12.2,9.6],[12.2,7.6]],
+  rows:[['Chủ xe','Phụ huynh (đã đăng ký)',''],['Loại phương tiện','Xe máy điện (xe gắn máy)',''],['Công suất','1,2 kW · ≤ 4 kW','ok'],['HS đăng ký gửi xe','Học sinh lớp 11 · đã đăng ký gửi xe',''],['Đối chiếu quy định','Được phép điều khiển','ok']],
   vtext:'✓ Xe phù hợp – không cảnh báo, chỉ ghi nhận lịch sử.',
-  step5:'Không vi phạm → không gửi cảnh báo',recipients:[]},
+  step5:'Xe phù hợp → không gửi thông báo',recipients:[]},
  v1:{key:'v1',v:'moto',color:'#dc2626',helmet:'#111827',plate:['59-X1','456.78'],plateText:'59-X1 456.78',clock:'06:47',
-  vehicleName:'Mô tô 150 cm³',driver:'HS Trần Quốc Bảo · 11A2',verdict:'bad',badge:'Vi phạm · 150 cm³',
-  tag:'3416 1F0A 0045 6781',p1:[[2.3,7.6],[2.3,9.6],[8.3,9.6]],pB:[[8.3,9.6],[11,9.6]],p2:[[11,9.6],[13.4,9.6],[13.4,7.6]],
-  rows:[['Chủ xe','Trần Thị Lan (phụ huynh)',''],['Loại phương tiện','Mô tô hai bánh',''],['Dung tích xi-lanh','150 cm³ · vượt 50 cm³','bad'],['HS đăng ký gửi xe','Trần Quốc Bảo · 11A2 · 16 tuổi',''],['GPLX hạng A1','Không có','bad'],['Lịch sử vi phạm','Chưa có → lần 1','warn']],
-  vtext:'✕ Vi phạm: học sinh chưa đủ điều kiện điều khiển mô tô trên 50 cm³.',
-  step5:'Gửi cảnh báo: App giao thông → chủ xe · Hiệu trưởng · App trường → phụ huynh & học sinh',
-  recipients:['owner','school','parent','student'],
-  msg:{owner:['App giao thông → Chủ xe','Xe 59-X1 456.78 (mô tô 150 cm³) đứng tên bà Trần Thị Lan do học sinh 16 tuổi điều khiển vào trường lúc 06:47. Đề nghị chủ xe nhắc nhở. Lần 1.','Nhắc nhở lần 1'],
-   school:['Hệ thống trường → Hiệu trưởng','Cảnh báo: HS Trần Quốc Bảo (11A2) đi mô tô 150 cm³ không đúng quy định. Lần vi phạm thứ 1/3.','Cảnh báo HS 11A2'],
-   parent:['App trường → Phụ huynh','Con Trần Quốc Bảo đến trường bằng mô tô trên 50 cm³, chưa đủ điều kiện điều khiển. Phụ huynh vui lòng nhắc nhở.','Đã báo phụ huynh'],
-   student:['App trường → Học sinh','Em đang điều khiển xe không phù hợp độ tuổi. Đây là lần nhắc nhở 1/3 – tái phạm sẽ bị lập biên bản phạt nguội.','Nhắc nhở 1/3']}},
+  vehicleName:'Mô tô 150 cm³',driver:'Học sinh lớp 11',verdict:'bad',badge:'Không phù hợp · 150 cm³',
+  tag:null,p1:[[2.3,7.6],[2.3,9.6],[8.3,9.6]],pB:[[8.3,9.6],[11,9.6]],p2:[[11,9.6],[13.4,9.6],[13.4,7.6]],
+  rows:[['Chủ xe','Phụ huynh (đã đăng ký)',''],['Loại phương tiện','Mô tô hai bánh',''],['Dung tích xi-lanh','150 cm³ · vượt 50 cm³','bad'],['HS đăng ký gửi xe','Học sinh lớp 11 · đã đăng ký gửi xe',''],['Số lần ghi nhận','Lần 1','warn']],
+  vtext:'Cần nhắc nhở: theo nội quy, học sinh chưa đủ tuổi điều khiển mô tô trên 50 cm³.',
+  step5:'Cán bộ duyệt đề xuất → nhắc riêng phụ huynh qua kênh của nhà trường',
+  recipients:['school','parent'],
+  msg:{owner:['Nhà trường → Chủ xe','Xe 59-X1 456.78 (mô tô 150 cm³) đứng tên phụ huynh do học sinh chưa đủ tuổi điều khiển loại xe này vào trường lúc 06:47. Đề nghị chủ xe nhắc nhở. Lần 1.','Nhắc nhở lần 1'],
+   school:['Hệ thống trường → Hiệu trưởng','Cảnh báo: Học sinh lớp 11 đi mô tô 150 cm³ không đúng quy định. Lần thứ nhất, đề xuất nhắc nhở.','Đề xuất nhắc HS'],
+   parent:['App trường → Phụ huynh','Con của phụ huynh đến trường bằng mô tô trên 50 cm³, chưa đủ điều kiện điều khiển. Phụ huynh vui lòng nhắc nhở.','Đã báo phụ huynh'],
+   student:['App trường → Học sinh','Em đang điều khiển xe không phù hợp độ tuổi. Đây là lần nhắc nhở thứ nhất, nhà trường sẽ trao đổi với phụ huynh.','Nhắc nhở lần 1']}},
  v2:{key:'v2',v:'moto',color:'#dc2626',helmet:'#111827',plate:['59-X1','456.78'],plateText:'59-X1 456.78',clock:'06:52',
-  vehicleName:'Mô tô 150 cm³',driver:'HS Trần Quốc Bảo · 11A2',verdict:'rec',badge:'Tái phạm lần 3',
-  tag:'3416 1F0A 0045 6781',p1:[[2.3,7.6],[2.3,9.6],[8.3,9.6]],pB:[[8.3,9.6],[11,9.6]],p2:[[11,9.6],[13.4,9.6],[13.4,7.6]],
-  rows:[['Chủ xe','Trần Thị Lan (phụ huynh)',''],['Dung tích xi-lanh','150 cm³ · vượt 50 cm³','bad'],['HS đăng ký gửi xe','Trần Quốc Bảo · 11A2 · 16 tuổi',''],['Đã nhắc nhở','03/11 · 10/11','warn'],['Lần này','Lần 3 / ngưỡng 3 lần','bad'],['Xử lý','Lập biên bản phạt nguội','bad']],
-  vtext:'⚠ Tái phạm vượt ngưỡng: tự động lập biên bản phạt nguội, chuyển CSGT xử lý.',
-  step5:'Tái phạm lần 3 → lập biên bản phạt nguội gửi CSGT, đồng thời báo chủ xe, nhà trường, PH & HS',
-  recipients:['csgt','owner','school','parent','student'],
-  msg:{csgt:['Biên bản phạt nguội → CSGT','Biên bản số PN-2026/001245: xe 59-X1 456.78 giao xe cho người chưa đủ điều kiện điều khiển, kèm ảnh camera 3 lần (03/11, 10/11, 17/11).','PN-2026/001245'],
-   owner:['App giao thông → Chủ xe','Xe 59-X1 456.78 vi phạm lần 3 sau 2 lần nhắc nhở. Hồ sơ đã chuyển CSGT xử lý phạt nguội. Tra cứu chi tiết trên ứng dụng giao thông.','Thông báo phạt nguội'],
-   school:['Hệ thống trường → Hiệu trưởng','HS Trần Quốc Bảo (11A2) tái phạm lần 3. Đã lập biên bản phạt nguội PN-2026/001245.','Tái phạm 11A2'],
-   parent:['App trường → Phụ huynh','Con Trần Quốc Bảo tái phạm lần 3. Biên bản phạt nguội đã được lập gửi cơ quan CSGT.','Báo PH: phạt nguội'],
-   student:['App trường → Học sinh','Em đã vi phạm 3 lần. Biên bản phạt nguội đã được lập. Vui lòng sử dụng phương tiện phù hợp.','Lần 3 – biên bản']}},
- v3:{key:'v3',v:'car',color:'#1d4ed8',plate:['51K-888.88'],plateText:'51K-888.88',clock:'07:05',
-  vehicleName:'Ô tô con 5 chỗ',driver:'PH Lê Văn Phúc',verdict:'warn',badge:'Hết hạn ĐK + BH',
+  vehicleName:'Mô tô 150 cm³',driver:'Học sinh lớp 11',verdict:'rec',badge:'Lần thứ ba',
+  tag:null,p1:[[2.3,7.6],[2.3,9.6],[8.3,9.6]],pB:[[8.3,9.6],[11,9.6]],p2:[[11,9.6],[13.4,9.6],[13.4,7.6]],
+  rows:[['Chủ xe','Phụ huynh (đã đăng ký)',''],['Dung tích xi-lanh','150 cm³ · vượt 50 cm³','bad'],['HS đăng ký gửi xe','Học sinh lớp 11 · đã đăng ký gửi xe',''],['Đã nhắc nhở','03/11 · 10/11','warn'],['Lần này','Lần 3 / ngưỡng nhà trường đặt','bad'],['Đề xuất','Hồ sơ chờ cán bộ nhà trường duyệt','bad']],
+  vtext:'Đến ngưỡng nhà trường đặt ra: hệ thống lập hồ sơ đề xuất (ảnh, thời điểm), cán bộ nhà trường xem xét và quyết định cách xử lý.',
+  step5:'Lần thứ ba → hồ sơ chờ duyệt; cán bộ quyết định mời phụ huynh làm việc hay trao đổi với cơ quan chức năng',
+  recipients:['csgt','school','parent'],
+  msg:{csgt:['Hồ sơ → Cán bộ nhà trường','Hồ sơ đề xuất HS-001 (giả lập): xe 59-X1 456.78, 3 lần ghi nhận (03/11, 10/11, 17/11) kèm ảnh camera. Chờ cán bộ xem xét, chưa gửi đi đâu.','Chờ duyệt'],
+   owner:['Nhà trường → Chủ xe','Sau khi cán bộ duyệt: xe 59-X1 456.78 được ghi nhận lần 3 sau 2 lần nhắc nhở. Nhà trường mời phụ huynh trao đổi.','Mời trao đổi'],
+   school:['Hệ thống trường → Hiệu trưởng','Xe của học sinh lớp 11 được ghi nhận lần thứ ba. Hồ sơ đề xuất đang chờ duyệt.','Hồ sơ lần thứ ba'],
+   parent:['App trường → Phụ huynh','Sau khi cán bộ duyệt: con đã đi xe không phù hợp lần 3. Nhà trường mời phụ huynh trao đổi.','Mời PH trao đổi'],
+   student:['App trường → Học sinh','Sau khi cán bộ duyệt: em đã đi xe không phù hợp 3 lần. Nhà trường sẽ làm việc cùng phụ huynh.','Lần 3 – trao đổi']}},
+ v3:{key:'v3',v:'car',color:'#1d4ed8',plate:['51K-XXX.XX'],plateText:'51K-XXX.XX',clock:'07:05',
+  vehicleName:'Ô tô con 5 chỗ',driver:'Phụ huynh',verdict:'warn',badge:'Hết hạn đăng kiểm, bảo hiểm',
   tag:'3416 2B7C 0888 8812',p1:[[-0.6,9.6],[7.9,9.6]],pB:[[7.9,9.6],[11.2,9.6]],p2:[[11.2,9.6],[14.0,9.6],[14.0,11.2]],
-  rows:[['Chủ xe','Lê Văn Phúc (phụ huynh lớp 10A5)',''],['Loại phương tiện','Ô tô con 5 chỗ',''],['Hạn đăng kiểm','Hết hạn 02/09/2026','bad'],['Bảo hiểm TNDS','Hết hạn 15/10/2026','bad'],['Đối tượng','Phụ huynh / cán bộ – không giới hạn độ tuổi','']],
-  vtext:'! Xe hết hạn đăng kiểm và bảo hiểm – gửi nhắc nhở gia hạn.',
-  step5:'Nhắc nhở hết hạn đăng kiểm / bảo hiểm: chủ xe (ứng dụng giao thông) · nhà trường · App trường',
-  recipients:['owner','school','parent'],
-  msg:{owner:['App giao thông → Chủ xe','Ô tô 51K-888.88 đã hết hạn đăng kiểm (02/09/2026) và bảo hiểm TNDS (15/10/2026). Vui lòng đăng kiểm và gia hạn bảo hiểm trước khi lưu thông.','Nhắc ĐK + BH'],
-   school:['Hệ thống trường → Ban giám hiệu','Xe 51K-888.88 (PH Lê Văn Phúc) vào trường lúc 07:05, hết hạn đăng kiểm và bảo hiểm. Đã gửi nhắc nhở chủ xe.','Ghi nhận xe hết hạn'],
-   parent:['App trường → Phụ huynh','Kính gửi PH Lê Văn Phúc: xe 51K-888.88 đã hết hạn đăng kiểm và bảo hiểm. Nhà trường đề nghị gia hạn để đảm bảo an toàn.','Nhắc PH gia hạn']}}
+  rows:[['Chủ xe','Phụ huynh (đã đăng ký)',''],['Loại phương tiện','Ô tô con 5 chỗ',''],['Hạn đăng kiểm','Hết hạn 02/09/2026','bad'],['Bảo hiểm trách nhiệm dân sự','Hết hạn 15/10/2026','bad'],['Đối tượng','Phụ huynh / cán bộ – không giới hạn độ tuổi','']],
+  vtext:'Xe hết hạn đăng kiểm và bảo hiểm trách nhiệm dân sự – đề xuất nhắc gia hạn, gửi sau khi cán bộ duyệt.',
+  step5:'Nhắc nhở hết hạn đăng kiểm / bảo hiểm: ban giám hiệu · phụ huynh (sau khi cán bộ duyệt)',
+  recipients:['school','parent'],
+  msg:{owner:['Nhà trường → Chủ xe','Ô tô 51K-XXX.XX đã hết hạn đăng kiểm (02/09/2026) và bảo hiểm trách nhiệm dân sự (15/10/2026). Vui lòng đăng kiểm và gia hạn bảo hiểm trước khi lưu thông.','Nhắc gia hạn'],
+   school:['Hệ thống trường → Ban giám hiệu','Xe 51K-XXX.XX (Phụ huynh) vào trường lúc 07:05, hết hạn đăng kiểm và bảo hiểm. Đề xuất nhắc chủ xe, chờ cán bộ duyệt.','Ghi nhận xe hết hạn'],
+   parent:['App trường → Phụ huynh','Kính gửi Phụ huynh: xe 51K-XXX.XX đã hết hạn đăng kiểm và bảo hiểm. Nhà trường đề nghị gia hạn để đảm bảo an toàn.','Nhắc PH gia hạn']}}
 ,
  v4:{key:'v4',v:'bike',color:'#7c3aed',helmet:'#f97316',plate:['59-AA','218.09'],plateText:'59-AA 218.09',clock:'07:12',tag:null,
-  vehicleName:'Xe gắn máy 49 cm³',driver:'HS Lê Ngọc Mai · 10A3',verdict:'etc',badge:'Hợp lệ · chưa có thẻ ETC',
+  vehicleName:'Xe gắn máy 49 cm³',driver:'Học sinh lớp 10',verdict:'etc',badge:'Chưa có trong danh sách',
   p1:[[2.3,7.6],[2.3,9.6],[8.3,9.6]],pB:[[8.3,9.6],[11,9.6]],p2:[[11,9.6],[11.3,9.6],[11.3,8.9]],
-  rows:[['Thẻ ETC','Chưa đăng ký','warn'],['Nhận dạng','Camera ANPR thay thế ETC','ok'],['Chủ xe','Lê Văn Tâm (phụ huynh)',''],['Loại phương tiện','Xe gắn máy 49 cm³','ok'],['HS đăng ký gửi xe','Lê Ngọc Mai · 10A3 · 15 tuổi',''],['Đối chiếu quy định','Được phép điều khiển','ok']],
-  vtext:'✓ Xe hợp lệ – đã xử lý bằng camera thay ETC. Gửi nhắc đăng ký thẻ ETC.',
-  step5:'Chưa có thẻ ETC → camera xử lý thay, gửi nhắc đăng ký ETC: chủ xe · phụ huynh · học sinh',
-  recipients:['owner','parent','student'],
-  msg:{owner:['App giao thông → Chủ xe','Xe 59-AA 218.09 chưa gắn thẻ ETC nên được nhận dạng bằng camera tại cổng trường. Vui lòng đăng ký và dán thẻ ETC để qua cổng nhanh hơn.','Nhắc đăng ký ETC'],
-   parent:['App trường → Phụ huynh','Xe con Lê Ngọc Mai đang dùng chưa có thẻ ETC. Phụ huynh vui lòng đăng ký thẻ ETC cho xe để vào bãi giữ xe không cần dừng.','Nhắc PH đăng ký ETC'],
-   student:['App trường → Học sinh','Xe của em chưa có thẻ ETC, hôm nay camera đã nhận dạng thay. Nhắc phụ huynh đăng ký thẻ ETC để vào cổng nhanh hơn nhé.','Nhắc HS: thẻ ETC']}}
+  rows:[['Danh sách đăng ký','Chưa có biển số này','warn'],['Nhận dạng','Camera nhận dạng biển số','ok'],['Loại phương tiện','Xe gắn máy 49 cm³','ok'],['Đối chiếu nội quy','Loại xe được phép','ok']],
+  vtext:'Xe phù hợp nội quy nhưng chưa có trong danh sách đăng ký gửi xe: đề xuất nhắc phụ huynh đăng ký, chờ cán bộ duyệt.',
+  step5:'Cán bộ duyệt → nhắc phụ huynh đăng ký xe gửi tại trường',
+  recipients:['parent'],
+  msg:{parent:['Nhà trường → Phụ huynh','Sau khi cán bộ duyệt: xe 59-AA 218.09 con đang dùng chưa có trong danh sách gửi xe của trường. Phụ huynh vui lòng đăng ký xe trên kênh của nhà trường.','Nhắc PH đăng ký xe']}}
 };
 const ORDER=['ok','v1','v2','v3','v4'];
 const VCOL={ok:'#22c55e',bad:'#ef4444',rec:'#dc2626',warn:'#f59e0b',etc:'#0ea5e9'};
@@ -317,7 +380,7 @@ function school(){
   poly([iso(13.2,y+d,0),iso(14.1,y+d,0),iso(14.1,y+d,10),iso(13.2,y+d,10)],'#334155');
   // sign text on face
   const p=iso(x+.6,y+d,h-9);ctx.save();ctx.translate(p[0],p[1]);ctx.transform(.894,.447,0,1,0,0);
-  ctx.font=F(10,800);ctx.fillStyle='#fff';ctx.textBaseline='bottom';ctx.textAlign='left';ctx.fillText('TRƯỜNG THPT AN BÌNH',0,0);ctx.restore();
+  ctx.font=F(10,800);ctx.fillStyle='#fff';ctx.textBaseline='bottom';ctx.textAlign='left';ctx.fillText('TRƯỜNG HỌC (MINH HOẠ)',0,0);ctx.restore();
  }};
 }
 function flag(){
@@ -348,7 +411,7 @@ function etcGantry(){
   box(9.86,9.45,62,.18,1.0,16,'#0f172a',{top:'#1e293b'});
   const tp=iso(9.95,10.45,63);ctx.save();ctx.translate(tp[0],tp[1]);ctx.transform(.894,-.447,0,1,0,0);
   ctx.font=F(9,800);ctx.fillStyle='#38bdf8';ctx.textAlign='left';ctx.textBaseline='bottom';ctx.fillText('ETC',4,0);ctx.restore();
-  // ANPR camera on gantry
+  // nhận dạng biển số camera on gantry
   box(9.55,10.5,66,.4,.15,10,'#1e293b',{top:'#334155'});
   const [lx,ly]=iso(9.55,10.57,71);ctx.fillStyle='#0f172a';ctx.beginPath();ctx.arc(lx,ly,4.5,0,7);ctx.fill();ctx.fillStyle='#38bdf8';ctx.beginPath();ctx.arc(lx,ly,2,0,7);ctx.fill();
   // status light
@@ -401,7 +464,7 @@ function vehicleDrawable(v,cx,cy,dir,s){
 }
 
 /* ================= NODES ================= */
-const NODEINFO={csgt:['🚓','CSGT · Phạt nguội','CSGT'],owner:['📲','Chủ xe','qua ứng dụng giao thông'],parent:['👪','Phụ huynh','App nhà trường'],student:['🎒','Học sinh','App nhà trường']};
+const NODEINFO={csgt:['🗂','Hồ sơ chờ duyệt','Cán bộ nhà trường'],owner:['📲','Chủ xe','qua kênh nhà trường'],parent:['👪','Phụ huynh','App nhà trường'],student:['🎒','Học sinh','App nhà trường']};
 const NS={};['csgt','cloud','owner','parent','student','school'].forEach(k=>NS[k]={flash:0,badge:0,bubble:'',bt:0,col:'#ef4444'});
 const P={
  kiosk:()=>iso(9.5,11.6,50), cam:()=>iso(9.55,10.57,71), rfid:()=>iso(9.95,9.95,62), school:()=>iso(10.97,4.4,57),
@@ -422,8 +485,8 @@ function drawCloud(){
  ctx.fillStyle=n.flash>0?'#dbeafe':'#f8fbff';
  ctx.beginPath();blobs.forEach(([x,y,r])=>{ctx.moveTo(cx+x*K+r*K,cy+y*K);ctx.arc(cx+x*K,cy+y*K,r*K,0,7);});ctx.fill();ctx.restore();
  ctx.textAlign='center';ctx.textBaseline='middle';
- ctx.font=F(15,800);ctx.fillStyle='#1d4ed8';ctx.fillText('App giao thông',cx,cy+2*K);
- ctx.font=F(10,600);ctx.fillStyle='#475569';ctx.fillText('CSGT · CSDL đăng ký xe',cx,cy+19*K);
+ ctx.font=F(15,800);ctx.fillStyle='#1d4ed8';ctx.fillText('Máy chủ nhà trường',cx,cy+2*K);
+ ctx.font=F(10,600);ctx.fillStyle='#475569';ctx.fillText('Đối chiếu xe đã đăng ký',cx,cy+19*K);
  if(state.cloudBusy){ctx.strokeStyle='#2563eb';ctx.lineWidth=3;ctx.beginPath();ctx.arc(cx,cy-22*K,9*K,T*7,T*7+4.2);ctx.stroke();
   pill('Đang tra cứu…',cx,cy+48*K,'#1d4ed8','#fff',10);}
  bubble('cloud',cx,cy+50*K);
@@ -477,24 +540,24 @@ function start(key){
 function enterPhase(id){
  const s=cur,car=s.v==='car';
  if(id==='travel'){renderSteps(0);cap(car?'Bước 1 · Phụ huynh / cán bộ lái ô tô đến trường':'Bước 1 · Học sinh đi xe từ nhà đến trường');state.kioskColor='#38bdf8';state.lightCol='#22c55e';}
- if(id==='scan'){renderSteps(1);state.lightCol='#38bdf8';if(!s.tag){at(T+.45,()=>{state.lightCol='#f59e0b';cap('Bước 2 · Không phát hiện thẻ ETC → camera ANPR đọc biển số '+s.plateText+' thay thế');});}cap('Bước 2 · Xe chạy qua trụ ETC: quét thẻ ETC + đọc biển số '+s.plateText+' – không cần dừng');}
- if(id==='lookup'){renderSteps(2);cap('Bước 3 · Tự động tra cứu đăng ký xe từ CSDL đăng ký xe / CSGT');
+ if(id==='scan'){renderSteps(1);state.lightCol='#38bdf8';if(!s.tag){at(T+.45,()=>{state.lightCol='#f59e0b';cap('Bước 2 · Camera đọc biển số '+s.plateText+' – xe không cần dừng');});}cap(s.tag?'Bước 2 · Ô tô qua cổng: đọc thẻ thu phí tự động (ETC) và biển số '+s.plateText+' – không cần dừng':'Bước 2 · Xe qua cổng, camera chuẩn bị đọc biển số');}
+ if(id==='lookup'){renderSteps(2);cap('Bước 3 · Đối chiếu danh sách xe đã đăng ký gửi tại trường');
   send('kiosk','cloud',1.0,'#2563eb','🔎 '+s.plateText,()=>{NS.cloud.flash=1;state.cloudBusy=1;
    at(T+.85,()=>{state.cloudBusy=0;send('cloud','kiosk',1.0,VCOL[s.verdict],'📄 Dữ liệu xe',()=>renderLookup(s));});});}
  if(id==='result'){renderSteps(3);state.verdict=1;state.kioskColor=VCOL[s.verdict];state.lightCol=VCOL[s.verdict];
-  cap(s.verdict==='ok'?'Bước 4 · Xe đúng loại được phép – không cảnh báo':s.verdict==='etc'?'Bước 4 · Xe hợp lệ, nhưng chưa đăng ký thẻ ETC':s.verdict==='warn'?'Phát hiện: ô tô hết hạn đăng kiểm & bảo hiểm':s.verdict==='rec'?'Phát hiện: tái phạm lần 3 – vượt ngưỡng nhắc nhở':'Phát hiện: học sinh đi mô tô phân khối lớn');}
- if(id==='log'){addHistory(s);state.saved=1;cap(s.verdict==='etc'?'Bước 4 · Ghi nhận lịch sử (nhận dạng bằng camera) – đánh dấu chưa có thẻ ETC':s.verdict==='ok'?'Bước 4 · Không làm gì, chỉ ghi nhận lịch sử vào hệ thống':'Đã ghi nhận vi phạm vào hệ thống');}
+  cap(s.verdict==='ok'?'Bước 4 · Xe đúng loại được phép – không cảnh báo':s.verdict==='etc'?'Bước 4 · Xe phù hợp nội quy, nhưng chưa có trong danh sách đăng ký':s.verdict==='warn'?'Phát hiện: ô tô hết hạn đăng kiểm & bảo hiểm':s.verdict==='rec'?'Lần ghi nhận thứ ba – đến ngưỡng lập hồ sơ':'Phát hiện: học sinh đi mô tô phân khối lớn');}
+ if(id==='log'){addHistory(s);state.saved=1;cap(s.verdict==='etc'?'Bước 4 · Ghi nhận lịch sử, đánh dấu xe chưa đăng ký':s.verdict==='ok'?'Bước 4 · Không làm gì, chỉ ghi nhận lịch sử vào hệ thống':'Đã ghi nhận trường hợp cần nhắc nhở');}
  if(id==='notify'){renderSteps(4);
-  cap(s.key==='v4'?'Gửi nhắc đăng ký thẻ ETC tới chủ xe, phụ huynh & học sinh':s.key==='v2'?'Luồng VP2 · Lập biên bản phạt nguội & thông báo các bên':s.key==='v3'?'Luồng VP3 · Gửi nhắc nhở hết hạn đăng kiểm / bảo hiểm':'Luồng VP1 · Gửi cảnh báo tới chủ xe, Hiệu trưởng, phụ huynh & học sinh');
+  cap(s.key==='v4'?'Đề xuất nhắc phụ huynh đăng ký xe – gửi sau khi cán bộ duyệt':s.key==='v2'?'Lập hồ sơ chờ cán bộ duyệt':s.key==='v3'?'Đề xuất nhắc chủ xe gia hạn – gửi sau khi cán bộ duyệt':'Đề xuất nhắc nhở phụ huynh – gửi sau khi cán bộ duyệt');
   s.recipients.forEach((r,i)=>at(T+.4+i*.8,()=>deliver(r,s)));}
  if(id==='done'){renderSteps(9);doneAt=T;
-  cap(s.verdict==='ok'?'✓ Hoàn tất · xe hợp lệ đã được ghi nhận':'✓ Hoàn tất · đã gửi '+s.recipients.length+' thông báo');}
+  cap(s.verdict==='ok'?'Hoàn tất · xe hợp lệ đã được ghi nhận':(s.verdict==='rec'?'Hoàn tất · hồ sơ đang chờ cán bộ duyệt':'Hoàn tất · '+s.recipients.length+' thông báo gửi sau khi cán bộ duyệt'));}
 }
 function deliver(r,s){
  const col=s.key==='v4'?'#0ea5e9':s.key==='v3'?'#f59e0b':(r==='csgt'?'#b91c1c':'#ef4444');
  const m=s.msg[r];
  const arrive=(k)=>()=>{const n=NS[k];n.flash=1;n.badge++;n.col=col;n.bubble=m[2];n.bt=2.6;addNotif(r,m,s);};
- const icon=r==='csgt'?'📑 Biên bản':'⚠';
+ const icon=r==='csgt'?'Hồ sơ':'!';
  if(r==='owner'||r==='csgt'){send('kiosk','cloud',.7,col,icon,()=>{NS.cloud.flash=1;send('cloud',r,.75,col,'',arrive(r));});}
  else if(r==='school'){send('kiosk','school',1.1,col,icon,arrive('school'));}
  else {send('school',r,1.2,col,'📱',arrive(r));}
@@ -535,10 +598,10 @@ function worldLabels(){
  const lb=(t,p,bg='rgba(15,23,42,.78)')=>pill(t,p[0],p[1],bg,'#fff',10);
  lb('🏠 Nhà học sinh',iso(2,5.3,100));
  lb('🅿 Nhà xe học sinh',iso(13.3,7,80));
- lb('🚗 Cổng bãi xe · làn ETC không dừng',iso(10,12.4,-12));
- lb('📡 Trụ ETC · RFID + Camera ANPR',iso(10,9.6,112),'rgba(29,78,216,.95)');
+ lb('🚗 Cổng bãi xe · không cần dừng',iso(10,12.4,-12));
+ lb('📡 Trụ ETC · RFID + Camera nhận dạng biển số',iso(10,9.6,112),'rgba(29,78,216,.95)');
  lb('AI Box',iso(9.5,11.6,66),'rgba(51,65,85,.92)');
- if(state.saved){const p=iso(9.5,11.6,88);const okv=cur.verdict==='ok'||cur.verdict==='etc';pill(okv?'💾 Đã lưu lịch sử':'💾 Đã lưu vi phạm',p[0],p[1],okv?'#15803d':'#b91c1c','#fff',10);}
+ if(state.saved){const p=iso(9.5,11.6,88);const okv=cur.verdict==='ok'||cur.verdict==='etc';pill(okv?'💾 Đã lưu lịch sử':'💾 Đã lưu, cần nhắc nhở',p[0],p[1],okv?'#15803d':'#b91c1c','#fff',10);}
 }
 function drawScan(v){
  const p=phase(),id=p.id,lt=T-p.s;
@@ -553,7 +616,7 @@ function drawScan(v){
   const rf=P.rfid();ctx.lineWidth=2.5;
   for(let i=0;i<3;i++){const ph=((T*1.6)+i/3)%1;ctx.strokeStyle=`rgba(37,99,235,${(1-ph)*.9})`;ctx.beginPath();ctx.ellipse(rf[0],rf[1]+8+ph*22,10+ph*44,4+ph*16,0,0,Math.PI);ctx.stroke();}
   const tg=vpt(v.x,v.y,v.dir,cur.v==='car'?.3:.3,0,cur.v==='car'?30:28);
-  if(lt>.4&&!cur.tag){pill('✕ Không có thẻ ETC → dùng camera',tg[0],tg[1]-16*L.K,'#d97706','#fff',9.5);}
+  if(lt>.4&&!cur.tag){pill('Nhận dạng bằng camera',tg[0],tg[1]-16*L.K,'#d97706','#fff',9.5);}
   if(lt>.4&&cur.tag){ctx.save();ctx.shadowColor='#22d3ee';ctx.shadowBlur=14;ctx.fillStyle='#22d3ee';ctx.fillRect(tg[0]-5,tg[1]-4,10,7);ctx.restore();pill('Thẻ ETC ✓',tg[0],tg[1]-16*L.K,'#0891b2','#fff',9.5);}
   const sy=c[1]-bh/2+((T*1.4)%1)*bh;ctx.strokeStyle='rgba(56,189,248,.9)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(c[0]-bw/2,sy);ctx.lineTo(c[0]+bw/2,sy);ctx.stroke();
  }
@@ -567,8 +630,8 @@ function drawScan(v){
   const K=L.K,cam=P.cam(),bx=cam[0]-250*K,by=cam[1]-190*K,w=190*K,h=(cur.plate.length>1?132:112)*K;
   ctx.save();ctx.shadowColor='rgba(0,0,0,.25)';ctx.shadowBlur=12;rr(bx,by,w,h,10*K);ctx.fillStyle='#0f172a';ctx.fill();ctx.restore();
   ctx.strokeStyle='rgba(56,189,248,.6)';ctx.lineWidth=1.2;ctx.setLineDash([3,4]);ctx.beginPath();ctx.moveTo(bx+w,by+h/2);ctx.lineTo(cam[0]-6,cam[1]);ctx.stroke();ctx.setLineDash([]);
-  ctx.fillStyle='#38bdf8';ctx.font=F(10,800);ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText('ETC · RFID + ANPR',bx+10*K,by+14*K);
-  ctx.font=F(10,700);const got=(id!=='scan'||lt>.4);ctx.fillStyle=!got?'#64748b':cur.tag?'#a5f3fc':'#fbbf24';ctx.fillText(!got?'🏷 Đang quét thẻ ETC…':cur.tag?'🏷 Thẻ ETC '+cur.tag:'⚠ Không có thẻ ETC → dùng camera',bx+10*K,by+32*K);
+  ctx.fillStyle='#38bdf8';ctx.font=F(10,800);ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText('ETC · RFID + nhận dạng biển số',bx+10*K,by+14*K);
+  ctx.font=F(10,700);const got=(id!=='scan'||lt>.4);ctx.fillStyle=!got?'#64748b':cur.tag?'#a5f3fc':'#fbbf24';ctx.fillText(!got?'🏷 Đang quét thẻ ETC…':cur.tag?'🏷 Thẻ ETC '+cur.tag:'Không có thẻ → nhận dạng bằng camera',bx+10*K,by+32*K);
   const total=cur.plate.join('').length,n=id==='scan'?Math.floor(total*clamp((lt-.5)/1.4)):total;
   let used=0;const lines=cur.plate.map(s=>{const t=s.slice(0,Math.max(0,n-used));used+=s.length;return t;});
   const pw=w-20*K,ph=(cur.plate.length>1?56:34)*K,px=bx+10*K,py=by+44*K;
@@ -576,7 +639,7 @@ function drawScan(v){
   ctx.fillStyle='#0f172a';ctx.textAlign='center';ctx.font=F(cur.plate.length>1?19:20,800);
   lines.forEach((t,i)=>ctx.fillText(t+(i===lines.length-1&&n<total&&Math.sin(T*16)>0?'▌':''),px+pw/2,py+(cur.plate.length>1?(i?40:16):17)*K));
   ctx.textAlign='left';ctx.font=F(10,600);
-  if(n>=total){ctx.fillStyle='#4ade80';ctx.fillText('✓ Độ tin cậy 98,7% · '+cur.clock,bx+10*K,by+h-12*K);}
+  if(n>=total){ctx.fillStyle='#4ade80';ctx.fillText('Đã đọc biển số · '+cur.clock,bx+10*K,by+h-12*K);}
   else{ctx.fillStyle='#94a3b8';ctx.fillText('Đang xử lý ảnh…',bx+10*K,by+h-12*K);}
  }
  // verdict badge above vehicle
@@ -606,9 +669,9 @@ function renderSteps(active){
  const s=cur;
  const items=[
   s.v==='car'?'Phụ huynh / cán bộ lái ô tô đến trường':'Học sinh mang xe đi từ nhà đến trường',
-  s.tag?'Xe chạy qua trụ ETC tại cổng: quét thẻ ETC + camera đọc biển số (không dừng xe)':'Không phát hiện thẻ ETC → camera ANPR đọc biển số thay thế (xe vẫn không dừng)',
-  'Tự động tra cứu đăng ký xe từ CSDL đăng ký xe / CSGT',
-  s.verdict==='ok'?'Xe phù hợp → không làm gì, chỉ ghi nhận lịch sử':s.verdict==='etc'?'Xe phù hợp → ghi nhận lịch sử, đánh dấu chưa có thẻ ETC':(s.v==='car'?'Đối chiếu hạn đăng kiểm & bảo hiểm → phát hiện hết hạn':'Đối chiếu loại xe được phép → phát hiện vi phạm'),
+  s.tag?'Xe chạy qua trụ ETC tại cổng: quét thẻ ETC + camera đọc biển số (không dừng xe)':'Camera đọc biển số khi xe đi qua cổng (xe không cần dừng)',
+  'Đối chiếu danh sách xe đã đăng ký gửi tại trường (dữ liệu đăng ký xe của cơ quan quản lý: chỉ khi được phê duyệt)',
+  s.verdict==='ok'?'Xe phù hợp → không làm gì, chỉ ghi nhận lịch sử':s.verdict==='etc'?'Xe phù hợp nội quy → ghi nhận, đánh dấu chưa đăng ký':(s.v==='car'?'Đối chiếu hạn đăng kiểm & bảo hiểm → phát hiện hết hạn':'Đối chiếu loại xe được phép theo nội quy → cần nhắc nhở'),
   s.step5];
  const cls=s.verdict==='warn'||s.verdict==='etc'?'warnc':'bad';
  document.getElementById('steps').innerHTML=items.map((t,i)=>{
@@ -617,7 +680,7 @@ function renderSteps(active){
   return `<li class="${c}"><span class="n">${i+1}</span><span>${t}</span></li>`;}).join('');
 }
 function renderLookup(s){
- const v={etc:['etc','HỢP LỆ'],ok:['ok','PHÙ HỢP'],bad:['bad','VI PHẠM'],rec:['bad','TÁI PHẠM'],warn:['warn','CẦN NHẮC NHỞ']}[s.verdict];
+ const v={etc:['etc','CHƯA ĐĂNG KÝ'],ok:['ok','PHÙ HỢP'],bad:['bad','CẦN NHẮC NHỞ'],rec:['bad','LẦN THỨ BA'],warn:['warn','CẦN NHẮC NHỞ']}[s.verdict];
  document.getElementById('lookup').innerHTML=
   `<div class="row"><span>Biển số</span><span class="plate">${s.plateText}</span></div>`+(s.tag?`<div class="row"><span>Thẻ ETC</span><span class="ok">✓ ${s.tag} · khớp biển số</span></div>`:'')+
   s.rows.map(([a,b,c])=>`<div class="row"><span>${a}</span><span class="${c}">${c==='ok'?'✓ ':c==='bad'?'✕ ':c==='warn'?'! ':''}${b}</span></div>`).join('')+
@@ -635,20 +698,18 @@ const stats={total:317,ok:314,warn:3,rec:0};
 function renderStats(){sTotal.textContent=stats.total;sOk.textContent=stats.ok;sWarn.textContent=stats.warn;sRec.textContent=stats.rec;}
 function addHistory(s){
  stats.total++;if(s.verdict==='ok'||s.verdict==='etc')stats.ok++;else stats.warn++;renderStats();
- const pills={ok:'<span class="pill ok">Hợp lệ · ghi nhận</span>',bad:'<span class="pill bad">Vi phạm · cảnh báo lần 1</span>',rec:'<span class="pill rec">Tái phạm · phạt nguội</span>',warn:'<span class="pill warn">Hết hạn ĐK/BH · nhắc nhở</span>',etc:'<span class="pill etc">Hợp lệ · nhắc đăng ký ETC</span>'};
- const tr=document.createElement('tr');tr.className='new';
- tr.innerHTML=`<td>${s.clock}</td><td><span class="plate" style="font-size:12px">${s.plateText}</span></td><td>${s.vehicleName}</td><td>${s.driver}</td><td>${pills[s.verdict]}</td>`;
- hist.prepend(tr);
+ const pills={ok:'<span class="pill ok">Hợp lệ · ghi nhận</span>',bad:'<span class="pill bad">Cần nhắc nhở · lần 1</span>',rec:'<span class="pill rec">Lần thứ ba · chờ duyệt</span>',warn:'<span class="pill warn">Hết hạn đăng kiểm, bảo hiểm · nhắc nhở</span>',etc:'<span class="pill etc">Chưa đăng ký · đề xuất nhắc</span>'};
+ const li=document.createElement('li');li.className='new';
+ li.innerHTML=`<span class="tm">${s.clock}</span><span class="plate" style="font-size:12px">${s.plateText}</span><span>${s.vehicleName}</span><span>${s.driver}</span>${pills[s.verdict]}`;
+ hist.prepend(li);
 }
-[['06:32','59-MĐ1 778.20','Xe đạp điện','HS Phạm Gia Huy · 10A4'],['06:35','59-AA 102.45','Xe gắn máy 49 cm³','HS Võ Ngọc Hân · 12A1'],['06:38','51G-245.17','Ô tô con','GV Đặng Thu Hà']]
- .forEach(([t,p,v,d])=>{const tr=document.createElement('tr');tr.innerHTML=`<td>${t}</td><td><span class="plate" style="font-size:12px">${p}</span></td><td>${v}</td><td>${d}</td><td><span class="pill ok">Hợp lệ · ghi nhận</span></td>`;hist.prepend(tr);});
 renderStats();
 
 /* ================= CONTROLS ================= */
-document.querySelectorAll('#ctrls [data-k]').forEach(b=>b.onclick=()=>{auto=false;syncAuto();start(b.dataset.k);});
+document.querySelectorAll('#ctrls [data-k]').forEach(b=>b.onclick=()=>{auto=false;syncAuto();start(b.dataset.k);document.querySelectorAll('#ctrls [data-k]').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));});
 document.getElementById('replay').onclick=()=>start(cur.key);
 const autoB=document.getElementById('auto');
-function syncAuto(){autoB.classList.toggle('on',auto);autoB.textContent=auto?'⏸ Đang tự động':'▶ Tự động';}
+function syncAuto(){autoB.classList.toggle('on',auto);autoB.textContent=auto?'Đang tự chạy':'Tự chạy';}
 autoB.onclick=()=>{auto=!auto;syncAuto();if(auto&&curPhase==='done')doneAt=T-10;};
 const spdB=document.getElementById('spd');spdB.onclick=()=>{speed=speed===1?2:speed===2?.5:1;spdB.textContent='Tốc độ '+speed+'×';};
 window.addEventListener('resize',layout);
@@ -668,7 +729,7 @@ requestAnimationFrame(frame);
 #phan-bien h3{font-size:17px;margin:0 0 8px;font-weight:700;color:inherit}
 #phan-bien ul{margin:0;padding-left:20px}#phan-bien li{margin:0 0 6px}
 </style>
-<section id="phan-bien" aria-labelledby="pb-h"><h2 id="pb-h">Phản biện: vì sao nên làm?</h2><p>Đánh giá thẳng giá trị của mô hình và cái giá nếu tiếp tục cách làm hiện tại.</p><div class="pb-g"><div class="pb-c"><h3>Vì sao nên làm</h3><ul><li>Bãi xe trường học có lượng xe ra vào lớn vào giờ cao điểm; nhận dạng biển số tự động giảm thời gian kiểm soát và tăng an ninh.</li><li>Lịch sử ra vào giúp xử lý nhanh khi mất xe hoặc có phương tiện lạ.</li></ul></div><div class="pb-c no"><h3>Nếu không làm thì sao</h3><ul><li>Ghi vé, kiểm tra thủ công gây ùn ứ ở cổng trường, khó truy vết khi có sự cố.</li><li>Phương tiện không đủ điều kiện vẫn ra vào mà không được phát hiện.</li></ul></div></div></section>
+<section id="phan-bien" aria-labelledby="pb-h"><h2 id="pb-h">Phản biện: có nên làm mô hình này?</h2><p>Nhìn thẳng vào giá trị, cái giá nếu không làm và những giới hạn cần nói trước với nhà trường.</p><div class="pb-g"><div class="pb-c"><h3>Vì sao nên làm</h3><ul><li>Giờ cao điểm ở cổng trường là lúc bảo vệ ít thời gian nhất để quan sát; ghi nhận bằng camera giúp không bỏ sót mà không bắt xe dừng.</li><li>Nhắc nhở đi tới phụ huynh, người đứng tên xe và quyết định cho con đi xe gì, nên đúng người hơn nhắc học sinh tại cổng.</li><li>Có lịch sử ra vào theo biển số giúp xử lý nhanh khi mất xe hoặc có xe lạ.</li></ul></div><div class="pb-c no"><h3>Nếu không làm thì sao</h3><ul><li>Ghi vé, ghi sổ bằng tay tiếp tục gây ùn ở cổng và phụ thuộc trí nhớ của bảo vệ; khó chứng minh ai đã được nhắc mấy lần.</li><li>Học sinh đi xe không phù hợp độ tuổi vẫn vào trường hằng ngày cho tới khi xảy ra va chạm, lúc đó nhà trường mới biết.</li></ul></div><div class="pb-c" style="border-left-color:#64748b"><h3>Giới hạn cần nói rõ</h3><ul><li>Camera có thể đọc sai biển số; mọi đề xuất phải qua cán bộ kiểm tra.</li><li>Thu thập hình ảnh của trẻ em đòi hỏi đồng ý của cha mẹ, thời hạn lưu trữ rõ và phân quyền chặt; làm không kỹ thì rủi ro về dữ liệu lớn hơn lợi ích.</li><li>Phụ thuộc phần cứng, đường truyền và danh sách do phụ huynh khai; danh sách sai thì đề xuất sai.</li><li>Không thay nội quy, giáo dục an toàn giao thông hay thẩm quyền xử phạt của cơ quan nhà nước.</li></ul></div></div><div style="margin-top:18px;border:2px solid #b45309;border-radius:12px;padding:14px 18px;background:rgba(180,83,9,.12)" role="note" aria-label="Tuyên bố miễn trừ trách nhiệm"><h3>Tuyên bố miễn trừ trách nhiệm</h3><ul><li>Đây là mô hình đề xuất, chưa triển khai; cảnh mô phỏng, biển số, số liệu đều là dữ liệu giả lập, không phải kết quả vận hành.</li><li>TORITECH không cam kết về tính sẵn sàng, tính chính xác hay tính liên tục khi chưa có hợp đồng và thiết kế triển khai cụ thể.</li><li>Mô hình không phải sản phẩm hay dịch vụ của cơ quan nhà nước hay đơn vị thu phí nào; tên gọi, nhãn hiệu thuộc chủ sở hữu tương ứng.</li></ul></div><h3 style="margin-top:22px">Câu hỏi thường gặp</h3><details><summary>Hệ thống có tự phạt hay tự báo cơ quan chức năng không?</summary><p>Không. Hệ thống chỉ ghi nhận và lập đề xuất. Cán bộ nhà trường duyệt trước mọi thông báo; xử phạt thuộc thẩm quyền cơ quan nhà nước.</p></details><details><summary>Xe không dán thẻ thu phí tự động có vào được không?</summary><p>Có. Camera nhận dạng biển số thay thế; thẻ chỉ giúp nhận diện nhanh hơn khi có thoả thuận với đơn vị phát hành thẻ.</p></details><details><summary>Dữ liệu học sinh được lưu bao lâu, ai xem được?</summary><p>Do nhà trường quyết định và công bố khi triển khai, có sự đồng ý của cha mẹ hoặc người giám hộ; mô hình đề xuất chỉ cán bộ được phân quyền xem.</p></details><div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px"><a href="../lien-he.html?topic=vision" style="display:inline-block;padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none;background:#14b8a6;color:#04201c">Trao đổi triển khai</a><a href="../du-an-ai-vision-vms.html" style="display:inline-block;padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none;border:1px solid #38bdf8;color:#38bdf8">Xem các dự án AI Vision</a></div></section>
 <!-- toritech:foot -->
 <div id="tt-foot" role="contentinfo"><div class="tt-in"><h2>Cùng hạng mục: AI Vision &amp; VMS</h2><p class="tt-sub">Các dự án và hồ sơ khác của TORITECH trong hạng mục này.</p><ul><li><a href="kien-truc-du-lieu-dang-kiem.html"><img src="../assets/img/du-an/thumb/kien-truc-du-lieu-dang-kiem.webp" alt="" loading="lazy" width="112" height="59"><span><b>Kiến trúc dữ liệu đăng kiểm cho Đô thị thông minh</b><small>Mô hình tương tác</small></span></a></li><li><a href="ket-noi-du-lieu-tin-tuc-giao-thong.html"><img src="../assets/img/du-an/thumb/ket-noi-du-lieu-tin-tuc-giao-thong.webp" alt="" loading="lazy" width="112" height="59"><span><b>Kết nối dữ liệu sản xuất tin tức giao thông</b><small>Mô phỏng 2.5D</small></span></a></li><li><a href="giam-sat-giao-thong-phat-thai.html"><img src="../assets/img/du-an/thumb/giam-sat-giao-thong-phat-thai.webp" alt="" loading="lazy" width="112" height="59"><span><b>Giám sát giao thông &amp; phát thải đô thị</b><small>Mô phỏng 2.5D</small></span></a></li></ul><h2 style="margin-top:28px">Khám phá hạng mục liên quan</h2><p class="tt-sub">Một số dự án ở lĩnh vực khác có thể bổ trợ cho bài toán này.</p><ul><li><a href="van-thu-so-vi-pham-giao-thong.html"><img src="../assets/img/du-an/thumb/van-thu-so-vi-pham-giao-thong.webp" alt="" loading="lazy" width="112" height="59"><span><b>Văn thư số xử lý vi phạm giao thông</b><small>MCP &amp; AI Agent · Mô phỏng 2.5D</small></span></a></li><li><a href="dat-lich-da-kenh-phan-tan.html"><img src="../assets/img/du-an/thumb/dat-lich-da-kenh-phan-tan.webp" alt="" loading="lazy" width="112" height="59"><span><b>Mở đặt lịch qua ngân hàng, ví điện tử với một sổ chỗ chung</b><small>Đặt lịch &amp; Điều phối · Đề xuất kiến trúc</small></span></a></li><li><a href="tran-bong-da-mo-phong-ngau-nhien-binh-luan-tieng-viet.html"><img src="../assets/img/du-an/thumb/tran-bong-da-mo-phong-ngau-nhien-binh-luan-tieng-viet.webp" alt="" loading="lazy" width="112" height="59"><span><b>Trận bóng đá mô phỏng ngẫu nhiên có bình luận tiếng Việt</b><small>Game &amp; Giải trí · Ứng dụng web</small></span></a></li></ul><a class="tt-more" href="../du-an-ai-vision-vms.html">Xem toàn bộ hạng mục AI Vision &amp; VMS →</a><div class="tt-legal"><span>© CÔNG TY TNHH TORITECH · MST 0317545179</span><span>Hotline/Zalo <a href="tel:+84343902960">0343 902 960</a> · <a href="mailto:chau.nguyen@toritech.vn">chau.nguyen@toritech.vn</a></span><a href="../">Trang chủ</a><a href="../du-an.html">Tất cả dự án</a><a href="../lien-he.html">Liên hệ</a><a href="../chinh-sach-bao-ve-du-lieu-ca-nhan.html">Bảo vệ dữ liệu cá nhân</a></div></div></div><script>(function(){function fit(){var W=document.documentElement.clientWidth;["tt-top","tt-foot"].forEach(function(id){var e=document.getElementById(id);if(!e)return;e.style.marginLeft="0";e.style.width="";var r=e.getBoundingClientRect();if(Math.abs(r.left)>.5||Math.abs(r.width-W)>.5){e.style.marginLeft=(-r.left)+"px";e.style.width=W+"px";e.style.maxWidth="none"}});var t=document.getElementById("tt-top");if(t){t.style.marginTop="0";var y=t.getBoundingClientRect().top+(window.scrollY||0);if(y>.5)t.style.marginTop=(-y)+"px"}}fit();addEventListener("resize",fit);addEventListener("load",fit)})();</script>
 <!-- /toritech:foot -->

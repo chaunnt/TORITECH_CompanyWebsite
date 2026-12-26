@@ -57,11 +57,12 @@
       "artifact_slug": "ef8c2752-7487-4815-b67e-299c30df20a7",
       "href": "du-an/giam-sat-bai-xe-hoc-duong.html",
       "cat": "vision",
-      "title": "Giám sát bãi giữ xe học đường",
-      "desc": "Cổng trường kết hợp trụ ETC và camera AI nhận dạng biển số: tự động tra cứu đăng ký xe, ghi nhận lịch sử ra vào và cảnh báo phương tiện vi phạm. Dữ liệu minh hoạ.",
+      "title": "Kiểm soát xe ra vào bãi giữ xe trường học bằng camera nhận dạng biển số",
+      "desc": "Mô hình đề xuất cho nhà trường: camera nhận dạng biển số ở cổng bãi giữ xe, đối chiếu xe học sinh đã đăng ký và đề xuất nhắc nhở phụ huynh khi xe không phù hợp; cán bộ duyệt trước mọi thông báo.",
       "kind": "Mô phỏng 2.5D",
       "old_href": "showcase/giam-sat-bai-xe-hoc-duong.html",
-      "date": "2026-11-18"
+      "date": "2026-11-18",
+      "meta_desc": "Mô hình đề xuất cho nhà trường: nhận dạng biển số ở cổng bãi xe, đối chiếu xe học sinh đã đăng ký, đề xuất nhắc phụ huynh; cán bộ duyệt trước mọi xử lý."
     },
     {
       "artifact_slug": "80e89c26-304a-4bc1-ae49-d0aa06bb63d8",
