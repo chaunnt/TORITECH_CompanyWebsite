@@ -5,6 +5,7 @@ on:
       - docs/enterprise-content-strategy-2027
     paths:
       - 'index.html'
+      - 'assets/css/site.css'
       - '.github/workflows/qa-homepage-accessibility.yml'
 permissions:
   contents: read
