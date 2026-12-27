@@ -270,11 +270,11 @@ def cat_cards(cat):
 
 
 INTEGRATIONS = [
-    ("Camera IP · ONVIF / RTSP", "đa hãng"), ("Đầu ghi NVR", "chuẩn QCVN 103:2024/BGTVT"),
+    ("Camera IP · ONVIF / RTSP", "đa hãng"), ("Đầu ghi NVR", "sẵn có; cơ sở đăng kiểm theo yêu cầu hình ảnh của QCVN 103:2024/BGTVT"),
     ("Ví điện tử", "các ví điện tử phổ biến"), ("Ngân hàng", "app ngân hàng số, cổng thanh toán"),
     ("Thu phí tự động", "ví thu phí ETC"), ("Hoá đơn điện tử", "theo NĐ 123/2020/NĐ-CP"),
-    ("Thông báo đa kênh", "Zalo OA/ZNS, SMS, Email, Push"), ("LLM", "Claude, ChatGPT, Gemini, Copilot"),
-    ("Lưu trữ & văn phòng", "Google Drive, OneDrive, Excel, Gmail, Outlook"), ("Dịch vụ công", "Cổng BHXH, cổng thuế, ứng dụng giao thông"),
+    ("Thông báo đa kênh", "Zalo OA/ZNS, SMS, Email, Push"), ("Trợ lý AI hỗ trợ MCP", "Claude, Claude Code, Cursor và ứng dụng hỗ trợ MCP qua HTTP"),
+    ("Lưu trữ & văn phòng", "Google Drive, OneDrive, Excel, Gmail, Outlook"), ("Dịch vụ công", "cổng BHXH điện tử, tra cứu cảnh báo thuế công khai, ứng dụng giao thông"),
 ]
 
 
@@ -284,11 +284,13 @@ def integrations_html():
 
 
 FAQ_HOME = [
-    ("AI và camera có làm lộ dữ liệu của chúng tôi không?", "Dữ liệu hình ảnh và dữ liệu cá nhân được lưu trữ tại Việt Nam, mã hoá khi truyền và khi lưu, truy cập theo phân quyền RBAC và được ghi nhật ký. Với cơ quan nhà nước, hệ thống có thể triển khai On-Premise hoặc Private Cloud, dữ liệu không rời khỏi hạ tầng của đơn vị."),
-    ("Dữ liệu của khách hàng có được dùng để huấn luyện AI không?", "Không. TORITECH cam kết Zero Data Training: dữ liệu khách hàng, dữ liệu truy xuất qua MCP và nhật ký hội thoại không được dùng để huấn luyện hay tinh chỉnh mô hình. Xem Chính sách bảo mật AI & MCP."),
-    ("AI Agent có thể tự ý sửa, xoá dữ liệu ERP/kế toán không?", "Mặc định MCP Server chỉ cấp quyền đọc. Các lệnh ghi, sửa, xoá hoặc gửi ra ngoài phải được khai báo trong phạm vi quyền và đi qua bước phê duyệt của người có thẩm quyền (Human-in-the-loop). Mọi lệnh đều có Audit Log."),
-    ("Có tận dụng được camera và đầu ghi đang có không?", "Có. Nền tảng VMS kết nối camera IP và đầu ghi NVR sẵn có qua chuẩn ONVIF/RTSP, không yêu cầu thay thiết bị nếu thiết bị đáp ứng yêu cầu tối thiểu về luồng video."),
-    ("Thời gian triển khai thường mất bao lâu?", "Một đợt thí điểm điển hình kéo dài khoảng 3 tháng: khảo sát 1–2 tuần, kết nối và cấu hình 3–5 tuần, vận hành thử và đo kết quả trong thời gian còn lại. Tiến độ cụ thể phụ thuộc hiện trạng hạ tầng."),
+    ("TORITECH làm gì?", "TORITECH là công ty công nghệ AI-First, hiện tập trung xây dựng kết nối AI: các module và máy chủ MCP giúp trợ lý AI như Claude làm việc với phần mềm, cổng dịch vụ công và dữ liệu sẵn có của khách hàng, theo quyền được cấp. TORITECH không xây dựng mô hình AI nền tảng."),
+    ("MCP là gì, có cần cài phần mềm riêng không?", "MCP (Model Context Protocol) là giao thức kết nối AI với công cụ, dữ liệu và ứng dụng bên ngoài. Người dùng thêm địa chỉ kết nối TORITECH MCP và mã kết nối vào trợ lý AI đang dùng theo hướng dẫn cài đặt; quản trị viên vẫn cần cấp quyền và liên kết tài khoản cho từng hệ thống."),
+    ("AI và camera có làm lộ dữ liệu của chúng tôi không?", "Rủi ro phụ thuộc cách triển khai. TORITECH mã hoá dữ liệu khi truyền, lưu thông tin đăng nhập có mã hoá, phân quyền theo từng công cụ và ghi nhật ký mỗi lần gọi công cụ. Với cơ quan nhà nước có thể triển khai Private Cloud hoặc On-Premise. Khi dùng trợ lý AI của bên thứ ba, nội dung hội thoại được nhà cung cấp đó xử lý theo điều khoản của họ."),
+    ("Dữ liệu của khách hàng có được dùng để huấn luyện AI không?", "TORITECH không dùng dữ liệu khách hàng, dữ liệu truy xuất qua MCP hay nhật ký để huấn luyện, tinh chỉnh mô hình. Phía nhà cung cấp trợ lý AI tuân theo điều khoản và cài đặt tài khoản của khách hàng; TORITECH khuyến nghị dùng gói doanh nghiệp có cam kết không huấn luyện. Xem Chính sách bảo mật AI & MCP."),
+    ("Trợ lý AI có thể tự ý sửa, xoá dữ liệu không?", "Mặc định kết nối chỉ cấp quyền đọc. Lệnh ghi, sửa, xoá, gửi ra ngoài hoặc phát sinh chi phí phải nằm trong phạm vi quyền đã khai báo và cần người có thẩm quyền xác nhận. Mọi lệnh đều có nhật ký."),
+    ("Có tận dụng được camera và đầu ghi đang có không?", "Thường là có. Nền tảng VMS kết nối camera IP và đầu ghi qua chuẩn ONVIF/RTSP; thiết bị cần đáp ứng yêu cầu tối thiểu về luồng video, được kiểm tra ở bước khảo sát."),
+    ("Thời gian triển khai thường mất bao lâu?", "Với module có sẵn, việc chính là cấp mã kết nối và liên kết tài khoản; địa chỉ kết nối chính thức đang được hoàn tất, trạng thái cập nhật ở trang TORITECH MCP. Kết nối mới hoặc dự án camera có tiến độ riêng, được ước tính sau bước khảo sát hiện trạng."),
     ("Có xuất hoá đơn VAT và hợp đồng theo quy định không?", "Có. TORITECH xuất hoá đơn điện tử theo quy định và ký hợp đồng kèm Phụ lục SLA và Thỏa thuận xử lý dữ liệu (DPA) khi khách hàng là bên kiểm soát dữ liệu."),
 ]
 
@@ -319,88 +321,116 @@ SC = {
 
 
 def p_index():
-    pillars = f'''<div class="grid g3">
-<article class="pillar reveal" style="--acc:#0891b2"><div class="ico">{I["eye"]}</div><span class="eyebrow">Trụ cột 1</span><h3>AI Camera Vision &amp; Hệ thống quản lý tập trung (VMS)</h3>
-<ul><li>Xử lý luồng video thời gian thực, nhận diện phương tiện, khuôn mặt (khi được phép), hành vi</li><li>Lưu trữ tập trung, giám sát từ xa, phân quyền theo đơn vị</li><li>Kết nối camera IP, NVR sẵn có theo QCVN 103:2024/BGTVT</li></ul>
-<a class="more" href="ai-vision-vms.html">Tìm hiểu AI Vision &amp; VMS →</a></article>
-<article class="pillar reveal" style="--acc:#0d9488"><div class="ico">{I["cal"]}</div><span class="eyebrow">Trụ cột 2</span><h3>Nền tảng Đặt lịch hẹn &amp; Điều phối dịch vụ quy mô lớn</h3>
-<ul><li>Chịu tải cao (High Concurrency), chống nghẽn cổ chai bằng bộ đếm slot chung</li><li>Thông báo đa kênh: Zalo, SMS, Email, app ngân hàng, ví điện tử</li><li>Tích hợp thanh toán, xác thực, đối soát cuối ngày</li></ul>
-<a class="more" href="dat-lich.html">Tìm hiểu nền tảng đặt lịch →</a></article>
-<article class="pillar reveal" style="--acc:#7c3aed"><div class="ico">{I["ai"]}</div><span class="eyebrow">Trụ cột 3</span><h3>Kết nối AI với phần mềm, dữ liệu và công cụ (MCP)</h3>
-<p style="margin:0 0 10px">Để AI thực hiện công việc thực tế: MCP giúp AI kết nối với phần mềm, dữ liệu và công cụ bên ngoài để thực hiện các tác vụ theo quyền được cấp.</p>
-<ul><li><b>Dịch vụ công:</b> tra cứu thủ tục, trạng thái hồ sơ, nhắc lịch tuân thủ</li><li><b>Doanh nghiệp:</b> kết nối AI với ERP, CRM, kế toán, thuế, kho vận</li><li><b>Trợ lý nhân viên:</b> làm thay tác vụ lặp lại, tra quy trình nội bộ</li></ul>
-<a class="more" href="ket-noi-ai-voi-phan-mem-va-du-lieu-mcp.html#so-sanh">Xem so sánh thủ công, AI không MCP và AI qua MCP →</a></article></div>'''
+    domains = '''<div class="grid g3">
+<article class="pillar reveal" style="--acc:#0891b2"><span class="eyebrow">Lĩnh vực 1</span><h3>Dịch vụ công</h3>
+<p style="margin:0">Trợ lý AI tra cứu, tải giấy tờ trên cổng dịch vụ công và ứng dụng của người dân, doanh nghiệp, sau khi người dùng tự liên kết tài khoản.</p>
+<ul class="check"><li><a href="du-an/dvc-dvcbaohiemxahoi.html">Tra cứu, tải thông báo C12 bảo hiểm xã hội</a></li><li><a href="du-an/tra-cuu-giay-to-xe-va-giay-phep-lai-xe-bang-tro-ly-ai.html">Tra cứu giấy tờ xe và giấy phép lái xe</a></li><li><a href="du-an/doc-giay-chung-nhan-dang-kiem-phu-hieu-xe-tu-ma-qr-bang-tro-ly-ai.html">Đọc giấy chứng nhận đăng kiểm, phù hiệu xe từ mã QR</a></li></ul></article>
+<article class="pillar reveal" style="--acc:#0d9488"><span class="eyebrow">Lĩnh vực 2</span><h3>Phần mềm quản trị doanh nghiệp</h3>
+<p style="margin:0">Trợ lý AI đọc số liệu kế toán, email và hệ thống nội bộ theo quyền được cấp; thao tác gửi hoặc ghi dữ liệu cần người dùng xác nhận.</p>
+<ul class="check"><li><a href="du-an/dvc-misaketoan.html">Hỏi số liệu tổng quan tài chính trên phần mềm kế toán MISA</a></li><li><a href="du-an/dvc-office365email.html">Đọc, lọc và soạn email Microsoft 365 doanh nghiệp</a></li><li><a href="ket-noi-ai-voi-phan-mem-va-du-lieu-mcp.html#doanh-nghiep">Kết nối AI với ERP, CRM, kho vận (theo dự án)</a></li></ul></article>
+<article class="pillar reveal" style="--acc:#7c3aed"><span class="eyebrow">Lĩnh vực 3</span><h3>Công cụ cho SME vận hành kinh doanh</h3>
+<p style="margin:0">Chủ cửa hàng, nhân viên chăm sóc khách hàng nhờ trợ lý AI soạn nội dung, tra cứu kênh nhắn tin, bớt việc lặp lại hằng ngày.</p>
+<ul class="check"><li><a href="du-an/dvc-gptcontentwriter-soan-bai-dang-theo-nganh-bang-tro-ly-ai.html">Soạn bản nháp bài đăng theo ngành, người phụ trách duyệt</a></li><li><a href="du-an/dvc-portalvmg.html">Tra cứu số dư, lịch sử tin nhắn SMS</a></li><li><a href="toritech-mcp-huong-dan-ket-noi-tro-ly-ai-va-danh-sach-module.html">Xem danh sách module TORITECH MCP</a></li></ul></article></div>'''
 
-    audience = '''<div class="grid g3">
-<div class="card reveal"><div class="num">G</div><h3>Cơ quan quản lý · B2G</h3><p>Sở, ngành, đơn vị hạ tầng cần giám sát tập trung, số hoá văn thư, điều phối dịch vụ công và dữ liệu phục vụ điều hành.</p></div>
-<div class="card reveal"><div class="num">B</div><h3>Doanh nghiệp &amp; Trung tâm vận hành · B2B</h3><p>Trung tâm đăng kiểm, chuỗi dịch vụ, ngân hàng, ví điện tử, kế toán dịch vụ – cần chịu tải cao và tự động hoá nghiệp vụ.</p></div>
-<div class="card reveal"><div class="num">C</div><h3>Người dân &amp; Nhân sự · B2C</h3><p>Đặt lịch trên ứng dụng quen thuộc, được nhắc hạn, nhận thông báo đúng kênh; nhân viên được AI làm thay việc lặp lại.</p></div></div>'''
+    how = "".join(f'<div class="card reveal"><div class="num">{i+1}</div><h3>{t}</h3><p>{d}</p></div>' for i, (t, d) in enumerate([
+        ("Bạn hỏi bằng lời thường", "Trong trợ lý AI đang dùng, ví dụ: \u201ctháng này công ty đóng bảo hiểm xã hội bao nhiêu?\u201d hoặc \u201cxe nào của tôi sắp hết hạn đăng kiểm?\u201d."),
+        ("Trợ lý gọi đúng công cụ", "Qua MCP, trợ lý chỉ thấy các công cụ và dữ liệu đã được bật cho tài khoản của bạn, không thấy toàn bộ hệ thống."),
+        ("Bạn giữ quyền quyết định", "Bạn tự nhập tài khoản trên biểu mẫu liên kết, không gửi mật khẩu trong cuộc trò chuyện. Thao tác gửi, ghi hoặc phát sinh chi phí cần bạn xác nhận."),
+        ("Kết quả và nhật ký", "Trợ lý trả lời gọn trong cuộc trò chuyện; mỗi lần gọi công cụ được ghi nhật ký để tra lại. Khi hệ thống nguồn lỗi, trợ lý báo lại thay vì đoán."),
+    ]))
+
+    capabilities = '''<div class="grid g3">
+<article class="pillar reveal" style="--acc:#7c3aed"><div class="ico">''' + I["ai"] + '''</div><span class="eyebrow">Kết nối AI</span><h3>TORITECH MCP – kết nối trợ lý AI với phần mềm</h3>
+<ul><li>Module kết nối cho dịch vụ công, kế toán, email, nhắn tin và nhiều hệ thống khác</li><li>Có hướng dẫn cài đặt cho Claude, Claude Code, Cursor; người dùng ChatGPT liên hệ để được tư vấn phương án</li><li>Giai đoạn demo miễn phí, chưa cam kết SLA; địa chỉ kết nối chính thức đang được hoàn tất</li></ul>
+<a class="more" href="toritech-mcp-huong-dan-ket-noi-tro-ly-ai-va-danh-sach-module.html">Cài đặt và danh sách module →</a></article>
+<article class="pillar reveal" style="--acc:#0d9488"><div class="ico">''' + I["cal"] + '''</div><span class="eyebrow">Đang vận hành</span><h3>Nền tảng đặt lịch và điều phối dịch vụ</h3>
+<ul><li>Vận hành TTDK – Đặt lịch đăng kiểm, kết nối nhiều trung tâm đăng kiểm trên cả nước</li><li>Đặt lịch đa kênh trên một bộ đếm chỗ chung, nhắc hẹn, thanh toán, đối soát</li><li>Hướng mở rộng (đề xuất): kết nối để trợ lý AI tra cứu lịch, hỗ trợ khách hàng</li></ul>
+<a class="more" href="dat-lich.html">Tìm hiểu nền tảng đặt lịch →</a></article>
+<article class="pillar reveal" style="--acc:#0891b2"><div class="ico">''' + I["eye"] + '''</div><span class="eyebrow">Thị giác máy tính</span><h3>Camera AI và quản lý video tập trung (VMS)</h3>
+<ul><li>Nhận dạng phương tiện, biển số trên luồng video từ camera IP, đầu ghi sẵn có (ONVIF/RTSP)</li><li>Giám sát tập trung, phân quyền theo đơn vị, tìm lại sự kiện theo biển số, thời gian</li><li>Sự kiện từ camera có thể trở thành dữ liệu để trợ lý AI tổng hợp, theo quyền được cấp</li></ul>
+<a class="more" href="ai-vision-vms.html">Tìm hiểu camera AI &amp; VMS →</a></article></div>'''
 
     scenes = "".join([
-        scene_block("vision", "giai-phap-vision", "Giám sát bằng AI thay cho mắt người", *SC["vision"], ["Nhận diện thời gian thực trên luồng RTSP", "Cảnh báo tức thì theo quy tắc nghiệp vụ", "Tìm lại sự kiện theo biển số, thời gian, vị trí"]),
-        scene_block("booking", "giai-phap-dat-lich", "Không còn cảnh xếp hàng nhiều giờ", *SC["booking"], ["Bộ đếm slot chung – không chia quota giữa các kênh", "Edge node tại đối tác gánh phần lớn tải", "Sổ sự kiện ký số, đối soát cuối ngày"], flip=True),
-        scene_block("mcp", "giai-phap-mcp", "AI Agent làm việc lặp lại – an toàn, có kiểm soát", *SC["mcp"], ["RBAC, OAuth/API key cho từng MCP Server", "Human-in-the-loop với lệnh ghi/xoá", "Zero Data Training"]),
-        scene_block("notice", "giai-phap-van-thu", "Văn thư số: từ tập hồ sơ giấy đến điện thoại người dân", *SC["notice"], ["Scan cả tập, không cần sắp xếp trước", "Phân loại theo biển số, đối chiếu chủ phương tiện", "Gửi qua kênh người dân đang dùng hằng ngày"], flip=True),
+        scene_block("mcp", "giai-phap-mcp", "Bớt việc mở từng cổng, chép từng con số",
+                    "Kế toán, nhân sự phải đăng nhập từng cổng dịch vụ công và phần mềm kế toán, tải từng file, chép số liệu sang báo cáo. Việc lặp lại mỗi kỳ, dễ nhầm và khó biết ai đã lấy dữ liệu gì.",
+                    "Trợ lý AI dùng các module TORITECH MCP để tra cứu và tổng hợp theo quyền được cấp; người dùng tự liên kết tài khoản, thao tác ghi hoặc gửi cần xác nhận, mỗi lần gọi công cụ có nhật ký.",
+                    ["Phân quyền theo từng công cụ và từng tài khoản", "Người dùng duyệt thao tác ghi, gửi, phát sinh chi phí", "Nhật ký cho mỗi lần gọi công cụ"]),
+        scene_block("booking", "giai-phap-dat-lich", "Đặt lịch đông người mà không nghẽn",
+                    "Nhiều người cùng đặt một khung giờ: hệ thống quá tải, khách đến trùng giờ, phải xếp hàng chờ.",
+                    "Các kênh đặt lịch dùng chung một bộ đếm chỗ nên không bán trùng; khách nhận nhắc hẹn qua kênh quen thuộc. Đây là nền tảng đang vận hành cho TTDK.",
+                    ["Một bộ đếm chỗ chung cho mọi kênh", "Nhắc hẹn qua Zalo, SMS, email", "Đối soát lượt đặt và thanh toán cuối ngày"], flip=True),
+        scene_block("vision", "giai-phap-vision", "Camera nhiều nhưng không ai xem hết",
+                    "Người trực phải nhìn nhiều màn hình, sự cố phát hiện muộn, tìm lại một đoạn video mất nhiều thời gian.",
+                    "Camera AI nhận dạng phương tiện, biển số và gửi cảnh báo theo quy tắc đơn vị đặt ra; VMS gom camera, đầu ghi về một nơi. Người trực xác nhận cảnh báo trước khi xử lý.",
+                    ["Dùng lại camera IP, đầu ghi đáp ứng yêu cầu luồng video", "Cảnh báo theo quy tắc nghiệp vụ, người trực xác nhận", "Tìm sự kiện theo biển số, thời gian, vị trí"]),
+        scene_block("notice", "giai-phap-van-thu", "Mô hình đề xuất: văn thư số gửi thông báo tới điện thoại người dân",
+                    "Thông báo, quyết định gửi người dân bằng thư giấy: gấp phong bì, ghi địa chỉ, thư bị chuyển hoàn, người nhận biết muộn.",
+                    "Mô hình đề xuất: văn thư quét tập hồ sơ, AI đọc và phân loại, cán bộ kiểm tra rồi mới gửi qua kênh điện tử người dân đã đăng ký nhận. Việc kết nối với hệ thống của cơ quan cần được phê duyệt; chưa triển khai.",
+                    ["AI đọc và phân loại, cán bộ kiểm tra trước khi gửi", "Gửi qua kênh người dân đã đăng ký nhận", 'Chi tiết ở trang mô hình <a href="du-an/van-thu-so-vi-pham-giao-thong.html">Văn thư số</a>'], flip=True),
     ])
 
     featured = "".join(work_card(w) for w in PUBLIC[:3])
     steps = "".join(f'<div class="card reveal"><div class="num">{i+1}</div><h3>{t}</h3><p>{d}</p></div>' for i, (t, d) in enumerate([
-        ("Khảo sát", "Đánh giá hạ tầng camera, hệ thống nghiệp vụ, luồng dữ liệu và yêu cầu pháp lý của đơn vị."),
-        ("Thiết kế & DPA", "Chốt kiến trúc (Cloud, Private Cloud hay On-Premise), phạm vi dữ liệu, ký thỏa thuận xử lý dữ liệu."),
-        ("Thí điểm", "Kết nối, cấu hình, vận hành thử trên một phạm vi nhỏ, đo bằng chỉ tiêu cụ thể."),
-        ("Mở rộng & vận hành", "Nhân rộng theo lộ trình, giám sát 24/7, báo cáo SLA định kỳ."),
+        ("Khảo sát", "Xác định việc cần trợ lý AI hỗ trợ, hệ thống đang dùng, dữ liệu liên quan và yêu cầu pháp lý của đơn vị."),
+        ("Thiết kế & DPA", "Chọn module có sẵn hoặc kết nối mới; chốt quyền truy cập, bước duyệt, nơi đặt hệ thống (Cloud, Private Cloud, On-Premise) và thỏa thuận xử lý dữ liệu."),
+        ("Thí điểm", "Bật kết nối cho một nhóm người dùng, đo bằng chỉ tiêu thống nhất từ đầu, ghi lại lỗi và trường hợp cần người xử lý."),
+        ("Mở rộng & vận hành", "Nhân rộng theo lộ trình, theo dõi vận hành và báo cáo định kỳ theo cam kết dịch vụ đã ký."),
     ]))
 
+    status = '''<div class="grid g3" style="margin-bottom:22px">
+<div class="card reveal"><h3>Đang vận hành</h3><p>TTDK – Đặt lịch đăng kiểm và TAMOVE – nền tảng giao thông số: người dân, doanh nghiệp đang dùng hằng ngày.</p></div>
+<div class="card reveal"><h3>Demo miễn phí</h3><p>Các module TORITECH MCP (bảo hiểm xã hội, kế toán MISA, email Microsoft 365, nhắn tin SMS, giấy tờ xe…): đăng ký nhận mã kết nối ngay, TORITECH báo lại khi địa chỉ kết nối chính thức sẵn sàng; chưa cam kết SLA.</p></div>
+<div class="card reveal"><h3>Mô phỏng, kiến trúc tham chiếu</h3><p>Phần lớn mô hình trong Dự án &amp; Mô hình: minh hoạ cách làm bằng dữ liệu mẫu hoặc giả lập, không phải hệ thống đã triển khai.</p></div></div>'''
+
     body = f'''<section class="dark hero"><div class="wrap hero-grid">
-<div><span class="eyebrow">Enterprise &amp; Government-grade · B2G · B2B · B2C</span>
-<h1>Giải pháp <span class="hl">camera AI</span>, nền tảng đặt lịch và kết nối AI với phần mềm</h1>
-<p class="lead">Tự động hoá vận hành cho doanh nghiệp và dịch vụ công: camera AI giám sát tập trung, nền tảng đặt lịch chịu tải lớn, và AI Agent kết nối an toàn vào dữ liệu thực tế của đơn vị.</p>
+<div><span class="eyebrow">TORITECH · Công ty AI-First về kết nối AI</span>
+<h1>Kết nối AI với phần mềm, dữ liệu và quy trình để thực hiện <span class="hl">công việc thực tế</span></h1>
+<p class="lead">TORITECH xây dựng các kết nối giúp trợ lý AI như Claude làm việc với phần mềm, cổng dịch vụ công và dữ liệu bạn đang dùng: tra cứu, tổng hợp, soạn nháp theo quyền được cấp, còn quyết định và thao tác quan trọng vẫn do người duyệt.</p>
+<p class="lead" style="font-size:1rem"><b>MCP – Kết nối AI với công cụ, dữ liệu và ứng dụng.</b> MCP giúp AI kết nối với phần mềm, dữ liệu và công cụ bên ngoài để thực hiện các tác vụ theo quyền được cấp.</p>
 <div class="cta-split">
- <div class="cta-box"><small>Doanh nghiệp · Đối tác tích hợp</small><div class="actions"><a class="btn btn-primary btn-sm" href="lien-he.html?topic=demo">Đặt lịch Demo</a><a class="btn btn-ghost btn-sm" href="ket-noi-ai-voi-phan-mem-va-du-lieu-mcp.html">Kết nối AI với phần mềm</a></div></div>
+ <div class="cta-box"><small>Doanh nghiệp · Người dùng</small><div class="actions"><a class="btn btn-primary btn-sm" href="lien-he.html?topic=demo">Đặt lịch Demo</a><a class="btn btn-ghost btn-sm" href="toritech-mcp-huong-dan-ket-noi-tro-ly-ai-va-danh-sach-module.html">Khám phá TORITECH MCP</a></div></div>
  <div class="cta-box"><small>Cơ quan quản lý · Hạ tầng</small><div class="actions"><a class="btn btn-primary btn-sm" href="ho-so-nang-luc.html">Hồ sơ năng lực &amp; Tiêu chuẩn kỹ thuật</a></div></div>
 </div>
-{tools_bar(video="hero,vision,booking,mcp,notice,trust", video_name="toritech-gioi-thieu", title="TORITECH – Giới thiệu nền tảng")}
+{tools_bar(video="hero,vision,booking,mcp,notice,trust", video_name="toritech-gioi-thieu", title="TORITECH – Kết nối AI với phần mềm, dữ liệu và quy trình")}
 </div>
 <aside class="hero-facts" aria-label="Tóm tắt TORITECH"><h2>TORITECH đang làm gì</h2><ul>
 <li><b>Đang vận hành:</b> <a href="ve-chung-toi.html#nang-luc">TTDK – Đặt lịch đăng kiểm</a> kết nối nhiều trung tâm đăng kiểm trên cả nước; TAMOVE – nền tảng giao thông số cho chủ xe.</li>
-<li><b>Demo miễn phí:</b> <a href="ket-noi-ai-voi-phan-mem-va-du-lieu-mcp.html">connector Dịch vụ công</a> cho trợ lý AI tra cứu BHXH, MISA Kế toán, email Microsoft 365, nền tảng nhắn tin SMS.</li>
+<li><b>Demo miễn phí:</b> <a href="toritech-mcp-huong-dan-ket-noi-tro-ly-ai-va-danh-sach-module.html">TORITECH MCP</a> – module để trợ lý AI tra cứu bảo hiểm xã hội, kế toán MISA, email Microsoft 365, nhắn tin SMS, giấy tờ xe.</li>
 <li><b>Mô hình &amp; kiến trúc tham chiếu:</b> camera AI cho đăng kiểm và giao thông đô thị, văn thư số – xem <a href="du-an.html">Dự án &amp; Mô hình</a>.</li>
 </ul></aside>
 </div></section>
 
-<section><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">Phục vụ đa tệp khách hàng</span><h2>Một nền tảng cho cơ quan quản lý, doanh nghiệp và người dân</h2></div>{audience}</div></section>
+<section id="linh-vuc"><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">Ba lĩnh vực ứng dụng</span><h2>Trợ lý AI làm được gì khi được kết nối?</h2><p class="lead">Phần lớn ví dụ dưới đây là module đang demo, mỗi module có bài viết mô tả đúng các thao tác thật; kết nối ERP, CRM làm theo từng dự án.</p></div>{domains}</div></section>
 
-<section style="padding-top:0"><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">Hệ sinh thái giải pháp</span><h2>Ba trụ cột công nghệ</h2><p class="lead">Mỗi trụ cột dùng được độc lập, kết hợp lại thành một luồng vận hành khép kín: camera phát hiện, nền tảng điều phối, AI Agent xử lý và thông báo.</p></div>{pillars}</div></section>
+<section style="padding-top:0" id="cach-hoat-dong"><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">Cách hoạt động</span><h2>Trợ lý AI làm việc với phần mềm của bạn như thế nào?</h2><p class="lead">MCP là cách kết nối, không tự làm AI thông minh hơn và không tự bảo đảm an toàn. An toàn đến từ cách phân quyền, bước duyệt và cách vận hành kết nối.</p></div><div class="grid g4">{how}</div></div></section>
 
 {tin_moi.khoi_tin(PUBLIC, CATS)}
 
-<section class="dark" id="van-de-giai-phap"><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">Vấn đề → Giải pháp</span><h2>Bốn bài toán thực tế và cách TORITECH giải quyết</h2><p class="lead">Mỗi khối nêu vấn đề đang gặp và giải pháp tương ứng.</p></div>
+<section id="nang-luc"><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">Năng lực nền tảng</span><h2>Những hệ thống TORITECH đã xây dựng</h2><p class="lead">Kết nối AI là trọng tâm hiện nay. Nền tảng đặt lịch và camera AI là hệ thống đã làm, nay có thể trở thành nguồn dữ liệu, công cụ để trợ lý AI làm việc cùng.</p></div>{capabilities}</div></section>
+
+<section class="dark" id="van-de-giai-phap"><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">Vấn đề → Giải pháp</span><h2>Bốn bài toán thực tế và cách TORITECH tiếp cận</h2><p class="lead">Mỗi khối nêu vấn đề đang gặp, giải pháp tương ứng và ai là người quyết định.</p></div>
 <div class="stack">{scenes}</div></div></section>
 
 <section id="trust"><div class="wrap" style="max-width:880px">
-<div class="reveal"><span class="eyebrow">Trust &amp; Governance Center</span><h2>“AI và camera có làm lộ dữ liệu không?”</h2>
-<p class="lead">Câu hỏi đầu tiên của mọi cơ quan và doanh nghiệp. Câu trả lời nằm trong kiến trúc, không chỉ trong lời hứa.</p>
-<ul class="check"><li><b>Mã hoá đầu cuối</b> – dữ liệu được mã hoá khi truyền (TLS) và khi lưu trữ.</li><li><b>RBAC cho người và AI Agent</b> – mỗi MCP Server chỉ thấy đúng phạm vi được cấp.</li><li><b>Lưu trữ tại Việt Nam</b> – Data Residency theo Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15.</li><li><b>On-Premise / Private Cloud</b> – dữ liệu không rời hạ tầng của cơ quan.</li><li><b>Audit Log &amp; Human-in-the-loop</b> – mọi hành động của AI đều truy vết được.</li></ul>
-<p style="margin-top:18px"><a class="btn btn-dark" href="trust-center.html">Vào Trust Center</a></p></div>
+<div class="reveal"><span class="eyebrow">Bảo mật &amp; quản trị</span><h2>“AI và camera có làm lộ dữ liệu không?”</h2>
+<p class="lead">Câu hỏi đầu tiên của mọi cơ quan và doanh nghiệp. Dưới đây là những gì TORITECH cam kết và những gì phụ thuộc vào nhà cung cấp trợ lý AI hoặc cách triển khai.</p>
+<ul class="check"><li><b>Mã hoá</b> – dữ liệu được mã hoá khi truyền (TLS) và thông tin đăng nhập được lưu có mã hoá.</li><li><b>Phân quyền cho người và trợ lý AI</b> – mỗi kết nối chỉ thấy đúng công cụ, dữ liệu được cấp; thu hồi được.</li><li><b>Không huấn luyện trên dữ liệu khách hàng</b> – TORITECH không dùng dữ liệu khách hàng để huấn luyện mô hình. Nội dung hội thoại ở phía trợ lý AI do nhà cung cấp đó xử lý theo điều khoản và cài đặt tài khoản của bạn.</li><li><b>Nơi đặt dữ liệu</b> – hệ thống TORITECH vận hành đặt tại trung tâm dữ liệu trong nước; cơ quan có thể chọn Private Cloud hoặc On-Premise.</li><li><b>Nhật ký và người duyệt</b> – mỗi lần trợ lý gọi công cụ được ghi nhật ký; thao tác ghi, gửi cần người có quyền xác nhận.</li></ul>
+<p style="margin-top:18px"><a class="btn btn-dark" href="trust-center.html">Vào Trust Center</a> <a class="btn btn-ghost" style="margin-left:8px" href="chinh-sach-bao-mat-ai-mcp.html">Chính sách bảo mật AI &amp; MCP</a></p></div>
 </div></section>
 
-<section style="padding-top:0"><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">Ecosystem &amp; Integration</span><h2>Kết nối mượt với hạ tầng sẵn có</h2></div>{integrations_html()}</div></section>
+<section style="padding-top:0"><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">Khả năng tích hợp</span><h2>Kết nối với hệ thống sẵn có</h2></div>{integrations_html()}</div></section>
 
-<section style="background:#eef3fa"><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">Dự án &amp; Mô hình</span><h2>Dự án và mô hình tiêu biểu</h2><p class="lead">Các mô phỏng, kiến trúc và đề xuất TORITECH đã xây dựng cho bài toán đăng kiểm, giao thông và dịch vụ công.</p></div>
-<div class="prose" style="max-width:none;padding:0;border:0;background:none;margin-bottom:22px"><table><caption style="text-align:left;font-weight:700;padding-bottom:8px">Phạm vi triển khai</caption><thead><tr><th>Trạng thái</th><th>Gồm</th><th>Ý nghĩa</th></tr></thead><tbody>
-<tr><td><b>Đang vận hành</b></td><td>TTDK – Đặt lịch đăng kiểm; TAMOVE – nền tảng giao thông số</td><td>Người dân, doanh nghiệp đang dùng hằng ngày</td></tr>
-<tr><td><b>Demo miễn phí</b></td><td>Các module connector Dịch vụ công (BHXH, MISA Kế toán, Microsoft 365, SMS)</td><td>Dùng thử được, chưa cam kết SLA</td></tr>
-<tr><td><b>Mô phỏng / kiến trúc tham chiếu</b></td><td>Phần lớn mô hình trong Dự án &amp; Mô hình</td><td>Minh hoạ cách làm, dữ liệu mẫu hoặc giả lập, không phải hệ thống đã triển khai</td></tr>
-</tbody></table></div>
+<section style="background:#eef3fa"><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">Dự án &amp; Mô hình</span><h2>Dự án và mô hình tiêu biểu</h2><p class="lead">Mỗi dự án ghi rõ trạng thái: đang vận hành, demo hay mô hình đề xuất.</p></div>
+{status}
 <div class="grid g3">{featured}</div><p style="margin-top:22px"><a class="btn btn-dark" href="du-an.html">Xem tất cả dự án →</a></p></div></section>
 
 <section><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">Mô hình hợp tác</span><h2>Triển khai theo 4 bước, bắt đầu bằng thí điểm</h2></div><div class="grid g4">{steps}</div></div></section>
 
 <section style="padding-top:0"><div class="wrap" style="max-width:880px"><div class="sec-head reveal"><span class="eyebrow">Câu hỏi thường gặp</span><h2>Giải đáp trước khi ra quyết định</h2></div>{faq_html(FAQ_HOME)}</div></section>
-{cta_band()}'''
-    return layout("index.html", "Giải pháp AI, camera thông minh & nền tảng đặt lịch | TORITECH",
-                  "TORITECH phát triển camera AI & VMS, nền tảng đặt lịch quy mô lớn và công cụ kết nối AI với phần mềm, dữ liệu, hỗ trợ doanh nghiệp và dịch vụ công xử lý việc thực tế.",
-                  body, jsonld=[faq_ld(FAQ_HOME), {"@context": "https://schema.org", "@type": "WebSite", "name": "TORITECH", "url": SITE_URL, "inLanguage": "vi-VN", "publisher": {"@type": "Organization", "name": CO["short"], "legalName": CO["legal_name"]}}])
+{cta_band(p="Đặt lịch demo với kỹ sư giải pháp, hoặc nhận hồ sơ năng lực và tiêu chuẩn kỹ thuật để thẩm định.")}'''
+    return layout("index.html", "Kết nối AI với phần mềm, dữ liệu và quy trình | TORITECH",
+                  "TORITECH xây dựng kết nối để trợ lý AI làm việc với phần mềm, dữ liệu và quy trình sẵn có cho dịch vụ công, doanh nghiệp và SME, theo quyền được cấp, có người duyệt.",
+                  body, jsonld=[faq_ld(FAQ_HOME), {"@context": "https://schema.org", "@type": "WebSite", "name": "TORITECH", "url": SITE_URL, "inLanguage": "vi-VN", "publisher": {"@type": "Organization", "name": CO["short"], "legalName": CO["legal_name"], "url": SITE_URL}}])
 
 
 def spec_table(rows):
@@ -704,7 +734,7 @@ Content-Type: application/json
 <p>Sự kiện từ hệ thống camera có thể được chuyển tới ứng dụng khác theo cấu hình, ví dụ trạng thái thiết bị, cảnh báo khu vực hoặc sự kiện được hệ thống nhận diện. Hình ảnh và nhật ký dùng trong tài liệu minh họa phải được làm mờ hoặc thay bằng dữ liệu giả lập.</p>
 <h2 id="trang-thai">6. Trạng thái dịch vụ</h2>
 <p>Thông tin vận hành, lịch bảo trì và mức hỗ trợ được xác định theo từng dịch vụ và thỏa thuận với khách hàng. Không suy diễn cam kết của một nhà cung cấp hạ tầng thành cam kết sẵn sàng của toàn bộ giải pháp.</p>
-<h2 id="faq">7. Câu hỏi thường gặp</h2>{faq_html(FAQ_HOME[2:5])}
+<h2 id="faq">7. Câu hỏi thường gặp</h2>{faq_html(FAQ_HOME[4:7])}
 </div></div></section>'''
     return layout("tai-lieu.html", "Tài liệu kỹ thuật – Kết nối MCP và API", "Hướng dẫn kết nối trợ lý AI với phần mềm, tài liệu thử nghiệm MCP/API và thông tin tích hợp hệ thống.", body, scenes=False)
 
