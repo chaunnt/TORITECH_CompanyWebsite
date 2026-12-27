@@ -1,0 +1,95 @@
+name: Homepage responsive and accessibility smoke QA
+on:
+  push:
+    branches:
+      - docs/enterprise-content-strategy-2027
+    paths:
+      - 'index.html'
+      - 'tools/build.py'
+      - '.github/workflows/qa-homepage-smoke.yml'
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install build dependency
+        run: pip install pillow
+      - name: Verify homepage is generated from source
+        run: |
+          python3 tools/build.py
+          git diff --exit-code -- index.html
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install Playwright Chromium
+        run: |
+          npm install --prefix "$RUNNER_TEMP/pw" playwright@1
+          "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Start static server
+        run: |
+          python3 -m http.server 8080 > "$RUNNER_TEMP/site-server.log" 2>&1 &
+          echo $! > "$RUNNER_TEMP/site-server.pid"
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8080/index.html >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat "$RUNNER_TEMP/site-server.log"
+          exit 1
+      - name: Check mobile/tablet/desktop, tap targets and internal links
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: |
+          node <<'NODE'
+          const { chromium } = require('playwright');
+          (async () => {
+            const browser = await chromium.launch({ headless: true });
+            const request = await require('playwright').request.newContext();
+            const failures = [];
+            for (const viewport of [{width:390,height:844},{width:768,height:1024},{width:1280,height:900}]) {
+              const page = await browser.newPage({ viewport });
+              const pageErrors = [];
+              page.on('pageerror', e => pageErrors.push(e.message));
+              const response = await page.goto('http://127.0.0.1:8080/index.html', { waitUntil: 'networkidle' });
+              if (!response || response.status() !== 200) failures.push(`HTTP ${viewport.width}: homepage did not return 200`);
+              const result = await page.evaluate(() => {
+                const inline = [...document.querySelectorAll('#main p a:not(.btn), #main li a:not(.btn)')];
+                const small = inline.filter(a => a.getBoundingClientRect().height < 24).map(a => a.textContent.trim()).slice(0, 10);
+                const links = [...new Set([...document.querySelectorAll('#main a[href]')].map(a => {
+                  const u = new URL(a.href, location.href);
+                  return u.origin === location.origin ? u.pathname + u.search : null;
+                }).filter(Boolean))];
+                return {
+                  width: document.documentElement.clientWidth,
+                  scrollWidth: document.documentElement.scrollWidth,
+                  h1Count: document.querySelectorAll('h1').length,
+                  smallInlineLinks: small,
+                  internalLinks: links
+                };
+              });
+              if (result.scrollWidth > result.width) failures.push(`Horizontal overflow at ${viewport.width}px: ${result.scrollWidth}px`);
+              if (result.h1Count !== 1) failures.push(`Expected one H1 at ${viewport.width}px, found ${result.h1Count}`);
+              if (result.smallInlineLinks.length) failures.push(`Small inline links at ${viewport.width}px: ${result.smallInlineLinks.join(', ')}`);
+              if (pageErrors.length) failures.push(`JS errors at ${viewport.width}px: ${pageErrors.join(' | ')}`);
+              for (const path of result.internalLinks) {
+                const r = await request.get('http://127.0.0.1:8080' + path);
+                if (r.status() >= 400) failures.push(`Broken internal link ${path}: HTTP ${r.status()}`);
+              }
+              console.log(JSON.stringify({ viewport, ...result, pageErrors }));
+              await page.close();
+            }
+            await request.dispose();
+            await browser.close();
+            if (failures.length) {
+              console.error(failures.join('\n'));
+              process.exit(1);
+            }
+          })().catch(e => { console.error(e); process.exit(1); });
+          NODE
