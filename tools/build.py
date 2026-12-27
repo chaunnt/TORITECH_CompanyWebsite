@@ -64,17 +64,27 @@ CATS = {
 }
 
 NAV = [
-    ("Giải pháp", [
-        ("ai-vision-vms.html", "AI Camera Vision & VMS", "Thị giác máy tính, giám sát tập trung"),
-        ("dat-lich.html", "Nền tảng Đặt lịch & Điều phối", "Chịu tải cao, đa kênh, chống nghẽn"),
-        ("ket-noi-ai-voi-phan-mem-va-du-lieu-mcp.html", "Kết nối AI với phần mềm (MCP)", "Dịch vụ công · Doanh nghiệp · Nhân sự"),
+    ("Năng lực", [
+        ("ket-noi-ai-voi-phan-mem-va-du-lieu-mcp.html", "AI Integration & MCP", "Kết nối AI với phần mềm và dữ liệu"),
+        ("ai-agent-workflow-automation.html", "AI Agent & Workflow Automation", "Tự động hóa quy trình có kiểm soát"),
+        ("kien-truc-bao-mat-quan-tri-ai-doanh-nghiep.html", "Enterprise AI Architecture, Security & Governance", "Kiến trúc, bảo mật và quản trị AI"),
     ]),
-    ("Dự án", [("du-an.html", "Tất cả dự án & mô hình", "Toàn bộ theo hạng mục")] + [(c["page"], c["name"], c["lead"].split(":")[0].split(",")[0]) for c in CATS.values() if not c.get("noindex")]),
-    ("trust-center.html", "Bảo mật & Tuân thủ"),
+    ("Thị trường", [
+        ("ai-cho-dich-vu-cong.html", "Dịch vụ công", "AI hỗ trợ quy trình có thẩm quyền"),
+        ("ai-cho-he-thong-doanh-nghiep.html", "Hệ thống doanh nghiệp", "ERP, CRM, kế toán và văn phòng"),
+        ("ai-cho-doanh-nghiep-vua-va-nho.html", "SME Business Operations", "Tự động hóa vận hành doanh nghiệp nhỏ"),
+    ]),
+    ("Nền tảng bổ trợ", [
+        ("ai-vision-vms.html", "AI Camera Vision & VMS", "Thị giác máy tính, quản lý video"),
+        ("dat-lich.html", "Booking & Orchestration", "Đặt lịch và điều phối dịch vụ"),
+    ]),
+    ("Dự án", [("du-an.html", "Tất cả dự án & mô hình", "Danh mục theo trạng thái và lĩnh vực")] + [(c["page"], c["name"], c["lead"].split(":")[0].split(",")[0]) for c in CATS.values() if not c.get("noindex")]),
+    ("kien-thuc-ai-doanh-nghiep.html", "Kiến thức"),
     ("Tài liệu kỹ thuật", [
-        ("toritech-mcp-huong-dan-ket-noi-tro-ly-ai-va-danh-sach-module.html", "TORITECH MCP", "Cài đặt cho trợ lý AI, danh sách module"),
-        ("tai-lieu.html", "Tài liệu MCP / API", "Kiến trúc, ví dụ thử nghiệm, API"),
+        ("toritech-mcp-huong-dan-ket-noi-tro-ly-ai-va-danh-sach-module.html", "TORITECH MCP", "Danh mục module tham khảo · chưa mở công khai"),
+        ("tai-lieu.html", "Tài liệu kỹ thuật", "MCP/API tham khảo · chưa mở công khai"),
     ]),
+    ("trust-center.html", "Trust Center"),
     ("ve-chung-toi.html", "Về chúng tôi"),
 ]
 LEGAL_LINKS = [
@@ -1068,6 +1078,9 @@ def main():
     du_an.ensure_images(WORKS)
     pages = {
         "index.html": p_index(), "ai-vision-vms.html": p_vision(), "dat-lich.html": p_booking(), "ket-noi-ai-voi-phan-mem-va-du-lieu-mcp.html": p_mcp(),
+        "ai-agent-workflow-automation.html": p_ai_agent(), "kien-truc-bao-mat-quan-tri-ai-doanh-nghiep.html": p_ai_architecture(),
+        "ai-cho-dich-vu-cong.html": p_market_public(), "ai-cho-he-thong-doanh-nghiep.html": p_market_enterprise(),
+        "ai-cho-doanh-nghiep-vua-va-nho.html": p_market_sme(), "kien-thuc-ai-doanh-nghiep.html": p_knowledge(),
         "benchmark-danh-gia-hieu-qua-mcp.html": p_benchmark(),
         trang_mcp.PATH: p_toritech_mcp(), "trust-center.html": p_trust(), "du-an.html": p_projects(), "tai-lieu.html": p_docs(), "ve-chung-toi.html": p_about(),
         "ho-so-nang-luc.html": p_profile(), "lien-he.html": p_contact(), "404.html": p_404(),
