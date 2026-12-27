@@ -39,7 +39,8 @@
       "date": "2026-11-16",
       "pillar": "AI Integration & MCP",
       "market": "Public Services",
-      "status": "Bản demo · MCP chưa mở kết nối công khai"
+      "status": "Bản demo · MCP chưa mở kết nối công khai · không lập chỉ mục cho tới khi dịch vụ được xác minh",
+      "noindex": true
     },
     {
       "artifact_slug": "8f9f95bf-27a5-457b-9cde-205429abad61",
@@ -321,7 +322,8 @@
       "date": "2026-12-11",
       "pillar": "AI Integration & MCP",
       "market": "Enterprise Systems",
-      "status": "Bản demo · MCP chưa mở kết nối công khai"
+      "status": "Bản demo · MCP chưa mở kết nối công khai · không lập chỉ mục cho tới khi dịch vụ được xác minh",
+      "noindex": true
     },
     {
       "artifact_slug": "dvc-misaketoan",
@@ -334,7 +336,8 @@
       "date": "2026-12-14",
       "pillar": "AI Integration & MCP",
       "market": "Enterprise Systems",
-      "status": "Bản demo · MCP chưa mở kết nối công khai"
+      "status": "Bản demo · MCP chưa mở kết nối công khai · không lập chỉ mục cho tới khi dịch vụ được xác minh",
+      "noindex": true
     },
     {
       "artifact_slug": "site-phan-mem-tra-cuu-thong-tin",
@@ -358,7 +361,8 @@
       "date": "2026-12-17",
       "pillar": "AI Integration & MCP",
       "market": "Enterprise Systems",
-      "status": "Bản demo · MCP chưa mở kết nối công khai"
+      "status": "Bản demo · MCP chưa mở kết nối công khai · không lập chỉ mục cho tới khi dịch vụ được xác minh",
+      "noindex": true
     },
     {
       "artifact_slug": "site-dvc-contentgenerator-phuong-an-ky-thuat",
@@ -395,7 +399,8 @@
       "date": "2026-12-20",
       "pillar": "AI Integration & MCP",
       "market": "Enterprise Systems",
-      "status": "Bản demo · MCP chưa mở kết nối công khai"
+      "status": "Bản demo · MCP chưa mở kết nối công khai · không lập chỉ mục cho tới khi dịch vụ được xác minh",
+      "noindex": true
     },
     {
       "artifact_slug": "41fc1af6-3c79-4b15-8516-f67ef593b0ed",
