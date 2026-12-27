@@ -877,7 +877,7 @@ def p_legal(path, title, desc, sections, intro):
     secs = "".join(f'<h2 id="s{i+1}">{i+1}. {h}</h2>{c}' for i, (h, c) in enumerate(sections))
     body = page_hero("Pháp lý / " + title, "Pháp lý &amp; Chính sách", title, intro, title=title) + f'''
 <section><div class="wrap legal"><aside><b>Mục lục</b>{toc}<hr style="border:0;border-top:1px solid #e2e8f0;margin:12px 0">{"".join(f'<a href="{h}">{t}</a>' for h, t in LEGAL_LINKS if h != path)}</aside>
-<div class="prose"><p class="meta-line">Phiên bản {legal.PHIEN_BAN.get(path, (VERSION, EFFECTIVE))[0]} · Hiệu lực từ {legal.PHIEN_BAN.get(path, (VERSION, EFFECTIVE))[1]} · {("Mẫu điều khoản; phạm vi dịch vụ, dữ liệu, hệ thống lưu trữ và bên xử lý phụ phải được điền, xác nhận tại phụ lục trước khi ký." if path == "thoa-thuan-xu-ly-du-lieu-dpa.html" else "Áp dụng cho website và dịch vụ của " + CO["legal_name"])}</p>{secs}
+<div class="prose"><p class="meta-line">Phiên bản {legal.PHIEN_BAN.get(path, (VERSION, EFFECTIVE))[0]} · Hiệu lực từ {legal.PHIEN_BAN.get(path, (VERSION, EFFECTIVE))[1]} · {("Mẫu điều khoản; phạm vi dịch vụ, dữ liệu, hệ thống lưu trữ và bên xử lý phụ phải được điền, xác nhận tại phụ lục trước khi ký." if path == "thoa-thuan-xu-ly-du-lieu-dpa.html" else "Áp dụng đối với thành phần MCP/API/connector do " + CO["legal_name"] + " trực tiếp thiết kế, phát triển hoặc vận hành trong phạm vi dịch vụ được thỏa thuận." if path == "chinh-sach-bao-mat-ai-mcp.html" else "Áp dụng cho website và dịch vụ của " + CO["legal_name"])}</p>{secs}
 <div class="note">Trường hợp hợp đồng hoặc phụ lục đã ký với khách hàng có quy định khác, quy định trong hợp đồng được ưu tiên áp dụng.</div></div></div></section>'''
     return layout(path, title, desc, body, scenes=False)
 
