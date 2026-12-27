@@ -354,7 +354,7 @@ def p_index():
         scene_block("mcp", "giai-phap-mcp", "Bớt việc mở từng cổng, chép từng con số",
                     "Kế toán, nhân sự phải đăng nhập từng cổng dịch vụ công và phần mềm kế toán, tải từng file, chép số liệu sang báo cáo. Việc lặp lại mỗi kỳ, dễ nhầm và khó biết ai đã lấy dữ liệu gì.",
                     "Trợ lý AI dùng các module TORITECH MCP để tra cứu và tổng hợp theo quyền được cấp; người dùng tự liên kết tài khoản, thao tác ghi hoặc gửi cần xác nhận, phạm vi nhật ký theo cấu hình triển khai.",
-                    ["Phân quyền theo từng công cụ và từng tài khoản", "Người dùng duyệt thao tác ghi, gửi, phát sinh chi phí", "Nhật ký cho mỗi lần gọi công cụ"]),
+                    ["Phân quyền theo từng công cụ và từng tài khoản", "Người dùng duyệt thao tác ghi, gửi, phát sinh chi phí", "Nhật ký theo cấu hình triển khai"]),
         scene_block("booking", "giai-phap-dat-lich", "Đặt lịch đông người mà không nghẽn",
                     "Nhiều người cùng đặt một khung giờ: hệ thống quá tải, khách đến trùng giờ, phải xếp hàng chờ.",
                     "Các kênh đặt lịch dùng chung một bộ đếm chỗ nên không bán trùng; khách nhận nhắc hẹn qua kênh quen thuộc. Đây là nền tảng đang vận hành cho TTDK.",
