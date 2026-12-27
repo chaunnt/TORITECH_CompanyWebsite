@@ -160,7 +160,7 @@ p{margin:0 0 14px}
   <p>Trợ lý AI chỉ làm việc trên tài khoản MISA mà người dùng đã đồng ý và đăng nhập, trong phạm vi quyền của tài khoản đó. Mọi thao tác của module là đọc; diễn giải số liệu và quyết định kinh doanh vẫn do người có thẩm quyền.</p>
   <ol class="flow">
     <li><span class="who u">Người dùng</span>Nêu câu hỏi bằng lời: chi nhánh nào, kỳ nào.</li>
-    <li><span class="who u">Người dùng</span>Đồng ý uỷ quyền, rồi tự đăng nhập trên form (tên đăng nhập, mật khẩu, mã bí mật Authenticator).</li>
+    <li><span class="who u">Người dùng</span>Xác nhận quyền truy cập theo phương thức xác thực an toàn đã được phê duyệt; không cung cấp mật khẩu, OTP hoặc secret key trong hội thoại.</li>
     <li><span class="who a">Trợ lý AI</span>Liệt kê cơ sở dữ liệu, đề xuất cơ sở dữ liệu cần dùng.</li>
     <li><span class="who u">Người dùng</span>Xác nhận đúng cơ sở dữ liệu (pháp nhân, năm tài chính).</li>
     <li><span class="who a">Trợ lý AI</span>Lấy thống kê tổng quan theo chi nhánh, kỳ và tóm tắt; nói rõ số liệu lấy từ MISA tại thời điểm nào.</li>
@@ -168,7 +168,7 @@ p{margin:0 0 14px}
 
   <h3>Người dùng cần cung cấp gì, nhận lại gì</h3>
   <div class="grid2">
-    <div class="card"><h4>Đăng nhập</h4><p>Người dùng cung cấp sự đồng ý, tên đăng nhập, mật khẩu và mã bí mật Authenticator. Kết quả là phiên làm việc với MISA Kế toán.</p></div>
+    <div class="card"><h4>Xác thực</h4><p>Phương thức xác thực và quản lý phiên phải được nhà cung cấp phần mềm hỗ trợ, khách hàng phê duyệt và kiểm thử; không chuyển secret key/OTP cho trợ lý AI.</p></div>
     <div class="card"><h4>Danh sách và chọn cơ sở dữ liệu</h4><p>Không cần thêm thông tin để liệt kê; để chọn, người dùng xác nhận cơ sở dữ liệu. Trợ lý nhận lại danh sách và trạng thái đã chọn.</p></div>
     <div class="card"><h4>Thống kê tổng quan</h4><p>Người dùng nêu chi nhánh, kỳ hoặc khoảng ngày, đơn vị tiền nếu cần. Trợ lý nhận lại các chỉ tiêu tổng quan mà MISA Kế toán trả về.</p></div>
   </div>
@@ -181,11 +181,11 @@ p{margin:0 0 14px}
     <li><b>MISA Kế toán</b><span>giữ sổ sách gốc</span></li>
   </ol>
   <p>Nếu triển khai, dữ liệu có thể đi qua nền tảng trợ lý AI, connector và phần mềm MISA theo luồng được thỏa thuận. Mỗi bên tham gia, loại dữ liệu được chuyển, vị trí lưu, thời hạn lưu giữ và cơ chế xác thực phải được mô tả trong hồ sơ kỹ thuật/DPA. Không chuyển secret key hoặc mã xác thực dùng một lần vào hội thoại; không mặc định dữ liệu chỉ được xử lý trong MISA.</p>
-  <p>Giao mã bí mật Authenticator đồng nghĩa với cho phép máy chủ connector tự sinh mã xác thực hai bước thay người dùng. Thời hạn lưu phiên, mã bí mật và nhật ký truy cập trên máy chủ connector chưa được công bố trong bản demo; khi triển khai thực tế, các điểm này cần được thống nhất trong thoả thuận xử lý dữ liệu, và người dùng nên đặt lại xác thực hai bước khi ngừng dùng.</p>
+  <p>Không chia sẻ mã bí mật Authenticator, OTP, mã khôi phục hoặc mật khẩu với trợ lý AI hay dịch vụ không được xác minh. Nếu một kiến trúc tích hợp yêu cầu máy chủ bên thứ ba tiếp nhận secret key, phải dừng để đánh giá lại rủi ro, điều khoản của nhà cung cấp và phương án xác thực thay thế trước khi triển khai. TORITECH MCP hiện chưa mở kết nối công khai.</p>
 </div></section>
 
 <section class="alt"><div class="wrap">
-  <h2>Lợi ích khi sử dụng</h2>
+  <h2>Giá trị tiềm năng cần kiểm chứng</h2>
   <h3>Ai hưởng lợi</h3>
   <p><b>Chủ doanh nghiệp, giám đốc tài chính</b> hỏi được bức tranh tổng quan bằng câu hỏi thông thường, trong phạm vi được cấp quyền. <b>Kế toán trưởng</b> bớt những lần bị gián đoạn chỉ để mở phần mềm và chụp màn hình. <b>Kế toán dịch vụ</b> phụ trách nhiều doanh nghiệp có thêm cách tra nhanh từng cơ sở dữ liệu.</p>
 
@@ -203,7 +203,7 @@ p{margin:0 0 14px}
     <div class="card"><h4>Xem tổng quan một chi nhánh</h4><p>Làm tay: đăng nhập, nhập OTP, chọn cơ sở dữ liệu, mở tổng quan, lọc chi nhánh và kỳ. Dùng module: một câu hỏi nêu chi nhánh và kỳ.</p></div>
     <div class="card"><h4>Giám đốc hỏi kế toán</h4><p>Làm tay: nhắn, chờ kế toán rảnh, nhận ảnh chụp màn hình. Dùng module: giám đốc tự hỏi trợ lý trong phạm vi tài khoản được cấp.</p></div>
     <div class="card"><h4>So sánh nhiều chi nhánh</h4><p>Làm tay: lặp lại thao tác lọc cho từng chi nhánh, ghép số bằng tay. Dùng module: trợ lý lấy lần lượt từng chi nhánh và tóm tắt.</p></div>
-    <div class="card"><h4>Phiên đăng nhập hết hạn</h4><p>Làm tay: đăng nhập lại, nhập OTP lại, tìm lại màn hình. Dùng module: trợ lý đăng nhập lại bằng thông tin người dùng đã cung cấp trong cuộc trò chuyện và gọi lại thao tác; nếu thông tin không còn, người dùng đăng nhập lại.</p></div>
+    <div class="card"><h4>Phiên đăng nhập hết hạn</h4><p>Mô hình minh họa không cấp phiên đăng nhập thực tế. Cơ chế hết hạn, gia hạn phiên và xử lý lỗi cần được thiết kế, kiểm thử theo phương thức xác thực được phê duyệt; không lưu hoặc truyền secret key qua hội thoại.</p></div>
   </div>
   <p class="note">TORITECH chưa đo thời gian thực tế cho module này nên bài không nêu số phút tiết kiệm. Kết quả đo, khi có, sẽ được công bố ở trang benchmark riêng kèm phương pháp và điều kiện thử. Xem thêm mô hình <a href="ke-toan-ai-mcp.html">kế toán AI kết nối phần mềm kế toán</a>.</p>
   <div class="midcta"><p>Muốn thử quy trình này với phần mềm kế toán của doanh nghiệp mình hoặc tuỳ biến thêm chỉ tiêu? <a href="#hop-tac">Liên hệ TORITECH để trao đổi triển khai</a>.</p></div>
@@ -228,7 +228,7 @@ p{margin:0 0 14px}
   <details><summary>Vì sao phải cung cấp mã bí mật Authenticator?</summary><p>Thao tác đăng nhập của module yêu cầu mã bí mật để máy chủ tự sinh mã OTP; module không hỗ trợ xác thực qua email. Cung cấp mã này là cho phép máy chủ connector sinh mã xác thực thay người dùng, nên chỉ dùng với tài khoản phù hợp và đặt lại xác thực hai bước khi ngừng dùng.</p></details>
   <details><summary>Có lọc được theo tháng, quý hoặc khoảng ngày không?</summary><p>Có. Thao tác lấy thống kê tổng quan nhận các kỳ hôm nay, hôm qua, tháng này, tháng trước, quý này, quý trước, năm nay, năm trước hoặc khoảng ngày tự chọn, kèm lọc chi nhánh.</p></details>
   <details><summary>Module này liên quan gì tới connector Dịch vụ công?</summary><p>MISAKETOAN là một module trong <a href="dvc-connector-ai.html">connector Dịch vụ công</a> của TORITECH, cùng các module như <a href="dvc-dvcbaohiemxahoi.html">thông báo C12 BHXH</a> và <a href="dvc-office365email.html">email Microsoft 365</a>.</p></details>
-  <details><summary>Đây có phải sản phẩm của MISA không?</summary><p>Không. Đây là dự án demo miễn phí của TORITECH, minh hoạ cách trợ lý AI kết nối với phần mềm kế toán; xem phần tuyên bố miễn trừ bên dưới.</p></details>
+  <details><summary>Đây có phải sản phẩm của MISA không?</summary><p>Không. Đây là bản demo tham khảo của TORITECH, không phải connector MISA đang hoạt động; TORITECH MCP chưa mở kết nối công khai. Xem phần tuyên bố miễn trừ bên dưới.</p></details>
 </div></section>
 
 <section class="alt" id="phan-bien"><div class="wrap">
