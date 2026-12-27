@@ -178,7 +178,8 @@ def org_jsonld():
 def layout(path, title, desc, body, active=None, jsonld=None, scenes=True, dark_hero=True, og_image=None, noindex=False, canonical=True):
     og = og_image or SITE_URL + "assets/img/og.png"
     url = SITE_URL + ("" if path == "index.html" else path)
-    ld = [org_jsonld()] + (jsonld or [])
+    webpage = {"@context": "https://schema.org", "@type": "WebPage", "name": full_title, "description": desc, "url": url, "inLanguage": "vi-VN", "publisher": {"@type": "Organization", "name": CO["legal_name"], "url": SITE_URL}}
+    ld = [org_jsonld(), webpage] + (jsonld or [])
     ld_html = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)
     full_title = title if path == "index.html" else f"{title} | TORITECH"
     scripts = ""  # Không nạp scenes.js: bỏ JavaScript animation hiển thị dữ liệu (chủ sở hữu 20/12/2026)
@@ -189,7 +190,7 @@ def layout(path, title, desc, body, active=None, jsonld=None, scenes=True, dark_
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(full_title)}</title>
-<meta name="description" content="{escape(desc)}">
+<meta name="description" content="{escape(desc)}"><meta name="author" content="TORITECH">
 {f'<link rel="canonical" href="{url}">' if canonical else ''}{'<meta name="robots" content="noindex, follow">' if noindex else ''}
 <meta name="theme-color" content="#0b1426">
 <meta property="og:type" content="website"><meta property="og:site_name" content="TORITECH">
