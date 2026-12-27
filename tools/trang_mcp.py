@@ -49,7 +49,7 @@ def faq(d):
     ]
 
 
-def _mod(m, d):
+def _mod(m, d, active=False):
     bai = "".join(f'<a href="{b["href"]}">{escape(b["tieu_de"])} →</a>' for b in m["bai"] if b["trang_thai"] == "da_dang")
     li = "".join(f"<li>{escape(t)}</li>" for t in m["tinh_nang"])
     return (f'<article class="card mcp-mod" id="module-{m["bai"][0]["id"]}"><h4>{escape(m["ten"])}</h4><p>{escape(m["mo_ta"])}</p><ul>{li}</ul>'
@@ -77,7 +77,7 @@ def noi_dung(B):
         return f'<p><a href="{hd[i]["href"]}">{escape(hd[i]["tieu_de"])} →</a></p>' if i in hd else ""
 
     nhom = "".join(
-        f'<h3 class="mcp-grp" id="nhom-{k}">{escape(t)}</h3><div class="grid g3">' + "".join(_mod(m, d) for m in d["modules"] if m["nhom"] == k) + "</div>"
+        f'<h3 class="mcp-grp" id="nhom-{k}">{escape(t)}</h3><div class="grid g3">' + "".join(_mod(m, d, active) for m in d["modules"] if m["nhom"] == k) + "</div>"
         for k, t in d["nhom"].items())
     jump = "".join(f'<a class="tool" href="#nhom-{k}">{escape(t)}</a>' for k, t in d["nhom"].items())
     hoi = "".join(f'<article class="card"><h3>{a}</h3><p>{b}</p></article>' for a, b in [
