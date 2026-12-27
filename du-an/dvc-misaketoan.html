@@ -73,8 +73,8 @@ p{margin:0 0 14px}
 .faq details p{margin:8px 0 0}
 @media (max-width:560px){body{font-size:16px}.bub{max-width:96%}}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Hỏi nhanh số liệu tổng quan tài chính trên MISA Kế toán bằng trợ lý AI", "description": "Trợ lý AI giúp chủ doanh nghiệp, kế toán xem số liệu tổng quan tài chính theo chi nhánh, kỳ trên MISA Kế toán; chỉ đọc, cần người dùng đồng ý. Demo miễn phí.", "inLanguage": "vi", "datePublished": "2026-12-14", "dateModified": "2026-12-22", "url": "https://toritech.vn/du-an/dvc-misaketoan.html", "author": {"@type": "Organization", "name": "TORITECH", "url": "https://toritech.vn/"}, "publisher": {"@type": "Organization", "name": "CÔNG TY TNHH TORITECH", "url": "https://toritech.vn/"}, "about": ["Kết nối AI qua MCP", "Phần mềm kế toán MISA Kế toán", "Trợ lý AI tra cứu số liệu tài chính"], "isPartOf": {"@type": "WebPage", "name": "Dự án MCP & AI Agent", "url": "https://toritech.vn/du-an-mcp-ai-agent.html"}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Trợ lý AI có sửa hay ghi chứng từ trên MISA không?", "acceptedAnswer": {"@type": "Answer", "text": "Không. Module chỉ có thao tác đăng nhập, liệt kê và chọn cơ sở dữ liệu, lấy thống kê tổng quan; không hạch toán, không xuất báo cáo tài chính, không kê khai thuế."}}, {"@type": "Question", "name": "Vì sao phải cung cấp mã bí mật Authenticator?", "acceptedAnswer": {"@type": "Answer", "text": "Không cung cấp secret key, OTP, mã khôi phục hoặc mật khẩu cho trợ lý AI hay trang demo. Nếu một connector yêu cầu loại thông tin này, cần dừng lại và đánh giá lại kiến trúc xác thực, điều khoản của nhà cung cấp và rủi ro bảo mật trước khi triển khai."}}, {"@type": "Question", "name": "Có lọc được theo tháng, quý hoặc khoảng ngày không?", "acceptedAnswer": {"@type": "Answer", "text": "Đây là phạm vi lọc được minh họa trong mô hình. Khả năng thực tế phụ thuộc API, quyền truy cập, phiên bản phần mềm và kiểm thử connector sau khi được kích hoạt."}}, {"@type": "Question", "name": "Module này liên quan gì tới connector Dịch vụ công?", "acceptedAnswer": {"@type": "Answer", "text": "MISAKETOAN là một module trong connector Dịch vụ công của TORITECH, cùng các module như thông báo C12 BHXH và email Microsoft 365."}}, {"@type": "Question", "name": "Đây có phải sản phẩm của MISA không?", "acceptedAnswer": {"@type": "Answer", "text": "Không. Đây là bản demo tham khảo của TORITECH, không phải connector MISA đang hoạt động; TORITECH MCP chưa mở kết nối công khai. Xem phần tuyên bố miễn trừ bên dưới."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Bản demo: Trợ lý AI xem số liệu tổng quan MISA Kế toán","description":"Mô hình tham khảo về truy vấn số liệu tổng quan kế toán bằng trợ lý AI. TORITECH MCP chưa mở kết nối công khai; không phải connector đang hoạt động.","inLanguage":"vi-VN","mainEntityOfPage":{"@type":"WebPage","@id":"https://toritech.vn/du-an/dvc-misaketoan.html"},"publisher":{"@type":"Organization","name":"TORITECH","url":"https://toritech.vn/"}}</script>
+
 </head>
 <body>
 <!-- toritech:top -->
@@ -113,174 +113,41 @@ p{margin:0 0 14px}
 <a class="skip" href="#noi-dung">Bỏ qua tới nội dung</a>
 
 <main id="noi-dung">
-<div class="hero"><div class="wrap">
+<section class="hero"><div class="wrap">
   <span class="eyebrow">Bản demo tham khảo · MISAKETOAN · MCP chưa mở công khai</span>
   <h1>Bản demo: Trợ lý AI xem số liệu tổng quan MISA Kế toán</h1>
-  <p>Trang này minh họa mô hình trợ lý AI có thể truy vấn số liệu tổng quan trên phần mềm kế toán khi có connector, quyền truy cập và sự chấp thuận của khách hàng. Đây không phải dịch vụ đang hoạt động. TORITECH MCP chưa mở kết nối công khai; không có endpoint hoặc mã kết nối mới. Phương thức xác thực, dữ liệu được chuyển và quyền truy cập phải được thiết kế, kiểm thử và phê duyệt trước khi triển khai. Đây là một ví dụ thuộc hướng <a href="../ket-noi-ai-voi-phan-mem-va-du-lieu-mcp.html" class="in">kết nối AI với phần mềm doanh nghiệp đang dùng</a> của TORITECH.</p>
-  <div class="btns"><a class="btn p" href="#hop-tac">Trao đổi nhu cầu tích hợp</a></div><p class="note">Không nhập mật khẩu, OTP, secret key hoặc mã khôi phục vào trang demo hay cuộc trò chuyện AI.</p>
-</div></div>
-
-<section><div class="wrap">
-  <h2>Tình huống: giám đốc cần con số ngay, kế toán đang bận</h2>
-  <p>Anh Minh điều hành một công ty thương mại có hai chi nhánh. Trước buổi họp với ngân hàng, anh cần nắm nhanh bức tranh tài chính tổng quan của từng chi nhánh trong quý. Anh không quen thao tác trên phần mềm kế toán, nên thường nhắn kế toán trưởng và chờ.</p>
-  <p>Phía kế toán, chị Hoa làm việc với nhiều cơ sở dữ liệu kế toán: mỗi pháp nhân, mỗi năm tài chính có thể là một cơ sở dữ liệu riêng. Mỗi lần được hỏi, chị phải dừng việc đang làm, đăng nhập, nhập mã xác thực, chọn đúng cơ sở dữ liệu, mở màn hình tổng quan, chụp màn hình gửi lại.</p>
-  <p>MISAKETOAN được làm ra để những câu hỏi tổng quan như vậy có thể hỏi thẳng trợ lý AI trong phạm vi được cấp quyền, còn kế toán giữ quyền cấp truy cập và tập trung vào nghiệp vụ.</p>
+  <p>Trang này mô tả một mô hình có thể hỗ trợ kế toán và chủ doanh nghiệp truy vấn số liệu tổng quan theo pháp nhân, cơ sở dữ liệu, chi nhánh và kỳ kế toán. Đây là tài liệu minh họa, không phải connector MISA đang hoạt động hoặc dịch vụ kế toán đang cung cấp.</p>
+  <p><b>Trạng thái hiện tại:</b> TORITECH MCP chưa mở kết nối công khai, chưa cấp endpoint hoặc mã truy cập mới. Không nhập mật khẩu, OTP, secret key hoặc mã khôi phục vào trang demo hay cuộc trò chuyện AI.</p>
+  <div class="btns"><a class="btn p" href="../lien-he.html?topic=mcp">Trao đổi nhu cầu tích hợp</a><a class="btn s" href="../ket-noi-ai-voi-phan-mem-va-du-lieu-mcp.html">Xem giải pháp AI Integration &amp; MCP</a></div>
 </div></section>
-
+<section><div class="wrap">
+  <h2>Phạm vi chức năng có thể khảo sát</h2>
+  <p>Nếu có API/connector hợp lệ, quyền đọc tối thiểu và sự phê duyệt của khách hàng, một workflow có thể được thiết kế để:</p>
+  <ul>
+    <li>Xác định đúng pháp nhân, cơ sở dữ liệu và kỳ kế toán.</li>
+    <li>Truy vấn số liệu tổng quan theo chi nhánh và chỉ tiêu đã thống nhất.</li>
+    <li>Tóm tắt kết quả, chỉ rõ thời điểm và nguồn dữ liệu.</li>
+    <li>Đưa kết quả cho kế toán/người có thẩm quyền kiểm tra trước khi sử dụng.</li>
+  </ul>
+  <p>Đây là các khả năng dự kiến, chưa được xác nhận cho một connector đang vận hành. Không có thao tác hạch toán, sửa chứng từ, xuất báo cáo tài chính hoặc kê khai thuế được cung cấp qua trang này.</p>
+</div></section>
 <section class="alt"><div class="wrap">
-  <h2>Chức năng dự kiến trong mô hình connector</h2>
-  <p>MCP (Model Context Protocol) là giao thức kết nối trợ lý AI với công cụ và hệ thống bên ngoài. Các bước dưới đây chỉ mô tả chức năng tham khảo, không phải connector đang hoạt động. TORITECH MCP hiện chưa mở kết nối công khai. Không cung cấp thông tin đăng nhập, OTP, secret key hoặc mã khôi phục cho trợ lý AI; phương thức xác thực chỉ được thiết kế sau khi đánh giá an toàn và được khách hàng phê duyệt.</p>
-  <ol class="steps">
-    <li><b>1. Xác định phạm vi.</b> Xác định pháp nhân, cơ sở dữ liệu, loại chỉ tiêu và mục đích truy vấn.</li>
-    <li><b>2. Phê duyệt quyền.</b> Chủ tài khoản và quản trị viên xác nhận quyền đọc tối thiểu; không chia sẻ mật khẩu, OTP, secret key hoặc mã khôi phục trong hội thoại.</li>
-    <li><b>3. Xác thực.</b> Phương thức đăng nhập phải được nhà cung cấp phần mềm hỗ trợ, khách hàng phê duyệt và kiểm thử; không giả định connector được phép nhận secret key của Authenticator.</li>
-    <li><b>4. Chọn cơ sở dữ liệu.</b> Mô hình tham khảo chọn đúng pháp nhân và kỳ kế toán trong phạm vi được cấp quyền.</li>
-    <li><b>5. Truy vấn số liệu.</b> Mô hình minh họa lọc số liệu tổng quan theo chi nhánh, kỳ và chỉ tiêu đã thống nhất.</li>
-    <li><b>6. Kiểm tra kết quả.</b> Kế toán đối chiếu với phần mềm nguồn trước khi sử dụng cho báo cáo hoặc quyết định.</li>
+  <h2>Yêu cầu trước khi triển khai</h2>
+  <ol>
+    <li>Xác minh API, điều khoản và khả năng tích hợp của nhà cung cấp phần mềm.</li>
+    <li>Thiết kế xác thực không yêu cầu người dùng gửi mật khẩu, OTP, secret key hoặc mã khôi phục vào hội thoại AI.</li>
+    <li>Giới hạn quyền đọc theo vai trò, pháp nhân và mục đích; kiểm thử trường hợp truy cập nhầm cơ sở dữ liệu.</li>
+    <li>Lập sơ đồ luồng dữ liệu, xác định bên xử lý, vị trí lưu, thời hạn lưu giữ và cơ chế xóa trong hồ sơ kỹ thuật/DPA.</li>
+    <li>Thử nghiệm bằng dữ liệu giả lập hoặc dữ liệu đã được phê duyệt; đánh giá sai lệch trước khi dùng dữ liệu thật.</li>
+    <li>Quy định người kiểm tra và phê duyệt kết quả; không dùng kết quả AI thay cho trách nhiệm kế toán.</li>
   </ol>
-  <p>Cơ chế hết hạn và gia hạn phiên phải được xác định, kiểm thử và thông báo theo thiết kế bảo mật của từng connector; bản demo này không cấp phiên đăng nhập thực tế.</p>
-
-  <h3>Ví dụ hội thoại</h3>
-  <div class="chat" role="group" aria-label="Ví dụ hội thoại minh hoạ">
-    <div class="bub u">Cho anh xem tổng quan tài chính quý này của chi nhánh phía Nam.</div>
-    <div class="bub a">Để kết nối MISA Kế toán, anh xác nhận đồng ý uỷ quyền cho trợ lý truy cập tài khoản nhé. Tài khoản của anh đã bật xác thực hai bước bằng ứng dụng Authenticator chưa? Em có thể mở form để anh tự nhập thông tin.</div>
-    <div class="bub u">Anh đồng ý, đã bật Authenticator, em mở form đi.</div>
-    <div class="tool">consentMISAKETOAN → requestAuthenticationMISAKETOAN → loginMISAKETOAN</div>
-    <div class="tool">getDatabaseListMISAKETOAN → selectDatabaseMISAKETOAN</div>
-    <div class="bub a">Tài khoản có 3 cơ sở dữ liệu; em chọn cơ sở dữ liệu năm 2026 của công ty. Anh xác nhận đúng cơ sở dữ liệu này nhé?</div>
-    <div class="bub u">Đúng rồi.</div>
-    <div class="tool">getDashboardMISAKETOAN (chi nhánh phía Nam, quý này, tải mới)</div>
-    <div class="bub a">Đây là các chỉ tiêu tổng quan quý này của chi nhánh phía Nam lấy từ MISA Kế toán. Số liệu phụ thuộc chứng từ đã ghi sổ đến thời điểm lấy; anh cần em lấy thêm chi nhánh còn lại để so sánh không?</div>
-  </div>
-  <p class="note">Hội thoại minh hoạ, tên người, chi nhánh và số lượng cơ sở dữ liệu là giả lập. Tên thao tác hiển thị để người đọc thấy trợ lý gọi chức năng nào.</p>
 </div></section>
-
 <section><div class="wrap">
-  <h2>Quy trình và vai trò của người dùng, trợ lý AI</h2>
-  <p>Trợ lý AI chỉ làm việc trên tài khoản MISA mà người dùng đã đồng ý và đăng nhập, trong phạm vi quyền của tài khoản đó. Mọi thao tác của module là đọc; diễn giải số liệu và quyết định kinh doanh vẫn do người có thẩm quyền.</p>
-  <ol class="flow">
-    <li><span class="who u">Người dùng</span>Nêu câu hỏi bằng lời: chi nhánh nào, kỳ nào.</li>
-    <li><span class="who u">Người dùng</span>Xác nhận quyền truy cập theo phương thức xác thực an toàn đã được phê duyệt; không cung cấp mật khẩu, OTP hoặc secret key trong hội thoại.</li>
-    <li><span class="who a">Trợ lý AI</span>Liệt kê cơ sở dữ liệu, đề xuất cơ sở dữ liệu cần dùng.</li>
-    <li><span class="who u">Người dùng</span>Xác nhận đúng cơ sở dữ liệu (pháp nhân, năm tài chính).</li>
-    <li><span class="who a">Trợ lý AI</span>Lấy thống kê tổng quan theo chi nhánh, kỳ và tóm tắt; nói rõ số liệu lấy từ MISA tại thời điểm nào.</li>
-  </ol>
-
-  <h3>Người dùng cần cung cấp gì, nhận lại gì</h3>
-  <div class="grid2">
-    <div class="card"><h4>Xác thực</h4><p>Phương thức xác thực và quản lý phiên phải được nhà cung cấp phần mềm hỗ trợ, khách hàng phê duyệt và kiểm thử; không chuyển secret key/OTP cho trợ lý AI.</p></div>
-    <div class="card"><h4>Danh sách và chọn cơ sở dữ liệu</h4><p>Không cần thêm thông tin để liệt kê; để chọn, người dùng xác nhận cơ sở dữ liệu. Trợ lý nhận lại danh sách và trạng thái đã chọn.</p></div>
-    <div class="card"><h4>Thống kê tổng quan</h4><p>Người dùng nêu chi nhánh, kỳ hoặc khoảng ngày, đơn vị tiền nếu cần. Trợ lý nhận lại các chỉ tiêu tổng quan mà MISA Kế toán trả về.</p></div>
-  </div>
-
-  <h3>Dữ liệu đi qua đâu</h3>
-  <ol class="dflow" aria-label="Sơ đồ đường đi dữ liệu, giải thích bằng chữ ở đoạn ngay dưới">
-    <li><b>Người dùng</b><span>nêu câu hỏi, đồng ý, tự đăng nhập trên form</span></li>
-    <li><b>Nền tảng trợ lý AI</b><span>lưu hội thoại và số liệu đã tóm tắt theo chính sách nhà cung cấp</span></li>
-    <li><b>Connector (nếu triển khai)</b><span>chỉ xử lý quyền và dữ liệu đã được phê duyệt; phương thức xác thực cần được thẩm định</span></li>
-    <li><b>MISA Kế toán</b><span>giữ sổ sách gốc</span></li>
-  </ol>
-  <p>Nếu triển khai, dữ liệu có thể đi qua nền tảng trợ lý AI, connector và phần mềm MISA theo luồng được thỏa thuận. Mỗi bên tham gia, loại dữ liệu được chuyển, vị trí lưu, thời hạn lưu giữ và cơ chế xác thực phải được mô tả trong hồ sơ kỹ thuật/DPA. Không chuyển secret key hoặc mã xác thực dùng một lần vào hội thoại; không mặc định dữ liệu chỉ được xử lý trong MISA.</p>
-  <p>Không chia sẻ mã bí mật Authenticator, OTP, mã khôi phục hoặc mật khẩu với trợ lý AI hay dịch vụ không được xác minh. Nếu một kiến trúc tích hợp yêu cầu máy chủ bên thứ ba tiếp nhận secret key, phải dừng để đánh giá lại rủi ro, điều khoản của nhà cung cấp và phương án xác thực thay thế trước khi triển khai. TORITECH MCP hiện chưa mở kết nối công khai.</p>
+  <h2>Ranh giới trách nhiệm</h2>
+  <p>TORITECH chỉ có thể cam kết đối với thành phần MCP/API/connector do TORITECH trực tiếp thiết kế, phát triển hoặc vận hành trong phạm vi dịch vụ được xác nhận. Việc xử lý dữ liệu trong MISA và trong nền tảng trợ lý AI bên thứ ba tuân theo điều khoản, sản phẩm và cấu hình của các nhà cung cấp tương ứng.</p>
+  <p>MISA là nhãn hiệu của chủ sở hữu tương ứng. Trang này là tài liệu mô hình của TORITECH, không phải sản phẩm chính thức hoặc xác nhận hợp tác của MISA.</p>
+  <p><a href="../trust-center.html">Trust Center</a> · <a href="../chinh-sach-bao-mat-ai-mcp.html">Chính sách bảo mật AI &amp; MCP</a> · <a href="../thoa-thuan-xu-ly-du-lieu-dpa.html">Thỏa thuận xử lý dữ liệu (DPA)</a></p>
 </div></section>
-
-<section class="alt"><div class="wrap">
-  <h2>Giá trị tiềm năng cần kiểm chứng</h2>
-  <h3>Ai hưởng lợi</h3>
-  <p><b>Chủ doanh nghiệp, giám đốc tài chính</b> hỏi được bức tranh tổng quan bằng câu hỏi thông thường, trong phạm vi được cấp quyền. <b>Kế toán trưởng</b> bớt những lần bị gián đoạn chỉ để mở phần mềm và chụp màn hình. <b>Kế toán dịch vụ</b> phụ trách nhiều doanh nghiệp có thêm cách tra nhanh từng cơ sở dữ liệu.</p>
-
-  <h3>Tiết kiệm ở bước nào</h3>
-  <p>Chuỗi thao tác đăng nhập, nhập mã xác thực hai bước, chọn cơ sở dữ liệu, mở màn hình tổng quan, lọc chi nhánh và kỳ được gom vào một yêu cầu. Bước nhập OTP – vốn buộc người dùng cầm điện thoại mỗi lần đăng nhập – được máy chủ xử lý từ mã bí mật người dùng đã cấp, đổi lại là trách nhiệm giữ an toàn mã bí mật đó.</p>
-
-  <h3>Giảm sai sót gì</h3>
-  <p>Khi có nhiều cơ sở dữ liệu, lỗi hay gặp là xem nhầm năm hoặc nhầm pháp nhân. Trợ lý liệt kê và chọn cơ sở dữ liệu tường minh trước khi lấy số liệu, nên người hỏi biết con số thuộc về đâu. Tuỳ chọn tải lại giúp tránh dùng số liệu cũ khi vừa có chứng từ mới. Trợ lý vẫn có thể chọn sai nếu tên cơ sở dữ liệu giống nhau, nên bước người dùng xác nhận cơ sở dữ liệu là cần thiết.</p>
-
-  <h3>Chạy định kỳ</h3>
-  <p>Kết hợp với tính năng lịch tự động của trợ lý AI (nếu nền tảng AI đang dùng hỗ trợ), có thể đặt lịch đầu tuần để trợ lý lấy số liệu tổng quan tuần trước của từng chi nhánh và gửi bản tóm tắt cho ban giám đốc. Việc đăng nhập vẫn dựa trên tài khoản hợp lệ và sự đồng ý trước của người dùng.</p>
-
-  <h3>Làm tay và dùng module khác nhau ở đâu</h3>
-  <div class="grid2">
-    <div class="card"><h4>Xem tổng quan một chi nhánh</h4><p>Làm tay: đăng nhập, nhập OTP, chọn cơ sở dữ liệu, mở tổng quan, lọc chi nhánh và kỳ. Dùng module: một câu hỏi nêu chi nhánh và kỳ.</p></div>
-    <div class="card"><h4>Giám đốc hỏi kế toán</h4><p>Làm tay: nhắn, chờ kế toán rảnh, nhận ảnh chụp màn hình. Dùng module: giám đốc tự hỏi trợ lý trong phạm vi tài khoản được cấp.</p></div>
-    <div class="card"><h4>So sánh nhiều chi nhánh</h4><p>Làm tay: lặp lại thao tác lọc cho từng chi nhánh, ghép số bằng tay. Dùng module: trợ lý lấy lần lượt từng chi nhánh và tóm tắt.</p></div>
-    <div class="card"><h4>Phiên đăng nhập hết hạn</h4><p>Mô hình minh họa không cấp phiên đăng nhập thực tế. Cơ chế hết hạn, gia hạn phiên và xử lý lỗi cần được thiết kế, kiểm thử theo phương thức xác thực được phê duyệt; không lưu hoặc truyền secret key qua hội thoại.</p></div>
-  </div>
-  <p class="note">TORITECH chưa đo thời gian thực tế cho module này nên bài không nêu số phút tiết kiệm. Kết quả đo, khi có, sẽ được công bố ở trang benchmark riêng kèm phương pháp và điều kiện thử. Xem thêm mô hình <a href="ke-toan-ai-mcp.html">kế toán AI kết nối phần mềm kế toán</a>.</p>
-  <div class="midcta"><p>Muốn thử quy trình này với phần mềm kế toán của doanh nghiệp mình hoặc tuỳ biến thêm chỉ tiêu? <a href="#hop-tac">Liên hệ TORITECH để trao đổi triển khai</a>.</p></div>
-</div></section>
-
-<section id="tuan-thu"><div class="wrap">
-  <h2>Tuân thủ pháp luật và bảo vệ dữ liệu</h2>
-  <p>Số liệu kế toán là tài liệu kế toán của doanh nghiệp và có thể gắn với dữ liệu cá nhân của khách hàng, nhà cung cấp, người lao động. Khi dùng module, doanh nghiệp quyết định ai được hỏi số liệu và hỏi để làm gì, nên là bên chịu trách nhiệm chính về việc xử lý dữ liệu đó. TORITECH cung cấp bản demo kết nối và không thay doanh nghiệp xác nhận tuân thủ. Các văn bản dưới đây cần được sàng lọc theo phạm vi sử dụng thực tế (cập nhật ngày 22/12/2026).</p>
-  <div class="grid2">
-    <div class="card law"><h3>Kế toán</h3><p><a href="https://vanban.chinhphu.vn/default.aspx?pageid=27160&amp;docid=183198" rel="noopener">Luật Kế toán số 88/2015/QH13</a>, hiệu lực từ 01/01/2017, đã được sửa đổi, bổ sung, gần nhất bởi <a href="https://xaydungchinhsach.chinhphu.vn/toan-van-luat-sua-doi-bo-sung-mot-so-dieu-cua-luat-chung-khoan-luat-ke-toan-luat-kiem-toan-doc-lap-119241225125001042.htm" rel="noopener">luật sửa đổi Luật Chứng khoán, Luật Kế toán, Luật Kiểm toán độc lập… năm 2024</a>; cần kiểm tra văn bản hợp nhất mới nhất khi áp dụng. Doanh nghiệp có trách nhiệm bảo quản, bảo mật tài liệu kế toán; module chỉ đọc số liệu tổng quan và không thay đổi sổ sách.</p></div>
-    <div class="card law"><h3>Dữ liệu cá nhân</h3><p><a href="https://vanban.chinhphu.vn/?docid=214590&amp;pageid=27160" rel="noopener">Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15</a> và <a href="https://vanban.chinhphu.vn/?classid=1&amp;docid=216387&amp;pageid=27160" rel="noopener">Nghị định 356/2025/NĐ-CP</a>, cùng hiệu lực từ 01/01/2026. Áp dụng khi số liệu tra cứu gắn với cá nhân cụ thể; doanh nghiệp cần giới hạn người được hỏi và mục đích sử dụng.</p></div>
-    <div class="card law"><h3>An ninh mạng</h3><p><a href="https://vanban.chinhphu.vn/?classid=1&amp;docid=216499&amp;pageid=27160" rel="noopener">Luật An ninh mạng số 116/2025/QH15</a>, hiệu lực từ 01/07/2026. Liên quan tới việc bảo vệ tài khoản kế toán và mã bí mật xác thực hai bước cung cấp cho trợ lý.</p></div>
-    <div class="card law"><h3>Quản trị dữ liệu</h3><p><a href="https://chinhphu.vn/?classid=1&amp;docid=212488&amp;pageid=27160&amp;typegroupid=3" rel="noopener">Luật Dữ liệu số 60/2024/QH15</a>, hiệu lực từ 01/07/2025. Hữu ích khi doanh nghiệp phân loại dữ liệu và quy định quyền truy cập cho từng vai trò.</p></div>
-    <div class="card law"><h3>Sắp có hiệu lực</h3><p><a href="https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/12/luat39.signed.pdf" rel="noopener">Luật An ninh dữ liệu số 39/2026/QH16</a> có hiệu lực từ 01/07/2027, chưa áp dụng tại thời điểm viết; doanh nghiệp nên theo dõi khi lập kế hoạch dài hạn.</p></div>
-  </div>
-  <p class="note">Phần này giúp sàng lọc văn bản liên quan, không phải ý kiến pháp lý hay tuyên bố đã tuân thủ. Xem thêm <a href="../chinh-sach-bao-ve-du-lieu-ca-nhan.html">Chính sách bảo vệ dữ liệu cá nhân</a>, <a href="../chinh-sach-bao-mat-ai-mcp.html">Chính sách bảo mật AI/MCP</a> và <a href="../thoa-thuan-xu-ly-du-lieu-dpa.html">Thoả thuận xử lý dữ liệu</a> của TORITECH.</p>
-</div></section>
-
-<section class="faq"><div class="wrap">
-  <h2>Câu hỏi thường gặp</h2>
-  <details><summary>Trợ lý AI có sửa hay ghi chứng từ trên MISA không?</summary><p>Không. Module chỉ có thao tác đăng nhập, liệt kê và chọn cơ sở dữ liệu, lấy thống kê tổng quan; không hạch toán, không xuất báo cáo tài chính, không kê khai thuế.</p></details>
-  <details><summary>Vì sao phải cung cấp mã bí mật Authenticator?</summary><p>Thao tác đăng nhập của module yêu cầu mã bí mật để máy chủ tự sinh mã OTP; module không hỗ trợ xác thực qua email. Cung cấp mã này là cho phép máy chủ connector sinh mã xác thực thay người dùng, nên chỉ dùng với tài khoản phù hợp và đặt lại xác thực hai bước khi ngừng dùng.</p></details>
-  <details><summary>Có lọc được theo tháng, quý hoặc khoảng ngày không?</summary><p>Có. Thao tác lấy thống kê tổng quan nhận các kỳ hôm nay, hôm qua, tháng này, tháng trước, quý này, quý trước, năm nay, năm trước hoặc khoảng ngày tự chọn, kèm lọc chi nhánh.</p></details>
-  <details><summary>Module này liên quan gì tới connector Dịch vụ công?</summary><p>MISAKETOAN là một module trong <a href="dvc-connector-ai.html">connector Dịch vụ công</a> của TORITECH, cùng các module như <a href="dvc-dvcbaohiemxahoi.html">thông báo C12 BHXH</a> và <a href="dvc-office365email.html">email Microsoft 365</a>.</p></details>
-  <details><summary>Đây có phải sản phẩm của MISA không?</summary><p>Không. Đây là bản demo tham khảo của TORITECH, không phải connector MISA đang hoạt động; TORITECH MCP chưa mở kết nối công khai. Xem phần tuyên bố miễn trừ bên dưới.</p></details>
-</div></section>
-
-<section class="alt" id="phan-bien"><div class="wrap">
-  <h2>Phản biện: có thật sự cần module này?</h2>
-  <div class="grid2">
-    <div class="card yes">
-      <h3>Vì sao nên dùng</h3>
-      <p>Quyết định kinh doanh cần số liệu đúng lúc; với câu hỏi tổng quan, phần chậm thường là chờ người có quyền mở phần mềm chứ không phải tính toán.</p>
-      <p>Module chỉ đọc số liệu tổng quan, không ghi hay sửa chứng từ, nên phạm vi rủi ro vận hành hẹp hơn nhiều so với tự động hoá nghiệp vụ hạch toán.</p>
-      <p>Người dùng giữ quyền kiểm soát: phải đồng ý trước khi kết nối, có thể tự nhập thông tin trên form và xác nhận cơ sở dữ liệu trước khi lấy số.</p>
-    </div>
-    <div class="card no">
-      <h3>Nếu không dùng thì sao</h3>
-      <p>Mỗi câu hỏi tổng quan vẫn đi qua một người; khi kế toán nghỉ phép hoặc đang chốt sổ, người quản lý phải chờ hoặc quyết định khi chưa có số.</p>
-      <p>Ảnh chụp màn hình gửi qua tin nhắn dễ bị dùng lại khi đã cũ, hoặc chụp nhầm cơ sở dữ liệu mà không ai nhận ra.</p>
-      <p>Kế toán trưởng bị gián đoạn nhiều lần bởi những yêu cầu nhỏ, lấy bớt thời gian của việc cần chuyên môn như kiểm tra, đối chiếu sổ sách.</p>
-    </div>
-    <div class="card lim">
-      <h3>Giới hạn cần nói rõ</h3>
-      <p>Phụ thuộc hoàn toàn vào MISA Kế toán: hệ thống bảo trì, chậm hoặc thay đổi cách đăng nhập thì module có thể lỗi hoặc ngừng chạy.</p>
-      <p>Cần tài khoản hợp lệ đã bật xác thực Authenticator; giao mã bí mật là quyết định bảo mật doanh nghiệp phải cân nhắc kỹ và thu hồi khi không dùng.</p>
-      <p>Chỉ lấy thống kê tổng quan; không xuất báo cáo tài chính, không hạch toán, không kê khai thuế.</p>
-      <p>Không thay chuyên môn: diễn giải số liệu, kiểm tra tính đúng của sổ sách vẫn là việc của kế toán và người có thẩm quyền.</p>
-    </div>
-  </div>
-</div></section>
-
-<section><div class="wrap">
-  <div class="disc" role="note" aria-label="Tuyên bố miễn trừ trách nhiệm">
-    <h2>Tuyên bố miễn trừ trách nhiệm (DISCLAIMER)</h2>
-    <ul>
-      <li>Đây là <b>DỰ ÁN DEMO</b>, cung cấp <b>MIỄN PHÍ</b>, chỉ nhằm minh hoạ khả năng kết nối trợ lý AI với phần mềm kế toán.</li>
-      <li>TORITECH không cam kết về tính sẵn sàng, tính chính xác hay tính liên tục của module.</li>
-      <li>TORITECH <b>không chịu trách nhiệm</b> về bất kỳ kết quả, thiệt hại hay hệ quả nào phát sinh khi sử dụng.</li>
-      <li>Người dùng tự chịu trách nhiệm với tài khoản, thông tin đăng nhập, mã xác thực và dữ liệu của mình.</li>
-      <li>Đây không phải sản phẩm hay dịch vụ chính thức của cơ quan nhà nước hay của nhà cung cấp nền tảng được kết nối (MISA).</li>
-      <li>Các tên gọi, nhãn hiệu được nhắc đến thuộc về chủ sở hữu tương ứng và chỉ dùng để mô tả chức năng.</li>
-    </ul>
-  </div>
-</div></section>
-
-<section class="alt" id="hop-tac"><div class="wrap">
-  <div class="cta">
-    <h2>Hợp tác triển khai</h2>
-    <p>Doanh nghiệp, đơn vị muốn hợp tác triển khai hoặc tuỳ biến, vui lòng liên hệ Công ty TORITECH.</p>
-    <div class="btns">
-      <a class="btn p" href="mailto:chau.nguyen@toritech.vn?subject=H%E1%BB%A3p%20t%C3%A1c%20module%20MISAKETOAN">Email chau.nguyen@toritech.vn</a>
-      <a class="btn s" href="../lien-he.html?topic=mcp">Trang liên hệ TORITECH</a>
-    </div>
-  </div>
-</div></section>
-
 </main>
 <!-- toritech:foot -->
 <div id="tt-foot" role="contentinfo"><div class="tt-in"><h2>Cùng hạng mục: MCP &amp; AI Agent</h2><p class="tt-sub">Các dự án và hồ sơ khác của TORITECH trong hạng mục này.</p><ul><li><a href="van-thu-so-vi-pham-giao-thong.html"><img src="../assets/img/du-an/thumb/van-thu-so-vi-pham-giao-thong.webp" alt="" loading="lazy" width="112" height="59"><span><b>Văn thư số xử lý vi phạm giao thông</b><small>Mô phỏng 2.5D</small></span></a></li><li><a href="dvc-connector-ai.html"><img src="../assets/img/du-an/thumb/dvc-connector-ai.webp" alt="" loading="lazy" width="112" height="59"><span><b>Tra cứu, tải C12 BHXH bằng trợ lý AI – connector Dịch vụ công</b><small>Trang sản phẩm</small></span></a></li><li><a href="claude-van-hanh-nhan-tin-cskh-mcp.html"><img src="../assets/img/du-an/thumb/claude-van-hanh-nhan-tin-cskh-mcp.webp" alt="" loading="lazy" width="112" height="59"><span><b>Lên chiến dịch chăm sóc khách hàng đa kênh với trợ lý AI, dữ liệu vẫn ở CRM</b><small>Mô phỏng 2.5D</small></span></a></li><li><a href="tro-ly-ai-van-hanh-nen-tang-nhan-tin-sms-vmg.html"><img src="../assets/img/du-an/thumb/tro-ly-ai-van-hanh-nen-tang-nhan-tin-sms-vmg.webp" alt="" loading="lazy" width="112" height="59"><span><b>Trợ lý AI hỗ trợ vận hành Nền tảng nhắn tin SMS của VMG</b><small>Trang sản phẩm</small></span></a></li><li><a href="tu-dong-ban-bao-hiem-xe-qua-zalo.html"><img src="../assets/img/du-an/thumb/tu-dong-ban-bao-hiem-xe-qua-zalo.webp" alt="" loading="lazy" width="112" height="59"><span><b>Tự động bán bảo hiểm xe qua Zalo</b><small>Trang sản phẩm</small></span></a></li><li><a href="tro-ly-giao-thong-bao-hiem-tnds.html"><img src="../assets/img/du-an/thumb/tro-ly-giao-thong-bao-hiem-tnds.webp" alt="" loading="lazy" width="112" height="59"><span><b>Tặng gói trợ lý giao thông kèm bảo hiểm TNDS ô tô, xe máy</b><small>Mô hình tương tác</small></span></a></li><li><a href="ai-ho-tro-thu-tuc-hanh-chinh-cong.html"><img src="../assets/img/du-an/thumb/ai-ho-tro-thu-tuc-hanh-chinh-cong.webp" alt="" loading="lazy" width="112" height="59"><span><b>Mô hình AI hỗ trợ thủ tục hành chính công</b><small>Mô hình tương tác</small></span></a></li><li><a href="tro-ly-dong-hanh-tinh-than.html"><img src="../assets/img/du-an/thumb/tro-ly-dong-hanh-tinh-than.webp" alt="" loading="lazy" width="112" height="59"><span><b>Trợ lý AI đồng hành tinh thần cho người đi làm</b><small>Mô hình tương tác</small></span></a></li><li><a href="cong-chuyen-tiep-thong-bao-thue.html"><img src="../assets/img/du-an/thumb/cong-chuyen-tiep-thong-bao-thue.webp" alt="" loading="lazy" width="112" height="59"><span><b>Cổng chuyển tiếp thông báo thuế lên ứng dụng ngân hàng, ví điện tử</b><small>Mô hình tương tác</small></span></a></li><li><a href="tro-ly-ai-thue-ho-kinh-doanh.html"><img src="../assets/img/du-an/thumb/tro-ly-ai-thue-ho-kinh-doanh.webp" alt="" loading="lazy" width="112" height="59"><span><b>Trợ lý AI thuế cho hộ kinh doanh: nhắc hạn, tổng hợp doanh thu, chuẩn bị tờ khai</b><small>Mô hình tương tác</small></span></a></li><li><a href="dang-ky-kenh-nhan-thong-bao-dong-y-ky-so.html"><img src="../assets/img/du-an/thumb/dang-ky-kenh-nhan-thong-bao-dong-y-ky-so.webp" alt="" loading="lazy" width="112" height="59"><span><b>Đăng ký kênh nhận thông báo với sự đồng ý ký số, rút đồng ý trong 24 giờ</b><small>Mô hình tương tác</small></span></a></li><li><a href="dieu-phoi-lich-dang-kiem-khi-thai-xe-may.html"><img src="../assets/img/du-an/thumb/dieu-phoi-lich-dang-kiem-khi-thai-xe-may.webp" alt="" loading="lazy" width="112" height="59"><span><b>Điều phối lịch đăng kiểm ô tô và kiểm định khí thải xe máy, có AI Agent đặt lịch thay chủ xe</b><small>Mô hình tương tác</small></span></a></li><li><a href="doi-soat-hoa-don-dau-vao.html"><img src="../assets/img/du-an/thumb/doi-soat-hoa-don-dau-vao.webp" alt="" loading="lazy" width="112" height="59"><span><b>Trợ lý AI đối soát hoá đơn điện tử đầu vào với sổ mua hàng</b><small>Mô hình tương tác</small></span></a></li><li><a href="ke-toan-ai-mcp.html"><img src="../assets/img/du-an/thumb/ke-toan-ai-mcp.webp" alt="" loading="lazy" width="112" height="59"><span><b>Kế toán AI trên phần mềm MISA: chủ doanh nghiệp duyệt sổ sách trên điện thoại</b><small>Mô hình tương tác</small></span></a></li><li><a href="dvc-dvcbaohiemxahoi.html"><img src="../assets/img/du-an/thumb/dvc-dvcbaohiemxahoi.webp" alt="" loading="lazy" width="112" height="59"><span><b>Tra cứu và tải thông báo C12 BHXH bằng trợ lý AI</b><small>Trang sản phẩm</small></span></a></li><li><a href="dvc-office365email.html"><img src="../assets/img/du-an/thumb/dvc-office365email.webp" alt="" loading="lazy" width="112" height="59"><span><b>Đọc, lọc và soạn email Microsoft 365 bằng trợ lý AI</b><small>Trang sản phẩm</small></span></a></li><li><a href="dvc-contentgenerator-phuong-an-ky-thuat.html"><img src="../assets/img/du-an/thumb/dvc-contentgenerator-phuong-an-ky-thuat.webp" alt="" loading="lazy" width="112" height="59"><span><b>Soạn phương án kỹ thuật dự án CNTT theo quy chuẩn bằng trợ lý AI</b><small>Trang sản phẩm</small></span></a></li><li><a href="quy-chuan-trinh-bay-ban-phuong-an-ky-thuat-du-an.html"><img src="../assets/img/du-an/thumb/quy-chuan-trinh-bay-ban-phuong-an-ky-thuat-du-an.webp" alt="" loading="lazy" width="112" height="59"><span><b>Quy chuẩn trình bày bản phương án kỹ thuật dự án (HTML5) và căn cứ pháp lý</b><small>Trang sản phẩm</small></span></a></li><li><a href="dvc-portalvmg.html"><img src="../assets/img/du-an/thumb/dvc-portalvmg.webp" alt="" loading="lazy" width="112" height="59"><span><b>Tra cứu số dư, lịch sử tin nhắn SMS và nhà mạng bằng trợ lý AI</b><small>Trang sản phẩm</small></span></a></li><li><a href="toripal-goc-nghi-cham-soc-tinh-than-nhan-vien.html"><img src="../assets/img/du-an/thumb/toripal-goc-nghi-cham-soc-tinh-than-nhan-vien.webp" alt="" loading="lazy" width="112" height="59"><span><b>ToriPal – góc nghỉ chăm sóc tinh thần nhân viên bằng AI</b><small>Mô hình tương tác</small></span></a></li><li><a href="mo-hinh-cong-chuyen-tiep-van-ban-thong-bao-da-kenh.html"><img src="../assets/img/du-an/thumb/mo-hinh-cong-chuyen-tiep-van-ban-thong-bao-da-kenh.webp" alt="" loading="lazy" width="112" height="59"><span><b>Gửi văn bản thông báo đến người dân qua ví điện tử và ngân hàng số</b><small>Đề xuất kiến trúc</small></span></a></li><li><a href="dvc-gptcontentwriter-soan-bai-dang-theo-nganh-bang-tro-ly-ai.html"><img src="../assets/img/du-an/thumb/dvc-gptcontentwriter-soan-bai-dang-theo-nganh-bang-tro-ly-ai.webp" alt="" loading="lazy" width="112" height="59"><span><b>Soạn bài đăng theo ngành đăng kiểm, bảo dưỡng xe, bảo hiểm bằng trợ lý AI</b><small>Trang sản phẩm</small></span></a></li><li><a href="tra-cuu-giay-to-xe-va-giay-phep-lai-xe-bang-tro-ly-ai.html"><img src="../assets/img/du-an/thumb/tra-cuu-giay-to-xe-va-giay-phep-lai-xe-bang-tro-ly-ai.webp" alt="" loading="lazy" width="112" height="59"><span><b>Tra cứu giấy tờ xe và giấy phép lái xe bằng trợ lý AI</b><small>Trang sản phẩm</small></span></a></li><li><a href="doc-giay-chung-nhan-dang-kiem-phu-hieu-xe-tu-ma-qr-bang-tro-ly-ai.html"><img src="../assets/img/du-an/thumb/doc-giay-chung-nhan-dang-kiem-phu-hieu-xe-tu-ma-qr-bang-tro-ly-ai.webp" alt="" loading="lazy" width="112" height="59"><span><b>Đọc giấy chứng nhận đăng kiểm, phù hiệu xe từ mã QR bằng trợ lý AI</b><small>Trang sản phẩm</small></span></a></li></ul><h2 style="margin-top:28px">Khám phá hạng mục liên quan</h2><p class="tt-sub">Một số dự án ở lĩnh vực khác có thể bổ trợ cho bài toán này.</p><ul><li><a href="kien-truc-du-lieu-dang-kiem.html"><img src="../assets/img/du-an/thumb/kien-truc-du-lieu-dang-kiem.webp" alt="" loading="lazy" width="112" height="59"><span><b>Kiến trúc dữ liệu đăng kiểm cho Đô thị thông minh</b><small>AI Vision &amp; VMS · Mô hình tương tác</small></span></a></li><li><a href="dat-lich-da-kenh-phan-tan.html"><img src="../assets/img/du-an/thumb/dat-lich-da-kenh-phan-tan.webp" alt="" loading="lazy" width="112" height="59"><span><b>Mở đặt lịch qua ngân hàng, ví điện tử với một sổ chỗ chung</b><small>Đặt lịch &amp; Điều phối · Đề xuất kiến trúc</small></span></a></li><li><a href="tran-bong-da-mo-phong-ngau-nhien-binh-luan-tieng-viet.html"><img src="../assets/img/du-an/thumb/tran-bong-da-mo-phong-ngau-nhien-binh-luan-tieng-viet.webp" alt="" loading="lazy" width="112" height="59"><span><b>Trận bóng đá mô phỏng ngẫu nhiên có bình luận tiếng Việt</b><small>Game &amp; Giải trí · Ứng dụng web</small></span></a></li></ul><a class="tt-more" href="../du-an-mcp-ai-agent.html">Xem toàn bộ hạng mục MCP &amp; AI Agent →</a><div class="tt-legal"><span>© CÔNG TY TNHH TORITECH · MST 0317545179</span><span>Hotline/Zalo <a href="tel:+84343902960">0343 902 960</a> · <a href="mailto:chau.nguyen@toritech.vn">chau.nguyen@toritech.vn</a></span><a href="../">Trang chủ</a><a href="../du-an.html">Tất cả dự án</a><a href="../lien-he.html">Liên hệ</a><a href="../chinh-sach-bao-ve-du-lieu-ca-nhan.html">Bảo vệ dữ liệu cá nhân</a></div></div></div><script>(function(){function fit(){var W=document.documentElement.clientWidth;["tt-top","tt-foot"].forEach(function(id){var e=document.getElementById(id);if(!e)return;e.style.marginLeft="0";e.style.width="";var r=e.getBoundingClientRect();if(Math.abs(r.left)>.5||Math.abs(r.width-W)>.5){e.style.marginLeft=(-r.left)+"px";e.style.width=W+"px";e.style.maxWidth="none"}});var t=document.getElementById("tt-top");if(t){t.style.marginTop="0";var y=t.getBoundingClientRect().top+(window.scrollY||0);if(y>.5)t.style.marginTop=(-y)+"px"}}fit();addEventListener("resize",fit);addEventListener("load",fit)})();</script>
