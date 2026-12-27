@@ -115,7 +115,15 @@ Explain:
 
 Do not say “fully autonomous” if the workflow includes human approval or exception handling. Do not imply that a completed tool call equals a correct business result.
 
-## 8. SEO craft
+## 8. Security and data-processing scope
+When writing about MCP security, explicitly separate:
+- TORITECH-controlled components: MCP server, connectors, APIs, authentication/authorization, tool permissions, transport, logs and any storage operated by TORITECH.
+- Customer-controlled components: AI client configuration, credentials supplied by the customer, source-system permissions and deployment choices.
+- Third-party model providers: prompt/inference processing, retention, training use and account-level controls are governed by that provider's terms and settings, not by TORITECH.
+
+Describe the actual data flow and identify where each control applies. Do not imply that TORITECH can change or guarantee the internal storage/retention practices of an external AI provider. Avoid unqualified claims such as end-to-end encryption, zero retention, Vietnam-only storage, On-Premise, immutable audit logs or Zero Data Training. State only what is technically verified for the specific MCP deployment; otherwise mark `[FOUNDER INPUT REQUIRED]` and do not publish the claim.
+
+## 9. SEO craft
 
 - Unique title and meta description.
 - One H1 and descriptive H2/H3 hierarchy.
