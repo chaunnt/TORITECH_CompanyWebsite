@@ -134,7 +134,8 @@
       "href": "du-an/review-tram-dang-kiem.html",
       "cat": "booking",
       "title": "Review đơn vị dịch vụ – ví dụ: Review trạm đăng kiểm",
-      "desc": "Mô hình trang review đơn vị dịch vụ, minh hoạ bằng trạm đăng kiểm: danh bạ toàn quốc lấy từ API, bản đồ, giờ làm việc, đánh giá của khách hàng và đặt lịch trực tuyến. Áp dụng được cho garage, cứu hộ, bảo hiểm và các loại cơ sở dịch vụ khác.",
+      "desc": "Bản xem thử giao diện danh bạ dịch vụ, minh hoạ bằng dữ liệu mẫu/snapshot từ TTDK API. Trạng thái cơ sở, lượt đặt và đánh giá không phải dữ liệu thời gian thực; chức năng đặt lịch không khả dụng trong bản xem thử.",
+      "meta_desc": "Bản xem thử giao diện danh bạ trạm đăng kiểm bằng dữ liệu mẫu/snapshot. Trạng thái, lượt đặt và đánh giá chỉ minh họa; không phải dữ liệu thời gian thực.",
       "kind": "Mô hình tương tác",
       "old_href": [
         "showcase/danh-ba-dang-kiem-ttdk.html",
