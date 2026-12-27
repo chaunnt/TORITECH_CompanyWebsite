@@ -34,7 +34,7 @@
 - [x] Regenerate the five pages; commit source and generated outputs together (final AI/MCP and MCP guide output sync committed as `0d88d64`; CI run #61 passed with no blocking generated-file mismatches).
 - [x] Inspect the seven outputs affected by `tools/projects.json`: `du-an-ai-vision-vms.html`, `du-an-dat-lich.html`, `du-an-game-giai-tri.html`, `du-an-mcp-ai-agent.html`, `du-an.html`, `llms.txt`, `sitemap.xml`.
 - [x] Commit only intentional, verified catalogue output changes (`1a4561052003c643e100bd8969911f0c45f8382d`).
-- [ ] Rerun CI; require build-check success and no unexplained generated-file drift.
+- [x] Rerun CI; build-check run #65 passed with no blocking mismatch and no unexplained drift inside the PR. The 20 remaining generated-file differences are explicitly reported as whole-site drift outside this PR and tracked separately.
 
 ### Phase 2 — Strategy and information architecture (P0)
 - [ ] Make homepage and About page consistently communicate TORITECH's AI-First / AI Connectivity position.
@@ -115,3 +115,5 @@ CI run #37 (`52078715413`) built 25 pages successfully, then failed generated-ou
 - Reviewed all seven `tools/projects.json`-derived output diffs. They contain only the approved enterprise brand tagline, corrected sample/snapshot wording for the review directory, terminology corrections, and the new benchmark page in sitemap. No unrelated whole-site output was staged.
 - Committed the seven reviewed outputs in `1a4561052003c643e100bd8969911f0c45f8382d` (7 files, 16 insertions, 15 deletions). One-time build helper workflows were removed in `cec8146eadd4549993e105541cb118a454b7b793` and `daaab7cae4ea46d2675c25c3cf02f33da6df3848`; the permanent build-check workflow remains unchanged.
 - A subsequent CI run triggered by the bot-authored output commit entered `action_required` without jobs. A new human-authored commit will trigger a normal PR build-check; Phase 1 CI confirmation after the seven-output sync remains pending.
+- CI run #65 (`52084102579`, commit `daaab7cae4ea46d2675c25c3cf02f33da6df3848`) passed: 25 pages built, no blocking generated-file mismatch, and no seven catalogue-output warnings. The only remaining warning is 20 whole-site generated-file differences outside this PR; they are not release blockers for this branch and will be handled as a separate source/output reconciliation task.
+- Phase 1 — Build integrity is complete for PR #87. Do not interpret this static build-check as production smoke-test, visual QA, legal approval, or deployment evidence.
