@@ -9,6 +9,7 @@
 """
 import os
 import re
+import json
 import subprocess
 from html import escape
 
@@ -100,16 +101,28 @@ def meta_desc(d, limit=160):
     return cut + "…"
 
 
-def _meta(w, cat_name, site_url, noindex=False):
+def _meta(w, cat_name, site_url, noindex=False, has_schema=False):
     url, t, d = site_url + w["href"], escape(f'{w["title"]} – {cat_name} | TORITECH'), escape(w.get("meta_desc") or meta_desc(w["desc"]))
     img = site_url + img_rel(w)
     robots = '<meta name="robots" content="noindex, follow">\n' if noindex else ""
-    return (f'<!-- toritech:meta -->\n<meta name="description" content="{d}"><link rel="canonical" href="{url}">\n{robots}'
+    updated = w.get("updated_at") or w.get("date")
+    modified = f'<meta property="article:modified_time" content="{escape(updated)}">\n' if updated else ""
+    schema = ""
+    if not has_schema:
+        article = {"@context": "https://schema.org", "@type": "TechArticle", "headline": w["title"], "description": w.get("meta_desc") or meta_desc(w["desc"]), "inLanguage": "vi-VN", "mainEntityOfPage": {"@type": "WebPage", "@id": url}, "author": {"@type": "Organization", "name": "TORITECH Editorial Team"}, "publisher": {"@type": "Organization", "name": "TORITECH", "url": site_url}, "image": img, "articleSection": cat_name}
+        if w.get("date"):
+            article["datePublished"] = w["date"]
+        if updated:
+            article["dateModified"] = updated
+        if w.get("pillar"):
+            article["about"] = w["pillar"]
+        schema = '<script type="application/ld+json">' + json.dumps(article, ensure_ascii=False) + '</script>\n'
+    return (f'<!-- toritech:meta -->\n<meta name="description" content="{d}"><link rel="canonical" href="{url}">\n{robots}{modified}'
             f'<link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml">\n'
             f'<meta property="og:type" content="article"><meta property="og:site_name" content="TORITECH"><meta property="og:locale" content="vi_VN">\n'
             f'<meta property="og:title" content="{t}"><meta property="og:description" content="{d}"><meta property="og:url" content="{url}">\n'
             f'<meta property="og:image" content="{img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">\n'
-            f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{t}"><meta name="twitter:description" content="{d}"><meta name="twitter:image" content="{img}">\n'
+            f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{t}"><meta name="twitter:description" content="{d}"><meta name="twitter:image" content="{img}">\n{schema}'
             f'<!-- /toritech:meta -->\n')
 
 
@@ -120,7 +133,7 @@ def _top(w, cat_name, cat_page, logo):
             f'<a class="tt-btn" href="../{cat_page}">← Về hạng mục {escape(cat_name)}</a>'
             f'<a class="tt-btn tt-cta" href="../lien-he.html">Liên hệ</a>'
             f'<span class="tt-status">{escape(w.get("status", w.get("kind", "Chưa phân loại")))}</span></div>'
-            f'<div class="tt-meta">{escape(w.get("pillar", "Chưa gắn trụ cột"))} · {escape(w.get("market", "Chưa gắn thị trường"))}</div></div>\n<!-- /toritech:top -->\n')
+            f'<div class="tt-meta">{escape(w.get("pillar", "Chưa gắn trụ cột"))} · {escape(w.get("market", "Chưa gắn thị trường"))} · Biên tập: TORITECH{(" · Cập nhật " + escape(w["updated_at"])) if w.get("updated_at") else ""}</div></div>\n<!-- /toritech:top -->\n')
 
 
 def _foot(w, cat_name, cat_page, works, docs, cats, co):
@@ -170,7 +183,7 @@ def inject_chrome(works, docs, cats, co, site_url, logo):
         cat_name, cat_page = cats[w["cat"]]["name"], cats[w["cat"]]["page"]
         m = re.search(r"<meta[^>]*charset[^>]*>\n?", html, flags=re.I) or re.search(r"<head[^>]*>\n?", html, flags=re.I)
         nl = "" if html[m.end() - 1] == "\n" else "\n"
-        html = html[:m.end()] + nl + _meta(w, cat_name, site_url, bool(cats[w["cat"]].get("noindex") or w.get("noindex"))) + html[m.end():]
+        html = html[:m.end()] + nl + _meta(w, cat_name, site_url, bool(cats[w["cat"]].get("noindex") or w.get("noindex")), 'application/ld+json' in html) + html[m.end():]
         m = re.search(r"<body[^>]*>\n?", html, flags=re.I)
         nl = "" if html[m.end() - 1] == "\n" else "\n"
         html = html[:m.end()] + nl + _top(w, cat_name, cat_page, logo) + html[m.end():]
