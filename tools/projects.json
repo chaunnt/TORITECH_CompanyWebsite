@@ -229,19 +229,22 @@
       "date": "2026-11-29",
       "pillar": "AI Agent & Workflow Automation",
       "market": "Enterprise Systems",
-      "status": "Mô hình khái niệm · không thay thế hỗ trợ chuyên môn"
+      "status": "Mô hình khái niệm · không thay thế hỗ trợ chuyên môn",
+      "noindex": true,
+      "meta_desc": "Mô hình tương tác trợ lý AI wellbeing tại nơi làm việc. Không phải dịch vụ y tế, chẩn đoán hoặc trị liệu; chưa triển khai."
     },
     {
       "artifact_slug": "105125e9-f981-421c-8462-85a4784a5b59",
       "href": "du-an/cong-chuyen-tiep-thong-bao-thue.html",
       "cat": "mcp",
-      "title": "Cổng chuyển tiếp thông báo thuế lên ứng dụng ngân hàng, ví điện tử",
+      "title": "Mô hình đề xuất: Cổng chuyển tiếp thông báo thuế tới kênh điện tử",
       "desc": "Mô hình kiến trúc đề xuất để chuyển tiếp thông báo thuế đã ký số tới kênh điện tử mà người dùng tự đăng ký. Phương thức xác thực, mã hóa, đối chiếu danh tính, đồng ý nhận tin và tích hợp thanh toán cần được thẩm định pháp lý và kỹ thuật; chưa phải dịch vụ đang vận hành.",
       "kind": "Mô hình tương tác",
       "date": "2026-12-02",
       "pillar": "Enterprise AI Architecture, Security & Governance",
       "market": "Public Services",
-      "status": "Đề xuất kiến trúc · chưa triển khai"
+      "status": "Đề xuất kiến trúc · chưa triển khai",
+      "meta_desc": "Đề xuất kiến trúc chuyển tiếp thông báo thuế tới kênh điện tử người dùng đăng ký. Chưa triển khai; phụ thuộc thỏa thuận, căn cứ pháp lý và phê duyệt."
     },
     {
       "artifact_slug": "3ea15c75-b69a-4ef0-9b80-a96cd37b251e",
@@ -259,13 +262,15 @@
       "artifact_slug": "6e980770-5e84-43b6-b827-674db3882f8b",
       "href": "du-an/dang-ky-kenh-nhan-thong-bao-dong-y-ky-so.html",
       "cat": "mcp",
-      "title": "Đăng ký kênh nhận thông báo với sự đồng ý ký số, rút đồng ý trong 24 giờ",
+      "title": "Mô hình đề xuất: Đăng ký kênh nhận thông báo và quản lý sự đồng ý",
       "desc": "Mô hình kiến trúc về đăng ký kênh nhận thông báo, ghi nhận sự đồng ý và cơ chế rút lại. Giá trị pháp lý của chữ ký, định danh, thời điểm có hiệu lực và thời hạn xử lý phải được xác nhận theo hệ thống và quy định áp dụng; không mặc định có hiệu lực trong 24 giờ.",
       "kind": "Mô hình tương tác",
       "date": "2026-12-02",
       "pillar": "Enterprise AI Architecture, Security & Governance",
       "market": "Public Services",
-      "status": "Đề xuất kiến trúc · cần thẩm định pháp lý"
+      "status": "Đề xuất kiến trúc · cần thẩm định pháp lý",
+      "noindex": true,
+      "meta_desc": "Mô hình đề xuất về định danh, ghi nhận sự đồng ý và rút quyền nhận thông báo. Giá trị pháp lý, thời hạn xử lý và tích hợp cần được thẩm định."
     },
     {
       "artifact_slug": "648d4479-8b54-4f62-971c-367a718e7968",
@@ -295,13 +300,15 @@
       "artifact_slug": "280b3e45-4a12-43fd-bd73-f46f4c12bc0e",
       "href": "du-an/ke-toan-ai-mcp.html",
       "cat": "mcp",
-      "title": "Kế toán AI trên phần mềm MISA: chủ doanh nghiệp duyệt sổ sách trên điện thoại",
+      "title": "Mô hình trợ lý AI hỗ trợ nghiệp vụ kế toán trên phần mềm MISA",
       "desc": "Mô hình trợ lý AI hỗ trợ tra cứu số liệu kế toán, đối chiếu giao dịch và chuẩn bị chứng từ hoặc tờ khai nháp trên phần mềm kế toán khi có tích hợp phù hợp. Mọi bút toán, khoản chi và hồ sơ nộp phải do người có thẩm quyền kiểm tra, phê duyệt.",
       "kind": "Mô hình tương tác",
       "date": "2026-12-06",
       "pillar": "AI Agent & Workflow Automation",
       "market": "SME Business Operations",
-      "status": "Mô hình tương tác · chưa triển khai"
+      "status": "Mô hình tương tác · chưa triển khai",
+      "noindex": true,
+      "meta_desc": "Mô hình minh họa trợ lý AI hỗ trợ đối chiếu và chuẩn bị bản nháp kế toán trên MISA. Chưa có connector MCP công khai; không phải dịch vụ kế toán."
     },
     {
       "artifact_slug": "dvc-dvcbaohiemxahoi",
