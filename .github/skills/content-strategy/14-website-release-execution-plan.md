@@ -1,0 +1,92 @@
+# TORITECH Website — Release Execution Plan
+
+**Owner:** AUREN (implementation/review)  
+**Content handoff:** VERAN  
+**Target:** A production-ready, strategy-consistent website that VERAN can continue publishing to without inheriting conflicting legacy instructions.  
+**Rule:** Work in small, reviewable commits. Do not merge or deploy while a critical gate fails. A successful static build is necessary but is not proof of production readiness.
+
+## Release principles
+
+1. Keep one authoritative content strategy and one authoritative build process.
+2. Preserve verified legacy facts and working functionality; do not invent integrations, customers, certifications, metrics, deployments, or legal assurances.
+3. Distinguish the active NOVARIACE MCP endpoint (`https://novariace.toritech.vn/MCP`, OAuth confirmed by Founder on 27/12/2026) from the TORITECH public module catalogue (`tools/mcp_modules.json`, currently `dang_hoat_dong: false`). Do not imply all catalogue modules are publicly connectable.
+4. Label demos, proposals, pilots, and production deployments accurately.
+5. Generated HTML must be regenerated from source generators/data. Do not hand-edit generated output as the source of truth.
+6. Every meaningful fix gets its own commit with a focused message. Group only tightly coupled source and generated outputs in the same commit.
+7. Keep unresolved items visible; do not close issues or mark pages complete without evidence.
+
+## Work sequence
+
+### Phase 0 — Baseline and governance
+- [x] Record the release blockers from PR #87 CI run #37.
+- [x] Correct handoff documentation from four to five generated HTML mismatches.
+- [x] Clarify NOVARIACE MCP endpoint vs TORITECH module-catalog status.
+- [ ] Inventory all open issues and PRs; classify duplicate, obsolete, page-specific, strategy-wide, and release-blocking work.
+- [ ] Confirm authoritative source files and branch/merge sequence.
+
+### Phase 1 — Build integrity (P0)
+- [ ] Inspect and correct the source generators for:
+  - `chinh-sach-bao-mat-ai-mcp.html`
+  - `du-an/review-tram-dang-kiem.html`
+  - `thoa-thuan-xu-ly-du-lieu-dpa.html`
+  - `toritech-mcp-huong-dan-ket-noi-tro-ly-ai-va-danh-sach-module.html`
+  - `trust-center.html`
+- [ ] Regenerate the five pages; commit source and generated outputs together.
+- [ ] Inspect the seven outputs affected by `tools/projects.json`: `du-an-ai-vision-vms.html`, `du-an-dat-lich.html`, `du-an-game-giai-tri.html`, `du-an-mcp-ai-agent.html`, `du-an.html`, `llms.txt`, `sitemap.xml`.
+- [ ] Commit only intentional, verified catalogue output changes.
+- [ ] Rerun CI; require build-check success and no unexplained generated-file drift.
+
+### Phase 2 — Strategy and information architecture (P0)
+- [ ] Make homepage and About page consistently communicate TORITECH's AI-First / AI Connectivity position.
+- [ ] Organize pages into Public Services, ERP, SME, enabling capability, and legacy case study.
+- [ ] Resolve duplicate page issues and clarify canonical destinations; preserve useful showcase pages but label their role.
+- [ ] Standardize MCP explanation in customer language and reconcile nav, cards, CTA, docs, and metadata.
+- [ ] Verify internal links, sitemap, robots, canonical URLs, Open Graph/Twitter, structured data, and `llms.txt`.
+
+### Phase 3 — Trust, legal, and technical claims (P0)
+- [ ] Review privacy policy, AI/MCP security policy, DPA, Trust Center, terms, disclaimer, and SLA.
+- [ ] Verify legal references and avoid unsupported legal conclusions or blanket compliance/security claims.
+- [ ] Document data flows, permissions, retention, subprocessors, human approval, auditability, and service limitations only where confirmed.
+- [ ] Review endpoint examples and ensure no secrets, credentials, personal data, or unverified endpoint claims are published.
+
+### Phase 4 — Product, project, and showcase pages (P1)
+- [ ] Review each project/solution page against the strategy and evidence rules.
+- [ ] Confirm each page distinguishes proposal, demo, pilot, and live deployment.
+- [ ] Verify project images, links, screenshots, metrics, workflows, and CTA.
+- [ ] Check the vehicle inspection directory and booking-related claims against actual source/data and runtime behavior.
+- [ ] Remove, merge, or redirect duplicate/obsolete pages only after checking inbound links and SEO impact.
+
+### Phase 5 — Experience and SEO QA (P1)
+- [ ] Check responsive behavior at mobile/tablet/desktop widths.
+- [ ] Check keyboard access, semantic headings, contrast, alt text, focus states, and forms.
+- [ ] Check broken links, JS console errors, image loading, page metadata, and structured data.
+- [ ] Review page-level content quality and score each strategic page; target >=90/100 with no critical factual, legal, privacy, or functional failure.
+
+### Phase 6 — VERAN handoff
+- [ ] Publish a concise page inventory: canonical URL, audience, intent, category, status, source owner, and content gaps.
+- [ ] Provide VERAN with publishing rules, article templates, internal-link rules, SEO/GEO checklist, and update cadence.
+- [ ] Remove contradictory legacy guidance and point agent instructions to authoritative shared skills.
+- [ ] Complete final production smoke test and record deployment evidence.
+- [ ] Handoff only after P0 blockers are closed and the release checklist is signed off.
+
+## Commit protocol
+
+- One issue or one tightly bounded repair at a time.
+- Commit source generator/data before or together with its generated outputs.
+- After each commit, inspect the changed-file list and relevant diff.
+- Run the narrowest available test immediately; rerun full build/CI at each phase boundary.
+- Do not merge PRs #85/#87 merely to clear the queue. Rebase/reconcile them against the verified release branch and merge only after checks pass.
+- If a task depends on external credentials, live services, legal review, or unavailable production access, record it as blocked with the exact evidence needed rather than guessing.
+
+## Initial verified blockers (27/12/2026)
+
+CI run #37 (`52078715413`) built 25 pages successfully, then failed generated-output comparison. Five HTML files were out of sync (listed in Phase 1). Seven project-catalogue-derived outputs were flagged for review. This run is not a production deployment test.
+
+## Definition of done
+
+- Build and CI pass with no unexplained generated-output drift.
+- All P0 issues are resolved or explicitly documented as external blockers with owner and evidence required.
+- Public content, page architecture, MCP service status, and legal/security statements are internally consistent.
+- Critical links, navigation, responsive behavior, accessibility basics, and key forms pass QA.
+- VERAN can publish the next article using the documented source of truth without reviving obsolete instructions.
+- Deployment and smoke-test evidence are recorded; only then is the website marked ready for handoff.
