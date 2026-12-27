@@ -58,8 +58,8 @@ CATS = {
                 "lead": "Đặt lịch hẹn quy mô lớn, điều phối dịch vụ, kiểm định, thanh toán và danh bạ cơ sở dịch vụ."},
     "mcp": {"name": "AI Integration & Automation", "cls": "m", "page": "du-an-mcp-ai-agent.html", "solution": "ket-noi-ai-voi-phan-mem-va-du-lieu-mcp.html",
             "lead": "Danh mục dự án và mô hình liên quan đến AI Integration, AI Agent và workflow automation; mỗi mục có nhãn trạng thái, thị trường và trụ cột nội dung."},
-    "game": {"name": "Game & Giải trí", "cls": "g", "page": "du-an-game-giai-tri.html", "solution": None,
-             "lead": "Game và ứng dụng giải trí chạy trực tiếp trên trình duyệt do TORITECH phát triển."},
+    "game": {"name": "Game & Giải trí", "cls": "g", "page": "du-an-game-giai-tri.html", "solution": None, "noindex": True,
+             "lead": "Danh mục sản phẩm giải trí phụ trợ, không thuộc trọng tâm Enterprise AI Integration & Automation."},
              # Muốn ẩn một hạng mục khỏi tìm kiếm: thêm "noindex": True (noindex, bỏ khỏi menu, sitemap, llms.txt). Game giữ hiển thị theo chủ sở hữu 12/12/2026.
 }
 
@@ -255,7 +255,7 @@ for _x in WORKS + DOCS:
     if _x.get("cat") not in CATS:
         raise SystemExit(f'projects.json: "{_x.get("title")}" thiếu hạng mục hợp lệ (cat ∈ {list(CATS)})')
 MAIN_CATS = {k: c for k, c in CATS.items() if not c.get("noindex")}  # hạng mục thuộc trục giải pháp, được lập chỉ mục
-PUBLIC = [w for w in WORKS if w["cat"] in MAIN_CATS]  # dự án đưa vào trang chủ, hồ sơ năng lực, sitemap, llms.txt
+PUBLIC = [w for w in WORKS if w["cat"] in MAIN_CATS and not w.get("noindex")]  # dự án đủ điều kiện hiển thị công khai, sitemap và llms.txt
 
 
 def work_card(w):
@@ -276,7 +276,7 @@ def doc_card(d):
 
 
 def cat_cards(cat):
-    return "".join(work_card(w) for w in WORKS if w["cat"] == cat), "".join(doc_card(d) for d in DOCS if d["cat"] == cat)
+    return "".join(work_card(w) for w in WORKS if w["cat"] == cat and not w.get("noindex")), "".join(doc_card(d) for d in DOCS if d["cat"] == cat)
 
 
 INTEGRATIONS = [
@@ -840,10 +840,10 @@ def p_projects():
     secs, table = [], []
     for k, c in MAIN_CATS.items():
         w, d = cat_cards(k)
-        n = sum(1 for x in WORKS + DOCS if x["cat"] == k)
+        n = sum(1 for x in WORKS + DOCS if x["cat"] == k and not x.get("noindex"))
         secs.append(f'''<section id="{k}"><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">Hạng mục</span><h2><a href="{c["page"]}">{c["name"]}</a></h2><p class="lead">{c["lead"]}</p></div>
 <div class="grid g3">{w}{d}</div><p style="margin-top:22px"><a class="btn btn-dark" href="{c["page"]}">Mở hạng mục {c["name"]} →</a></p></div></section>''')
-        table += [f'<tr><td><a href="{c["page"]}">{c["name"]}</a></td><td>{x["title"]}</td><td>{x.get("kind", "Công văn / Đề xuất")}</td></tr>' for x in WORKS + DOCS if x["cat"] == k]
+        table += [f'<tr><td><a href="{c["page"]}">{c["name"]}</a></td><td>{x["title"]}</td><td>{x.get("kind", "Công văn / Đề xuất")}</td></tr>' for x in WORKS + DOCS if x["cat"] == k and not x.get("noindex")]
     jump = '<div class="filters" role="navigation" aria-label="Hạng mục">' + "".join(f'<a class="tool" href="{c["page"]}">{c["name"]}</a>' for c in MAIN_CATS.values()) + "</div>"
     side = "".join(f'<a href="{c["page"]}">{c["name"]}</a>' for c in CATS.values() if c.get("noindex"))
     body = page_hero("Dự án &amp; Mô hình", "Portfolio", "Dự án &amp; mô hình trình diễn",
@@ -856,13 +856,13 @@ def p_projects():
 def p_category(k):
     c = CATS[k]
     w, d = cat_cards(k)
-    first = next((x for x in WORKS if x["cat"] == k), None)
+    first = next((x for x in WORKS if x["cat"] == k and not x.get("noindex")), None)
     sol = f'<a class="btn btn-ghost btn-sm" style="color:#fff;border-color:rgba(255,255,255,.4)" href="{c["solution"]}">Giải pháp {c["name"]} →</a>' if c["solution"] else ""
     others = '<div class="filters" role="navigation" aria-label="Hạng mục khác"><a class="tool" href="du-an.html">Tất cả</a>' + "".join(f'<a class="tool" href="{o["page"]}"{" aria-current=page" if o is c else ""}>{o["name"]}</a>' for o in CATS.values() if o is c or not o.get("noindex")) + "</div>"
     body = page_hero(f'<a href="du-an.html">Dự án</a> / {c["name"]}', "Hạng mục dự án", c["name"], c["lead"], extra=f'<div class="actions" style="margin:14px 0">{sol}</div>{others}', title=f'Dự án {c["name"]} – TORITECH')
     body += f'<section><div class="wrap"><div class="grid g3">{w}</div></div></section>' if w else ""
     body += f'<section id="ho-so" style="background:#eef3fa"><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">Hồ sơ đề xuất</span><h2>Công văn &amp; đề xuất</h2><p class="lead">Bản tóm tắt; bản đầy đủ cung cấp theo yêu cầu.</p></div><div class="grid g3">{d}</div></div></section>' if d else ""
-    items = [{"@type": "ListItem", "position": i + 1, "url": SITE_URL + x["href"], "name": x["title"]} for i, x in enumerate(x for x in WORKS if x["cat"] == k)]
+    items = [{"@type": "ListItem", "position": i + 1, "url": SITE_URL + x["href"], "name": x["title"]} for i, x in enumerate(x for x in WORKS if x["cat"] == k and not x.get("noindex"))]
     ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": f'Dự án {c["name"]}', "url": SITE_URL + c["page"], "mainEntity": {"@type": "ItemList", "itemListElement": items}}]
     return layout(c["page"], f'Dự án {c["name"]}', f'{c["lead"]} Danh sách dự án và mô hình của TORITECH.', body + cta_band(), active="du-an.html", jsonld=ld, scenes=False,
                   og_image=SITE_URL + du_an.img_rel(first) if first else None, noindex=bool(c.get("noindex")))
