@@ -1,7 +1,7 @@
 # TORITECH Website — Repository Audit Baseline
 
 **Audit date:** 2026-12-27  
-**Scope:** complete sitemap URL inventory and source-level metadata/structure checks across all 57 HTML URLs, plus deeper reading of priority solution pages, the project/MCP catalogs and shared editorial rules on `main`. This is a structural/content-risk baseline, not a production crawl or a completed seven-dimension 90/100 scorecard for every URL.
+**Scope:** complete sitemap URL inventory and source-level checks across all 58 entries (homepage + 57 HTML URLs), including title, description, canonical, H1, headings, approximate word count, links, tables and representative content review. All sitemap pages received a content-structure pass; priority solution, legal, MCP, project-directory and portfolio pages received deeper review. This remains a repository-source audit, not a production crawl or a completed seven-dimension 90/100 scorecard for every URL.
 
 ## 1. Inventory verified
 
@@ -35,9 +35,11 @@ The 35 catalog project entries correspond to the project portfolio represented i
 ### P0 remediation recorded in the strategy branch (not yet merged or deployed)
 
 - The MCP guide generator (`tools/trang_mcp.py`) now reads `dang_hoat_dong` correctly: when false, it suppresses the copyable endpoint, replaces connection strings with a non-routable placeholder, removes the access-code CTA and displays a clear not-publicly-active notice. The generated guide HTML was aligned in the same branch. The source flag remains false.
-- Trust Center security copy now describes MCP/API/connector controls within TORITECH's direct control and explicitly separates third-party model-provider processing. The AI/MCP security policy's Zero Data Training statement is limited to data TORITECH processes in its own MCP-controlled components; it does not promise anything about provider retention/training. The generic DPA no longer makes blanket claims that all services store all data in Vietnam.
-- **Still requires Founder confirmation:** the commercial solution page separately links to `https://novariace.toritech.vn/MCP`. Confirm whether this is a distinct active NOVARIACE endpoint or should be treated as unavailable alongside the TORITECH MCP catalog. Do not infer its status from `tools/mcp_modules.json` alone.
-- These are branch-only source changes. They are not merged or deployed. The remaining architecture/security controls (e.g. credential encryption, log coverage/retention and provider data path) still require implementation evidence before being described as verified technical facts.
+- The generated Trust Center, AI/MCP policy and DPA HTML were manually narrowed to the TORITECH-controlled MCP/API/connector scope and now distinguish third-party model-provider processing. However, their source generators (tools/build.py and tools/legal.py) still contain older, broader claims. The latest build-check therefore fails because rebuilding overwrites four manually changed generated pages. These edits are not release-ready until the source generators are corrected and all generated pages are regenerated.
+- **Still requires Founder/technical-owner confirmation:** the commercial solution page and tai-lieu.html separately show https://novariace.toritech.vn/MCP as a live endpoint and actionable setup. Confirm whether this is a distinct active NOVARIACE endpoint. Do not infer its status from tools/mcp_modules.json alone. Until confirmed, do not expose it as a live public connection path.
+- The generator source still contains unverified claims including specific credential encryption, universal immutable/auditable logging, default Vietnam data residency, On-Premise availability and fixed retention periods. The generated policy must not publish these as universal facts without deployment evidence. The privacy policy source (tools/legal.py) also needs the same scope review.
+- The homepage currently calls the MCP modules a free demo while tools/mcp_modules.json says the public service is inactive; clarify whether individual module demos are available by invitation or not currently connectable. The technical docs page still has a live endpoint/config snippet, so the not-active message on the generated guide alone does not resolve the inconsistency.
+- These changes are branch-only, not merged or deployed.
 
 ### P1 — brand and information architecture
 
@@ -124,3 +126,35 @@ The 35 catalog project entries correspond to the project portfolio represented i
 - Table counts are source-level counts; some tables may be generated or hidden by responsive behavior. The owner rule is still the default unless a specific exception is approved.
 
 **Conclusion:** this is a complete sitemap/source-structure inventory and prioritized repository-level content-risk audit. It is not a full production SEO/technical audit and does not prove that all 58 URLs pass the existing quality gate.
+
+## 6. Second-pass content review — 27/12/2026
+
+### 6.1 Release blockers discovered after reading the full sitemap set
+
+1. **Build check is red.** The latest PR workflow run 52048997852 completed tools/build.py successfully but failed at build_check.py: four changed generated pages differ from the generator output — chinh-sach-bao-mat-ai-mcp.html, thoa-thuan-xu-ly-du-lieu-dpa.html, toritech-mcp-huong-dan-ket-noi-tro-ly-ai-va-danh-sach-module.html and trust-center.html. This is not a Python/build crash; it is a source-of-truth mismatch caused by editing generated HTML without updating all source generators. Do not merge until the generators and generated outputs agree and CI passes.
+2. **MCP status remains inconsistent outside the corrected guide.** tools/mcp_modules.json has dang_hoat_dong: false. The guide page clearly says the service is not publicly open, but tai-lieu.html still gives the NOVARIACE × TORITECH endpoint and setup instructions; the commercial solution page links to that endpoint and has an “open endpoint” CTA. Homepage copy describes a free demo and asks visitors to register for a connection code. The legal generator also refers to a public endpoint. These pages need one consistent status model, pending confirmation whether the NOVARIACE endpoint is a separate active service.
+3. **Security source code still contains broad claims.** Although the branch's generated Trust Center and selected policy pages were narrowed, tools/build.py still generates broad security promises and tools/legal.py still contains specific implementation assertions (e.g. named encryption algorithm, fixed retention, universal audit-log behavior, Vietnam-only storage and On-Premise options). The current generated HTML cannot be considered stable until the generator is corrected. Publish only controls verified for the relevant TORITECH-managed MCP deployment; third-party AI provider storage, retention, training and inference remain outside TORITECH's control.
+4. **DPA subprocessors are not yet service-specific in the generator.** The DPA HTML correctly says storage location, participating systems and cross-border transfers must be recorded per service in an appendix, but tools/legal.py still describes a default Vietnamese cloud subprocessor. The generator must use a neutral service-specific appendix and must not preselect a location or subprocessor that may not apply.
+5. **The privacy policy needs the same scope pass.** The generated personal-data policy source includes fixed defaults for video retention, MCP credential retention, audit logs, encryption, Vietnam storage and On-Premise/Private Cloud. These must be validated or changed to service-specific configuration/contract language before legal pages are treated as ready for publication.
+6. **The benchmark link is broken in the repository snapshot.** The commercial MCP solution page links to benchmark-danh-gia-hieu-qua-mcp.html, and tools/build.py has a benchmark generator, but the generated HTML file is absent from the branch tree and sitemap. Either generate and include the page (with evidence/status labels), or remove the link until it exists.
+7. **The service-directory preview needs an explicit demo/data label.** du-an/review-tram-dang-kiem.html is titled “Preview” but renders real-looking station status, ratings, review counts, booking totals and a booking URL containing a demo API key. The page should clearly state which values are sample/demo versus live API data; disable the demo booking CTA from being mistaken for a real booking route. Confirm data provenance before publishing the ratings/reviews as factual. Consider noindex while this is a preview.
+
+### 6.2 Positioning and page-quality findings
+
+- index.html already leads with connecting AI to software, data and workflows, but its navigation/brand strapline still reads “AI VISION · BOOKING · MCP”. The homepage also says users can register for the free MCP demo while the service flag is false.
+- ve-chung-toi.html still has the title “camera AI, đặt lịch và kết nối AI” and a three-equal-solutions structure. Reframe around Enterprise AI Integration & Automation; keep AI Vision/VMS and Booking/Orchestration as adjacent capabilities and proof domains.
+- llms.txt still describes camera, booking and MCP as equal offer groups, uses the older B2G/B2B/B2C market taxonomy and states Zero Data Training without a sufficiently clear TORITECH-controlled processing boundary. Align it with the approved positioning and three markets.
+- The solution page ket-noi-ai-voi-phan-mem-va-du-lieu-mcp.html contains useful buyer-facing use cases and benchmark methodology, but its current endpoint CTA and several security statements overstate current public availability or controls. Separate the buyer story from technical setup details.
+- tai-lieu.html is a technical reference page and should be explicitly marked reference-only when the service is inactive; its endpoint example currently appears actionable.
+- The 35 project pages have heterogeneous maturity: production service, demo connector, interactive model, 2.5D simulation, proposed architecture and illustrative scenario. The catalog kind field alone is not a reliable reader-facing proof label. Each page should state status and data provenance near the top.
+- du-an/review-tram-dang-kiem.html is a directory-style application rather than a conventional case-study article. Its 20 tables should be assessed under a specific structured-directory exception rather than mechanically converted into prose; mobile usability and the source of ratings/reviews are the key concerns.
+- The technical/legal resource pages intentionally contain tables and should not be treated as marketing articles. Keep short tables where they materially improve legal or technical reference use; the existing table policy should be scoped by page type.
+
+### 6.3 Current audit coverage and limits
+
+- All 58 sitemap entries were reviewed at source level for title, description, canonical, H1, heading structure, approximate word count, links and table count, with representative body content inspected.
+- This is a complete sitemap/source-structure and content-risk pass. It is not a sentence-by-sentence fact check of every paragraph, a legal opinion, or a full 90/100 quality score for every URL.
+- No live production HTTP status crawl, full link crawl, Search Console/Analytics review, Lighthouse/Core Web Vitals, responsive/mobile visual audit or structured-data validation was completed.
+- Legal statutes, regulatory citations, operational security controls, uptime/RTO/RPO, retention periods, testimonials, ratings and commercial prices need owner/legal/technical evidence before being represented as verified facts.
+
+**Release decision:** PR #87 is not ready to merge while the build-check is failing and MCP endpoint status is unresolved. No production deployment has been performed.
