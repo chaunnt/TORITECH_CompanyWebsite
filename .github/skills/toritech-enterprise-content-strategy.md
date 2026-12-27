@@ -26,6 +26,7 @@ This strategy supplements, and does not replace, the existing skills listed in `
 9. `content-strategy/08-roadmap-90-days.md`
 10. `content-strategy/09-quality-gate-and-pr-workflow.md`
 11. `content-strategy/10-entity-and-llm-guidelines.md`
+12. `content-strategy/11-claude-writer-handoff.md`
 12. `content-strategy/11-repository-audit-baseline.md`
 
 ## Non-negotiable operating rules
