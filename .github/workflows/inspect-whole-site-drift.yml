@@ -1,0 +1,47 @@
+name: Inspect remaining whole-site generated drift
+on:
+  push:
+    branches:
+      - docs/enterprise-content-strategy-2027
+    paths:
+      - 'tools/build.py'
+      - 'tools/legal.py'
+      - 'tools/trang_mcp.py'
+      - 'tools/projects.json'
+      - '.github/workflows/inspect-whole-site-drift.yml'
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install build dependency
+        run: pip install pillow
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Build from source and capture drift
+        run: |
+          python3 tools/build.py
+          git status --short > whole-site-status.txt
+          git diff --name-only > whole-site-modified.txt
+          git diff --stat > whole-site-diff-stat.txt
+          git diff --binary > whole-site-drift.patch
+          git ls-files --others --exclude-standard > whole-site-untracked.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: whole-site-drift-review
+          path: |
+            whole-site-status.txt
+            whole-site-modified.txt
+            whole-site-diff-stat.txt
+            whole-site-drift.patch
+            whole-site-untracked.txt
