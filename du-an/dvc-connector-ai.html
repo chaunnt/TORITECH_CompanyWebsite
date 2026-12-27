@@ -70,8 +70,8 @@ p{margin:0 0 14px}
 .faq details p{margin:8px 0 0}
 @media (max-width:560px){body{font-size:16px}.bub{max-width:96%}}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Tra cứu, tải C12 BHXH bằng trợ lý AI – connector Dịch vụ công", "description": "Connector Dịch vụ công giúp trợ lý AI tra cứu, tải thông báo C12 BHXH sau khi người dùng đồng ý và đăng nhập. Giá Mức phí chưa công bố/tháng/tác vụ, đã gồm VAT.", "inLanguage": "vi", "datePublished": "2026-11-01", "dateModified": "2026-12-23", "url": "https://toritech.vn/du-an/dvc-connector-ai.html", "author": {"@type": "Organization", "name": "TORITECH", "url": "https://toritech.vn/"}, "publisher": {"@type": "Organization", "name": "CÔNG TY TNHH TORITECH", "url": "https://toritech.vn/"}, "about": ["Kết nối AI qua MCP", "Thông báo C12 BHXH", "Connector Dịch vụ công"], "isPartOf": {"@type": "WebPage", "name": "Dự án MCP & AI Agent", "url": "https://toritech.vn/du-an-mcp-ai-agent.html"}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Giá connector Dịch vụ công là bao nhiêu?", "acceptedAnswer": {"@type": "Answer", "text": "TORITECH MCP hiện chưa mở kết nối công khai nên chưa công bố mức phí áp dụng. Điều kiện thương mại chỉ được xác nhận trong báo giá hoặc hợp đồng khi dịch vụ được kích hoạt."}}, {"@type": "Question", "name": "Trợ lý AI có tự nộp hồ sơ hay kê khai thay tôi không?", "acceptedAnswer": {"@type": "Answer", "text": "Không. Module BHXH chỉ tra cứu và tải thông báo C12 sau khi người dùng đồng ý và đăng nhập. Người dùng tự kiểm tra và quyết định dùng kết quả."}}, {"@type": "Question", "name": "Thông tin đăng nhập có được lưu không, lưu bao lâu?", "acceptedAnswer": {"@type": "Answer", "text": "Thời hạn lưu giữ và cách xóa thông tin xác thực chưa được công bố cho dịch vụ công khai. Nếu triển khai, các nội dung này phải được xác định trong hồ sơ kỹ thuật và DPA của từng khách hàng."}}, {"@type": "Question", "name": "Dùng với trợ lý AI nào?", "acceptedAnswer": {"@type": "Answer", "text": "TORITECH MCP hiện chưa mở kết nối công khai. Khả năng tương thích chỉ được xác nhận sau khi dịch vụ được kích hoạt và kiểm thử với phiên bản, gói và chính sách của ứng dụng AI."}}, {"@type": "Question", "name": "Connector có phải dịch vụ chính thức của cơ quan BHXH không?", "acceptedAnswer": {"@type": "Answer", "text": "Không. Connector là phần mềm kết nối của TORITECH, không thay thế cổng dịch vụ công chính thức và không đại diện cơ quan nhà nước."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Bản demo connector: Trợ lý AI tra cứu thông báo C12 BHXH","description":"Bản demo minh họa quy trình tra cứu C12 BHXH bằng trợ lý AI. TORITECH MCP chưa mở kết nối công khai; không có endpoint hoặc mã truy cập mới.","inLanguage":"vi-VN","mainEntityOfPage":{"@type":"WebPage","@id":"https://toritech.vn/du-an/dvc-connector-ai.html"},"publisher":{"@type":"Organization","name":"TORITECH","url":"https://toritech.vn/"}}</script>
+
 </head>
 <body>
 <!-- toritech:top -->
@@ -109,156 +109,12 @@ p{margin:0 0 14px}
 <!-- /toritech:top -->
 <a class="skip" href="#noi-dung">Bỏ qua tới nội dung</a>
 
+
 <main id="noi-dung">
-<div class="hero"><div class="wrap">
-  <span class="eyebrow">Connector Dịch vụ công · Tổng quan</span>
-  <h1>Bản demo connector: Trợ lý AI tra cứu thông báo C12 BHXH</h1>
-  <p>Đây là bản demo minh họa quy trình tra cứu và tải thông báo C12 sau khi người dùng được cấp quyền. TORITECH MCP hiện chưa mở kết nối công khai, chưa cấp endpoint hoặc mã kết nối mới. Phương thức xác thực, luồng dữ liệu, lưu giữ, quyền truy cập và điều kiện thương mại chỉ được xác định sau khi dịch vụ được kích hoạt và kiểm thử.</p>
-  <div class="btns"><a class="btn p" href="#hop-tac">Trao đổi nhu cầu tích hợp</a><a class="btn s" href="#dich-vu">Xem các dịch vụ</a></div>
-</div></div>
-
-<section><div class="wrap">
-  <h2>Việc gì đang lặp lại mỗi kỳ?</h2>
-  <p>Với mỗi mã đơn vị, kế toán thường phải mở cổng BHXH điện tử, đăng nhập, chọn kỳ, tra cứu thông báo C12 (thông báo kết quả đóng BHXH, BHYT, BHTN), tải file PDF, đổi tên, cất vào thư mục, ghi số liệu vào bảng theo dõi rồi soạn email báo cáo. Văn phòng quản lý nhiều đơn vị lặp lại chuỗi này nhiều lần mỗi tháng.</p>
-  <p>Những bước này không khó nhưng tốn thời gian và dễ sót: quên một kỳ, tải nhầm file, gõ sai số khi chép sang bảng tính. Connector Dịch vụ công được làm ra để phần tra cứu và tải có thể giao cho trợ lý AI, còn người dùng giữ phần kiểm tra và quyết định.</p>
-</div></section>
-
-<section class="alt"><div class="wrap">
-  <h2>Connector Dịch vụ công là gì?</h2>
-  <p>Trang này mô tả một mô hình connector dùng giao thức MCP (Model Context Protocol) để kết nối trợ lý AI với hệ thống nghiệp vụ. TORITECH MCP hiện chưa mở kết nối công khai; khả năng tương thích và quyền truy cập chỉ được xác nhận sau khi dịch vụ được kích hoạt và kiểm thử theo từng ứng dụng, phiên bản và hệ thống nguồn.</p>
-  <p>Danh mục module là tài liệu tham khảo về phạm vi tích hợp dự kiến. Không có endpoint hoặc mã kết nối công khai để người dùng tự cấu hình ở thời điểm hiện tại.</p>
-  <h3>Module BHXH · mô hình chức năng tham khảo làm được gì?</h3>
-  <p>Các bước dưới đây mô tả chức năng dự kiến trong bản demo, không phải connector đang hoạt động hoặc hướng dẫn đăng nhập thực tế:</p>
-  <ol class="steps">
-    <li><b>1. Xác nhận phạm vi.</b> Xác định chủ thể dữ liệu, quyền truy cập và mục đích được phép trước khi thiết kế connector.</li>
-    <li><b>2. Xác thực.</b> Phương thức đăng nhập phải được chủ hệ thống và khách hàng chấp thuận, kiểm thử; không gửi mật khẩu, OTP hoặc mã bí mật trong cuộc trò chuyện AI.</li>
-    <li><b>3. Tra cứu.</b> Mô hình minh họa truy vấn danh sách thông báo C12 theo năm trong phạm vi tài khoản được cấp quyền.</li>
-    <li><b>4. Tải tệp.</b> Mô hình minh họa tạo liên kết tải tệp theo kỳ; thời hạn liên kết, phiên đăng nhập và lưu giữ cần được xác định trong hồ sơ kỹ thuật.</li>
-  </ol>
-  <p>Bản demo không thực hiện thao tác trên hệ thống thật. Không sử dụng trang này để đăng nhập hoặc cung cấp thông tin xác thực. Chi tiết từng thao tác có ở bài <a href="dvc-dvcbaohiemxahoi.html">Tra cứu và tải thông báo C12 BHXH bằng trợ lý AI</a>.</p>
-
-  <h3>Ví dụ hội thoại</h3>
-  <div class="chat" role="group" aria-label="Ví dụ hội thoại minh hoạ">
-    <div class="bub u">Tải giúp chị thông báo C12 tháng 10 của công ty, lưu vào thư mục BHXH và gửi email cho kế toán trưởng.</div>
-    <div class="bub a">Em cần chị đồng ý cho em truy cập tài khoản BHXH điện tử của đơn vị và cung cấp thông tin đăng nhập (hoặc tự nhập qua biểu mẫu).</div>
-    <div class="bub u">Chị đồng ý.</div>
-    <div class="tool">recordLoginConsent → requestLoginByUsername → tracuuDanhSachC12 → downloadC12File</div>
-    <div class="bub a">Đã tải file C12 kỳ 10. Em đã soạn email kèm file để chị xem trước khi gửi.</div>
-  </div>
-  <p class="note">Hội thoại minh hoạ, dữ liệu giả lập. Bước lưu thư mục và gửi email dùng kết nối ứng dụng văn phòng của chính nền tảng AI, không thuộc connector Dịch vụ công.</p>
-</div></section>
-
-<section><div class="wrap">
-  <h2>Quy trình và vai trò của người dùng</h2>
-  <ol class="flow">
-    <li><span class="who u">Người dùng</span>Thêm connector vào trợ lý AI bằng địa chỉ và khoá kết nối TORITECH cấp sau khi đăng ký.</li>
-    <li><span class="who u">Người dùng</span>Yêu cầu bằng lời, đồng ý nội dung uỷ quyền và cung cấp thông tin đăng nhập của tài khoản đơn vị mà mình có quyền dùng.</li>
-    <li><span class="who a">Trợ lý AI</span>Gọi các thao tác của module: đăng nhập, tra cứu, tải file. Gặp lỗi đăng nhập hoặc cổng bảo trì thì báo lại cho người dùng.</li>
-    <li><span class="who a">Trợ lý AI</span>Nếu nền tảng AI có kết nối với ứng dụng văn phòng (lưu trữ đám mây, thư điện tử, bảng tính), trợ lý có thể chuyển file và soạn báo cáo ở đó theo quyền người dùng cấp cho nền tảng.</li>
-    <li><span class="who u">Người dùng</span>Kiểm tra file và số liệu, đối chiếu với cổng chính thức trước khi dùng để kê khai, nộp tiền hay báo cáo.</li>
-  </ol>
-  <h3>Chạy theo lịch</h3>
-  <p>Một số nền tảng AI có tính năng tác vụ theo lịch. Khi đó có thể đặt lịch, ví dụ ngày 5 hằng tháng tra cứu và tải C12. Chạy theo lịch nghĩa là không có người bấm đồng ý ở từng lần, nên người dùng cần duyệt trước nội dung lịch, tài khoản được dùng và nơi nhận kết quả. Lịch chạy phụ thuộc nền tảng AI, cổng dịch vụ công và phiên đăng nhập; lần chạy có thể lỗi và cần người kiểm tra.</p>
-  <h3>Dữ liệu đi qua đâu</h3>
-<figure style="margin:16px 0"><svg viewBox="0 0 640 120" role="img" aria-labelledby="sd-t" style="width:100%;height:auto;display:block"><title id="sd-t">Sơ đồ: người dùng yêu cầu, đồng ý uỷ quyền và kiểm tra kết quả; nền tảng trợ lý AI gọi máy chủ connector TORITECH, máy chủ connector gọi cổng BHXH điện tử; kết quả trả ngược lại theo cùng đường.</title>
-<g font-family="system-ui,sans-serif" font-size="13" text-anchor="middle">
-<rect x="4" y="30" width="130" height="60" rx="12" fill="#ccfbf1" stroke="#14b8a6"/><text x="69" y="56">Người dùng</text><text x="69" y="74" font-size="11">đồng ý, kiểm tra kết quả</text>
-<rect x="168" y="30" width="130" height="60" rx="12" fill="#e0e7ff" stroke="#6366f1"/><text x="233" y="56">Trợ lý AI</text><text x="233" y="74" font-size="11">gọi thao tác</text>
-<rect x="332" y="30" width="140" height="60" rx="12" fill="#fff" stroke="#0e7490"/><text x="402" y="56">Connector TORITECH</text><text x="402" y="74" font-size="11">phiên làm việc theo cấu hình được phê duyệt</text>
-<rect x="506" y="30" width="130" height="60" rx="12" fill="#f1f5f9" stroke="#64748b"/><text x="571" y="56">Cổng BHXH</text><text x="571" y="74" font-size="11">dữ liệu gốc</text>
-<g stroke="#0e7490" stroke-width="2"><line x1="136" y1="60" x2="164" y2="60"/><line x1="300" y1="60" x2="328" y2="60"/><line x1="474" y1="60" x2="502" y2="60"/></g></g></svg>
-<figcaption class="note">Sơ đồ tĩnh; nội dung giải thích bằng chữ ở ngay dưới.</figcaption></figure>
-  <p>Yêu cầu và kết quả trong hội thoại được xử lý theo chính sách của nhà cung cấp trợ lý AI. Nếu triển khai connector, hệ thống tham gia, cách chuyển tiếp dữ liệu, phiên đăng nhập, bản tải xuống, vị trí lưu và thời hạn lưu giữ phải được xác định trong hồ sơ kỹ thuật và DPA. Dữ liệu gốc thuộc hệ thống BHXH; việc tạo và lưu bản sao phải được đánh giá riêng. Chi tiết về quyền của người dùng theo <a href="../chinh-sach-bao-ve-du-lieu-ca-nhan.html">Chính sách bảo vệ dữ liệu cá nhân</a> và <a href="../chinh-sach-bao-mat-ai-mcp.html">Chính sách bảo mật AI/MCP</a> của TORITECH.</p>
-</div></section>
-
-<section class="alt" id="dich-vu"><div class="wrap">
-  <h2>Điều kiện thương mại</h2>
-  <p>Giá dùng connector Dịch vụ công là <b>Mức phí chưa công bố / tháng / tác vụ, đã gồm VAT</b>. Một tác vụ là một module dịch vụ dùng cho một tài khoản. Mỗi tài khoản tính riêng, vì mỗi tài khoản thường được giao quyền riêng: ví dụ văn phòng kế toán dùng module BHXH cho 5 tài khoản đơn vị thì có 5 tác vụ. Phí này là phí dùng phần mềm kết nối của TORITECH, không bao gồm phí, lệ phí nộp cho cơ quan nhà nước và không bao gồm gói trợ lý AI của người dùng. Điều kiện thanh toán, gia hạn, hoàn huỷ theo <a href="../chinh-sach-thanh-toan-hoan-huy.html">Chính sách thanh toán và hoàn huỷ</a>.</p>
-  <div class="grid2">
-    <div class="card yes"><h3>BHXH doanh nghiệp</h3><p><b>Đang hoạt động.</b> Tra cứu danh sách và tải thông báo C12 của đơn vị trên cổng BHXH điện tử, sau khi người dùng đồng ý và đăng nhập.</p></div>
-    <div class="card lim"><h3>Thuế điện tử</h3><p><b>Dự kiến, chưa mở.</b> Hướng tới tra cứu nghĩa vụ thuế, trạng thái tờ khai và thông báo thuế.</p></div>
-    <div class="card lim"><h3>Hoá đơn điện tử</h3><p><b>Dự kiến, chưa mở.</b> Hướng tới tra cứu hoá đơn đầu vào, đầu ra theo kỳ và tình trạng hoá đơn.</p></div>
-    <div class="card lim"><h3>Đăng ký kinh doanh</h3><p><b>Dự kiến, chưa mở.</b> Hướng tới tra cứu thông tin doanh nghiệp và tiến độ hồ sơ đăng ký.</p></div>
-    <div class="card lim"><h3>Cổng dịch vụ công trực tuyến</h3><p><b>Dự kiến, chưa mở.</b> Hướng tới tra cứu tiến độ hồ sơ thủ tục hành chính đã nộp.</p></div>
-    <div class="card lim"><h3>Thông tin phương tiện và hạn đăng kiểm</h3><p><b>Dự kiến, chưa mở.</b> Hướng tới tra cứu thông tin phương tiện và nhắc hạn đăng kiểm.</p></div>
-  </div>
-  <p class="note">Các dịch vụ "dự kiến" chưa có thao tác trong connector; phạm vi và thời điểm mở có thể thay đổi.</p>
-  <h3>Các module khác đã có bài giới thiệu</h3>
-  <p>Ngoài nhóm dịch vụ công, connector còn các module cho doanh nghiệp: <a href="dvc-misaketoan.html">hỏi số liệu tổng quan tài chính trên MISA Kế toán</a>, <a href="dvc-office365email.html">đọc, lọc và soạn email Microsoft 365</a>, <a href="dvc-portalvmg.html">tra cứu số dư, lịch sử tin nhắn SMS</a>, <a href="dvc-gptcontentwriter-soan-bai-dang-theo-nganh-bang-tro-ly-ai.html">soạn bài đăng theo ngành</a> và <a href="dvc-contentgenerator-phuong-an-ky-thuat.html">soạn phương án kỹ thuật dự án theo quy chuẩn</a>.</p>
-</div></section>
-
-<section><div class="wrap">
-  <h2>Lợi ích khi sử dụng</h2>
-  <div class="grid2">
-    <div class="card"><h4>Kế toán, nhân sự</h4><p>Hỏi một câu thay vì đi qua chuỗi màn hình đăng nhập, chọn kỳ, tải file; dành thời gian cho việc đối chiếu số liệu.</p></div>
-    <div class="card"><h4>Đại lý, văn phòng dịch vụ kế toán</h4><p>Làm cùng một việc cho nhiều mã đơn vị theo cùng một cách, giảm sót kỳ và nhầm file khi khối lượng lớn.</p></div>
-    <div class="card"><h4>Người quản lý</h4><p>Nhận file và báo cáo ở nơi đã định, biết lần tra cứu nào lỗi để xử lý, thay vì phụ thuộc trí nhớ của một người.</p></div>
-  </div>
-  <p class="note">TORITECH chưa công bố số đo thời gian tiết kiệm cho connector này; bài không nêu số phút hay tỷ lệ tự động hoá.</p>
-</div></section>
-
-<section class="alt" id="tuan-thu"><div class="wrap">
-  <h2>Tuân thủ pháp luật và bảo vệ dữ liệu</h2>
-  <p>Khi dùng module BHXH, dữ liệu đi qua connector gồm mã số thuế, tên đăng nhập, mật khẩu, phiên đăng nhập và file thông báo C12 của đơn vị; file C12 có thể chứa thông tin về đóng bảo hiểm của người lao động. Phương thức tiếp nhận, bảo vệ, lưu giữ và xóa thông tin xác thực chưa được công bố cho dịch vụ công khai; nếu triển khai, các nội dung này phải được xác định trong hồ sơ kỹ thuật và DPA của từng khách hàng. Chi tiết thêm ở <a href="../chinh-sach-bao-ve-du-lieu-ca-nhan.html">Chính sách bảo vệ dữ liệu cá nhân</a>; người dùng có thể yêu cầu ngừng dùng và xoá thông tin tài khoản đã lưu qua email chau.nguyen@toritech.vn. Đơn vị dùng connector quyết định mục đích và người được tra cứu, nên chịu trách nhiệm chính về việc xử lý dữ liệu đó; người cung cấp tài khoản cam kết có quyền dùng tài khoản. Các văn bản dưới đây cần được sàng lọc theo phạm vi thực tế (cập nhật 23/12/2026).</p>
-  <div class="grid2">
-    <div class="card law"><h3>Dữ liệu cá nhân</h3><p><a href="https://vanban.chinhphu.vn/?docid=214590&amp;pageid=27160" rel="noopener">Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15</a> và <a href="https://vanban.chinhphu.vn/?classid=1&amp;docid=216387&amp;pageid=27160" rel="noopener">Nghị định 356/2025/NĐ-CP</a>, hiệu lực 01/01/2026: cần căn cứ xử lý dữ liệu của người lao động, đúng mục đích, giới hạn người truy cập.</p></div>
-    <div class="card law"><h3>An ninh mạng</h3><p><a href="https://vanban.chinhphu.vn/?classid=1&amp;docid=216499&amp;pageid=27160" rel="noopener">Luật An ninh mạng số 116/2025/QH15</a>, hiệu lực 01/07/2026: liên quan bảo vệ tài khoản dịch vụ công và thông tin đăng nhập.</p></div>
-    <div class="card law"><h3>Quản trị dữ liệu</h3><p><a href="https://chinhphu.vn/?classid=1&amp;docid=212488&amp;pageid=27160&amp;typegroupid=3" rel="noopener">Luật Dữ liệu số 60/2024/QH15</a>, hiệu lực 01/07/2025: phân loại dữ liệu và phân quyền truy cập trong đơn vị.</p></div>
-    <div class="card law"><h3>Sắp có hiệu lực</h3><p><a href="https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/12/luat39.signed.pdf" rel="noopener">Luật An ninh dữ liệu số 39/2026/QH16</a> có hiệu lực 01/07/2027, chưa áp dụng tại thời điểm viết.</p></div>
-  </div>
-  <p class="note">Phần này giúp sàng lọc văn bản liên quan, không phải ý kiến pháp lý hay tuyên bố đã tuân thủ. Xem thêm <a href="../mien-tru-trach-nhiem-dich-vu-cong.html">Miễn trừ trách nhiệm dữ liệu dịch vụ công</a> và <a href="../thoa-thuan-xu-ly-du-lieu-dpa.html">Thoả thuận xử lý dữ liệu</a>.</p>
-</div></section>
-
-<section class="alt" id="phan-bien"><div class="wrap">
-  <h2>Phản biện: có nên giao việc này cho trợ lý AI?</h2>
-  <div class="grid2">
-    <div class="card yes">
-      <h3>Vì sao nên dùng</h3>
-      <p>Tra cứu và tải C12 là chuỗi thao tác cố định lặp lại mỗi kỳ, rất hợp để giao cho công cụ chỉ làm đúng những thao tác đã định sẵn.</p>
-      <p>Có bước ghi nhận đồng ý trước khi đăng nhập, và module không có thao tác nộp, kê khai hay thanh toán, nên phạm vi rủi ro hẹp.</p>
-      <p>Với văn phòng quản lý nhiều đơn vị, cách làm thống nhất giúp người khác tiếp quản được khi nhân sự thay đổi.</p>
-    </div>
-    <div class="card no">
-      <h3>Nếu không dùng thì sao</h3>
-      <p>Mỗi kỳ vẫn phải đăng nhập và tải tay cho từng mã đơn vị; khi việc dồn, kỳ bị bỏ sót chỉ được phát hiện lúc đối chiếu.</p>
-      <p>Cách làm nằm trong thói quen của một vài người; họ nghỉ thì quy trình gián đoạn.</p>
-      <p>File tải về đặt mỗi lúc một chỗ, khó tìm lại khi cần đối chiếu hoặc khi thanh tra yêu cầu.</p>
-    </div>
-    <div class="card lim">
-      <h3>Giới hạn cần nói rõ</h3>
-      <p>Phụ thuộc cổng BHXH điện tử: khi cổng bảo trì, đổi cách đăng nhập hoặc chậm, connector có thể lỗi.</p>
-      <p>Cần tài khoản hợp lệ của đơn vị và người có quyền đồng ý; thông tin đăng nhập gõ vào hội thoại có thể được nền tảng AI lưu lại.</p>
-      <p>Hiện mới có module BHXH; các dịch vụ khác còn ở mức dự kiến. Kết quả không thay chuyên môn kế toán, cần đối chiếu nguồn chính thức.</p>
-    </div>
-  </div>
-</div></section>
-
-<section><div class="wrap">
-  <div class="disc" role="note" aria-label="Tuyên bố miễn trừ trách nhiệm">
-    <h2>Tuyên bố miễn trừ trách nhiệm</h2>
-    <p>TORITECH là trung gian kết nối kỹ thuật, không phải chủ sở hữu và không chịu trách nhiệm về tính chính xác, đầy đủ, kịp thời của dữ liệu do cổng dịch vụ công trả về; dữ liệu chính thức là dữ liệu trên hệ thống của cơ quan có thẩm quyền.</p><p>TORITECH không xác minh quyền sở hữu tài khoản, mã số thuế, mã đơn vị người dùng cung cấp; người dùng tự bảo mật và chịu trách nhiệm về thông tin đó.</p><p>Connector không phải sản phẩm hay dịch vụ chính thức của cơ quan nhà nước hay của nhà cung cấp nền tảng AI được kết nối. Tên gọi, nhãn hiệu thuộc về chủ sở hữu tương ứng.</p><p>Điều khoản đầy đủ: <a href="../dieu-khoan-su-dung.html">Điều khoản sử dụng</a>, <a href="../mien-tru-trach-nhiem-dich-vu-cong.html">Miễn trừ trách nhiệm dữ liệu dịch vụ công</a>.</p>
-  </div>
-</div></section>
-
-<section class="faq"><div class="wrap">
-  <h2>Câu hỏi thường gặp</h2><p class="note">Các câu trả lời mô tả phạm vi của bản demo và trạng thái hiện tại; không phải hướng dẫn kết nối đang hoạt động.</p>
-  <details><summary>Giá connector Dịch vụ công là bao nhiêu?</summary><p>Chưa công bố mức phí; TORITECH MCP chưa mở kết nối công khai. Một tác vụ là một module dịch vụ dùng cho một tài khoản; mỗi tài khoản tính riêng. Phí không bao gồm phí, lệ phí nộp cho cơ quan nhà nước và gói trợ lý AI của người dùng.</p></details>
-  <details><summary>Trợ lý AI có tự nộp hồ sơ hay kê khai thay tôi không?</summary><p>Không. Module BHXH chỉ tra cứu và tải thông báo C12 sau khi người dùng đồng ý và đăng nhập. Người dùng tự kiểm tra và quyết định dùng kết quả.</p></details>
-  <details><summary>Thông tin đăng nhập có được lưu không, lưu bao lâu?</summary><p>Thời hạn lưu giữ và cách xóa thông tin xác thực chưa được công bố cho dịch vụ công khai. Nếu triển khai, các nội dung này phải được xác định trong hồ sơ kỹ thuật và DPA của từng khách hàng.</p></details>
-  <details><summary>Dùng với trợ lý AI nào?</summary><p>TORITECH MCP hiện chưa mở kết nối công khai. Khả năng tương thích chỉ được xác nhận sau khi dịch vụ được kích hoạt và kiểm thử với phiên bản, gói và chính sách của ứng dụng AI.</p></details>
-  <details><summary>Connector có phải dịch vụ chính thức của cơ quan BHXH không?</summary><p>Không. Connector là phần mềm kết nối của TORITECH, không thay thế cổng dịch vụ công chính thức và không đại diện cơ quan nhà nước.</p></details>
-</div></section>
-
-<section class="alt" id="hop-tac"><div class="wrap">
-  <div class="cta">
-    <h2>Đăng ký và hợp tác triển khai</h2>
-    <p>Doanh nghiệp, đơn vị muốn đăng ký module, hợp tác triển khai hoặc tuỳ biến, vui lòng liên hệ Công ty TORITECH.</p>
-    <div class="btns">
-      <a class="btn p" href="mailto:chau.nguyen@toritech.vn?subject=%C4%90%C4%83ng%20k%C3%BD%20connector%20D%E1%BB%8Bch%20v%E1%BB%A5%20c%C3%B4ng">Email chau.nguyen@toritech.vn</a>
-      <a class="btn s" href="../lien-he.html?topic=mcp">Trang liên hệ TORITECH</a>
-    </div>
-  </div>
-</div></section>
+<section class="hero"><div class="wrap"><span class="eyebrow">Bản demo tham khảo · DVC Connector · MCP chưa mở công khai</span><h1>Bản demo connector: Trợ lý AI tra cứu thông báo C12 BHXH</h1><p>Trang này mô tả mô hình connector có thể hỗ trợ tra cứu danh sách thông báo C12 và tải tệp theo kỳ sau khi chủ tài khoản được cấp quyền. Đây không phải dịch vụ đang hoạt động hoặc kênh chính thức của cơ quan BHXH.</p><p><b>Trạng thái hiện tại:</b> TORITECH MCP chưa mở kết nối công khai, chưa cấp endpoint hoặc mã truy cập mới. Không nhập mật khẩu, OTP, secret key hoặc mã khôi phục vào trang demo hay cuộc trò chuyện AI.</p><div class="btns"><a class="btn p" href="../lien-he.html?topic=mcp">Trao đổi nhu cầu tích hợp</a><a class="btn s" href="../ket-noi-ai-voi-phan-mem-va-du-lieu-mcp.html">Xem giải pháp AI Integration &amp; MCP</a></div></div></section>
+<section><div class="wrap"><h2>Phạm vi chức năng có thể khảo sát</h2><ul><li>Xác định đơn vị, chủ thể được ủy quyền và mục đích truy vấn.</li><li>Tra cứu danh sách thông báo C12 theo năm.</li><li>Tạo liên kết tải tệp PDF theo kỳ để người dùng đối chiếu.</li><li>Chuẩn bị thông tin hoặc báo cáo nháp cho người phụ trách kiểm tra.</li></ul><p>Đây là phạm vi mô hình, chưa được cung cấp qua endpoint công khai. Không thực hiện kê khai, nộp hồ sơ hoặc thanh toán trong bản demo.</p></div></section>
+<section class="alt"><div class="wrap"><h2>Yêu cầu trước khi triển khai</h2><ol><li>Xác minh điều khoản, API và quyền truy cập của hệ thống BHXH nguồn.</li><li>Thiết kế cơ chế ủy quyền, xác thực và thu hồi phù hợp; không gửi thông tin xác thực trong hội thoại AI.</li><li>Giới hạn quyền theo đơn vị, tài khoản, mục đích và thời hạn được phê duyệt.</li><li>Xác định dữ liệu trong tệp C12, nơi chuyển tiếp/lưu, thời hạn lưu, người được truy cập và bên xử lý phụ trong DPA.</li><li>Thử nghiệm bằng tài khoản và dữ liệu được phép; kiểm tra lỗi phiên, liên kết tải và truy vết trước khi dùng thật.</li></ol></div></section>
+<section><div class="wrap"><h2>Ranh giới trách nhiệm</h2><p>TORITECH chỉ có thể cam kết đối với thành phần MCP/API/connector do TORITECH trực tiếp thiết kế, phát triển hoặc vận hành trong phạm vi dịch vụ được xác nhận. Nền tảng AI bên thứ ba và hệ thống BHXH nguồn có chính sách xử lý, lưu giữ và điều khoản riêng.</p><p>TORITECH không đại diện cơ quan BHXH và không bảo đảm khả năng truy cập liên tục vào hệ thống nguồn. Tên gọi, nhãn hiệu thuộc về chủ sở hữu tương ứng.</p><p><a href="../trust-center.html">Trust Center</a> · <a href="../chinh-sach-bao-mat-ai-mcp.html">Chính sách bảo mật AI &amp; MCP</a> · <a href="../thoa-thuan-xu-ly-du-lieu-dpa.html">DPA</a></p></div></section>
 </main>
 
 <!-- toritech:foot -->
