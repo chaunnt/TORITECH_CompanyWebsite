@@ -139,7 +139,8 @@
       "date": "2026-11-20",
       "pillar": "Secondary portfolio: Game & Entertainment",
       "market": "Khác",
-      "status": "Bản demo web"
+      "status": "Bản demo web",
+      "noindex": true
     },
     {
       "artifact_slug": "site-vmgportal",
@@ -194,7 +195,8 @@
       "date": "2026-11-21",
       "pillar": "AI Agent & Workflow Automation",
       "market": "SME Business Operations",
-      "status": "Mô hình hợp tác đề xuất · chưa triển khai"
+      "status": "Mô hình hợp tác đề xuất · chưa triển khai",
+      "noindex": true
     },
     {
       "artifact_slug": "545d6f71-46f1-4825-b3e1-29cecf9dc02d",
@@ -206,7 +208,8 @@
       "date": "2026-11-22",
       "pillar": "Enterprise AI Architecture, Security & Governance",
       "market": "Public Services",
-      "status": "Mô hình đề xuất · cần phê duyệt nghiệp vụ"
+      "status": "Mô hình đề xuất · cần phê duyệt nghiệp vụ",
+      "noindex": true
     },
     {
       "artifact_slug": "7f4928b0-743d-402b-857d-cfa5b2691f67",
@@ -257,7 +260,8 @@
       "date": "2026-12-02",
       "pillar": "AI Agent & Workflow Automation",
       "market": "SME Business Operations",
-      "status": "Mô hình đề xuất · cần kiểm thử và phê duyệt"
+      "status": "Mô hình đề xuất · cần kiểm thử và phê duyệt",
+      "noindex": true
     },
     {
       "artifact_slug": "6e980770-5e84-43b6-b827-674db3882f8b",
@@ -349,7 +353,8 @@
       "date": "2026-12-14",
       "pillar": "AI Integration & MCP",
       "market": "Enterprise Systems",
-      "status": "Sản phẩm giới thiệu · trạng thái vận hành chưa xác minh"
+      "status": "Sản phẩm giới thiệu · trạng thái vận hành chưa xác minh",
+      "noindex": true
     },
     {
       "artifact_slug": "dvc-office365email",
@@ -376,7 +381,8 @@
       "date": "2026-12-18",
       "pillar": "AI Agent & Workflow Automation",
       "market": "Public Services",
-      "status": "Bản demo · cần rà soát căn cứ pháp lý"
+      "status": "Bản demo · cần rà soát căn cứ pháp lý",
+      "noindex": true
     },
     {
       "artifact_slug": "ad15b749-9c3d-4b97-b880-3cb6ca61974c",
@@ -388,7 +394,8 @@
       "date": "2026-12-18",
       "pillar": "Enterprise AI Architecture, Security & Governance",
       "market": "Public Services",
-      "status": "Tài liệu tham chiếu · căn cứ pháp lý cần rà soát"
+      "status": "Tài liệu tham chiếu · căn cứ pháp lý cần rà soát",
+      "noindex": true
     },
     {
       "artifact_slug": "dvc-portalvmg",
@@ -415,7 +422,8 @@
       "date": "2026-12-22",
       "pillar": "AI Agent & Workflow Automation",
       "market": "Enterprise Systems",
-      "status": "Bản demo giao diện · không phải dịch vụ chăm sóc y tế"
+      "status": "Bản demo giao diện · không phải dịch vụ chăm sóc y tế",
+      "noindex": true
     },
     {
       "artifact_slug": "570e350b-7ab4-43d3-86ac-14c7295c7434",
@@ -441,7 +449,8 @@
       "date": "2026-12-23",
       "pillar": "AI Agent & Workflow Automation",
       "market": "SME Business Operations",
-      "status": "Bản demo · MCP chưa mở kết nối công khai"
+      "status": "Bản demo · MCP chưa mở kết nối công khai",
+      "noindex": true
     },
     {
       "artifact_slug": "mcp-giao-thong",
@@ -453,7 +462,8 @@
       "date": "2026-12-26",
       "pillar": "AI Integration & MCP",
       "market": "Public Services",
-      "status": "Mô hình connector · chưa mở kết nối công khai"
+      "status": "Mô hình connector · chưa mở kết nối công khai",
+      "noindex": true
     },
     {
       "artifact_slug": "mcp-qr-xe",
@@ -465,7 +475,8 @@
       "date": "2026-12-27",
       "pillar": "AI Integration & MCP",
       "market": "Public Services",
-      "status": "Mô hình connector · chưa mở kết nối công khai"
+      "status": "Mô hình connector · chưa mở kết nối công khai",
+      "noindex": true
     }
   ],
   "docs": [],
