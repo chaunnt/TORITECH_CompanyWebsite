@@ -44,13 +44,14 @@ jobs:
             const browser = await chromium.launch({ headless: true });
             const failures = [];
             for (const viewport of [{width:390,height:844},{width:1280,height:900}]) {
-              const page = await browser.newPage({ viewport });
+              const context = await browser.newContext({ viewport });
+              const page = await context.newPage();
               await page.goto('http://127.0.0.1:8080/index.html', { waitUntil: 'networkidle' });
               const results = await new AxeBuilder({ page }).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();
               const serious = results.violations.filter(v => v.impact === 'serious' || v.impact === 'critical');
               console.log(JSON.stringify({ viewport, passes: results.passes.length, violations: results.violations.map(v => ({id:v.id,impact:v.impact,help:v.help,nodes:v.nodes.length})) }));
               if (serious.length) failures.push(`Serious/critical WCAG violations at ${viewport.width}px: ${serious.map(v => v.id + ' (' + v.impact + ')').join(', ')}`);
-              await page.close();
+              await context.close();
             }
             await browser.close();
             if (failures.length) { console.error(failures.join('\n')); process.exit(1); }
