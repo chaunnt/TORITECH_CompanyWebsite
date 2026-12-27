@@ -285,12 +285,12 @@ def integrations_html():
 
 FAQ_HOME = [
     ("TORITECH làm gì?", "TORITECH là công ty công nghệ AI-First, hiện tập trung xây dựng kết nối AI: các module và máy chủ MCP giúp trợ lý AI như Claude làm việc với phần mềm, cổng dịch vụ công và dữ liệu sẵn có của khách hàng, theo quyền được cấp. TORITECH không xây dựng mô hình AI nền tảng."),
-    ("MCP là gì, có cần cài phần mềm riêng không?", "MCP (Model Context Protocol) là giao thức kết nối AI với công cụ, dữ liệu và ứng dụng bên ngoài. TORITECH hiện công bố tài liệu tham khảo; dịch vụ MCP chưa mở kết nối công khai và chưa cấp mã kết nối mới. Việc cấu hình chỉ thực hiện sau khi TORITECH xác nhận endpoint và quyền truy cập cho từng khách hàng."),
+    ("MCP là gì, có cần cài phần mềm riêng không?", "MCP (Model Context Protocol) là giao thức kết nối AI với công cụ, dữ liệu và ứng dụng bên ngoài. Danh mục module TORITECH MCP trên website chưa mở kết nối công khai. NOVARIACE MCP là dịch vụ riêng, có endpoint https://novariace.toritech.vn/MCP đang hoạt động với OAuth theo xác nhận ngày 27/12/2026. Endpoint, module và quyền truy cập của hai dịch vụ không dùng thay thế cho nhau."),
     ("AI và camera có làm lộ dữ liệu của chúng tôi không?", "Rủi ro phụ thuộc từng hệ thống, dữ liệu và cấu hình triển khai. Với MCP/API/connector do TORITECH trực tiếp kiểm soát, các biện pháp xác thực, phân quyền, xử lý dữ liệu và nhật ký được xác định trong hồ sơ kỹ thuật hoặc hợp đồng tương ứng. Khi dữ liệu được chuyển tới nhà cung cấp AI để suy luận, việc lưu giữ và xử lý nội bộ tuân theo điều khoản của nhà cung cấp đó."),
     ("Dữ liệu của khách hàng có được dùng để huấn luyện AI không?", "TORITECH không sử dụng dữ liệu khách hàng mà mình tiếp nhận hoặc xử lý trong các thành phần MCP/API/connector do TORITECH trực tiếp kiểm soát để huấn luyện, tinh chỉnh hoặc đánh giá mô hình AI của TORITECH. Việc nhà cung cấp AI bên thứ ba xử lý dữ liệu khi suy luận tuân theo điều khoản và cấu hình của họ. Xem Chính sách bảo mật AI & MCP."),
-    ("Trợ lý AI có thể tự ý sửa, xoá dữ liệu không?", "Mặc định kết nối chỉ cấp quyền đọc. Lệnh ghi, sửa, xoá, gửi ra ngoài hoặc phát sinh chi phí phải nằm trong phạm vi quyền đã khai báo và cần người có thẩm quyền xác nhận. Mọi lệnh đều có nhật ký."),
+    ("Trợ lý AI có thể tự ý sửa, xoá dữ liệu không?", "Quyền đọc, tạo, sửa, xoá, gửi ra ngoài và cơ chế xác nhận phụ thuộc từng connector, hệ thống nguồn và cấu hình đã được phê duyệt. Không mặc định mọi kết nối có cùng quyền hoặc cùng phạm vi nhật ký; chi tiết cần được ghi trong hồ sơ kỹ thuật/hợp đồng."),
     ("Có tận dụng được camera và đầu ghi đang có không?", "Thường là có. Nền tảng VMS kết nối camera IP và đầu ghi qua chuẩn ONVIF/RTSP; thiết bị cần đáp ứng yêu cầu tối thiểu về luồng video, được kiểm tra ở bước khảo sát."),
-    ("Thời gian triển khai thường mất bao lâu?", "Thời gian phụ thuộc hệ thống nguồn, phạm vi dữ liệu, quyền truy cập và kiểm thử. Với TORITECH MCP, hiện dịch vụ chưa mở kết nối công khai; chỉ lập kế hoạch triển khai và cấu hình sau khi xác nhận trạng thái dịch vụ. Kết nối mới hoặc dự án camera được ước tính sau khảo sát."),
+    ("Thời gian triển khai thường mất bao lâu?", "Thời gian phụ thuộc hệ thống nguồn, phạm vi dữ liệu, quyền truy cập và kiểm thử. Danh mục module TORITECH MCP chưa mở kết nối công khai. NOVARIACE MCP là endpoint riêng đang hoạt động với OAuth; thời gian triển khai phụ thuộc phạm vi quyền, module và hệ thống nguồn được xác nhận. Kết nối mới hoặc dự án camera được ước tính sau khảo sát."),
     ("Có xuất hoá đơn VAT và hợp đồng theo quy định không?", "Có. TORITECH xuất hoá đơn điện tử theo quy định và ký hợp đồng kèm Phụ lục SLA và Thỏa thuận xử lý dữ liệu (DPA) khi khách hàng là bên kiểm soát dữ liệu."),
 ]
 
@@ -341,7 +341,7 @@ def p_index():
 
     capabilities = '''<div class="grid g3">
 <article class="pillar reveal" style="--acc:#7c3aed"><div class="ico">''' + I["ai"] + '''</div><span class="eyebrow">Kết nối AI</span><h3>TORITECH MCP – kết nối trợ lý AI với phần mềm</h3>
-<ul><li>Module kết nối cho dịch vụ công, kế toán, email, nhắn tin và nhiều hệ thống khác</li><li>Có hướng dẫn cài đặt cho Claude, Claude Code, Cursor; người dùng ChatGPT liên hệ để được tư vấn phương án</li><li>Hiện chỉ có tài liệu và danh mục tham khảo; dịch vụ chưa mở kết nối công khai, chưa cấp mã kết nối mới</li></ul>
+<ul><li>Module kết nối cho dịch vụ công, kế toán, email, nhắn tin và nhiều hệ thống khác</li><li>Có hướng dẫn cài đặt cho Claude, Claude Code, Cursor; người dùng ChatGPT liên hệ để được tư vấn phương án</li><li>Danh mục TORITECH MCP chưa mở kết nối công khai; NOVARIACE MCP là endpoint riêng đang hoạt động với OAuth, theo phạm vi cấp quyền riêng</li></ul>
 <a class="more" href="toritech-mcp-huong-dan-ket-noi-tro-ly-ai-va-danh-sach-module.html">Cài đặt và danh sách module →</a></article>
 <article class="pillar reveal" style="--acc:#0d9488"><div class="ico">''' + I["cal"] + '''</div><span class="eyebrow">Đang vận hành</span><h3>Nền tảng đặt lịch và điều phối dịch vụ</h3>
 <ul><li>Vận hành TTDK – Đặt lịch đăng kiểm, kết nối nhiều trung tâm đăng kiểm trên cả nước</li><li>Đặt lịch đa kênh trên một bộ đếm chỗ chung, nhắc hẹn, thanh toán, đối soát</li><li>Hướng mở rộng (đề xuất): kết nối để trợ lý AI tra cứu lịch, hỗ trợ khách hàng</li></ul>
@@ -379,7 +379,7 @@ def p_index():
 
     status = '''<div class="grid g3" style="margin-bottom:22px">
 <div class="card reveal"><h3>Đang vận hành</h3><p>TTDK – Đặt lịch đăng kiểm và TAMOVE – nền tảng giao thông số: người dân, doanh nghiệp đang dùng hằng ngày.</p></div>
-<div class="card reveal"><h3>MCP – chưa mở kết nối công khai</h3><p>Danh mục module và các mô hình kết nối hiện là tài liệu tham khảo. TORITECH chưa cấp endpoint hoặc mã kết nối mới; khách hàng có thể trao đổi nhu cầu để xác định phạm vi tích hợp khi dịch vụ được kích hoạt.</p></div>
+<div class="card reveal"><h3>Danh mục TORITECH MCP</h3><p>Danh mục module TORITECH MCP chưa mở kết nối công khai. NOVARIACE MCP là dịch vụ riêng có endpoint OAuth đang hoạt động; phạm vi tích hợp và quyền truy cập phải theo hướng dẫn của dịch vụ đó.</p></div>
 <div class="card reveal"><h3>Mô phỏng, kiến trúc tham chiếu</h3><p>Phần lớn mô hình trong Dự án &amp; Mô hình: minh hoạ cách làm bằng dữ liệu mẫu hoặc giả lập, không phải hệ thống đã triển khai.</p></div></div>'''
 
     body = f'''<section class="dark hero"><div class="wrap hero-grid">
@@ -395,7 +395,7 @@ def p_index():
 </div>
 <aside class="hero-facts" aria-label="Tóm tắt TORITECH"><h2>TORITECH đang làm gì</h2><ul>
 <li><b>Đang vận hành:</b> <a href="ve-chung-toi.html#nang-luc">TTDK – Đặt lịch đăng kiểm</a> kết nối nhiều trung tâm đăng kiểm trên cả nước; TAMOVE – nền tảng giao thông số cho chủ xe.</li>
-<li><b>Tài liệu MCP tham khảo:</b> <a href="toritech-mcp-huong-dan-ket-noi-tro-ly-ai-va-danh-sach-module.html">TORITECH MCP</a> – danh mục module và mô hình tích hợp; dịch vụ chưa mở kết nối công khai, chưa cấp mã mới.</li>
+<li><b>Danh mục TORITECH MCP:</b> <a href="toritech-mcp-huong-dan-ket-noi-tro-ly-ai-va-danh-sach-module.html">module và mô hình tích hợp tham khảo</a>, hiện chưa mở kết nối công khai. NOVARIACE MCP là endpoint riêng đang hoạt động với OAuth.</li>
 <li><b>Mô hình &amp; kiến trúc tham chiếu:</b> camera AI cho đăng kiểm và giao thông đô thị, văn thư số – xem <a href="du-an.html">Dự án &amp; Mô hình</a>.</li>
 </ul></aside>
 </div></section>
@@ -414,7 +414,7 @@ def p_index():
 <section id="trust"><div class="wrap" style="max-width:880px">
 <div class="reveal"><span class="eyebrow">Bảo mật &amp; quản trị</span><h2>“AI và camera có làm lộ dữ liệu không?”</h2>
 <p class="lead">Câu hỏi đầu tiên của mọi cơ quan và doanh nghiệp. Dưới đây là những gì TORITECH cam kết và những gì phụ thuộc vào nhà cung cấp trợ lý AI hoặc cách triển khai.</p>
-<ul class="check"><li><b>Mã hoá</b> – dữ liệu được mã hoá khi truyền (TLS) và thông tin đăng nhập được lưu có mã hoá.</li><li><b>Phân quyền cho người và trợ lý AI</b> – mỗi kết nối chỉ thấy đúng công cụ, dữ liệu được cấp; thu hồi được.</li><li><b>Không huấn luyện trên dữ liệu khách hàng</b> – TORITECH không dùng dữ liệu khách hàng để huấn luyện mô hình. Nội dung hội thoại ở phía trợ lý AI do nhà cung cấp đó xử lý theo điều khoản và cài đặt tài khoản của bạn.</li><li><b>Nơi đặt dữ liệu</b> – hệ thống TORITECH vận hành đặt tại trung tâm dữ liệu trong nước; cơ quan có thể chọn Private Cloud hoặc On-Premise.</li><li><b>Nhật ký và người duyệt</b> – mỗi lần trợ lý gọi công cụ được ghi nhật ký; thao tác ghi, gửi cần người có quyền xác nhận.</li></ul>
+<ul class="check"><li><b>Xác thực và phân quyền</b> – phương thức xác thực, phạm vi công cụ và dữ liệu được xác định theo từng dịch vụ, connector và thỏa thuận.</li><li><b>Tối thiểu hoá dữ liệu</b> – chỉ chuyển tiếp dữ liệu cần thiết cho tác vụ trong phạm vi được phép.</li><li><b>Không huấn luyện bởi TORITECH</b> – TORITECH không dùng dữ liệu khách hàng do mình kiểm soát trong thành phần MCP/API/connector để huấn luyện mô hình AI của TORITECH; nhà cung cấp AI bên thứ ba xử lý theo điều khoản và cấu hình của họ.</li><li><b>Vị trí và lưu giữ</b> – hệ thống lưu trữ, bên xử lý phụ và thời hạn lưu được xác định theo từng dịch vụ, phụ lục và kiến trúc thực tế; không mặc định mọi dữ liệu đều lưu tại Việt Nam.</li><li><b>Nhật ký và phê duyệt</b> – phạm vi ghi nhận và yêu cầu người duyệt phụ thuộc cấu hình đã xác nhận; xem hồ sơ kỹ thuật và hợp đồng tương ứng.</li></ul>
 <p style="margin-top:18px"><a class="btn btn-dark" href="trust-center.html">Vào Trust Center</a> <a class="btn btn-ghost" style="margin-left:8px" href="chinh-sach-bao-mat-ai-mcp.html">Chính sách bảo mật AI &amp; MCP</a></p></div>
 </div></section>
 
