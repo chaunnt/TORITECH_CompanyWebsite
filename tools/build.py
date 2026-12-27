@@ -93,6 +93,33 @@ LEGAL_LINKS = [
     ("chinh-sach-cookie.html", "Chính sách Cookie"),
 ]
 
+LEGAL_GROUPS = [
+    ("Quyền riêng tư & dữ liệu", [
+        ("chinh-sach-bao-ve-du-lieu-ca-nhan.html", "Bảo vệ dữ liệu cá nhân"),
+        ("chinh-sach-cookie.html", "Cookie"),
+    ]),
+    ("Bảo mật & quản trị AI", [
+        ("chinh-sach-bao-mat-ai-mcp.html", "Bảo mật AI & MCP"),
+        ("mien-tru-trach-nhiem-dich-vu-cong.html", "Dữ liệu dịch vụ công"),
+        ("trust-center.html", "Trust Center"),
+    ]),
+    ("Điều khoản & chất lượng dịch vụ", [
+        ("dieu-khoan-su-dung.html", "Điều khoản sử dụng"),
+        ("thoa-thuan-xu-ly-du-lieu-dpa.html", "Thỏa thuận xử lý dữ liệu (DPA)"),
+        ("cam-ket-chat-luong-sla.html", "Mức dịch vụ & hỗ trợ (SLA)"),
+        ("chinh-sach-thanh-toan-hoan-huy.html", "Thanh toán, hoàn huỷ & gia hạn"),
+    ]),
+]
+
+
+def legal_nav(exclude=None):
+    groups = []
+    for heading, links in LEGAL_GROUPS:
+        items = "".join(f'<li><a href="{href}">{label}</a></li>' for href, label in links if href != exclude)
+        if items:
+            groups.append(f'<div class="legal-nav-group"><b>{heading}</b><ul>{items}</ul></div>')
+    return "".join(groups)
+
 
 def header(active):
     items = []
@@ -114,7 +141,7 @@ def header(active):
 
 
 def footer():
-    legal_li = "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in LEGAL_LINKS)
+    legal_li = legal_nav()
     return f'''<footer class="site-footer"><div class="wrap">
 <div class="foot">
  <div class="entity"><a class="brand" href="./">{LOGO}<span>TORITECH</span></a><br>
@@ -138,7 +165,7 @@ def footer():
   <li><a href="{trang_mcp.PATH}">Cài đặt TORITECH MCP</a></li><li><a href="tai-lieu.html#api">Tài liệu API / MCP</a></li><li><a href="tai-lieu.html#kien-truc">Kiến trúc hệ thống</a></li>
   <li><a href="tai-lieu.html#trang-thai">Trạng thái dịch vụ</a></li><li><a href="tai-lieu.html#faq">Câu hỏi thường gặp</a></li>
   <li><a href="ho-so-nang-luc.html">Hồ sơ năng lực</a></li><li><a href="trust-center.html">Trust Center</a></li></ul></div>
- <div><h4>Pháp lý &amp; Chính sách</h4><ul>{legal_li}</ul></div>
+ <div><h4>Pháp lý &amp; Chính sách</h4>{legal_li}</div>
 </div>
 <div class="legal-strip"><span>© <span data-year>2026</span> {CO["legal_name"]}. Bảo lưu mọi quyền.</span>
 <nav aria-label="Pháp lý"><a href="dieu-khoan-su-dung.html">Điều khoản</a><a href="chinh-sach-bao-ve-du-lieu-ca-nhan.html">Bảo vệ dữ liệu cá nhân</a><a href="chinh-sach-cookie.html">Cookie</a><button type="button" class="tool" style="padding:2px 10px;font-size:.78rem" data-cookie-reset>Tuỳ chọn cookie</button><a href="llms.txt">llms.txt</a></nav></div>
@@ -909,7 +936,7 @@ def p_legal(path, title, desc, sections, intro):
     toc = "".join(f'<a href="#s{i+1}">{i+1}. {h}</a>' for i, (h, _) in enumerate(sections))
     secs = "".join(f'<h2 id="s{i+1}">{i+1}. {h}</h2>{c}' for i, (h, c) in enumerate(sections))
     body = page_hero("Pháp lý / " + title, "Pháp lý &amp; Chính sách", title, intro, title=title) + f'''
-<section><div class="wrap legal"><aside><b>Mục lục</b>{toc}<hr style="border:0;border-top:1px solid #e2e8f0;margin:12px 0">{"".join(f'<a href="{h}">{t}</a>' for h, t in LEGAL_LINKS if h != path)}</aside>
+<section><div class="wrap legal"><aside><b>Mục lục</b>{toc}<hr style="border:0;border-top:1px solid #e2e8f0;margin:12px 0">{legal_nav(path)}</aside>
 <div class="prose"><p class="meta-line">Phiên bản {legal.PHIEN_BAN.get(path, (VERSION, EFFECTIVE))[0]} · Hiệu lực từ {legal.PHIEN_BAN.get(path, (VERSION, EFFECTIVE))[1]} · {("Mẫu điều khoản; phạm vi dịch vụ, dữ liệu, hệ thống lưu trữ và bên xử lý phụ phải được điền, xác nhận tại phụ lục trước khi ký." if path == "thoa-thuan-xu-ly-du-lieu-dpa.html" else "Áp dụng đối với thành phần MCP/API/connector do " + CO["legal_name"] + " trực tiếp thiết kế, phát triển hoặc vận hành trong phạm vi dịch vụ được thỏa thuận." if path == "chinh-sach-bao-mat-ai-mcp.html" else "Áp dụng cho website và dịch vụ của " + CO["legal_name"])}</p>{secs}
 <div class="note">Trường hợp hợp đồng hoặc phụ lục đã ký với khách hàng có quy định khác, quy định trong hợp đồng được ưu tiên áp dụng.</div></div></div></section>'''
     return layout(path, title, desc, body, scenes=False)
