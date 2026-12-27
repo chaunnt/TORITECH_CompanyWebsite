@@ -34,7 +34,7 @@
 - [x] Regenerate the five pages; commit source and generated outputs together (final AI/MCP and MCP guide output sync committed as `0d88d64`; CI run #61 passed with no blocking generated-file mismatches).
 - [x] Inspect the seven outputs affected by `tools/projects.json`: `du-an-ai-vision-vms.html`, `du-an-dat-lich.html`, `du-an-game-giai-tri.html`, `du-an-mcp-ai-agent.html`, `du-an.html`, `llms.txt`, `sitemap.xml`.
 - [x] Commit only intentional, verified catalogue output changes (`1a4561052003c643e100bd8969911f0c45f8382d`).
-- [x] Rerun CI; build-check run #81 passed with no blocking mismatch. The 17 remaining whole-site generated-file differences were reviewed and synchronized in focused commits; final CI after those output commits is pending.
+- [x] Rerun CI; build-check run #102 passed after all 17 generated outputs were synchronized. `tools/build.py` built 25 pages with no blocking errors and no remaining whole-site drift warnings.
 
 ### Phase 2 — Strategy and information architecture (P0)
 - [x] Make homepage and About page consistently communicate TORITECH's AI-First / AI Connectivity position (page content and QA complete; legal-entity details remain a P0 verification blocker).
@@ -129,4 +129,4 @@ CI run #37 (`52078715413`) built 25 pages successfully, then failed generated-ou
 - Five release-critical pages (About, capability profile, technical docs, privacy policy, SLA) passed source/output parity and Playwright/axe at 390×844, 768×1024 and 1280×900: no overflow, one H1, internal links below HTTP 400, no page errors, zero WCAG 2.1 A/AA violations. MCP solution, benchmark and TORITECH MCP guide passed the same three viewport sizes with zero WCAG violations.
 - Page issue statuses: #4 closed at 91/100; #52 closed at 90/100; #66 was closed at 91/100 after QA, then reopened when legal-entity mismatch evidence surfaced; #48 remains open at 87/100; #8 and #6 remain open at 84/100 pending legal review; #74 remains open at 84/100 pending repeatable independent benchmark evidence.
 - Legal identity P0: website currently displays tax code `0317545179` for “Công ty Cổ phần Chuyển đổi Dữ liệu Số Trường An”. Public search also surfaced a listing with the same name and tax code `0111229885` in Hà Nội. These may be different entities; no correction is made without the current GCN ĐKDN or official registry record. Issue #66 is reopened and issue #48/#88 carry the blocker. Await Founder confirmation.
-- All temporary inspection/QA/sync workflows have been removed; the permanent build-check workflow is unchanged. Final CI after the 17 output commits and legal-identity resolution remains pending.
+- All temporary inspection/QA/sync workflows have been removed; the permanent build-check workflow is unchanged. Final CI run #102 passed with no blocking errors and no whole-site drift warnings. Legal-identity confirmation remains a P0 publication blocker.
