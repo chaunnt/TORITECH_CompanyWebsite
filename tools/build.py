@@ -252,7 +252,7 @@ def work_card(w):
     c = CATS[w["cat"]]
     return f'''<article class="work reveal" data-cat="{w["cat"]}">
 <a class="thumb" href="{w["href"]}"><span class="tag {c["cls"]}">{c["name"]}</span><img src="{du_an.thumb_rel(w)}" alt="Ảnh trang {escape(w["title"])}" loading="lazy" decoding="async" width="640" height="336"></a>
-<div class="body"><span class="tag d" style="align-self:flex-start">{w["kind"]}</span><h3><a href="{w["href"]}">{w["title"]}</a></h3><p>{w["desc"]}</p>
+<div class="body"><div class="tags" style="display:flex;gap:6px;flex-wrap:wrap"><span class="tag d">{w["status"]}</span><span class="tag">{w["kind"]}</span></div><p class="meta-line" style="margin:8px 0 4px;font-size:.78rem">{w["pillar"]} · {w["market"]}</p><h3><a href="{w["href"]}">{w["title"]}</a></h3><p>{w["desc"]}</p>
 <div class="meta"><a class="btn btn-dark btn-sm" href="{w["href"]}">Xem dự án →</a>
 <button class="tool" type="button" data-share data-share-url="{w["href"]}" data-share-title="{escape(w["title"])}">{I["share"]}Chia sẻ</button></div></div></article>'''
 
