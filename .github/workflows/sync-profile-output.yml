@@ -1,0 +1,95 @@
+name: Sync and QA capability profile
+on:
+  push:
+    branches:
+      - docs/enterprise-content-strategy-2027
+    paths:
+      - 'tools/build.py'
+      - 'ho-so-nang-luc.html'
+      - 'assets/css/site.css'
+      - '.github/workflows/sync-profile-output.yml'
+permissions:
+  contents: write
+jobs:
+  sync-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install build dependency
+        run: pip install pillow
+      - name: Build profile page
+        run: python3 tools/build.py
+      - name: Commit generated profile output
+        env:
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ho-so-nang-luc.html
+          if ! git diff --cached --quiet; then
+            git commit -m "build(profile): sync capability map output"
+            git push origin "HEAD:$BRANCH"
+          fi
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install Playwright and axe
+        run: |
+          npm install --prefix "$RUNNER_TEMP/pw" playwright@1 @axe-core/playwright
+          "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Start static server
+        run: |
+          python3 -m http.server 8080 > "$RUNNER_TEMP/site-server.log" 2>&1 &
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8080/ho-so-nang-luc.html >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat "$RUNNER_TEMP/site-server.log"
+          exit 1
+      - name: Check responsive layout, links and WCAG 2.1 AA
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: |
+          node <<'NODE'
+          const { chromium, request } = require('playwright');
+          const AxeBuilder = require('@axe-core/playwright').default;
+          (async () => {
+            const browser = await chromium.launch({headless:true});
+            const api = await request.newContext();
+            const failures = [];
+            for (const viewport of [{width:390,height:844},{width:768,height:1024},{width:1280,height:900}]) {
+              const context = await browser.newContext({viewport});
+              const page = await context.newPage();
+              const errors = [];
+              page.on('pageerror',e=>errors.push(e.message));
+              const response = await page.goto('http://127.0.0.1:8080/ho-so-nang-luc.html',{waitUntil:'networkidle'});
+              if (!response || response.status()!==200) failures.push('HTTP response not 200 at '+viewport.width);
+              const data = await page.evaluate(()=>({
+                width:document.documentElement.clientWidth,
+                scrollWidth:document.documentElement.scrollWidth,
+                h1:document.querySelectorAll('h1').length,
+                links:[...new Set([...document.querySelectorAll('main a[href]')].map(a=>{const u=new URL(a.href,location.href);return u.origin===location.origin?u.pathname+u.search:null}).filter(Boolean))]
+              }));
+              if(data.scrollWidth>data.width) failures.push('horizontal overflow '+viewport.width);
+              if(data.h1!==1) failures.push('H1 count '+data.h1+' at '+viewport.width);
+              if(errors.length) failures.push('JS errors '+errors.join('|'));
+              for(const link of data.links){const r=await api.get('http://127.0.0.1:8080'+link);if(r.status()>=400)failures.push('broken link '+link+' HTTP '+r.status());}
+              if(viewport.width===390||viewport.width===1280){
+                const axe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();
+                const serious=axe.violations.filter(v=>v.impact==='serious'||v.impact==='critical');
+                if(serious.length)failures.push('WCAG violations '+serious.map(v=>v.id+':'+v.nodes.length).join(','));
+                console.log(JSON.stringify({viewport,axePasses:axe.passes.length,violations:axe.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.length})),...data}));
+              }else console.log(JSON.stringify({viewport,...data}));
+              await context.close();
+            }
+            await api.dispose();await browser.close();
+            if(failures.length){console.error(failures.join('\n'));process.exit(1);}
+          })().catch(e=>{console.error(e);process.exit(1);});
+          NODE
