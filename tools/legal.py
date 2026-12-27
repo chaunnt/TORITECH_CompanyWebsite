@@ -125,13 +125,9 @@ def pages(CO):
     out.append(("cam-ket-chat-luong-sla.html", "Cam kết chất lượng dịch vụ (SLA) & Quy chuẩn kỹ thuật",
                 "Khung cam kết Uptime, thời gian phản hồi sự cố, RTO/RPO, sao lưu và tiêu chuẩn kỹ thuật áp dụng cho dịch vụ TORITECH.",
                 "Hệ thống camera giám sát và đặt lịch hẹn phải hoạt động liên tục. Trang này nêu khung cam kết tham chiếu; mức chính thức được ghi trong Phụ lục SLA của hợp đồng.", [
-        ("Mức sẵn sàng (Uptime)", tbl(["Gói", "Uptime mục tiêu/tháng", "Ghi chú"], [["Tiêu chuẩn", "99,5%", "SaaS dùng chung"], ["Doanh nghiệp", "99,9%", "Hạ tầng dự phòng, giám sát 24/7"], ["On-Premise", "Theo thiết kế hạ tầng của khách hàng", "TORITECH cam kết phần mềm và thời gian hỗ trợ"]]) + "<p>Không tính thời gian bảo trì có kế hoạch đã thông báo trước tối thiểu 48 giờ và sự cố do hạ tầng/thiết bị của khách hàng hoặc bên thứ ba (cổng dịch vụ công, nhà mạng).</p>"),
-        ("Phân loại và thời gian phản hồi sự cố", tbl(["Mức", "Mô tả", "Phản hồi", "Khắc phục / giải pháp tạm"], [
-            ["P1 – Nghiêm trọng", "Ngừng dịch vụ diện rộng, mất dữ liệu", "≤ 30 phút", "≤ 4 giờ"],
-            ["P2 – Cao", "Một chức năng chính lỗi, có cách làm tạm", "≤ 2 giờ", "≤ 1 ngày làm việc"],
-            ["P3 – Trung bình", "Lỗi không ảnh hưởng vận hành chính", "≤ 1 ngày làm việc", "Theo kế hoạch phát hành"],
-        ])),
-        ("Sao lưu và khôi phục", tbl(["Chỉ số", "Mục tiêu (gói Doanh nghiệp)"], [["RPO – mất dữ liệu tối đa", "≤ 15 phút đối với dữ liệu đặt lịch, sự kiện; video theo cấu hình lưu trữ"], ["RTO – thời gian khôi phục", "≤ 4 giờ"], ["Sao lưu", "Hằng ngày, lưu tại vị trí tách biệt trong lãnh thổ Việt Nam, kiểm thử khôi phục định kỳ"]])),
+        ("Mức sẵn sàng (Uptime)", "<p>Thời gian sẵn sàng, phạm vi đo, lịch bảo trì, ngoại lệ và cách tính bồi hoàn được xác định riêng trong phụ lục SLA đã ký cho từng dịch vụ. Không áp dụng mặc định một tỷ lệ uptime chung cho mọi sản phẩm hoặc mô hình triển khai.</p>"),
+        ("Phân loại và thời gian phản hồi sự cố", "<p>Mức độ sự cố, đầu mối tiếp nhận, thời gian phản hồi, thời gian khắc phục hoặc giải pháp tạm được thỏa thuận theo từng dịch vụ trong phụ lục SLA. Các mốc thời gian chỉ có hiệu lực khi được ghi rõ trong hợp đồng đã ký.</p>"),
+        ("Sao lưu và khôi phục", "<p>Phạm vi sao lưu, chu kỳ, vị trí bản sao, thời gian lưu, RPO và RTO được xác định theo kiến trúc và phụ lục SLA của từng dịch vụ. Không mặc nhiên cam kết cùng một vị trí lưu trữ, chu kỳ sao lưu hoặc chỉ số khôi phục cho mọi khách hàng.</p>"),
         ("Báo cáo và bồi hoàn", "<p>Khách hàng nhận báo cáo SLA định kỳ. Khi không đạt mức cam kết, khách hàng được bồi hoàn bằng tín dụng dịch vụ theo tỷ lệ quy định trong Phụ lục SLA.</p>"),
         ("Tiêu chuẩn & quy chuẩn kỹ thuật áp dụng", ul("QCVN 103:2024/BGTVT – yêu cầu hình ảnh giám sát tại cơ sở đăng kiểm (đối với giải pháp camera đăng kiểm).", "ONVIF Profile S/T, RTSP – kết nối camera, đầu ghi.", "Model Context Protocol (MCP), OAuth 2.0, TLS.", f"{LAWS}.", "Luật Dữ liệu số 60/2024/QH15; Luật Giao dịch điện tử số 20/2023/QH15.")),
     ]))
