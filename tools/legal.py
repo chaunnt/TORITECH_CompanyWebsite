@@ -3,14 +3,15 @@
 
 LAWS = ("Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15 (hiệu lực 01/01/2026) và Nghị định số 356/2025/NĐ-CP "
         "quy định chi tiết, thay thế Nghị định 13/2023/NĐ-CP")
-LAWS_LINKED = ('<a href="https://vanban.chinhphu.vn/default.aspx?classid=1&docid=214590&pageid=27160&typegroupid=3">Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15</a> (hiệu lực 01/01/2026) và '
-               '<a href="https://chinhphu.vn/?classid=1&docid=216387&pageid=27160&typegroupid=4">Nghị định 356/2025/NĐ-CP</a> (hiệu lực 01/01/2026)')
+LAWS_LINKED = ('<a href="https://vanban.chinhphu.vn/default.aspx?classid=1&amp;docid=214590&amp;pageid=27160&amp;typegroupid=3">Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15</a> (hiệu lực 01/01/2026) và '
+               '<a href="https://chinhphu.vn/?classid=1&amp;docid=216387&amp;pageid=27160&amp;typegroupid=4">Nghị định 356/2025/NĐ-CP</a> (hiệu lực 01/01/2026)')
 
 
 # Trang đã cập nhật riêng: đường dẫn -> (phiên bản, ngày hiệu lực). Trang khác dùng VERSION, EFFECTIVE trong site_config.py.
 PHIEN_BAN = {
     "dieu-khoan-su-dung.html": ("1.1", "25/12/2026"),
-    "chinh-sach-bao-ve-du-lieu-ca-nhan.html": ("1.1", "25/12/2026"),
+    "chinh-sach-bao-ve-du-lieu-ca-nhan.html": ("1.1", "27/12/2026"),
+    "cam-ket-chat-luong-sla.html": ("1.1", "27/12/2026"),
     "chinh-sach-bao-mat-ai-mcp.html": ("1.2", "27/12/2026"),
     "thoa-thuan-xu-ly-du-lieu-dpa.html": ("1.1", "27/12/2026"),
 }
