@@ -12,6 +12,8 @@ All agents working on this repository must read the shared skills before creatin
 ## Skills
 - [AI-First Strategy & Editorial Direction](./toritech-ai-first-strategy.md) — strategic positioning, three target domains, legacy-product reframing and AI-connectivity narrative.
 - [Enterprise Content Strategy](./toritech-enterprise-content-strategy.md) — approved 2027 positioning, content architecture, three pillars, current-page mapping, keyword clusters, bilingual editorial rules, SEO/GEO/AIO/E-E-A-T/LLM discovery, internal linking, roadmap and Founder-review PR workflow. Read every linked document in `content-strategy/`.
+- [Repository audit baseline](./content-strategy/11-repository-audit-baseline.md) — 58-URL structural inventory, P0/P1/P2 findings, source-level page checks and audit limitations.
+- [Claude writer handoff](./content-strategy/12-claude-writer-handoff.md) — short copy/paste prompt and strict article-writer-only scope.
 - [Evidence, Metrics & Comparative Benchmarking](./toritech-evidence-metrics-benchmark.md) — mandatory measurement, fair comparison and substantiation of quantitative claims.
 - [Public Evidence & Honest Claim Framing](./toritech-public-evidence-claims.md) — how to use credible public sources when internal results are unavailable; bounded claims for automation, 24/7 operation and subscription/infrastructure costs.
 - [Digital Presentation & Page Authoring](./toritech-digital-presentation.md) — content strategy, page structure, visual storytelling, SEO/GEO/AIO and implementation.
