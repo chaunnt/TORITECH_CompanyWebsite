@@ -628,6 +628,163 @@ def p_toritech_mcp():
     return layout(trang_mcp.PATH, trang_mcp.TITLE, trang_mcp.DESC, body, jsonld=ld, scenes=False)
 
 
+
+def p_ai_agent():
+    desc = "Thiết kế AI Agent và workflow automation cho quy trình doanh nghiệp: tích hợp công cụ, kiểm soát quyền, phê duyệt, giám sát và xử lý ngoại lệ."
+    body = page_hero("Năng lực / AI Agent", "AI Agent &amp; Workflow Automation", "Tự động hóa quy trình bằng AI Agent có kiểm soát",
+                     "Thiết kế trợ lý AI thực hiện các bước nghiệp vụ lặp lại trên hệ thống được cấp quyền, có bước kiểm tra, phê duyệt của con người và chuyển ngoại lệ tới đúng người phụ trách.",
+                     title="AI Agent &amp; Workflow Automation – TORITECH") + """
+<section><div class="wrap">
+<div class="sec-head"><span class="eyebrow">Từ yêu cầu tới workflow</span><h2>AI Agent khác gì chatbot?</h2></div>
+<p>Chatbot chủ yếu trao đổi thông tin. AI Agent có thể lập kế hoạch, gọi công cụ, đọc kết quả và tiếp tục workflow trong phạm vi được cho phép. Khả năng đó không đồng nghĩa với quyền tự do truy cập mọi hệ thống hoặc tự quyết định thay con người.</p>
+<div class="grid g3">
+<article class="card"><h3>Hiểu yêu cầu</h3><p>Phân tích mục tiêu, điều kiện đầu vào và giới hạn nghiệp vụ trước khi gọi công cụ.</p></article>
+<article class="card"><h3>Thực hiện bước được cấp quyền</h3><p>Gọi MCP, API hoặc connector đã được cấu hình và kiểm thử cho tác vụ cụ thể.</p></article>
+<article class="card"><h3>Kiểm tra và chuyển tiếp</h3><p>Đối chiếu kết quả, yêu cầu phê duyệt khi cần và chuyển trường hợp bất thường cho người phụ trách.</p></article>
+</div></div></section>
+<section class="alt"><div class="wrap">
+<div class="sec-head"><span class="eyebrow">Mô hình workflow</span><h2>Sáu lớp của một quy trình có kiểm soát</h2></div>
+<ol>
+<li><b>Trigger:</b> sự kiện, lịch chạy hoặc yêu cầu của người dùng khởi tạo quy trình.</li>
+<li><b>Context:</b> lấy đúng dữ liệu cần thiết từ hệ thống nguồn theo quyền đã phê duyệt.</li>
+<li><b>Plan:</b> chia yêu cầu thành các bước, kiểm tra điều kiện và giới hạn thao tác.</li>
+<li><b>Tool execution:</b> gọi MCP/API/connector; mỗi công cụ chỉ có phạm vi quyền đã cấu hình.</li>
+<li><b>Human approval:</b> yêu cầu người có thẩm quyền xác nhận trước thao tác ghi, gửi, thanh toán hoặc quyết định có tác động.</li>
+<li><b>Verification &amp; exception:</b> kiểm tra kết quả, lưu dấu vết theo cấu hình và chuyển lỗi/ngoại lệ cho người xử lý.</li>
+</ol>
+<p>Đây là kiến trúc tham chiếu. Số bước, quyền, cơ chế xác nhận và phạm vi nhật ký phải được xác định cho từng workflow; không mặc định mọi dự án đã triển khai đủ các lớp này.</p>
+</div></section>
+<section><div class="wrap">
+<div class="sec-head"><span class="eyebrow">Use cases</span><h2>Những bài toán có thể khảo sát</h2></div>
+<div class="grid g2">
+<article class="card"><h3>Đối soát và kế toán</h3><p>Chuẩn bị dữ liệu đối chiếu, đánh dấu chênh lệch và tạo bản nháp để kế toán kiểm tra.</p><p><a href="du-an/doi-soat-hoa-don-dau-vao.html">Mô hình đối soát hóa đơn →</a> · <a href="du-an/ke-toan-ai-mcp.html">Mô hình trợ lý kế toán →</a></p></article>
+<article class="card"><h3>Chăm sóc khách hàng</h3><p>Tìm ngữ cảnh trong CRM, soạn nội dung trả lời và chuẩn bị chiến dịch chờ duyệt.</p><p><a href="du-an/claude-van-hanh-nhan-tin-cskh-mcp.html">Mô hình chăm sóc khách hàng →</a></p></article>
+<article class="card"><h3>Hồ sơ và thủ tục</h3><p>Phân loại tài liệu, giải thích yêu cầu, chuẩn bị bản nháp và chuyển người có thẩm quyền xử lý.</p><p><a href="du-an/ai-ho-tro-thu-tuc-hanh-chinh-cong.html">Mô hình hỗ trợ thủ tục →</a></p></article>
+<article class="card"><h3>Điều phối lịch</h3><p>Tra cứu điều kiện, đề xuất khung giờ và chuẩn bị yêu cầu đặt lịch; việc giữ chỗ cần tích hợp và xác nhận.</p><p><a href="du-an/dieu-phoi-lich-dang-kiem-khi-thai-xe-may.html">Mô hình điều phối lịch →</a></p></article>
+</div></div></section>
+<section class="alt"><div class="wrap">
+<div class="sec-head"><span class="eyebrow">Đo lường</span><h2>Đánh giá hiệu quả bằng số liệu của quy trình</h2></div>
+<ul><li>Tỷ lệ hoàn thành đúng ngay lần đầu và tỷ lệ chuyển cho con người.</li><li>Thời gian xử lý theo từng bước, không chỉ thời gian phản hồi của mô hình AI.</li><li>Tỷ lệ sai, tỷ lệ phải sửa và mức độ đầy đủ của bằng chứng kiểm tra.</li><li>Chi phí theo tác vụ, mức sử dụng công cụ và chi phí xử lý ngoại lệ.</li><li>Mức độ hài lòng của người dùng và tác động tới thời gian xử lý thực tế.</li></ul>
+<p>Không công bố tỷ lệ tiết kiệm hoặc năng suất nếu chưa có baseline, cách đo và kết quả kiểm chứng trong môi trường khách hàng.</p>
+</div></section>
+<section><div class="wrap">
+<div class="sec-head"><span class="eyebrow">Khi nào không nên tự động hóa?</span><h2>Giữ con người ở nơi cần phán đoán và trách nhiệm</h2></div>
+<p>Không nên tự động hóa khi thiếu căn cứ xử lý dữ liệu, quyền truy cập không rõ, hậu quả sai sót lớn, hệ thống nguồn không ổn định hoặc không có người chịu trách nhiệm xử lý ngoại lệ. Tác vụ liên quan đến ký, nộp, thanh toán, quyết định pháp lý và dữ liệu nhạy cảm cần được đánh giá riêng.</p>
+<p>TORITECH MCP hiện chưa mở kết nối công khai. Các ví dụ dự án liên quan trên website là mô hình, bản demo hoặc đề xuất theo nhãn trạng thái trên từng trang; không phải bằng chứng rằng workflow đã vận hành ở môi trường khách hàng.</p>
+<p><a href="ket-noi-ai-voi-phan-mem-va-du-lieu-mcp.html">AI Integration &amp; MCP</a> · <a href="kien-truc-bao-mat-quan-tri-ai-doanh-nghiep.html">Architecture, Security &amp; Governance</a> · <a href="trust-center.html">Trust Center</a></p>
+</div></section>
+<section><div class="wrap"><div class="band"><div><h2>Đánh giá một workflow cụ thể</h2><p>Bắt đầu từ quy trình, hệ thống nguồn, quyền truy cập và chỉ tiêu cần đo; chưa cần tự động hóa toàn bộ.</p></div><div class="actions"><a class="btn btn-dark" href="lien-he.html?topic=ai-agent">Trao đổi bài toán</a></div></div></div></section>
+"""
+    return layout("ai-agent-workflow-automation.html", "AI Agent &amp; Workflow Automation", desc, body)
+
+
+def p_ai_architecture():
+    desc = "Kiến trúc AI doanh nghiệp, bảo mật và quản trị: ranh giới dữ liệu, MCP/API, quyền truy cập, phê duyệt, nhật ký và trách nhiệm nhà cung cấp."
+    body = page_hero("Năng lực / Architecture &amp; Governance", "Enterprise AI Architecture, Security &amp; Governance", "Kiến trúc AI doanh nghiệp có ranh giới và trách nhiệm rõ ràng",
+                     "Thiết kế cách AI kết nối với hệ thống nghiệp vụ, dữ liệu và con người; làm rõ ai kiểm soát thành phần nào, dữ liệu đi đâu, quyền nào được cấp và ai chịu trách nhiệm khi có ngoại lệ.",
+                     title="Enterprise AI Architecture, Security &amp; Governance – TORITECH") + """
+<section><div class="wrap">
+<div class="sec-head"><span class="eyebrow">Kiến trúc tham chiếu</span><h2>Năm lớp cần được thiết kế cùng nhau</h2></div>
+<div class="grid g2">
+<article class="card"><h3>1. Hệ thống nguồn</h3><p>ERP, CRM, phần mềm kế toán, cổng dịch vụ, dữ liệu và thiết bị của khách hàng; xác định chủ sở hữu, quyền và API được phép.</p></article>
+<article class="card"><h3>2. MCP / API / Connector</h3><p>Lớp kết nối do từng bên thiết kế hoặc vận hành; định nghĩa công cụ, tham số, xác thực, giới hạn và cách thu hồi.</p></article>
+<article class="card"><h3>3. Orchestration &amp; workflow</h3><p>Điều phối bước nghiệp vụ, kiểm tra dữ liệu đầu vào, giới hạn tác động và quản lý trạng thái.</p></article>
+<article class="card"><h3>4. Nhà cung cấp mô hình AI</h3><p>Nhận dữ liệu cần thiết để suy luận theo sản phẩm, điều khoản và cấu hình tài khoản của nhà cung cấp.</p></article>
+<article class="card"><h3>5. Người dùng, quản trị và kiểm soát</h3><p>Phân vai, phê duyệt, giám sát, xử lý sự cố, lưu vết và trách nhiệm nghiệp vụ.</p></article>
+</div></div></section>
+<section class="alt"><div class="wrap">
+<div class="sec-head"><span class="eyebrow">Ranh giới trách nhiệm</span><h2>Không gộp mọi hoạt động xử lý dữ liệu vào một cam kết chung</h2></div>
+<div class="grid g3">
+<article class="card"><h3>TORITECH</h3><p>Chỉ chịu trách nhiệm trong phạm vi thành phần MCP/API/connector mà TORITECH trực tiếp thiết kế, phát triển hoặc vận hành theo hợp đồng và hồ sơ triển khai.</p></article>
+<article class="card"><h3>Khách hàng</h3><p>Quản lý hệ thống nguồn, tài khoản, quyền, căn cứ xử lý, dữ liệu cung cấp và người có thẩm quyền phê duyệt.</p></article>
+<article class="card"><h3>Nhà cung cấp AI / bên thứ ba</h3><p>Việc suy luận, lưu giữ, sử dụng dữ liệu và xử lý nội bộ của họ tuân theo điều khoản, sản phẩm và cấu hình tài khoản tương ứng.</p></article>
+</div>
+<p>Không mặc nhiên cam kết dữ liệu luôn ở Việt Nam, mã hóa đầu-cuối, zero retention, zero data training, audit log bất biến hoặc triển khai On-Premise cho mọi dịch vụ. Chỉ công bố biện pháp khi có bằng chứng và xác định đúng phạm vi.</p>
+</div></section>
+<section><div class="wrap">
+<div class="sec-head"><span class="eyebrow">Hồ sơ triển khai</span><h2>Những nội dung phải xác nhận trước khi go-live</h2></div>
+<ol>
+<li>Sơ đồ hệ thống, luồng dữ liệu, mục đích xử lý và vai trò của từng bên.</li>
+<li>Danh mục dữ liệu, phân loại nhạy cảm, căn cứ và thời hạn lưu.</li>
+<li>Phương thức xác thực, quyền tối thiểu, cơ chế thu hồi và quản lý bí mật.</li>
+<li>Danh mục công cụ được bật, giới hạn đọc/ghi và bước phê duyệt.</li>
+<li>Phạm vi nhật ký, dữ liệu được che/ẩn, người được truy cập và thời hạn lưu.</li>
+<li>Nhà cung cấp AI, bên xử lý phụ, vị trí xử lý và điều khoản chuyển dữ liệu.</li>
+<li>Kiểm thử bảo mật, đánh giá sai lệch, quy trình sự cố và kế hoạch khôi phục.</li>
+<li>DPA, SLA và tài liệu vận hành được hai bên xác nhận.</li>
+</ol>
+<p>Chính sách trên website mô tả nguyên tắc và ranh giới. Hồ sơ hợp đồng/triển khai mới là nơi xác định biện pháp thực tế của từng dịch vụ.</p>
+<p><a href="trust-center.html">Trust Center</a> · <a href="chinh-sach-bao-mat-ai-mcp.html">Chính sách bảo mật AI &amp; MCP</a> · <a href="thoa-thuan-xu-ly-du-lieu-dpa.html">DPA</a> · <a href="cam-ket-chat-luong-dich-vu-sla.html">SLA</a></p>
+</div></section>
+<section><div class="wrap"><div class="band"><div><h2>Thẩm định kiến trúc trước khi kết nối</h2><p>Chốt phạm vi hệ thống, luồng dữ liệu và yêu cầu kiểm soát trước khi chọn công cụ hoặc mô hình AI.</p></div><div class="actions"><a class="btn btn-dark" href="lien-he.html?topic=architecture">Trao đổi với TORITECH</a></div></div></div></section>
+"""
+    return layout("kien-truc-bao-mat-quan-tri-ai-doanh-nghiep.html", "Enterprise AI Architecture, Security &amp; Governance", desc, body)
+
+
+def p_market_public():
+    desc = "AI cho dịch vụ công: kết nối dữ liệu, hỗ trợ hồ sơ, điều phối thông báo và quy trình có phê duyệt, theo căn cứ và quyền truy cập được xác nhận."
+    body = page_hero("Thị trường / Public Services", "AI cho dịch vụ công", "Kết nối AI với quy trình dịch vụ công có kiểm soát",
+                     "Khảo sát cách trợ lý AI có thể hỗ trợ tra cứu, chuẩn bị hồ sơ, điều phối thông báo và khai thác dữ liệu công khai hoặc dữ liệu được chia sẻ hợp pháp; quyền quyết định vẫn thuộc cơ quan có thẩm quyền.",
+                     title="AI cho dịch vụ công – TORITECH") + """
+<section><div class="wrap"><div class="sec-head"><span class="eyebrow">Bài toán</span><h2>Giảm thao tác lặp lại, không thay thẩm quyền</h2></div>
+<p>Quy trình dịch vụ công thường đi qua nhiều hệ thống, biểu mẫu, tài liệu và bước kiểm tra. AI có thể hỗ trợ tìm thông tin, phân loại hồ sơ, tạo bản nháp và tổng hợp tình trạng nếu dữ liệu được cung cấp hợp pháp và connector được phê duyệt.</p>
+<div class="grid g3"><article class="card"><h3>Tra cứu và chuẩn bị hồ sơ</h3><p>Giải thích yêu cầu, kiểm tra thành phần và chuẩn bị bản nháp; cán bộ hoặc người dân kiểm tra trước khi nộp.</p></article><article class="card"><h3>Thông báo và tiếp nhận</h3><p>Thiết kế luồng gửi thông báo tới kênh đã đăng ký, với căn cứ, đồng ý và bằng chứng tiếp nhận được thẩm định.</p></article><article class="card"><h3>Điều phối và giám sát</h3><p>Hỗ trợ đặt lịch, điều phối năng lực và tổng hợp sự kiện camera theo quy trình của đơn vị.</p></article></div></div></section>
+<section class="alt"><div class="wrap"><div class="sec-head"><span class="eyebrow">Mô hình và bằng chứng</span><h2>Phân biệt nền tảng đang vận hành với mô hình đề xuất</h2></div>
+<ul><li><b>TTDK:</b> nền tảng đặt lịch đăng kiểm của doanh nghiệp; việc kiểm định và cấp chứng nhận vẫn do trung tâm đăng kiểm thực hiện.</li><li><b>DVC Connector / BHXH:</b> bản demo tham khảo; TORITECH MCP chưa mở kết nối công khai.</li><li><b>Văn thư số, cổng chuyển tiếp thông báo, trợ lý thủ tục:</b> mô hình/đề xuất kiến trúc, chưa được mô tả như dịch vụ công đang vận hành.</li><li><b>AI Vision/VMS:</b> năng lực ứng dụng bổ trợ; phạm vi dữ liệu, quyền truy cập và yêu cầu giám sát cần xác định theo dự án.</li></ul>
+<p><a href="du-an/dvc-connector-ai.html">Mô hình DVC Connector</a> · <a href="du-an/van-thu-so-vi-pham-giao-thong.html">Văn thư số</a> · <a href="du-an/cong-chuyen-tiep-thong-bao-thue.html">Cổng chuyển tiếp thông báo thuế</a> · <a href="dat-lich.html">Đặt lịch &amp; Điều phối</a></p></div></section>
+<section><div class="wrap"><div class="sec-head"><span class="eyebrow">Điều kiện triển khai</span><h2>Phải xác nhận trước khi kết nối dữ liệu</h2></div>
+<ol><li>Cơ quan chủ quản, chủ sở hữu dữ liệu và thẩm quyền cho phép chia sẻ.</li><li>Căn cứ pháp lý, mục đích xử lý, phạm vi dữ liệu và thông tin cần che/ẩn.</li><li>Vai trò của doanh nghiệp công nghệ, bên xử lý phụ và nhà cung cấp AI.</li><li>Phương thức xác thực, quyền tối thiểu, phê duyệt và quy trình xử lý sự cố.</li><li>Hồ sơ kỹ thuật, DPA/SLA và kiểm thử trước khi triển khai.</li></ol>
+<p>TORITECH không đại diện cơ quan nhà nước và không cam kết quyền truy cập vào hệ thống công nếu chưa có thỏa thuận và phê duyệt phù hợp.</p></div></section>
+"""
+    return layout("ai-cho-dich-vu-cong.html", "AI cho dịch vụ công", desc, body)
+
+
+def p_market_enterprise():
+    desc = "Kết nối AI với ERP, CRM, kế toán, email và hệ thống doanh nghiệp qua MCP/API/connector theo quyền truy cập và quy trình được phê duyệt."
+    body = page_hero("Thị trường / Enterprise Systems", "AI cho hệ thống doanh nghiệp", "Kết nối AI với ERP, CRM, kế toán và công cụ văn phòng",
+                     "Tích hợp trợ lý AI với hệ thống doanh nghiệp để tra cứu, tổng hợp, soạn nháp và điều phối công việc; không thay thế quyền kiểm soát dữ liệu hoặc trách nhiệm nghiệp vụ của doanh nghiệp.",
+                     title="AI cho hệ thống doanh nghiệp – TORITECH") + """
+<section><div class="wrap"><div class="sec-head"><span class="eyebrow">Hệ thống</span><h2>Kết nối trên nền tảng doanh nghiệp đang dùng</h2></div>
+<div class="grid g3"><article class="card"><h3>ERP / CRM</h3><p>Tra cứu hồ sơ, trạng thái cơ hội, lịch sử chăm sóc và chuẩn bị cập nhật chờ duyệt.</p></article><article class="card"><h3>Kế toán / Hóa đơn</h3><p>Đối chiếu, đánh dấu sai lệch và tạo bản nháp báo cáo; kế toán xác nhận kết quả.</p></article><article class="card"><h3>Email / SMS / Văn phòng</h3><p>Tìm kiếm, tóm tắt, chuẩn bị thư và nội dung; quyền gửi ra ngoài phải được phê duyệt.</p></article></div></div></section>
+<section class="alt"><div class="wrap"><div class="sec-head"><span class="eyebrow">Ví dụ tham khảo</span><h2>Những mô hình có trên website</h2></div>
+<ul><li><a href="du-an/dvc-misaketoan.html">MISA Kế toán:</a> bản demo tham khảo; connector chưa mở công khai.</li><li><a href="du-an/dvc-office365email.html">Microsoft 365 Email:</a> bản demo tham khảo; connector chưa mở công khai.</li><li><a href="du-an/dvc-portalvmg.html">Nền tảng SMS:</a> bản demo tham khảo; quyền API cần xác nhận với chủ hệ thống.</li><li><a href="du-an/doi-soat-hoa-don-dau-vao.html">Đối soát hóa đơn:</a> mô hình tương tác, cần kiểm thử với dữ liệu được phép.</li></ul>
+<p>Không xem trang demo là bằng chứng rằng connector đã được triển khai tại doanh nghiệp hoặc có quan hệ đối tác với nhà cung cấp phần mềm.</p></div></section>
+<section><div class="wrap"><div class="sec-head"><span class="eyebrow">Quy trình tích hợp</span><h2>Thiết kế theo hệ thống, tenant và vai trò</h2></div>
+<ol><li>Khảo sát API, phiên bản, giới hạn và điều khoản của hệ thống nguồn.</li><li>Xác định dữ liệu, mục đích, vai trò và người phê duyệt.</li><li>Chọn MCP/API/connector phù hợp; thiết kế xác thực và quyền tối thiểu.</li><li>Thử nghiệm với dữ liệu mẫu, kiểm tra kết quả và xử lý ngoại lệ.</li><li>Thống nhất DPA/SLA, vị trí xử lý, thời hạn lưu và quy trình vận hành.</li></ol>
+<p>TORITECH MCP hiện chưa mở kết nối công khai; khả năng tương thích và thông tin endpoint chỉ được xác nhận sau khi kích hoạt theo thỏa thuận.</p></div></section>
+"""
+    return layout("ai-cho-he-thong-doanh-nghiep.html", "AI cho hệ thống doanh nghiệp", desc, body)
+
+
+def p_market_sme():
+    desc = "AI Agent cho SME: hỗ trợ kế toán, chăm sóc khách hàng, nội dung và vận hành kinh doanh bằng workflow có người kiểm tra."
+    body = page_hero("Thị trường / SME Business Operations", "AI cho doanh nghiệp vừa và nhỏ", "Tự động hóa công việc vận hành cho SME bằng AI có kiểm soát",
+                     "Bắt đầu từ các việc lặp lại như tổng hợp dữ liệu, chuẩn bị nội dung, tra cứu thông tin và chăm sóc khách hàng; người phụ trách kiểm tra và quyết định trước các thao tác có tác động.",
+                     title="AI cho doanh nghiệp vừa và nhỏ – TORITECH") + """
+<section><div class="wrap"><div class="sec-head"><span class="eyebrow">Bài toán vận hành</span><h2>Hỗ trợ nhân viên, không hứa hẹn thay thế toàn bộ công việc</h2></div>
+<div class="grid g2"><article class="card"><h3>Kế toán và nghĩa vụ</h3><p>Tổng hợp dữ liệu do chủ doanh nghiệp cung cấp, nhắc lịch và chuẩn bị bản nháp để kế toán kiểm tra.</p><p><a href="du-an/tro-ly-ai-thue-ho-kinh-doanh.html">Mô hình trợ lý thuế hộ kinh doanh →</a></p></article><article class="card"><h3>Chăm sóc khách hàng</h3><p>Tìm ngữ cảnh, soạn nội dung và chuẩn bị phản hồi chờ duyệt; việc gửi tin phụ thuộc quyền và sự đồng ý.</p><p><a href="du-an/claude-van-hanh-nhan-tin-cskh-mcp.html">Mô hình chăm sóc khách hàng →</a></p></article><article class="card"><h3>Nội dung và tiếp thị</h3><p>Soạn bản nháp theo ngành, lịch nội dung và thông điệp; nhân viên biên tập trước khi đăng.</p><p><a href="du-an/dvc-gptcontentwriter-soan-bai-dang-theo-nganh-bang-tro-ly-ai.html">Mô hình soạn nội dung →</a></p></article><article class="card"><h3>Quản lý dịch vụ và bảo hiểm</h3><p>Nhắc hạn, chuẩn bị thông tin dịch vụ và tiếp nhận yêu cầu; dữ liệu khách hàng và phân phối sản phẩm cần thỏa thuận riêng.</p><p><a href="du-an/tu-dong-ban-bao-hiem-xe-qua-zalo.html">Mô hình chăm sóc khách hàng bảo hiểm →</a></p></article></div></div></section>
+<section class="alt"><div class="wrap"><div class="sec-head"><span class="eyebrow">Lộ trình đề xuất</span><h2>Chọn một quy trình nhỏ, đo trước khi mở rộng</h2></div>
+<ol><li>Chọn tác vụ có tần suất cao, quy tắc rõ và hậu quả sai sót có thể kiểm soát.</li><li>Đánh giá dữ liệu đầu vào, quyền truy cập và phần mềm đang dùng.</li><li>Thử nghiệm với dữ liệu mẫu hoặc dữ liệu được phê duyệt; luôn có người kiểm tra.</li><li>Đo thời gian, sai lệch, chi phí và mức độ chấp nhận của nhân viên.</li><li>Chỉ mở rộng khi lợi ích và rủi ro đã được xác nhận.</li></ol>
+<p>Các trang dự án được gắn nhãn bản demo, mô hình tương tác hoặc đề xuất kiến trúc. Không phải tất cả đều là dịch vụ thương mại đang vận hành.</p></div></section>
+"""
+    return layout("ai-cho-doanh-nghiep-vua-va-nho.html", "AI cho doanh nghiệp vừa và nhỏ", desc, body)
+
+
+def p_knowledge():
+    desc = "Trung tâm kiến thức TORITECH về AI Integration, MCP, AI Agent, workflow automation, kiến trúc, bảo mật và quản trị AI doanh nghiệp."
+    body = page_hero("Kiến thức / Enterprise AI", "Kiến thức AI doanh nghiệp", "Kiến thức thực hành về kết nối AI và tự động hóa",
+                     "Tài liệu giải thích khái niệm, kiến trúc, quy trình và rủi ro khi đưa AI vào hệ thống nghiệp vụ. Nội dung phân biệt rõ nguyên tắc chung, mô hình tham khảo và tính năng đã được kiểm chứng.",
+                     title="Kiến thức AI doanh nghiệp – TORITECH") + """
+<section><div class="wrap"><div class="sec-head"><span class="eyebrow">Ba trụ cột nội dung</span><h2>Đi từ kết nối tới vận hành có quản trị</h2></div>
+<div class="grid g3"><article class="card"><h3>AI Integration &amp; MCP</h3><p>Kết nối trợ lý AI với phần mềm, dữ liệu và công cụ qua MCP, API và connector.</p><a href="ket-noi-ai-voi-phan-mem-va-du-lieu-mcp.html">Tìm hiểu trụ cột →</a></article><article class="card"><h3>AI Agent &amp; Workflow Automation</h3><p>Thiết kế workflow, quyền công cụ, phê duyệt, kiểm thử và xử lý ngoại lệ.</p><a href="ai-agent-workflow-automation.html">Tìm hiểu trụ cột →</a></article><article class="card"><h3>Architecture, Security &amp; Governance</h3><p>Ranh giới dữ liệu, trách nhiệm, quyền truy cập và hồ sơ triển khai.</p><a href="kien-truc-bao-mat-quan-tri-ai-doanh-nghiep.html">Tìm hiểu trụ cột →</a></article></div></div></section>
+<section class="alt"><div class="wrap"><div class="sec-head"><span class="eyebrow">Biên tập và độ tin cậy</span><h2>Nguyên tắc xuất bản</h2></div>
+<ul><li>Phân biệt dữ kiện, ý kiến, mô hình đề xuất và nội dung minh họa.</li><li>Ghi ngày cập nhật, nguồn tham khảo và người/đơn vị chịu trách nhiệm nội dung khi phù hợp.</li><li>Không dùng số liệu hiệu quả, khách hàng, đối tác hoặc chứng nhận nếu không có bằng chứng.</li><li>Thông tin pháp lý cần nêu văn bản, điều khoản và ngày kiểm tra; nội dung cần rà soát chuyên môn không thay thế ý kiến pháp lý.</li><li>Nội dung về connector phải ghi trạng thái: đang vận hành, đã kiểm thử, bản demo, mô hình tương tác hoặc đề xuất kiến trúc.</li></ul></div></section>
+<section><div class="wrap"><div class="sec-head"><span class="eyebrow">Bắt đầu đọc</span><h2>Chọn chủ đề theo bài toán</h2></div>
+<ul><li><a href="ai-cho-dich-vu-cong.html">AI cho dịch vụ công</a></li><li><a href="ai-cho-he-thong-doanh-nghiep.html">AI cho hệ thống doanh nghiệp</a></li><li><a href="ai-cho-doanh-nghiep-vua-va-nho.html">AI cho SME</a></li><li><a href="trust-center.html">Trust Center &amp; bảo mật</a></li><li><a href="tai-lieu.html">Tài liệu kỹ thuật</a></li></ul></div></section>
+"""
+    return layout("kien-thuc-ai-doanh-nghiep.html", "Kiến thức AI doanh nghiệp", desc, body)
+
+
 def p_trust():
     pol = "".join(f'<a class="card reveal" style="text-decoration:none" href="{h}"><h3>{t} →</h3><p>{d}</p></a>' for h, t, d in [
         ("chinh-sach-bao-ve-du-lieu-ca-nhan.html", "Bảo vệ dữ liệu cá nhân & sinh trắc học", "Mục đích xử lý, loại dữ liệu, thời hạn lưu và quy trình tiếp nhận yêu cầu của chủ thể dữ liệu."),
