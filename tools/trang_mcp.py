@@ -61,12 +61,16 @@ def _mod(m, d):
 
 def noi_dung(B):
     d = lich_bai_mcp.tai()
-    url = d["dia_chi_mcp"]
-    host = url.split("//")[1].split("/")[0]
-    copy = f'<div class="mcp-url"><code>{url}</code><button class="btn btn-primary btn-sm" type="button" data-mcp-copy="{url}">Sao chép</button></div>'
-    trang_thai = "" if d["dang_hoat_dong"] else (
-        f'<p class="note" style="color:#713f12"><b>Trạng thái 25/12/2026:</b> <b>{host}</b> là tên miền chính thức và đang được đưa vào hoạt động. '
-        'Bạn có thể đăng ký mã kết nối ngay; TORITECH báo lại khi địa chỉ sẵn sàng.</p>')
+    configured_url = d["dia_chi_mcp"]
+    host = configured_url.split("//")[1].split("/")[0]
+    active = bool(d["dang_hoat_dong"])
+    # Never expose a copyable endpoint or actionable setup string while the service is inactive.
+    url = configured_url if active else "ENDPOINT_SE_DUOC_CUNG_CAP_KHI_DICH_VU_KICH_HOAT"
+    copy = (f'<div class="mcp-url"><code>{url}</code><button class="btn btn-primary btn-sm" type="button" data-mcp-copy="{url}">Sao chép</button></div>' if active else "")
+    trang_thai = "" if active else (
+        '<p class="note" style="color:#713f12"><b>Trạng thái dịch vụ:</b> TORITECH MCP hiện chưa mở kết nối công khai và chưa cấp mã kết nối mới. '
+        'Danh mục module và hướng dẫn bên dưới chỉ nhằm tham khảo năng lực, chưa phải hướng dẫn có thể thực hiện để kết nối. Vui lòng không cấu hình endpoint cho tới khi TORITECH xác nhận dịch vụ đã được kích hoạt.</p>')
+    module_endpoint_note = (f'Kết nối địa chỉ chung để dùng mọi module được cấp. Muốn giới hạn trong một module, dùng <code>https://{host}</code> kèm đường dẫn ghi trên thẻ.' if active else 'Địa chỉ kết nối và đường dẫn từng module sẽ được cung cấp sau khi dịch vụ được kích hoạt và phạm vi quyền được xác nhận.')
     hd = {b["id"]: b for b in d["huong_dan"] if b["trang_thai"] == "da_dang"}
 
     def chi_tiet(i):
@@ -84,11 +88,11 @@ def noi_dung(B):
         ("“Tìm email của khách về hợp đồng tuần trước.”", "Trợ lý lọc hộp thư theo người gửi, tiêu đề, ngày rồi tóm tắt."),
         ("“Tài khoản SMS còn bao nhiêu tiền?”", "Trợ lý đọc số dư và báo cáo tin đã gửi trên nền tảng SMS."),
     ])
-    hero = f'''<div class="actions" style="margin:18px 0 6px"><a class="btn btn-primary" href="#cai-dat">Xem cách cài đặt</a><a class="btn btn-ghost" href="lien-he.html?topic=mcp">Nhận mã kết nối</a><a class="btn btn-ghost" href="#module">Danh sách module</a></div>
-<p class="meta-line" style="color:#cbd5e1">Có hướng dẫn cho Claude, Claude Code và ứng dụng AI hỗ trợ MCP qua HTTP.</p>{copy}{trang_thai}'''
+    hero = f'''<div class="actions" style="margin:18px 0 6px">{('<a class="btn btn-primary" href="#cai-dat">Xem cách cài đặt</a><a class="btn btn-ghost" href="lien-he.html?topic=mcp">Nhận mã kết nối</a>' if active else '<a class="btn btn-primary" href="#module">Xem danh mục module</a><a class="btn btn-ghost" href="lien-he.html?topic=mcp">Trao đổi nhu cầu tích hợp</a>')}<a class="btn btn-ghost" href="#module">Danh sách module</a></div>
+<p class="meta-line" style="color:#cbd5e1">Có tài liệu tham khảo cho Claude, Claude Code và ứng dụng AI hỗ trợ MCP qua HTTP. Trạng thái kết nối được thông báo riêng.</p>{copy}{trang_thai}'''
     body = CSS + B.page_hero('<a href="tai-lieu.html">Tài liệu kỹ thuật</a> / TORITECH MCP', "TORITECH MCP · Cài đặt và module",
         'Giao việc cho trợ lý AI trên <span class="hl">phần mềm bạn đang dùng</span>',
-        "Thêm một địa chỉ vào trợ lý AI để tra cứu bảo hiểm xã hội, hỏi số liệu kế toán, tìm email, xem tin nhắn khách hàng. TORITECH MCP kết nối trợ lý với từng hệ thống theo quyền bạn cấp.",
+        ("Thêm địa chỉ MCP vào trợ lý AI để tra cứu dữ liệu nghiệp vụ theo quyền được cấp. TORITECH MCP kết nối trợ lý với các hệ thống được tích hợp." if active else "Danh mục module và hướng dẫn kỹ thuật tham khảo về cách TORITECH kết nối trợ lý AI với phần mềm nghiệp vụ. Dịch vụ MCP hiện chưa mở kết nối công khai."),
         extra=hero, title=TITLE) + f'''
 <section id="minh-hoa" style="padding-bottom:0"><div class="wrap grid g2" style="align-items:center">
 <div><span class="eyebrow">Ví dụ</span><h2>Bạn giao việc bằng lời, trợ lý chọn đúng module</h2>
@@ -100,13 +104,13 @@ def noi_dung(B):
 <p class="u">Soạn đi, cho chị xem trước nhé.</p>
 <small>Hội thoại minh hoạ, dữ liệu giả lập.</small></div></div></section>
 
-<section id="cach-hoat-dong"><div class="wrap"><div class="sec-head"><span class="eyebrow">Bắt đầu</span><h2>Ba bước để kết nối</h2></div><div class="grid g3">
-<article class="card"><div class="num">1</div><h3>Nhận mã kết nối</h3><p>Gửi yêu cầu cho TORITECH, nêu module muốn dùng. Mỗi khách hàng có mã riêng và có thể thu hồi.</p><p style="margin-top:12px"><a class="btn btn-dark btn-sm" href="lien-he.html?topic=mcp">Yêu cầu mã kết nối</a></p></article>
+<section id="cach-hoat-dong"><div class="wrap"><div class="sec-head"><span class="eyebrow">Quy trình triển khai</span><h2>{'Ba bước để kết nối' if active else 'Quy trình dự kiến khi dịch vụ được kích hoạt'}</h2></div><div class="grid g3">
+<article class="card"><div class="num">1</div><h3>{'Nhận mã kết nối' if active else 'Xác nhận phạm vi tích hợp'}</h3><p>{'Gửi yêu cầu cho TORITECH, nêu module muốn dùng. Mỗi khách hàng có mã riêng và có thể thu hồi.' if active else 'Khi dịch vụ được kích hoạt, TORITECH và khách hàng sẽ xác nhận module, hệ thống nguồn và quyền truy cập trước khi cấp thông tin kết nối.'}</p><p style="margin-top:12px"><a class="btn btn-dark btn-sm" href="lien-he.html?topic=mcp">Trao đổi nhu cầu</a></p></article>
 <article class="card"><div class="num">2</div><h3>Thêm địa chỉ vào trợ lý AI</h3><p>Dán địa chỉ TORITECH MCP và mã kết nối vào ứng dụng AI theo hướng dẫn bên dưới.</p><p style="margin-top:12px"><a class="btn btn-dark btn-sm" href="#cai-dat">Chọn ứng dụng</a></p></article>
 <article class="card"><div class="num">3</div><h3>Liên kết tài khoản và giao việc</h3><p>Khi cần đăng nhập, trợ lý gửi biểu mẫu để bạn tự nhập. Sau đó bạn giao việc bằng lời.</p><p style="margin-top:12px"><a class="btn btn-dark btn-sm" href="#cai-dat-tai-khoan">Cách liên kết</a></p></article>
 </div></div></section>
 
-<section id="cai-dat" style="padding-top:0"><div class="wrap" style="max-width:900px"><div class="sec-head" style="margin-bottom:18px"><span class="eyebrow">Hướng dẫn cài đặt</span><h2>Bạn dùng ứng dụng nào?</h2>
+<section id="cai-dat" style="padding-top:0"><div class="wrap" style="max-width:900px"><div class="sec-head" style="margin-bottom:18px"><span class="eyebrow">Hướng dẫn cài đặt</span><h2>{'Bạn dùng ứng dụng nào?' if active else 'Tài liệu cấu hình tham khảo — chưa áp dụng để kết nối'}</h2>
 <p class="lead">Bấm vào ứng dụng để mở các bước. Thay <b>{KEY}</b> bằng mã TORITECH cấp.</p></div>
 <div class="actions" style="margin-bottom:18px"><a class="btn btn-dark btn-sm" href="#cai-dat-claude">Claude</a><a class="btn btn-dark btn-sm" href="#cai-dat-claude-code">Claude Code</a><a class="btn btn-dark btn-sm" href="#cai-dat-ung-dung-khac">Cursor và ứng dụng khác</a><a class="btn btn-dark btn-sm" href="#cai-dat-chatgpt">ChatGPT</a></div>
 <details id="cai-dat-claude"><summary>Claude trên web và máy tính</summary>
@@ -145,7 +149,7 @@ def noi_dung(B):
 <section id="vi-du" style="background:#eef3fa"><div class="wrap"><div class="sec-head"><span class="eyebrow">Thử hỏi</span><h2>Những việc có thể giao ngay sau khi kết nối</h2></div><div class="grid g3">{hoi}</div></div></section>
 
 <section id="module"><div class="wrap"><div class="sec-head" style="margin-bottom:16px"><span class="eyebrow">Module</span><h2>Danh sách module và tính năng</h2>
-<p class="lead">Kết nối địa chỉ chung để dùng mọi module được cấp. Muốn giới hạn trong một module, dùng <code>https://{host}</code> kèm đường dẫn ghi trên thẻ; thẻ chưa ghi đường dẫn thì TORITECH gửi khi cấp mã.</p></div>
+<p class="lead">{module_endpoint_note}</p></div>
 <div class="mcp-jump">{jump}</div>{nhom}
 <p class="meta-line" style="margin-top:20px">Tên và nhãn hiệu thuộc chủ sở hữu tương ứng, được nêu để mô tả khả năng kết nối, không thể hiện quan hệ đối tác hay xác nhận của chủ sở hữu. Module hoạt động phụ thuộc hệ thống nguồn và tài khoản hợp lệ của người dùng.</p></div></section>
 
@@ -164,6 +168,6 @@ def noi_dung(B):
 
 <section style="padding-top:0"><div class="wrap" style="max-width:880px"><div class="sec-head"><span class="eyebrow">Câu hỏi thường gặp</span><h2>Hỏi đáp về TORITECH MCP</h2></div>{B.faq_html(faq(d))}
 <p style="margin-top:18px">Tìm hiểu thêm: <a href="ket-noi-ai-voi-phan-mem-va-du-lieu-mcp.html">giải pháp kết nối AI với phần mềm</a>, <a href="du-an/dvc-connector-ai.html">tra cứu C12 BHXH bằng trợ lý AI</a>, <a href="dat-lich.html">nền tảng đặt lịch</a>.</p></div></section>
-<section style="padding-top:0"><div class="wrap"><div class="band"><div><h2>Sẵn sàng kết nối trợ lý AI?</h2><p>Cho TORITECH biết bạn dùng ứng dụng AI nào và cần module nào.</p></div>
-<div class="actions"><a class="btn btn-dark" href="lien-he.html?topic=mcp">Nhận mã kết nối</a><a class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.5)" href="#cai-dat">Xem cách cài đặt</a></div></div></div></section>{JS}'''
+<section style="padding-top:0"><div class="wrap"><div class="band"><div><h2>{'Sẵn sàng kết nối trợ lý AI?' if active else 'Quan tâm tới tích hợp MCP?'}</h2><p>{'Cho TORITECH biết bạn dùng ứng dụng AI nào và cần module nào.' if active else 'Liên hệ để trao đổi nhu cầu, phạm vi tích hợp và trạng thái kích hoạt dịch vụ.'}</p></div>
+<div class="actions"><a class="btn btn-dark" href="lien-he.html?topic=mcp">Liên hệ trao đổi</a><a class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.5)" href="#module">Xem danh mục module</a></div></div></div></section>{JS}'''
     return body, faq(d)
