@@ -2,15 +2,15 @@
 
 ## 1. Strategic identity (mandatory source of truth)
 
-TORITECH is an **AI-First technology company**. In the current strategic phase, its focused business is building **AI connectivity solutions**, especially MCP (Model Context Protocol) servers and integrations that let established AI models and agents work with existing software, data and business workflows under explicit permissions.
+TORITECH is an **AI-First technology company** whose approved market-facing positioning is **Enterprise AI Integration & Automation**. Its core technical capability remains **AI connectivity**: MCP (Model Context Protocol), APIs, connectors and integrations that let established AI models and agents work with existing software, data and business workflows under explicit permissions. It also designs bounded AI-agent workflows, orchestration, human approval and auditability.
 
-**Positioning:** TORITECH — AI Connectivity Company  
+**Positioning:** TORITECH — Enterprise AI Integration & Automation  
 **Core idea:** Making AI Work in the Real World.  
 **Vietnamese expression:** Kết nối AI với phần mềm, dữ liệu và quy trình để thực hiện công việc thực tế.
 
 TORITECH does not position itself as a general-purpose custom software house, nor claim to build a foundation model comparable to ChatGPT or Claude. It builds the connectivity, context, security and workflow layer that allows leading AI models and agents to work with real systems.
 
-AI First describes how TORITECH thinks, builds and operates. AI Connectivity describes the current product focus.
+AI-First describes how TORITECH thinks, builds and operates. Enterprise AI Integration & Automation describes the market-facing category. AI Connectivity remains the core technical capability within that broader position. The three core content pillars are AI Integration & MCP; AI Agent & Workflow Automation; and Enterprise AI Architecture, Security & Governance. AI Vision & VMS and Booking & Orchestration remain adjacent capability/proof domains, not additional equal strategic pillars. See `toritech-enterprise-content-strategy.md` for the full approved content system.
 
 ## 2. Three priority application domains
 

@@ -11,6 +11,7 @@ All agents working on this repository must read the shared skills before creatin
 
 ## Skills
 - [AI-First Strategy & Editorial Direction](./toritech-ai-first-strategy.md) — strategic positioning, three target domains, legacy-product reframing and AI-connectivity narrative.
+- [Enterprise Content Strategy](./toritech-enterprise-content-strategy.md) — approved 2027 positioning, content architecture, three pillars, current-page mapping, keyword clusters, bilingual editorial rules, SEO/GEO/AIO/E-E-A-T/LLM discovery, internal linking, roadmap and Founder-review PR workflow. Read every linked document in `content-strategy/`.
 - [Evidence, Metrics & Comparative Benchmarking](./toritech-evidence-metrics-benchmark.md) — mandatory measurement, fair comparison and substantiation of quantitative claims.
 - [Public Evidence & Honest Claim Framing](./toritech-public-evidence-claims.md) — how to use credible public sources when internal results are unavailable; bounded claims for automation, 24/7 operation and subscription/infrastructure costs.
 - [Digital Presentation & Page Authoring](./toritech-digital-presentation.md) — content strategy, page structure, visual storytelling, SEO/GEO/AIO and implementation.
@@ -35,7 +36,7 @@ Preferred MCP wording:
 Use these consistently where relevant; do not force the acronym into customer-facing headlines.
 
 ## Mandatory strategic and evidence rules
-Every page must follow AI-First Strategy & Editorial Direction, Digital Presentation & Page Authoring, Evidence, Metrics & Comparative Benchmarking, Public Evidence & Honest Claim Framing, and Content Quality Gate. The strategic skill defines what TORITECH is and how legacy capabilities are reframed; the presentation skill defines page craft; the metrics skill governs numerical claims; the quality gate governs scoring and release.
+Every page must follow AI-First Strategy & Editorial Direction, Enterprise Content Strategy, Digital Presentation & Page Authoring, Evidence, Metrics & Comparative Benchmarking, Public Evidence & Honest Claim Framing, and Content Quality Gate. The strategic skill defines what TORITECH is and how legacy capabilities are reframed; the presentation skill defines page craft; the metrics skill governs numerical claims; the quality gate governs scoring and release.
 
 ## Release expectation
 - Every new or materially revised page targets at least 90/100 under the shared Content Quality Gate; the published portfolio average must remain greater than 90/100.
