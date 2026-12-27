@@ -777,10 +777,10 @@ def p_about():
     ])
     vals = "".join(f'<div class="card reveal"><h3>{a}</h3><p>{b}</p></div>' for a, b in [
         ("Thực chiến", "Giải pháp xuất phát từ bài toán vận hành thật: ùn tắc đăng kiểm, văn thư xử phạt, thao tác dịch vụ công lặp lại."),
-        ("An toàn theo thiết kế", "Bảo vệ dữ liệu, phân quyền và nhật ký được thiết kế từ đầu, không phải bổ sung sau."),
+        ("An toàn theo thiết kế", "Yêu cầu bảo vệ dữ liệu, phân quyền và khả năng ghi nhật ký được xác định từ giai đoạn thiết kế theo từng triển khai."),
         ("Mở và tương thích", "Dùng chuẩn mở (ONVIF, RTSP, MCP, REST) để khách hàng không bị khoá chặt vào một nhà cung cấp. MCP (Model Context Protocol) là giao thức kết nối AI với công cụ, dữ liệu và ứng dụng bên ngoài."),
     ])
-    body = page_hero("Về chúng tôi", "Về TORITECH", 'TORITECH phát triển <span class="hl">Enterprise AI Integration &amp; Automation</span>',
+    body = page_hero("Về chúng tôi", "Về TORITECH", 'TORITECH kết nối AI với phần mềm và tự động hóa quy trình',
                      "TORITECH kết nối AI với phần mềm và dữ liệu, tự động hóa tác vụ và quy trình, đồng thời xây dựng kiến trúc, bảo mật và quản trị AI. AI Vision/VMS, TTDK và TAMOVE là các năng lực ứng dụng và nền tảng bổ trợ.",
                      extra='<div class="actions" style="margin-top:18px"><a class="btn btn-primary btn-sm" href="lien-he.html?topic=demo">Liên hệ tư vấn</a> <a class="btn btn-ghost btn-sm" href="ho-so-nang-luc.html">Xem hồ sơ năng lực</a></div>',
                      title="Về TORITECH") + f'''
@@ -798,7 +798,7 @@ def p_about():
 <h2 id="nang-luc">Năng lực</h2><ul>
 <li><b>Đang vận hành:</b> TTDK – nền tảng đặt lịch đăng kiểm ô tô kết nối nhiều trung tâm đăng kiểm trên cả nước (<a href="https://ttdk.com.vn/" rel="noopener" target="_blank">ttdk.com.vn</a>), có mini app trên Zalo từ tháng 6/2023 – xem thêm <a href="du-an-dat-lich.html">các dự án đặt lịch &amp; điều phối</a>.</li>
 <li><b>Đang vận hành:</b> TAMOVE – nền tảng giao thông số cho chủ xe (<a href="https://tamove.vn/" rel="noopener" target="_blank">tamove.vn</a>).</li>
-<li><b>Đối tác chiến lược</b> mảng giao thông và dịch vụ công của MoMo và ZaloPay.</li>
+<li><b>Định hướng tích hợp:</b> các kênh thanh toán và ví điện tử như MoMo, ZaloPay; tình trạng hợp tác và phạm vi kết nối được xác nhận theo từng dự án, không mặc định là quan hệ đối tác đã ký kết.</li>
 <li><b>Đã xây dựng:</b> connector kết nối AI với dịch vụ công (BHXH) và công cụ văn phòng – xem <a href="du-an/dvc-connector-ai.html">DVC Connector</a>.</li>
 <li><b>Mô hình đề xuất:</b> kiến trúc dữ liệu đăng kiểm và giám sát camera cho cấp tỉnh/thành – xem <a href="du-an/kien-truc-du-lieu-dang-kiem.html">mô hình kiến trúc dữ liệu đăng kiểm</a>.</li></ul>
 <p class="meta-line">Các trang dự án là mô hình trình diễn, dữ liệu mẫu hoặc giả lập, trừ khi ghi rõ khác.</p>
@@ -815,8 +815,8 @@ def p_about():
 <h2 id="hoi-dap">Hỏi – đáp</h2>{faq_html(FAQ_ABOUT)}
 <h2 id="lien-he">Liên hệ</h2><p>Hotline/Zalo: <a href="tel:{CO["hotline_tel"]}">{CO["hotline"]}</a> · Trụ sở: {CO["address"]}</p>
 <p>Yêu cầu về dữ liệu cá nhân và báo cáo bảo mật hiện nhận qua cùng hộp thư {CO["email_dpo"]}; ghi rõ chủ đề "Yêu cầu về dữ liệu cá nhân" hoặc "Báo cáo bảo mật" để được chuyển đúng người xử lý – <a href="lien-he.html?topic=dulieu">gửi yêu cầu về dữ liệu cá nhân</a>.</p><p><a class="btn btn-primary" href="lien-he.html">Gửi yêu cầu tư vấn</a></p></div></div></section>'''
-    return layout("ve-chung-toi.html", "Về TORITECH – Enterprise AI Integration & Automation",
-                  "TORITECH tập trung vào kết nối AI với phần mềm, dữ liệu và quy trình; tự động hóa tác vụ; kiến trúc, bảo mật và quản trị AI. AI Vision/VMS, TTDK và TAMOVE là các năng lực ứng dụng bổ trợ.",
+    return layout("ve-chung-toi.html", "Về TORITECH – Kết nối AI và tự động hóa quy trình",
+                  "TORITECH kết nối trợ lý AI với phần mềm, dữ liệu và công cụ; tự động hóa tác vụ, đồng thời phát triển AI Vision/VMS, TTDK và TAMOVE cho doanh nghiệp và cơ quan quản lý.",
                   body, scenes=False, jsonld=[faq_ld(FAQ_ABOUT), {"@context": "https://schema.org", "@type": "AboutPage", "url": SITE_URL + "ve-chung-toi.html", "name": "Về TORITECH",
                   "about": {"@type": "Organization", "name": CO["short"], "legalName": CO["legal_name"], "taxID": CO["tax_id"], "url": SITE_URL},
                   "mentions": [{"@type": "WebSite", "name": "TTDK – Đặt lịch đăng kiểm", "url": "https://ttdk.com.vn/"}, {"@type": "WebSite", "name": "TAMOVE – Nền tảng giao thông số", "url": "https://tamove.vn/"}]}])
