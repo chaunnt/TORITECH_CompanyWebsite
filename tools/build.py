@@ -697,8 +697,8 @@ MCP_LINK = f'<p>Cần cài đặt cho Claude, Claude Code hoặc xem danh sách 
 
 
 def p_docs():
-    body = page_hero("Tài liệu kỹ thuật", "Tài liệu tham khảo · chưa mở kết nối công khai", "Tài liệu kỹ thuật",
-                     "Tài liệu kiến trúc và ví dụ tham khảo cho đội tích hợp. Danh mục module TORITECH MCP chưa mở kết nối công khai. NOVARIACE MCP là endpoint riêng đang hoạt động với OAuth; quyền truy cập được cấp theo phạm vi dịch vụ.", title="Tài liệu kỹ thuật – TORITECH") + f'''
+    body = page_hero("Tài liệu tích hợp", "Dành cho đội tích hợp kỹ thuật · ví dụ tham khảo", "Tài liệu kết nối trợ lý AI với phần mềm",
+                     "Tài liệu kiến trúc và ví dụ tham khảo cho đội tích hợp. Danh mục module TORITECH MCP chưa mở kết nối công khai. NOVARIACE MCP là endpoint riêng đang hoạt động với OAuth; quyền truy cập được cấp theo phạm vi dịch vụ.", title="Tài liệu kết nối trợ lý AI với phần mềm") + f'''
 <section><div class="wrap legal"><aside><b>Mục lục</b><a href="#kien-truc">Kiến trúc hệ thống</a><a href="#api">Kết nối MCP</a><a href="#thu-nghiem-mcp">Tài liệu thử nghiệm MCP/API</a><a href="#dat-lich-api">API đặt lịch</a><a href="#vms-api">Sự kiện VMS</a><a href="#trang-thai">Trạng thái dịch vụ</a><a href="#faq">Câu hỏi thường gặp</a></aside>
 <div class="prose">
 <h2 id="kien-truc">1. Kiến trúc hệ thống</h2>
@@ -729,7 +729,7 @@ Content-Type: application/json
 <p>Đây là ví dụ rút gọn, không đại diện toàn bộ danh mục API. Trường bắt buộc, xác thực và phản hồi thực tế phải theo tài liệu tích hợp được cấp. Không gửi yêu cầu thử nghiệm vào hệ thống thật nếu chưa được chủ hệ thống chấp thuận.</p>
 <p>Không đặt mã nguồn, ví dụ gọi API hoặc dữ liệu thử nghiệm trong trang giới thiệu giải pháp. Kết quả đo hiệu năng được cập nhật tại <a href="benchmark-danh-gia-hieu-qua-mcp.html">trang Benchmark MCP / API</a>.</p>
 <h2 id="dat-lich-api">4. API đặt lịch</h2>
-<p>Ứng dụng có thể kiểm tra khung giờ còn trống, giữ chỗ, xác nhận, hủy hoặc đổi lịch theo quyền được cấp. Các bước cập nhật được ghi nhận trong hệ thống đặt lịch để phục vụ đối chiếu và xử lý khi có thay đổi.</p>
+<p>Ứng dụng có thể kiểm tra khung giờ còn trống, giữ chỗ, xác nhận, hủy hoặc đổi lịch theo quyền được cấp. Việc ghi nhận lịch sử cập nhật và thời hạn lưu được xác định theo cấu hình hệ thống, phạm vi tích hợp và thỏa thuận với đối tác.</p>
 <p>Tài liệu tích hợp đầy đủ và môi trường thử nghiệm được cấp cho đối tác sau khi thống nhất phạm vi và điều kiện kết nối.</p>
 <h2 id="vms-api">5. Sự kiện VMS</h2>
 <p>Sự kiện từ hệ thống camera có thể được chuyển tới ứng dụng khác theo cấu hình, ví dụ trạng thái thiết bị, cảnh báo khu vực hoặc sự kiện được hệ thống nhận diện. Hình ảnh và nhật ký dùng trong tài liệu minh họa phải được làm mờ hoặc thay bằng dữ liệu giả lập.</p>
@@ -737,7 +737,7 @@ Content-Type: application/json
 <p>Thông tin vận hành, lịch bảo trì và mức hỗ trợ được xác định theo từng dịch vụ và thỏa thuận với khách hàng. Không suy diễn cam kết của một nhà cung cấp hạ tầng thành cam kết sẵn sàng của toàn bộ giải pháp.</p>
 <h2 id="faq">7. Câu hỏi thường gặp</h2>{faq_html(FAQ_HOME[4:7])}
 </div></div></section>'''
-    return layout("tai-lieu.html", "Tài liệu kỹ thuật – Kết nối MCP và API", "Hướng dẫn kết nối trợ lý AI với phần mềm, tài liệu thử nghiệm MCP/API và thông tin tích hợp hệ thống.", body, scenes=False)
+    return layout("tai-lieu.html", "Tài liệu tích hợp AI với phần mềm và API | TORITECH", "Kiến trúc và ví dụ tham khảo để kết nối trợ lý AI với phần mềm qua MCP hoặc API. Endpoint, quyền truy cập và môi trường thử nghiệm được cấp riêng theo từng dự án.", body, scenes=False)
 
 
 
