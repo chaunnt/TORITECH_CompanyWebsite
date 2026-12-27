@@ -90,3 +90,17 @@ CI run #37 (`52078715413`) built 25 pages successfully, then failed generated-ou
 - Critical links, navigation, responsive behavior, accessibility basics, and key forms pass QA.
 - VERAN can publish the next article using the documented source of truth without reviving obsolete instructions.
 - Deployment and smoke-test evidence are recorded; only then is the website marked ready for handoff.
+
+
+## Progress log — 27/12/2026
+
+- Plan committed as `87a0e923cc291762e3f232d25fb9db6f691095fd`; execution tracker is GitHub issue #88.
+- Closed PR #85 as superseded (not merged): the current branch already has the reusable `tools/add_work.py` and `tools/tin_moi.py` publishing workflow; the PR's second MCP catalogue/page was not aligned with verified service status and evidence.
+- Closed showcase issues #59, #60, #61, #62, #63, and #65 after confirming each URL already redirects to its canonical `du-an/` page. Canonical page issues #32, #33, #35, #36, #40, and #46 remain open.
+- Source commits:
+  - `9b8708e110b28666a1761a2fbdd0c012d98732ef`: clarify NOVARIACE endpoint vs TORITECH module catalogue in `tools/trang_mcp.py`.
+  - `80135ecc6ef99cd5d10f217b3a714655242a987e` and `0d71ef57eabbdef1b41711558e81d210e9c95ff6`: Trust Center generator alignment and syntax correction.
+  - `4679768a62582bc6a677f4ce808637c61624cf39`: DPA version/effective date in `tools/legal.py`.
+  - `11ca09ca594927882434e5189978b259eff0e26d`: homepage generator security and service-status claims.
+  - `d6297627b3419c852b650e4678b544e718ab95ff`: solution and technical-document generator service-status language.
+- CI run #46 built 25 pages successfully but still fails generated-output comparison for five HTML files. Seven project-catalogue-derived output warnings remain. No generated-output synchronization or production verification is claimed yet.
