@@ -24,7 +24,7 @@ Do not write an article simply because a keyword exists.
 
 ## 3. Standard article brief
 
-Before drafting, Claude prepares:
+Before drafting, AUREN prepares and approves the brief. Claude receives it and writes only the article draft. The brief must include:
 1. Working title and proposed H1.
 2. Primary query and secondary query cluster.
 3. Search intent and audience.
@@ -38,7 +38,7 @@ Before drafting, Claude prepares:
 11. Duplication/cannibalization check.
 12. Evidence/status labels.
 
-The brief is included in the GitHub Issue or PR description for Founder review.
+The approved brief is included in the GitHub Issue for Founder visibility. Claude does not create or approve briefs.
 
 ## 4. Recommended structure
 
@@ -115,7 +115,15 @@ Explain:
 
 Do not say “fully autonomous” if the workflow includes human approval or exception handling. Do not imply that a completed tool call equals a correct business result.
 
-## 8. SEO craft
+## 8. Security and data-processing scope
+When writing about MCP security, explicitly separate:
+- TORITECH-controlled components: MCP server, connectors, APIs, authentication/authorization, tool permissions, transport, logs and any storage operated by TORITECH.
+- Customer-controlled components: AI client configuration, credentials supplied by the customer, source-system permissions and deployment choices.
+- Third-party model providers: prompt/inference processing, retention, training use and account-level controls are governed by that provider's terms and settings, not by TORITECH.
+
+Describe the actual data flow and identify where each control applies. Do not imply that TORITECH can change or guarantee the internal storage/retention practices of an external AI provider. Avoid unqualified claims such as end-to-end encryption, zero retention, Vietnam-only storage, On-Premise, immutable audit logs or Zero Data Training. State only what is technically verified for the specific MCP deployment; otherwise mark `[FOUNDER INPUT REQUIRED]` and do not publish the claim.
+
+## 9. SEO craft
 
 - Unique title and meta description.
 - One H1 and descriptive H2/H3 hierarchy.
@@ -132,15 +140,13 @@ Do not say “fully autonomous” if the workflow includes human approval or exc
 
 Use diagrams to explain architecture, sequence, data flow, permission boundaries and human approval. Visuals must have a text equivalent and meaningful alt/caption. Label mockups and generated images as illustrative. Keep essential text and numbers in static HTML, not hidden in canvas or JavaScript.
 
-## 10. Required authoring workflow
+## 10. Claude's writing workflow
 
-1. Audit existing pages and current repo instructions.
-2. Create an issue/brief with baseline and proposed intent.
-3. Research and collect primary sources.
-4. Draft Vietnamese first for Vietnam-focused topics.
-5. Prepare English edition only where prioritized and supported.
-6. Run factual, evidence, legal, confidentiality and status checks.
-7. Add contextual internal links.
-8. Score using the existing Content Quality Gate.
-9. Implement in a branch and open a PR.
-10. Founder reviews and merges.
+1. Read the strategy index, this editorial guide, the quality/role-boundary guide and the approved brief.
+2. Read the existing target and related pages supplied in the brief.
+3. Research primary sources relevant to the assigned article; cite exact claims.
+4. Draft only the requested article body in the approved language and scope.
+5. Mark missing facts as `[FOUNDER INPUT REQUIRED: ...]`; never guess.
+6. Return the draft, source list and unresolved questions to AUREN.
+
+AUREN performs the audit, prepares the brief, checks cannibalization and internal links, reviews evidence/legal/privacy/security claims, scores quality, handles SEO/technical integration and prepares the PR. Founder approves sensitive claims and merges. Claude does not implement or publish.
