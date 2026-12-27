@@ -39,12 +39,12 @@ navigator.clipboard?navigator.clipboard.writeText(t).then(ok,loi):loi()})})})();
 
 def faq(d):
     return [
-        ("TORITECH MCP là gì?", "TORITECH MCP là máy chủ kết nối của TORITECH. MCP giúp AI kết nối với phần mềm, dữ liệu và công cụ bên ngoài để thực hiện các tác vụ theo quyền được cấp. Bạn thêm một địa chỉ vào trợ lý AI, sau đó trợ lý tìm và dùng đúng module cho việc bạn giao."),
-        ("Tôi có cần biết lập trình không?", "Không, nếu dùng Claude trên web hoặc máy tính: bạn dán địa chỉ và mã kết nối vào phần cài đặt. Claude Code và các ứng dụng cấu hình bằng tệp phù hợp với người quen dùng dòng lệnh."),
-        ("Trợ lý AI có thấy mật khẩu của tôi không?", "Không, khi bạn dùng biểu mẫu liên kết tài khoản. Bạn tự nhập trên trang riêng, máy chủ lưu bản mã hoá và chỉ trả cho trợ lý một mã định danh. Đừng gõ mật khẩu vào cuộc trò chuyện."),
-        ("Trợ lý AI có tự gửi hoặc xoá dữ liệu không?", "Các thao tác gửi, tạo, sửa, xoá được mô tả với trợ lý AI là phải hỏi bạn trước khi thực hiện. Bạn nên giữ chế độ hỏi xác nhận công cụ trong ứng dụng AI và đọc kỹ nội dung trước khi đồng ý."),
-        ("Chi phí thế nào?", "Các module dịch vụ công có giá 10.000₫ / tháng / tác vụ, đã gồm VAT; một tác vụ là một module dùng cho một tài khoản. Module khác, vui lòng liên hệ để biết điều kiện sử dụng. Gói trợ lý AI do bạn trả cho nhà cung cấp AI."),
-        ("Ngừng dùng thì dữ liệu được xử lý ra sao?", "Bạn có thể yêu cầu trợ lý xoá tài khoản đã liên kết, gỡ kết nối trong ứng dụng AI và báo TORITECH thu hồi mã kết nối. Thông tin đăng nhập đã lưu được xoá sau 30 ngày kể từ khi ngừng dùng dịch vụ."),
+        ("TORITECH MCP là gì?", "TORITECH MCP là giải pháp kết nối trợ lý AI với phần mềm, dữ liệu và công cụ bên ngoài qua giao thức MCP. Danh mục module trên website hiện là tài liệu tham khảo; dịch vụ chưa mở kết nối công khai và chưa cấp mã mới."),
+        ("Tôi có cần biết lập trình không?", "Khi dịch vụ được kích hoạt, cách cấu hình sẽ phụ thuộc ứng dụng AI và phương thức kết nối được cấp. Hiện chưa có endpoint hoặc mã kết nối công khai để người dùng tự cấu hình."),
+        ("Trợ lý AI có thấy mật khẩu của tôi không?", "Điều này phụ thuộc cơ chế liên kết tài khoản được phê duyệt cho từng connector. Không gửi mật khẩu hoặc mã xác minh trong cuộc trò chuyện AI; phương thức tiếp nhận, bảo vệ và thu hồi thông tin xác thực phải được xác nhận trước khi triển khai."),
+        ("Trợ lý AI có tự gửi hoặc xoá dữ liệu không?", "Quyền đọc, tạo, sửa, xoá và gửi ra ngoài được phân định theo từng connector và hợp đồng. Các thao tác có tác động cần được giới hạn hoặc yêu cầu người có thẩm quyền xác nhận theo cấu hình triển khai; không mặc định mọi connector đều có cùng cơ chế."),
+        ("Chi phí thế nào?", "Điều kiện thương mại được xác định theo phạm vi module, hệ thống nguồn, số lượng tài khoản và thỏa thuận triển khai. TORITECH MCP hiện chưa mở kết nối công khai nên chưa công bố mức phí áp dụng chung."),
+        ("Ngừng dùng thì dữ liệu được xử lý ra sao?", "Quy trình thu hồi kết nối, trả lại hoặc xoá dữ liệu và thời hạn lưu giữ được xác định theo loại dữ liệu, hệ thống tham gia và phụ lục của từng triển khai. Khách hàng cần được cung cấp quy trình cụ thể trước khi kích hoạt."),
         ("Đây có phải kênh chính thức của cơ quan nhà nước không?", "Không. TORITECH cung cấp kết nối kỹ thuật, không đại diện cơ quan nhà nước hay chủ sở hữu các nền tảng được kết nối. Kết quả chính thức xem trên hệ thống nguồn."),
     ]
 
@@ -55,7 +55,7 @@ def _mod(m, d):
     return (f'<article class="card mcp-mod" id="module-{m["bai"][0]["id"]}"><h4>{escape(m["ten"])}</h4><p>{escape(m["mo_ta"])}</p><ul>{li}</ul>'
             f'<p class="q"><b>Quyền:</b> {escape(m["quyen"])}.</p>'
             # an_ten_ky_thuat: tên module trùng tên riêng chưa được phép nêu trên website -> không hiện đường dẫn
-            + ("" if m.get("an_ten_ky_thuat") else f'<p class="q"><code>/mcp/{m["module"]}</code></p>')
+            + (f'<p class="q"><code>/mcp/{m["module"]}</code></p>' if active and not m.get("an_ten_ky_thuat") else "")
             + (f'<div class="links">{bai}</div>' if bai else "") + "</article>")
 
 
