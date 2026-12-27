@@ -456,7 +456,7 @@ def p_vision():
         ("Tận dụng hạ tầng sẵn có", "Kết nối camera IP và đầu ghi NVR qua ONVIF/RTSP; không yêu cầu thay thiết bị nếu đạt yêu cầu tối thiểu."),
         ("Bảo vệ dữ liệu hình ảnh", "Làm mờ khuôn mặt, biển số khi chia sẻ; thời hạn lưu trữ cấu hình được; mọi lượt xem/tải đều có nhật ký."),
         ("Báo cáo điều hành", "Dashboard tỷ lệ camera trực tuyến, số sự kiện, thời gian xử lý; xuất báo cáo định kỳ cho cơ quan quản lý."),
-        ("Triển khai linh hoạt", "Cloud tại Việt Nam, Private Cloud hoặc On-Premise trong trung tâm dữ liệu của đơn vị."),
+        ("Phương án triển khai", "Mô hình hạ tầng, vị trí xử lý dữ liệu và khả năng triển khai tại môi trường khách hàng được xác định riêng sau khảo sát; không mặc định áp dụng cho mọi dự án."),
     ])
     body = page_hero("Giải pháp / AI Camera Vision &amp; VMS", "Trụ cột 1", "AI Camera Vision &amp; Hệ thống quản lý video tập trung (VMS)",
                      "Biến hệ thống camera rời rạc thành một trung tâm giám sát chủ động: AI xem thay mắt người, VMS gom mọi luồng về một nơi, cảnh báo đúng người, đúng lúc.", video="vision", title="AI Camera Vision & VMS") + f'''
@@ -630,11 +630,11 @@ def p_toritech_mcp():
 
 def p_trust():
     pol = "".join(f'<a class="card reveal" style="text-decoration:none" href="{h}"><h3>{t} →</h3><p>{d}</p></a>' for h, t, d in [
-        ("chinh-sach-bao-ve-du-lieu-ca-nhan.html", "Bảo vệ dữ liệu cá nhân & sinh trắc học", "Mục đích xử lý, thời hạn lưu video/ảnh, ẩn danh hoá, quy trình tiếp nhận yêu cầu xoá dữ liệu."),
+        ("chinh-sach-bao-ve-du-lieu-ca-nhan.html", "Bảo vệ dữ liệu cá nhân & sinh trắc học", "Mục đích xử lý, loại dữ liệu, thời hạn lưu và quy trình tiếp nhận yêu cầu của chủ thể dữ liệu."),
         ("chinh-sach-bao-mat-ai-mcp.html", "Bảo mật & Quản trị AI / MCP", "Phạm vi kiểm soát của TORITECH đối với MCP/API/connector và ranh giới trách nhiệm với nhà cung cấp AI bên thứ ba."),
         ("mien-tru-trach-nhiem-dich-vu-cong.html", "Miễn trừ trách nhiệm dữ liệu dịch vụ công", "Vai trò trung gian công nghệ; dữ liệu gốc thuộc cổng thông tin chính thức tại thời điểm truy vấn."),
-        ("thoa-thuan-xu-ly-du-lieu-dpa.html", "Thỏa thuận xử lý dữ liệu (DPA)", "Trách nhiệm của TORITECH với tư cách bên xử lý dữ liệu cho VMS, SaaS đặt lịch và MCP."),
-        ("cam-ket-chat-luong-sla.html", "Cam kết chất lượng dịch vụ (SLA)", "Uptime, thời gian phản hồi sự cố, RTO/RPO, sao lưu và tiêu chuẩn kỹ thuật áp dụng."),
+        ("thoa-thuan-xu-ly-du-lieu-dpa.html", "Thỏa thuận xử lý dữ liệu (DPA)", "Vai trò, phạm vi xử lý, hệ thống tham gia, bên xử lý phụ và biện pháp bảo vệ theo từng dịch vụ."),
+        ("cam-ket-chat-luong-sla.html", "Cam kết chất lượng dịch vụ (SLA)", "Khung thỏa thuận về mức sẵn sàng, phản hồi sự cố, sao lưu và khôi phục; chỉ tiêu có hiệu lực khi ghi trong phụ lục đã ký."),
         ("chinh-sach-cookie.html", "Chính sách Cookie", "Website chỉ dùng bộ nhớ trình duyệt thiết yếu, không mã theo dõi quảng cáo."),
     ])
     arch = "".join(f'<div class="card reveal"><div class="num">{i+1}</div><h3>{a}</h3><p>{b}</p></div>' for i, (a, b) in enumerate([
@@ -692,7 +692,7 @@ def p_category(k):
                   og_image=SITE_URL + du_an.img_rel(first) if first else None, noindex=bool(c.get("noindex")))
 
 
-MCP_LINK = f'<p>Cần cài đặt cho Claude, Claude Code hoặc xem danh sách module dịch vụ công, kế toán, email, Zalo? Xem trang <a href="{trang_mcp.PATH}">TORITECH MCP – Hướng dẫn kết nối và danh sách module</a>.</p>'
+MCP_LINK = f'<p>Xem danh mục module và tài liệu tham khảo tại <a href="{trang_mcp.PATH}">TORITECH MCP – Danh sách module và tài liệu kỹ thuật</a>. Dịch vụ chưa mở kết nối công khai; không cấu hình endpoint cho tới khi TORITECH xác nhận kích hoạt.</p>'
 
 
 def p_docs():
@@ -750,7 +750,7 @@ def entity_table():
 FAQ_ABOUT = [
     ("TORITECH là công ty gì?", "CÔNG TY TNHH TORITECH là công ty công nghệ tập trung vào Enterprise AI Integration & Automation: kết nối AI với phần mềm và dữ liệu, tự động hóa tác vụ và quy trình, cùng kiến trúc, bảo mật và quản trị AI. AI Vision/VMS và Booking/Orchestration là các năng lực ứng dụng bổ trợ."),
     ("TORITECH phục vụ những ai?", "Ba thị trường trọng tâm là dịch vụ công, hệ thống doanh nghiệp và hoạt động vận hành của doanh nghiệp vừa và nhỏ (SME). Phạm vi triển khai và vai trò của từng bên được xác định theo từng dự án."),
-    ("MCP là gì và TORITECH dùng MCP để làm gì?", "MCP (Model Context Protocol) là giao thức kết nối AI với công cụ, dữ liệu và ứng dụng bên ngoài. TORITECH dùng MCP để trợ lý AI tra cứu, tổng hợp, soạn việc trên cổng dịch vụ công, phần mềm kế toán, công cụ văn phòng theo quyền được cấp; lệnh ghi, gửi ra ngoài cần người có thẩm quyền duyệt."),
+    ("MCP là gì và TORITECH dùng MCP để làm gì?", "MCP (Model Context Protocol) là giao thức kết nối AI với công cụ, dữ liệu và ứng dụng bên ngoài. TORITECH nghiên cứu và xây dựng connector để trợ lý AI có thể tra cứu, tổng hợp hoặc chuẩn bị tác vụ trên hệ thống nghiệp vụ theo quyền được cấp. Dịch vụ MCP hiện chưa mở kết nối công khai; quyền ghi, gửi và bước phê duyệt được xác định theo từng triển khai."),
     ("TTDK có phải ứng dụng của Cục Đăng kiểm Việt Nam không?", "Không. TTDK – Đặt lịch đăng kiểm là nền tảng của doanh nghiệp, giúp chủ xe đặt lịch hẹn tại trung tâm đăng kiểm; việc kiểm định và cấp chứng nhận vẫn do trung tâm đăng kiểm thực hiện. Hãy dùng TTDK qua website ttdk.com.vn hoặc các kênh được công bố tại đó."),
     ("TORITECH có đại diện cơ quan nhà nước không?", "Không. Với dịch vụ công, TORITECH là bên trung gian kết nối kỹ thuật, không đại diện cơ quan nhà nước và không thay đổi kết quả thủ tục. Chi tiết tại trang Miễn trừ trách nhiệm dữ liệu dịch vụ công."),
     ("Làm sao nhận hồ sơ năng lực hoặc đặt lịch demo?", "Gọi hoặc nhắn Zalo 0343 902 960, gửi email chau.nguyen@toritech.vn, hoặc xem bản tóm tắt tại trang Hồ sơ năng lực (có nút In / PDF)."),
@@ -775,7 +775,7 @@ def p_about():
          "https://tamove.vn/", "tamove.vn"),
     ])
     vals = "".join(f'<div class="card reveal"><h3>{a}</h3><p>{b}</p></div>' for a, b in [
-        ("Thực chiến", "Giải pháp xuất phát từ bài toán vận hành thật: ùn tắc đăng kiểm, văn thư xử phạt, thao tác dịch vụ công lặp lại."),
+        ("Bám sát bài toán vận hành", "Các hướng giải pháp được xây dựng từ những quy trình cụ thể như điều phối lịch hẹn, xử lý hồ sơ và thao tác nghiệp vụ lặp lại."),
         ("Ranh giới trách nhiệm rõ ràng", "Phân biệt thành phần do TORITECH kiểm soát, cấu hình do khách hàng quản lý và hoạt động xử lý của nhà cung cấp AI bên thứ ba."),
         ("Mở và tương thích", "Dùng chuẩn mở (ONVIF, RTSP, MCP, REST) để khách hàng không bị khoá chặt vào một nhà cung cấp. MCP (Model Context Protocol) là giao thức kết nối AI với công cụ, dữ liệu và ứng dụng bên ngoài."),
     ])
@@ -798,7 +798,7 @@ def p_about():
 <li><b>Đang vận hành:</b> TTDK – nền tảng đặt lịch đăng kiểm ô tô kết nối nhiều trung tâm đăng kiểm trên cả nước (<a href="https://ttdk.com.vn/" rel="noopener" target="_blank">ttdk.com.vn</a>), có mini app trên Zalo từ tháng 6/2023 – xem thêm <a href="du-an-dat-lich.html">các dự án đặt lịch &amp; điều phối</a>.</li>
 <li><b>Đang vận hành:</b> TAMOVE – nền tảng giao thông số cho chủ xe (<a href="https://tamove.vn/" rel="noopener" target="_blank">tamove.vn</a>).</li>
 <li><b>Hệ sinh thái tích hợp:</b> các nền tảng ngân hàng, ví điện tử, thông báo và dịch vụ công được xem xét theo từng dự án; danh mục không đồng nghĩa với quan hệ đối tác đã ký kết.</li>
-<li><b>Đã xây dựng:</b> connector kết nối AI với dịch vụ công (BHXH) và công cụ văn phòng – xem <a href="du-an/dvc-connector-ai.html">DVC Connector</a>.</li>
+<li><b>Bản demo:</b> mô hình connector AI với dịch vụ công (BHXH) và công cụ văn phòng – xem <a href="du-an/dvc-connector-ai.html">DVC Connector</a>. Dịch vụ MCP chưa mở kết nối công khai.</li>
 <li><b>Mô hình đề xuất:</b> kiến trúc dữ liệu đăng kiểm và giám sát camera cho cấp tỉnh/thành – xem <a href="du-an/kien-truc-du-lieu-dang-kiem.html">mô hình kiến trúc dữ liệu đăng kiểm</a>.</li></ul>
 <p class="meta-line">Các trang dự án là mô hình trình diễn, dữ liệu mẫu hoặc giả lập, trừ khi ghi rõ khác.</p>
 <h3>Mốc chính</h3><ul>
