@@ -5,6 +5,12 @@ Ghi các chỗ hai quy tắc nói ngược nhau và quyết định của chủ 
 ## Đang chờ
 (Không có.)
 
+## Đã chốt ngày 27/12/2026
+- **K. Định vị và kiến trúc Content Strategy:** định vị thương hiệu TORITECH là **Enterprise AI Integration & Automation**. AI Connectivity (MCP/API/connectors) là năng lực kỹ thuật cốt lõi; AI Agent & Workflow Automation là năng lực thực thi; Enterprise AI Architecture, Security & Governance là năng lực kiến trúc và tin cậy. Giữ ba thị trường Public Services, Enterprise Systems và SME Business Operations. Giữ ba content pillar tương ứng; AI Vision & VMS và Booking & Orchestration là năng lực/dải bằng chứng liền kề, không phải pillar chiến lược ngang hàng. Bộ tài liệu chuẩn: `.github/skills/toritech-enterprise-content-strategy.md` và `.github/skills/content-strategy/`.
+- **L. Ngôn ngữ nội dung:** song ngữ Việt–Anh; tiếng Việt là ngôn ngữ chính cho thị trường Việt Nam. Mỗi trang indexable chỉ dùng một ngôn ngữ; tiếng Anh dùng URL riêng sau khi kiểm tra build, canonical, sitemap và hreflang. Không xuất bản bản dịch mỏng.
+- **M. Quyền Claude trong Content Strategy:** Claude nghiên cứu, lập brief, viết, chỉnh sửa và mở Pull Request; Founder review và merge. Claude không tự merge, deploy hoặc xuất bản trong phạm vi công việc Content Strategy này. Quyết định này là quy tắc phạm vi riêng, thay cho cách hiểu mặc định của mục B ngày 20/12/2026 đối với các PR thuộc Content Strategy.
+- **N. MCP service status:** giữ `tools/mcp_modules.json` với `dang_hoat_dong: false` cho đến khi endpoint chính thức và luồng CredentialVault được xác minh theo skill MCP. Nội dung không được tuyên bố dịch vụ MCP đang hoạt động/production trước xác minh và phê duyệt.
+
 ## Đã chốt ngày 23/12/2026
 - **I. Tên Airbnb:** được nêu khi viết về module Airbnb của connector Dịch vụ công – xem `toritech-bao-mat-noi-dung-ten-doi-tac-va-tu-ngu-cam.md`.
 - **J. Giá connector dịch vụ công:** 10.000₫ / tháng / tác vụ, đã gồm VAT (chủ sở hữu chốt). Một tác vụ = một module dịch vụ cho một tài khoản; mỗi tài khoản tính riêng (thường được giao quyền riêng). Lưu trữ: thông tin đăng nhập/phiên lưu có mã hoá trong thời gian xử lý công việc; khi ngừng dùng thì xoá sau 30 ngày. Trang nào nêu giá dịch vụ công phải dùng đúng mức này; không tự thêm ưu đãi, giá năm hay điều kiện khác khi chủ sở hữu chưa nêu.
