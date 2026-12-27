@@ -38,6 +38,12 @@ This strategy supplements, and does not replace, the existing skills listed in `
 - New or materially revised public pages must meet the existing Content Quality Gate: at least 90/100 and no critical failures.
 - Work is complete only when a PR is open with baseline/final scorecards where required, source/evidence notes, page mapping, QA results and explicit unverified items. Founder merges.
 
+## Security and data-responsibility boundary
+- Public security commitments in this content program are scoped to the MCP server, connectors, APIs, authorization controls, transport, logs and storage components that TORITECH directly designs, develops or operates, and only to features verified for the specific deployment.
+- Do not imply TORITECH controls how Claude, ChatGPT, Gemini, Copilot or another third-party model provider stores, retains, trains on or otherwise processes prompts and inference data. Those practices are governed by the provider's current terms, product settings and customer account configuration.
+- Explain the MCP data path: what the connector receives, what it forwards to the model/provider, what it stores or logs, and which party controls each stage. Never use blanket claims such as end-to-end encryption, all data stored in Vietnam, On-Premise availability, zero retention or immutable audit logs unless the exact scope is technically verified and documented for that deployment.
+- Distinguish a TORITECH commitment (what our MCP components do) from a customer configuration requirement and a third-party provider commitment. Missing facts must be marked `[FOUNDER INPUT REQUIRED]` in internal drafts.
+
 ## Initial execution order
 1. Read all shared skills.
 2. Inventory sitemap, current HTML, generated sources, project catalog, MCP module catalog and current page links.
