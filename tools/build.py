@@ -240,7 +240,7 @@ def scene_block(key, anchor, title, problem, solution, bullets=None, flip=False,
 
 def cta_band(h="Sẵn sàng đánh giá bài toán của đơn vị?", p="Trao đổi về hệ thống nguồn, luồng dữ liệu, quyền truy cập và hồ sơ kỹ thuật trước khi thống nhất phạm vi trình bày hoặc thử nghiệm."): 
     return f'''<section><div class="wrap"><div class="band reveal"><div><h2>{h}</h2><p>{p}</p></div>
-<div class="actions"><a class="btn btn-dark" href="lien-he.html?topic=demo">Đặt lịch Demo</a><a class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.5)" href="ho-so-nang-luc.html">Hồ sơ năng lực</a></div></div></div></section>'''
+<div class="actions"><a class="btn btn-dark" href="lien-he.html?topic=ai-integration">Trao đổi nhu cầu</a><a class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.5)" href="ho-so-nang-luc.html">Hồ sơ năng lực</a></div></div></div></section>'''
 
 
 # ---------------------------------------------------------------- dự án (tools/projects.json)
