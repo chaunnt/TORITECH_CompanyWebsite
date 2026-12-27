@@ -937,9 +937,9 @@ def p_about():
     what = "".join(f'<a class="card reveal" href="{h}" style="display:block;text-decoration:none;color:inherit"><span class="eyebrow">{e}</span><h3>{t}</h3><p>{d}</p><p style="margin-top:10px;color:var(--acc,#0e7490);font-weight:600">{c} →</p></a>' for h, e, t, d, c in [
         ("ket-noi-ai-voi-phan-mem-va-du-lieu-mcp.html", "AI Integration &amp; MCP", "Kết nối AI với phần mềm, dữ liệu và công cụ",
          "Tích hợp trợ lý AI với hệ thống nghiệp vụ qua MCP, API và connector theo phạm vi quyền được cấp. Trang giải pháp mô tả cách tiếp cận; trạng thái từng connector được xác nhận riêng.", "Xem năng lực tích hợp AI"),
-        ("du-an-mcp-ai-agent.html", "AI Agent &amp; Workflow Automation", "Tự động hóa tác vụ và quy trình",
+        ("ai-agent-workflow-automation.html", "AI Agent &amp; Workflow Automation", "Tự động hóa tác vụ và quy trình",
          "Thiết kế luồng công việc có bước kiểm tra, phê duyệt và chuyển ngoại lệ cho người phụ trách; mức tự động hóa phụ thuộc tích hợp và kiểm thử từng dự án.", "Xem mô hình AI Agent"),
-        ("trust-center.html", "Enterprise AI Architecture, Security &amp; Governance", "Kiến trúc, bảo mật và quản trị AI",
+        ("kien-truc-bao-mat-quan-tri-ai-doanh-nghiep.html", "Enterprise AI Architecture, Security &amp; Governance", "Kiến trúc, bảo mật và quản trị AI",
          "Xác định ranh giới hệ thống, luồng dữ liệu, quyền truy cập, giám sát và trách nhiệm giữa TORITECH, khách hàng và nhà cung cấp mô hình AI.", "Xem Trust Center"),
     ])
     live = "".join(f'<div class="card reveal"><span class="eyebrow">{e}</span><h3>{t}</h3><p>{d}</p><p style="margin-top:10px"><a href="{h}" rel="noopener" target="_blank" style="font-weight:600">{lk} ↗</a></p></div>' for e, t, d, h, lk in [
