@@ -298,8 +298,8 @@ FAQ_HOME = [
     ("MCP là gì, có cần cài phần mềm riêng không?", "MCP (Model Context Protocol) là giao thức kết nối AI với công cụ, dữ liệu và ứng dụng bên ngoài. TORITECH hiện công bố tài liệu tham khảo; dịch vụ MCP chưa mở kết nối công khai và chưa cấp mã kết nối mới. Việc cấu hình chỉ thực hiện sau khi TORITECH xác nhận endpoint và quyền truy cập cho từng khách hàng."),
     ("AI và camera có làm lộ dữ liệu của chúng tôi không?", "Rủi ro phụ thuộc từng hệ thống, dữ liệu và cấu hình triển khai. Với MCP/API/connector do TORITECH trực tiếp kiểm soát, các biện pháp xác thực, phân quyền, xử lý dữ liệu và nhật ký được xác định trong hồ sơ kỹ thuật hoặc hợp đồng tương ứng. Khi dữ liệu được chuyển tới nhà cung cấp AI để suy luận, việc lưu giữ và xử lý nội bộ tuân theo điều khoản của nhà cung cấp đó."),
     ("Dữ liệu của khách hàng có được dùng để huấn luyện AI không?", "TORITECH không sử dụng dữ liệu khách hàng mà mình tiếp nhận hoặc xử lý trong các thành phần MCP/API/connector do TORITECH trực tiếp kiểm soát để huấn luyện, tinh chỉnh hoặc đánh giá mô hình AI của TORITECH. Việc nhà cung cấp AI bên thứ ba xử lý dữ liệu khi suy luận tuân theo điều khoản và cấu hình của họ. Xem Chính sách bảo mật AI & MCP."),
-    ("Trợ lý AI có thể tự ý sửa, xoá dữ liệu không?", "Mặc định kết nối chỉ cấp quyền đọc. Lệnh ghi, sửa, xoá, gửi ra ngoài hoặc phát sinh chi phí phải nằm trong phạm vi quyền đã khai báo và cần người có thẩm quyền xác nhận. Mọi lệnh đều có nhật ký."),
-    ("Có tận dụng được camera và đầu ghi đang có không?", "Thường là có. Nền tảng VMS kết nối camera IP và đầu ghi qua chuẩn ONVIF/RTSP; thiết bị cần đáp ứng yêu cầu tối thiểu về luồng video, được kiểm tra ở bước khảo sát."),
+    ("Trợ lý AI có thể tự ý sửa, xoá dữ liệu không?", "Quyền đọc, tạo, sửa, xoá và gửi ra ngoài được xác định theo từng connector và hợp đồng. Nên bắt đầu bằng quyền tối thiểu, thường là chỉ đọc; thao tác có tác động cần cơ chế phê duyệt phù hợp. Phạm vi nhật ký và thời hạn lưu phụ thuộc cấu hình triển khai."),
+    ("Có tận dụng được camera và đầu ghi đang có không?", "Có thể xem xét nếu thiết bị hỗ trợ giao thức, luồng video và cấu hình tương thích. Khả năng kết nối phải được kiểm tra theo model, firmware, quyền truy cập và hạ tầng tại bước khảo sát."),
     ("Thời gian triển khai thường mất bao lâu?", "Thời gian phụ thuộc hệ thống nguồn, phạm vi dữ liệu, quyền truy cập và kiểm thử. Với TORITECH MCP, hiện dịch vụ chưa mở kết nối công khai; chỉ lập kế hoạch triển khai và cấu hình sau khi xác nhận trạng thái dịch vụ. Kết nối mới hoặc dự án camera được ước tính sau khảo sát."),
     ("Có xuất hoá đơn VAT và hợp đồng theo quy định không?", "Có. TORITECH xuất hoá đơn điện tử theo quy định và ký hợp đồng kèm Phụ lục SLA và Thỏa thuận xử lý dữ liệu (DPA) khi khách hàng là bên kiểm soát dữ liệu."),
 ]
@@ -1001,9 +1001,9 @@ def p_profile():
     prod = "".join(f"<tr><td><b>{a}</b></td><td>{b}</td><td>{c}</td></tr>" for a, b, c in [
         ("AI Camera Vision & VMS", "Phân tích video thời gian thực, quản lý tập trung camera/đầu ghi, cảnh báo, báo cáo", "Sở/ngành, cơ sở đăng kiểm, trung tâm vận hành"),
         ("Nền tảng Đặt lịch & Điều phối", "Đặt lịch đa kênh chịu tải cao, thông báo, thanh toán, đối soát", "Trung tâm đăng kiểm, kiểm định khí thải, dịch vụ công"),
-        ("Kết nối AI với dịch vụ công (MCP)", "Tra cứu, tải hồ sơ theo lịch, nhắc hạn tuân thủ", "Doanh nghiệp, kế toán dịch vụ, đại lý"),
-        ("Kết nối AI với phần mềm doanh nghiệp (MCP)", "Kết nối AI với ERP, CRM, kế toán, thuế, kho vận", "Doanh nghiệp vừa và lớn"),
-        ("Trợ lý AI cho nhân viên / Văn thư số", "Làm thay tác vụ lặp lại, số hoá và gửi thông báo", "Cơ quan, đơn vị hành chính"),
+        ("AI Integration &amp; MCP cho dịch vụ công", "Danh mục module và mô hình connector tham khảo; TORITECH MCP chưa mở kết nối công khai", "Cơ quan, đơn vị và doanh nghiệp có nhu cầu tích hợp sau khi được phê duyệt"),
+        ("AI Integration với hệ thống doanh nghiệp", "Khảo sát và thiết kế tích hợp ERP, CRM, kế toán, email và workflow theo từng dự án", "Doanh nghiệp vừa và lớn"),
+        ("AI Agent &amp; Workflow Automation", "Mô hình workflow hỗ trợ tác vụ lặp lại, có kiểm tra và phê duyệt của con người", "Cơ quan, doanh nghiệp và SME"),
     ])
     std = "".join(f"<tr><td>{a}</td><td>{b}</td></tr>" for a, b in [
         ("Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15; Nghị định 356/2025/NĐ-CP", "Xử lý dữ liệu cá nhân, dữ liệu nhạy cảm (hình ảnh, CCCD, biển số)"),
@@ -1020,13 +1020,12 @@ def p_profile():
 <section><div class="wrap"><div class="prose" style="max-width:none">
 <h2>1. Thông tin pháp nhân</h2>{entity_table()}
 <h2>2. Danh mục sản phẩm</h2><table><thead><tr><th>Sản phẩm</th><th>Chức năng chính</th><th>Đối tượng</th></tr></thead><tbody>{prod}</tbody></table>
-<h2>3. Mô hình triển khai</h2><table><thead><tr><th>Mô hình</th><th>Phù hợp</th></tr></thead><tbody>
-<tr><td>SaaS – Cloud đặt tại Việt Nam</td><td>Doanh nghiệp cần triển khai nhanh</td></tr><tr><td>Private Cloud</td><td>Doanh nghiệp lớn, ngân hàng, ví điện tử</td></tr><tr><td>On-Premise</td><td>Cơ quan nhà nước, dữ liệu không rời hạ tầng nội bộ</td></tr></tbody></table>
+<h2>3. Mô hình triển khai</h2><p>Kiến trúc hạ tầng và vị trí xử lý/lưu trữ dữ liệu được xác định riêng theo hệ thống nguồn, yêu cầu của khách hàng, nhà cung cấp hạ tầng và hợp đồng. SaaS/Cloud, Private Cloud hoặc On-Premise chỉ là các phương án cần khảo sát và xác nhận; website không mặc nhiên cam kết mọi phương án đều sẵn có.</p>
 <h2>4. Tiêu chuẩn &amp; căn cứ áp dụng</h2><table><thead><tr><th>Văn bản / tiêu chuẩn</th><th>Phạm vi</th></tr></thead><tbody>{std}</tbody></table>
 <h2>5. Dự án &amp; mô hình trình diễn</h2><ul>{"".join(f"<li><b>{w['title']}</b> – {w['desc']}</li>" for w in PUBLIC + DOCS)}</ul>
 <h2>6. Bộ tài liệu tuân thủ</h2><ul>{"".join(f'<li><a href="{h}">{t}</a></li>' for h, t in LEGAL_LINKS)}</ul>
-<div class="note">Hợp đồng, phụ lục SLA, DPA và hồ sơ pháp lý (giấy chứng nhận đăng ký doanh nghiệp…) được cung cấp bản chính thức khi có yêu cầu thẩm định.</div>
-</div></div></section>{cta_band("Cần trao đổi trực tiếp với kỹ sư giải pháp?", "Chúng tôi sẵn sàng trình bày kiến trúc và demo trên hạ tầng thử nghiệm của đơn vị.")}'''
+<div class="note">Hợp đồng, phụ lục SLA, DPA và hồ sơ pháp lý chính thức được cung cấp theo phạm vi thẩm định và thỏa thuận với khách hàng. Nội dung website không thay thế hồ sơ triển khai hoặc cam kết trong hợp đồng.</div>
+</div></div></section>{cta_band("Cần thẩm định bài toán tích hợp AI?", "Trao đổi về hệ thống nguồn, luồng dữ liệu, quyền truy cập và phương án thử nghiệm phù hợp.")}'''
     return layout("ho-so-nang-luc.html", "Hồ sơ năng lực & Tiêu chuẩn kỹ thuật", "Hồ sơ năng lực TORITECH: pháp nhân, sản phẩm, mô hình triển khai, tiêu chuẩn áp dụng và dự án tiêu biểu – in thành PDF để thẩm định.", body, scenes=False)
 
 
