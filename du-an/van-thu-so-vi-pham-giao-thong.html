@@ -206,9 +206,9 @@ svg text{font-family:var(--f-d)}
 
 <div class="wrap">
   <header class="hero">
-    <span class="eyebrow">Ý tưởng giải pháp · Văn thư xử lý vi phạm giao thông</span>
-    <h1>Từ một tập hồ sơ giấy đến <em>điện thoại của người dân</em> trong cùng một ngày</h1>
-    <p class="lede">Sau mỗi lần camera ghi nhận vi phạm, quyết định xử phạt và biên bản đều dồn về bàn văn thư. Trang này mô phỏng chặng đường của tập hồ sơ đó, rồi so sánh ba cách gửi thông báo cho người dân: tự động bằng AI Agent qua cổng đa kênh, gửi thư qua bưu cục, và nhập tay lên ứng dụng giao thông.</p>
+    <span class="eyebrow">Đề xuất kiến trúc · mô phỏng 2.5D · chưa triển khai</span>
+    <h1>Mô hình đề xuất: Số hóa quy trình văn thư và chuyển tiếp thông báo điện tử</h1>
+    <p class="lede">Trang này mô phỏng một phương án số hóa quy trình văn thư: scan hồ sơ, hỗ trợ OCR/phân loại, chuẩn bị dữ liệu và chuyển tiếp thông báo qua kênh đã được cơ quan có thẩm quyền phê duyệt. Đây là mô hình minh họa, chưa tích hợp với hệ thống cơ quan nhà nước, ngân hàng hoặc ứng dụng giao thông; không phải dịch vụ công đang vận hành.</p>
     <div class="route" aria-label="Luồng chung">
       <span class="sig">Xe vượt đèn đỏ</span><i>→</i>
       <span>Camera phát hiện</span><i>→</i>
@@ -252,8 +252,8 @@ svg text{font-family:var(--f-d)}
   <section class="sec" id="luong-1" data-scene="s1">
     <div class="sec-head">
       <span class="tag"><b>1</b><span class="eyebrow">Luồng xử lý văn thư 1 · Đề xuất</span></span>
-      <h2>Văn thư chỉ cần cho cả tập vào máy scan, phần còn lại AI Agent làm</h2>
-      <p>Không cần phân loại hay sắp xếp trước. Máy scan tự lưu file, AI Agent tự đọc, tách quyết định xử phạt và biên bản vi phạm theo từng biển số, rồi đẩy lên Cổng chuyển tiếp thông báo đa kênh.</p>
+      <h2>Luồng đề xuất: scan, hỗ trợ phân loại và chuẩn bị thông báo</h2>
+      <p>Trong mô hình, OCR/AI có thể hỗ trợ đọc và phân loại hồ sơ, đối chiếu trường dữ liệu và chuẩn bị bản nháp. Cán bộ có thẩm quyền phải kiểm tra nội dung, xác nhận căn cứ và quyết định việc chuyển tiếp; không tự động phát hành quyết định hoặc gửi thông báo khi chưa có phê duyệt.</p>
     </div>
     <div class="stage">
       <p class="swipe">Vuốt ngang để xem toàn cảnh →</p>
@@ -267,18 +267,18 @@ svg text{font-family:var(--f-d)}
       </div>
     </div>
     <div class="verdict">
-      <div class="vc good"><span class="k">Văn thư làm gì</span><span class="v">Một thao tác: đặt cả tập vào máy</span></div>
-      <div class="vc good"><span class="k">Đến người dân</span><span class="v">Trong ngày, ngay sau khi scan</span></div>
-      <div class="vc good"><span class="k">Kênh nhận</span><span class="v">App ngân hàng, ví điện tử, ví thu phí ETC người dân đã dùng hằng ngày</span></div>
-      <div class="vc good"><span class="k">Theo dõi</span><span class="v">Biết đã gửi, đã xem theo từng biển số</span></div>
+      <div class="vc good"><span class="k">Văn thư làm gì</span><span class="v">Scan hồ sơ và kiểm tra bản nháp do hệ thống hỗ trợ</span></div>
+      <div class="vc good"><span class="k">Đến người dân</span><span class="v">Phụ thuộc phê duyệt, API và quy trình của cơ quan</span></div>
+      <div class="vc good"><span class="k">Kênh nhận</span><span class="v">Kênh điện tử được cơ quan có thẩm quyền phê duyệt và người dân đăng ký</span></div>
+      <div class="vc good"><span class="k">Theo dõi</span><span class="v">Trạng thái tiếp nhận cần được xác định theo API và hồ sơ dịch vụ</span></div>
     </div>
   </section>
 
   <section class="sec post-sec" id="luong-2" data-scene="s2">
     <div class="sec-head">
       <span class="tag post"><b>2</b><span class="eyebrow">Luồng xử lý văn thư 2 · Bưu cục</span></span>
-      <h2>Mỗi bộ hồ sơ là một phong bì, mỗi phong bì là năm việc làm tay</h2>
-      <p>Văn thư tra địa chỉ, gấp giấy, đóng phong bì, ghi địa chỉ, vào sổ rồi bàn giao từng đợt. Bưu tá đi phát từng nhà, và không phải nhà nào cũng nhận được.</p>
+      <h2>Luồng bưu chính: quy trình và thời gian phụ thuộc từng địa bàn</h2>
+      <p>Gửi thư giấy có thể gồm chuẩn bị hồ sơ, địa chỉ, đóng gói, bàn giao và theo dõi báo phát. Thời gian, chi phí và tỷ lệ phát thành công phụ thuộc hợp đồng bưu chính, địa chỉ và điều kiện từng địa bàn; không sử dụng con số minh họa làm benchmark.</p>
     </div>
     <div class="stage">
       <p class="swipe">Vuốt ngang để xem toàn cảnh →</p>
@@ -302,8 +302,8 @@ svg text{font-family:var(--f-d)}
   <section class="sec app-sec" id="luong-3" data-scene="s3">
     <div class="sec-head">
       <span class="tag app"><b>3</b><span class="eyebrow">Luồng xử lý văn thư 3 · App giao thông</span></span>
-      <h2>Nhập tay lên ứng dụng giao thông, nhưng thông báo chỉ tới người đang dùng app</h2>
-      <p>Văn thư phải gõ lại từng hồ sơ. Sau đó thông báo chỉ đến được người đã cài ứng dụng giao thông, có để ý thông báo và còn đăng nhập được.</p>
+      <h2>Ứng dụng giao thông chính thức: phụ thuộc mức độ tiếp cận và quy trình của cơ quan</h2>
+      <p>Ứng dụng chính thức có thể là một kênh tiếp nhận nếu cơ quan phát hành công bố, vận hành và cho phép tích hợp. Không mặc định người dân đã cài ứng dụng hoặc mọi thông báo đều được hỗ trợ.</p>
     </div>
     <div class="stage">
       <p class="swipe">Vuốt ngang để xem toàn cảnh →</p>
@@ -324,26 +324,11 @@ svg text{font-family:var(--f-d)}
     </div>
   </section>
 
-  <section class="sec" id="so-sanh">
-    <div class="sec-head">
-      <span class="eyebrow">So sánh</span>
-      <h2>Ba luồng đặt cạnh nhau</h2>
-    </div>
-    <div class="tbl-wrap">
-      <table>
-        <thead><tr><th>Tiêu chí</th><th class="hl">Luồng 1 · AI + cổng đa kênh</th><th>Luồng 2 · Bưu cục</th><th>Luồng 3 · App giao thông</th></tr></thead>
-        <tbody>
-          <tr><th>Công sức văn thư</th><td class="hl"><span class="pill good">Thấp</span><br>Đặt cả tập vào máy scan một lần</td><td><span class="pill bad">Rất cao</span><br>Tra địa chỉ, gấp, đóng phong bì, ghi địa chỉ, vào sổ, bàn giao từng bộ</td><td><span class="pill bad">Cao</span><br>Gõ lại thông tin từng hồ sơ lên hệ thống</td></tr>
-          <tr><th>Thời gian tới người dân</th><td class="hl"><span class="pill good">Trong ngày</span></td><td><span class="pill bad">3–10 ngày</span></td><td><span class="pill warn">Phụ thuộc tốc độ nhập tay</span></td></tr>
-          <tr><th>Người dân nhận qua</th><td class="hl">App ngân hàng số, ví điện tử, ví thu phí ETC đã có sẵn trên điện thoại</td><td>Thư giấy gửi tới địa chỉ đăng ký xe</td><td>Chỉ ứng dụng giao thông</td></tr>
-          <tr><th>Nguy cơ không nhận được</th><td class="hl"><span class="pill good">Thấp</span><br>Gửi song song nhiều kênh</td><td><span class="pill bad">Cao</span><br>Vắng nhà, sai địa chỉ, chuyển hoàn</td><td><span class="pill bad">Cao</span><br>Chưa cài app, sót thông báo, quên mật khẩu</td></tr>
-          <tr><th>Chi phí mỗi thông báo</th><td class="hl"><span class="pill good">Gần như không phát sinh</span></td><td><span class="pill bad">Giấy, phong bì, cước, công phát</span></td><td><span class="pill warn">Thấp, nhưng tốn giờ công nhập</span></td></tr>
-          <tr><th>Theo dõi trạng thái</th><td class="hl">Đã gửi / đã xem theo từng biển số, từng kênh</td><td>Chỉ biết khi có báo phát hoặc thư bị trả về</td><td>Chỉ trong phạm vi người dùng app</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="note">Số lượng hồ sơ, biển số, thời gian và mức tiếp cận trong mô phỏng là ví dụ minh hoạ, không phải số liệu thống kê.</p>
-  </section>
+  <section class="sec" id="so-sanh"><div class="sec-head"><span class="eyebrow">So sánh phương án</span><h2>Ba luồng cần được đánh giá theo điều kiện thực tế</h2><p>Không có số liệu đo thực tế về thời gian, chi phí hoặc tỷ lệ tiếp nhận trong trang này.</p></div><div class="grid g3">
+<article class="card"><h3>Luồng A · Cổng chuyển tiếp</h3><p>Có thể hỗ trợ scan, phân loại và chuẩn bị dữ liệu. Việc gửi chỉ thực hiện khi cơ quan có thẩm quyền phê duyệt, API được cấp và người nhận đăng ký đúng quy trình.</p></article>
+<article class="card"><h3>Luồng B · Bưu chính</h3><p>Quy trình thư giấy cần nhân lực, địa chỉ và dịch vụ phát; thời gian, chi phí và báo phát phụ thuộc hợp đồng và điều kiện thực tế.</p></article>
+<article class="card"><h3>Luồng C · Ứng dụng chính thức</h3><p>Có thể là kênh tiếp nhận nếu cơ quan vận hành và công bố; mức độ tiếp cận phụ thuộc người dùng, quy trình đăng ký và khả năng tích hợp.</p></article>
+</div><p class="note">Số lượng hồ sơ, biển số và thời gian hiển thị trong mô phỏng là dữ liệu giả lập, không phải thống kê hoặc kết quả triển khai.</p></section>
 </div>
 
 <script>
