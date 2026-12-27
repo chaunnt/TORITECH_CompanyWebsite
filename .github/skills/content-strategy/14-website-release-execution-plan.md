@@ -104,3 +104,5 @@ CI run #37 (`52078715413`) built 25 pages successfully, then failed generated-ou
   - `11ca09ca594927882434e5189978b259eff0e26d`: homepage generator security and service-status claims.
   - `d6297627b3419c852b650e4678b544e718ab95ff`: solution and technical-document generator service-status language.
 - CI run #46 built 25 pages successfully but still fails generated-output comparison for five HTML files. Seven project-catalogue-derived output warnings remain. No generated-output synchronization or production verification is claimed yet.
+
+- CI run #47 (`52080367996`, commit `7d148fb9`) reconfirmed the same five generated HTML mismatches and seven catalogue-derived output warnings. `tools/build.py` completed successfully (25 pages); the failing step is the generated-output comparison, not Python syntax/build execution. The checker also reports 27 additional generated files outside the PR as pre-existing whole-site drift. Artifact `build-output` is available for the five PR files; do not blindly commit all 27 unrelated outputs.
