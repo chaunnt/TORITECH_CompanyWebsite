@@ -117,8 +117,8 @@ nav.top a:hover,nav.top a:focus-visible{background:var(--pan);outline:none}
 </div></nav>
 
 <header class="band"><div class="wrap">
-<h1>Sổ sách trên phần mềm kế toán MISA do AI vận hành, chủ doanh nghiệp chỉ cần bấm duyệt trên điện thoại</h1>
-<p class="lead mut">AI Agent kết nối phần mềm kế toán MISA qua MCP: tự hạch toán hóa đơn, đối chiếu ngân hàng, nhắc công nợ, lập tờ khai nháp và báo dòng tiền mỗi ngày. Doanh nghiệp nhỏ bỏ được chi phí kế toán cố định; doanh nghiệp vừa và lớn có thêm một lớp kiểm soát chạy 24/7 bên cạnh phòng kế toán.</p>
+<h1>Mô hình đề xuất: Trợ lý AI hỗ trợ nghiệp vụ kế toán trên phần mềm MISA</h1>
+<p class="lead mut">Đây là mô hình tương tác minh họa, chưa phải connector MISA đang cung cấp hoặc dịch vụ kế toán vận hành. Mô hình mô tả cách trợ lý AI có thể hỗ trợ đọc dữ liệu được cấp quyền, đối chiếu và chuẩn bị bản nháp; mọi kết quả cần kế toán/người có thẩm quyền kiểm tra. TORITECH MCP hiện chưa mở kết nối công khai.</p>
 <div class="hero" id="so-sanh">
  <div>
   <div class="phone" aria-label="Mô phỏng điện thoại chủ doanh nghiệp">
@@ -131,9 +131,9 @@ nav.top a:hover,nav.top a:focus-visible{background:var(--pan);outline:none}
   <p class="note" style="text-align:center;margin-top:10px">Mô phỏng. Bấm nút trên thông báo để xem AI xử lý tiếp.</p>
  </div>
  <div>
-  <h2 style="font-size:clamp(22px,2.6vw,30px)">Chi phí một năm cho doanh nghiệp nhỏ khoảng 150–300 chứng từ/tháng</h2>
+  <h2 style="font-size:clamp(22px,2.6vw,30px)">Ví dụ cách lập bảng ước tính chi phí theo quy mô doanh nghiệp</h2>
   <div class="cmp" id="cmp"></div>
-  <p class="note" style="margin-top:10px">Ước tính tham khảo, mặc định ở mục <a href="#tinh" style="color:inherit">Tự tính</a>: lương kế toán 12 triệu, BHXH phần DN 21,5%, lương tháng 13; đại lý 2,5 triệu/tháng; phí nền tảng AI giả định 1 triệu/tháng. Thị trường hiện có gói đại lý từ 300.000–1.000.000đ/tháng cho DN siêu nhỏ, nhưng phạm vi công việc rất hẹp.</p>
+  <p class="note" style="margin-top:10px">Toàn bộ giá trị mặc định trong công cụ chỉ là dữ liệu giả lập để minh họa cách tính. Không phải báo giá, khảo sát thị trường hoặc cam kết tiết kiệm; hãy thay bằng báo giá, chi phí nhân sự và phạm vi dịch vụ thực tế của doanh nghiệp.</p>
  </div>
 </div>
 </div></header>
@@ -152,8 +152,8 @@ nav.top a:hover,nav.top a:focus-visible{background:var(--pan);outline:none}
 @media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band" id="van-de" style="background:var(--pan)"><div class="wrap">
-<h2>Hai cách làm quen thuộc đều để lại một khoảng trống: không ai nhìn dòng tiền mỗi ngày</h2>
-<p class="mut">Mỗi vấn đề bên dưới kèm cách AI MCP xử lý trên chính dữ liệu phần mềm kế toán MISA của doanh nghiệp.</p>
+<h2>Các câu hỏi doanh nghiệp nên đánh giá trước khi tự động hóa kế toán</h2>
+<p class="mut">Các ví dụ dưới đây là khả năng có thể thiết kế nếu có connector phù hợp, quyền truy cập hợp lệ và kiểm thử với hệ thống nguồn; không mô tả tính năng đang hoạt động.</p>
 <div class="cols">
  <div class="card" style="background:var(--bg)">
   <h3>Thuê kế toán cố định <small>~190–220 triệu/năm cho 1 người</small></h3>
@@ -197,8 +197,8 @@ tr:last-child td{border-bottom:0}
 .flt button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 </style>
 <section class="band" id="thong-bao" style="background:var(--pan)"><div class="wrap">
-<h2>Mỗi việc AI làm trong phần mềm kế toán MISA đều về điện thoại dưới dạng một thông báo có nút xử lý</h2>
-<p class="mut">AI tự làm phần lặp lại; chỉ những việc liên quan đến tiền ra, số liệu đã khóa sổ hay nộp cho cơ quan thuế mới chờ chủ doanh nghiệp duyệt.</p>
+<h2>Ví dụ các tác vụ có thể thiết kế trong một workflow kế toán có người duyệt</h2>
+<p class="mut">Trong mô hình tham khảo, trợ lý chỉ chuẩn bị kết quả hoặc bản nháp. Quyền ghi dữ liệu, thao tác tiền và hồ sơ nộp thuế phải được giới hạn, kiểm thử và yêu cầu người có thẩm quyền phê duyệt theo hợp đồng.</p>
 <div class="flt" id="flt" role="group" aria-label="Lọc theo nhóm"></div>
 <div class="ng" id="ng"></div>
 <p class="note" style="margin-top:12px">Tên khách hàng, số tiền và nội dung là dữ liệu mẫu.</p>
@@ -221,19 +221,19 @@ tr:last-child td{border-bottom:0}
 .guard span{font-size:15px;color:var(--mut)}
 </style>
 <section class="band" id="cach-chay"><div class="wrap">
-<h2>Cách hoạt động: AI đọc và ghi vào phần mềm kế toán MISA qua MCP, không ai phải nhập tay</h2>
+<h2>Kiến trúc tham khảo: trợ lý AI kết nối phần mềm kế toán qua connector được phê duyệt</h2>
 <div class="flow">
  <div class="st"><b>Nguồn dữ liệu</b><span>Cổng hóa đơn điện tử, sao kê ngân hàng, email, ảnh chứng từ</span></div>
  <div class="st hi"><b>AI Agent</b><span>Đọc, phân loại, đối chiếu, phát hiện bất thường</span></div>
- <div class="st hi"><b>MCP connector</b><span>Lớp kết nối có phân quyền, ghi nhật ký mọi lệnh</span></div>
+ <div class="st hi"><b>Connector (đề xuất)</b><span>Phạm vi quyền, nhật ký và thao tác được xác định, kiểm thử theo từng triển khai</span></div>
  <div class="st"><b>Phần mềm kế toán phần mềm kế toán MISA</b><span>Chứng từ, sổ sách, công nợ, tồn kho, tờ khai</span></div>
  <div class="st hi"><b>Điện thoại chủ DN</b><span>Thông báo, nút Duyệt, báo cáo buổi sáng</span></div>
 </div>
 <div class="guard">
  <div><b>Tiền ra luôn cần người duyệt</b><span>AI chỉ lập phiếu chi, ủy nhiệm chi nháp; không tự chuyển tiền.</span></div>
- <div><b>Nhật ký không xóa được</b><span>Mỗi bút toán AI tạo, sửa đều ghi rõ lý do và chứng từ gốc.</span></div>
- <div><b>Phân quyền theo vai trò</b><span>Chủ DN, kế toán, AI có quyền riêng; khóa sổ kỳ đã chốt.</span></div>
- <div><b>Dữ liệu ở lại phần mềm kế toán MISA</b><span>Không có ai mang sổ sách đi khi nghỉ việc hay đổi đại lý.</span></div>
+ <div><b>Nhật ký theo cấu hình</b><span>Sự kiện, dữ liệu che/ẩn, thời hạn lưu và quyền truy cập phải được ghi trong hồ sơ triển khai.</span></div>
+ <div><b>Phân quyền theo vai trò</b><span>Vai trò của chủ doanh nghiệp, kế toán và connector cần được thiết kế, kiểm thử và phê duyệt.</span></div>
+ <div><b>Ranh giới dữ liệu</b><span>Vị trí lưu trữ và dữ liệu được chuyển tới connector/nhà cung cấp AI phải được mô tả rõ; không mặc định dữ liệu chỉ ở MISA.</span></div>
 </div>
 </div></section>
 
@@ -246,21 +246,21 @@ tr:last-child td{border-bottom:0}
 @media(max-width:760px){.aud{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band" id="doi-tuong" style="background:var(--pan)"><div class="wrap">
-<h2>Doanh nghiệp nhỏ thay thế, doanh nghiệp vừa và lớn tăng cường</h2>
+<h2>Nhóm bài toán có thể khảo sát cho doanh nghiệp nhỏ và phòng kế toán</h2>
 <div class="aud">
  <div class="card" style="background:var(--bg)">
   <h3>Doanh nghiệp nhỏ, hộ kinh doanh lên công ty</h3>
-  <p>Không cần tuyển kế toán cố định. AI làm phần việc hằng ngày, chủ DN duyệt trên điện thoại mất khoảng 10 phút mỗi ngày.</p>
+  <p>Không nên xem mô hình AI là căn cứ để bỏ vị trí kế toán. Có thể khảo sát các bước nhập liệu, đối chiếu và chuẩn bị báo cáo để đánh giá khả năng hỗ trợ, chi phí và rủi ro.</p>
   <ul>
    <li>Ghi sổ ngay khi có hóa đơn, không chờ cuối tháng gom chứng từ.</li>
-   <li>Biết trước số thuế phải nộp và hạn nộp, không bị phạt chậm.</li>
+   <li>Hỗ trợ tổng hợp dữ liệu và nhắc lịch; không bảo đảm tránh được tiền chậm nộp hoặc xử phạt.</li>
    <li>Biết tiền đang nằm ở đâu: tiền mặt, ngân hàng, khách còn nợ.</li>
    <li>Chỉ cần thuê dịch vụ soát xét, ký báo cáo tài chính năm theo đợt.</li>
   </ul>
  </div>
  <div class="card b" style="background:var(--bg)">
   <h3>Doanh nghiệp vừa và lớn đã có phòng kế toán</h3>
-  <p>AI không thay người mà làm "người thứ hai" kiểm tra mọi con số, giải phóng kế toán khỏi nhập liệu để làm phân tích.</p>
+  <p>AI có thể được đánh giá như công cụ hỗ trợ kiểm tra và phân tích; không thay thế trách nhiệm nghề nghiệp của kế toán hoặc người lập, ký báo cáo.</p>
   <ul>
    <li>Đối chiếu ngân hàng, công nợ, hóa đơn tự động mỗi ngày.</li>
    <li>Cảnh báo sửa chứng từ kỳ đã khóa, chi vượt định mức, NCC rủi ro.</li>
@@ -319,12 +319,12 @@ tr:last-child td{border-bottom:0}
 footer{padding:28px max(5vw,16px);font-size:13px;color:var(--mut);border-top:1px solid var(--line)}
 </style>
 <section class="band" id="trien-khai" style="background:var(--pan)"><div class="wrap">
-<h2>Chạy thử trong 30 ngày trên dữ liệu thật, song song cách làm hiện tại</h2>
+<h2>Lộ trình thí điểm tham khảo · chỉ sau khi có phê duyệt và kiểm soát dữ liệu</h2>
 <div class="steps">
- <div><i>Tuần 1</i><b>Kết nối</b>Cấp quyền phần mềm kế toán MISA, hóa đơn điện tử, ngân hàng cho MCP connector; đặt người duyệt và hạn mức.</div>
- <div><i>Tuần 2</i><b>Chạy bóng</b>AI làm song song với kế toán hoặc đại lý hiện tại, chỉ ghi nháp để so kết quả.</div>
- <div><i>Tuần 3</i><b>Bật thông báo</b>Chủ DN nhận báo cáo sáng, duyệt hóa đơn, công nợ, tiền chi trên điện thoại.</div>
- <div><i>Tuần 4</i><b>Chốt tháng</b>So số liệu khóa sổ, tờ khai nháp; quyết định thay thế hay tăng cường.</div>
+ <div><i>Bước 1</i><b>Khảo sát</b>Xác định hệ thống nguồn, mục đích, loại dữ liệu, quyền truy cập và căn cứ xử lý; chưa cấp quyền dữ liệu thật khi chưa có thỏa thuận.</div>
+ <div><i>Bước 2</i><b>Thử nghiệm</b>Dùng dữ liệu mẫu/đã ẩn danh phù hợp để kiểm tra độ chính xác, quyền và luồng ngoại lệ.</div>
+ <div><i>Bước 3</i><b>Đánh giá</b>Chỉ bật tính năng theo phạm vi đã phê duyệt; ghi nhận sai lệch và yêu cầu xác nhận của con người.</div>
+ <div><i>Bước 4</i><b>Quyết định</b>Đối chiếu kết quả, rủi ro, chi phí và trách nhiệm; không suy ra khả năng thay thế nhân sự từ một thử nghiệm ngắn.</div>
 </div>
 <p class="note" style="margin-top:18px">Giới hạn cần biết: AI không thay trách nhiệm pháp lý của người đại diện; doanh nghiệp vẫn nên thuê soát xét báo cáo tài chính năm. Nghiệp vụ đặc thù (giá thành sản xuất phức tạp, hợp nhất, chuyển giá) vẫn cần chuyên gia xem lại.</p>
 </div></section>
