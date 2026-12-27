@@ -18,14 +18,15 @@
       "artifact_slug": "13b1771e-3ae0-4dc2-8348-407a0d1b4338",
       "href": "du-an/van-thu-so-vi-pham-giao-thong.html",
       "cat": "mcp",
-      "title": "Văn thư số xử lý vi phạm giao thông",
+      "title": "Mô hình đề xuất: Số hóa quy trình văn thư và chuyển tiếp thông báo điện tử",
       "desc": "Mô phỏng 2.5D luồng vượt đèn đỏ → camera → quyết định xử phạt → văn thư; so sánh AI Agent gửi qua cổng đa kênh với gửi bưu cục và nhập tay lên ứng dụng giao thông.",
       "kind": "Mô phỏng 2.5D",
       "old_href": "mô hình minh họa/van-thu-so-vi-pham-giao-thong.html",
       "date": "2026-11-16",
       "pillar": "AI Agent & Workflow Automation",
       "market": "Public Services",
-      "status": "Mô phỏng 2.5D · chưa triển khai"
+      "status": "Mô hình đề xuất · mô phỏng 2.5D · chưa triển khai",
+      "meta_desc": "Mô phỏng 2.5D quy trình scan, phân loại và chuẩn bị thông báo điện tử. Chưa tích hợp cơ quan nhà nước hoặc là dịch vụ đang vận hành."
     },
     {
       "artifact_slug": "f85e473d-4fe9-4ae0-84ee-0dd97e3bcc2c",
