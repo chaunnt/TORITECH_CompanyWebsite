@@ -1,0 +1,109 @@
+name: Release pages responsive and accessibility QA
+on:
+  push:
+    branches:
+      - docs/enterprise-content-strategy-2027
+    paths:
+      - 've-chung-toi.html'
+      - 'ho-so-nang-luc.html'
+      - 'tai-lieu.html'
+      - 'chinh-sach-bao-ve-du-lieu-ca-nhan.html'
+      - 'cam-ket-chat-luong-sla.html'
+      - 'assets/css/site.css'
+      - '.github/workflows/qa-release-pages.yml'
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install build dependency
+        run: pip install pillow
+      - name: Verify generated output parity
+        run: |
+          python3 tools/build.py
+          git diff --exit-code -- ve-chung-toi.html ho-so-nang-luc.html tai-lieu.html chinh-sach-bao-ve-du-lieu-ca-nhan.html cam-ket-chat-luong-sla.html
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install Playwright and axe
+        run: |
+          npm install --prefix "$RUNNER_TEMP/pw" playwright@1 @axe-core/playwright
+          "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Start static server
+        run: |
+          python3 -m http.server 8080 > "$RUNNER_TEMP/site-server.log" 2>&1 &
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8080/ve-chung-toi.html >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat "$RUNNER_TEMP/site-server.log"
+          exit 1
+      - name: Check mobile/tablet/desktop, links and WCAG 2.1 AA
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: |
+          node <<'NODE'
+          const { chromium, request } = require('playwright');
+          const AxeBuilder = require('@axe-core/playwright').default;
+          const pages = [
+            've-chung-toi.html',
+            'ho-so-nang-luc.html',
+            'tai-lieu.html',
+            'chinh-sach-bao-ve-du-lieu-ca-nhan.html',
+            'cam-ket-chat-luong-sla.html'
+          ];
+          (async () => {
+            const browser = await chromium.launch({ headless: true });
+            const api = await request.newContext();
+            const failures = [];
+            for (const path of pages) {
+              for (const viewport of [{width:390,height:844},{width:768,height:1024},{width:1280,height:900}]) {
+                const context = await browser.newContext({ viewport });
+                const page = await context.newPage();
+                const pageErrors = [];
+                page.on('pageerror', e => pageErrors.push(e.message));
+                const response = await page.goto('http://127.0.0.1:8080/' + path, { waitUntil: 'networkidle' });
+                if (!response || response.status() !== 200) failures.push(`${path} HTTP ${viewport.width}: no 200 response`);
+                const result = await page.evaluate(() => {
+                  const links = [...new Set([...document.querySelectorAll('main a[href], #main a[href]')].map(a => {
+                    const u = new URL(a.href, location.href);
+                    return u.origin === location.origin ? u.pathname + u.search : null;
+                  }).filter(Boolean))];
+                  return {
+                    width: document.documentElement.clientWidth,
+                    scrollWidth: document.documentElement.scrollWidth,
+                    h1Count: document.querySelectorAll('h1').length,
+                    links
+                  };
+                });
+                if (result.scrollWidth > result.width) failures.push(`${path} horizontal overflow at ${viewport.width}px (${result.scrollWidth}>${result.width})`);
+                if (result.h1Count !== 1) failures.push(`${path} expected one H1 at ${viewport.width}px; got ${result.h1Count}`);
+                if (pageErrors.length) failures.push(`${path} JS errors at ${viewport.width}px: ${pageErrors.join(' | ')}`);
+                for (const target of result.links) {
+                  const r = await api.get('http://127.0.0.1:8080' + target);
+                  if (r.status() >= 400) failures.push(`${path} broken internal link ${target}: HTTP ${r.status()}`);
+                }
+                if (viewport.width === 390 || viewport.width === 1280) {
+                  const axe = await new AxeBuilder({ page }).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();
+                  const serious = axe.violations.filter(v => v.impact === 'serious' || v.impact === 'critical');
+                  if (serious.length) failures.push(`${path} WCAG serious/critical at ${viewport.width}px: ${serious.map(v => v.id + ':' + v.nodes.length).join(', ')}`);
+                  console.log(JSON.stringify({ path, viewport, axePasses: axe.passes.length, axeViolations: axe.violations.map(v => ({id:v.id,impact:v.impact,nodes:v.nodes.length})), ...result }));
+                } else {
+                  console.log(JSON.stringify({ path, viewport, ...result }));
+                }
+                await context.close();
+              }
+            }
+            await api.dispose();
+            await browser.close();
+            if (failures.length) { console.error(failures.join('\n')); process.exit(1); }
+          })().catch(e => { console.error(e); process.exit(1); });
+          NODE
