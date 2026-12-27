@@ -59,7 +59,9 @@ CSS = """<style>
 #tt-top .tt-crumb{flex:1;min-width:0;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
 #tt-top .tt-crumb a{color:#cbd5e1}#tt-top .tt-crumb a:hover{color:#22d3ee}
 #tt-top .tt-btn{display:inline-block;padding:6px 12px;border-radius:999px;border:1px solid #334155;font-size:13px;font-weight:600;white-space:nowrap}
-#tt-top .tt-btn:hover{border-color:#22d3ee;color:#22d3ee}
+#tt-top .tt-btn:hover{border-color:#22d3ee;color:#22d4ee}
+#tt-top .tt-status{display:inline-block;padding:4px 9px;border:1px solid #475569;border-radius:999px;color:#e2e8f0;font-size:12px;line-height:1.3}
+#tt-top .tt-meta{width:100%;color:#94a3b8;font-size:12px;margin-left:34px}
 #tt-top .tt-cta{background:#14b8a6;border-color:#14b8a6;color:#04201c}
 #tt-top .tt-cta:hover{background:#2dd4bf;color:#04201c}
 #tt-foot{display:block;width:100%;align-self:stretch;justify-self:stretch;grid-column:1/-1;margin:0;background:#0b1426;color:#cbd5e1;font:400 14px/1.55 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;position:relative;z-index:2}
@@ -116,7 +118,9 @@ def _top(w, cat_name, cat_page, logo):
             f'<a class="tt-brand" href="../" aria-label="TORITECH – Trang chủ">{logo}TORITECH</a>'
             f'<nav class="tt-crumb" aria-label="Vị trí"><a href="../du-an.html">Dự án</a> / <a href="../{cat_page}">{escape(cat_name)}</a> / {escape(w["title"])}</nav>'
             f'<a class="tt-btn" href="../{cat_page}">← Về hạng mục {escape(cat_name)}</a>'
-            f'<a class="tt-btn tt-cta" href="../lien-he.html">Liên hệ</a></div></div>\n<!-- /toritech:top -->\n')
+            f'<a class="tt-btn tt-cta" href="../lien-he.html">Liên hệ</a>'
+            f'<span class="tt-status">{escape(w.get("status", w.get("kind", "Chưa phân loại")))}</span></div>'
+            f'<div class="tt-meta">{escape(w.get("pillar", "Chưa gắn trụ cột"))} · {escape(w.get("market", "Chưa gắn thị trường"))}</div></div>\n<!-- /toritech:top -->\n')
 
 
 def _foot(w, cat_name, cat_page, works, docs, cats, co):
@@ -166,7 +170,7 @@ def inject_chrome(works, docs, cats, co, site_url, logo):
         cat_name, cat_page = cats[w["cat"]]["name"], cats[w["cat"]]["page"]
         m = re.search(r"<meta[^>]*charset[^>]*>\n?", html, flags=re.I) or re.search(r"<head[^>]*>\n?", html, flags=re.I)
         nl = "" if html[m.end() - 1] == "\n" else "\n"
-        html = html[:m.end()] + nl + _meta(w, cat_name, site_url, bool(cats[w["cat"]].get("noindex"))) + html[m.end():]
+        html = html[:m.end()] + nl + _meta(w, cat_name, site_url, bool(cats[w["cat"]].get("noindex") or w.get("noindex"))) + html[m.end():]
         m = re.search(r"<body[^>]*>\n?", html, flags=re.I)
         nl = "" if html[m.end() - 1] == "\n" else "\n"
         html = html[:m.end()] + nl + _top(w, cat_name, cat_page, logo) + html[m.end():]
