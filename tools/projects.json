@@ -153,7 +153,8 @@
       "date": "2026-11-20",
       "pillar": "AI Integration & MCP",
       "market": "Enterprise Systems",
-      "status": "Bản demo · connector chưa mở công khai"
+      "status": "Bản demo · connector chưa mở công khai",
+      "noindex": true
     },
     {
       "artifact_slug": "site-bao-hiem-zns",
@@ -165,7 +166,8 @@
       "date": "2026-11-20",
       "pillar": "AI Agent & Workflow Automation",
       "market": "SME Business Operations",
-      "status": "Mô hình đề xuất · chưa triển khai"
+      "status": "Mô hình đề xuất · chưa triển khai",
+      "noindex": true
     },
     {
       "artifact_slug": "118514e3-a56a-4982-a413-e37c40be1cf4",
@@ -222,7 +224,8 @@
       "date": "2026-11-24",
       "pillar": "Adjacent: Booking & Orchestration",
       "market": "Enterprise Systems",
-      "status": "Use case / tài liệu tham khảo"
+      "status": "Use case / tài liệu tham khảo",
+      "noindex": true
     },
     {
       "artifact_slug": "site-tro-ly-dong-hanh-tinh-than",
@@ -288,7 +291,8 @@
       "date": "2026-12-02",
       "pillar": "AI Agent & Workflow Automation",
       "market": "Public Services",
-      "status": "Mô hình đề xuất · chưa triển khai"
+      "status": "Mô hình đề xuất · chưa triển khai",
+      "noindex": true
     },
     {
       "artifact_slug": "site-doi-soat-hoa-don-dau-vao",
@@ -300,7 +304,8 @@
       "date": "2026-12-05",
       "pillar": "AI Agent & Workflow Automation",
       "market": "Enterprise Systems",
-      "status": "Mô hình tương tác · cần kiểm thử với dữ liệu được phép"
+      "status": "Mô hình tương tác · cần kiểm thử với dữ liệu được phép",
+      "noindex": true
     },
     {
       "artifact_slug": "280b3e45-4a12-43fd-bd73-f46f4c12bc0e",
