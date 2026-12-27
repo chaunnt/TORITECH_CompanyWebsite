@@ -12,7 +12,8 @@
       "date": "2026-11-16",
       "pillar": "AI Agent & Workflow Automation",
       "market": "Public Services",
-      "status": "Mô hình tương tác · kiến trúc tham chiếu"
+      "status": "Mô hình tương tác · kiến trúc tham chiếu",
+      "updated_at": "2026-12-27"
     },
     {
       "artifact_slug": "13b1771e-3ae0-4dc2-8348-407a0d1b4338",
@@ -26,7 +27,8 @@
       "pillar": "AI Agent & Workflow Automation",
       "market": "Public Services",
       "status": "Mô hình đề xuất · mô phỏng 2.5D · chưa triển khai",
-      "meta_desc": "Mô phỏng 2.5D quy trình scan, phân loại và chuẩn bị thông báo điện tử. Chưa tích hợp cơ quan nhà nước hoặc là dịch vụ đang vận hành."
+      "meta_desc": "Mô phỏng 2.5D quy trình scan, phân loại và chuẩn bị thông báo điện tử. Chưa tích hợp cơ quan nhà nước hoặc là dịch vụ đang vận hành.",
+      "updated_at": "2026-12-27"
     },
     {
       "artifact_slug": "f85e473d-4fe9-4ae0-84ee-0dd97e3bcc2c",
@@ -41,7 +43,8 @@
       "pillar": "AI Integration & MCP",
       "market": "Public Services",
       "status": "Bản demo · MCP chưa mở kết nối công khai · không lập chỉ mục cho tới khi dịch vụ được xác minh",
-      "noindex": true
+      "noindex": true,
+      "updated_at": "2026-12-27"
     },
     {
       "artifact_slug": "8f9f95bf-27a5-457b-9cde-205429abad61",
@@ -68,7 +71,8 @@
       "date": "2026-11-18",
       "pillar": "Adjacent: AI Vision & VMS",
       "market": "Public Services",
-      "status": "Mô phỏng 2.5D · dữ liệu minh họa"
+      "status": "Mô phỏng 2.5D · dữ liệu minh họa",
+      "updated_at": "2026-12-27"
     },
     {
       "artifact_slug": "ef8c2752-7487-4815-b67e-299c30df20a7",
@@ -96,7 +100,8 @@
       "meta_desc": "Mô hình đề xuất: trợ lý AI lọc tệp khách trên CRM, soạn nội dung, tạo chiến dịch Zalo OA, OTT, SMS, Email qua MCP; nhân viên duyệt trước khi gửi.",
       "pillar": "AI Agent & Workflow Automation",
       "market": "Enterprise Systems",
-      "status": "Mô hình đề xuất · connector chưa xác minh"
+      "status": "Mô hình đề xuất · connector chưa xác minh",
+      "updated_at": "2026-12-27"
     },
     {
       "artifact_slug": "d6eca5f0-8cd0-49f8-84fb-d31c0c6531b5",
@@ -200,7 +205,8 @@
       "market": "SME Business Operations",
       "status": "Mô hình hợp tác đề xuất · chưa triển khai",
       "noindex": true,
-      "meta_desc": "Mô hình hợp tác đề xuất về nhắc hạn, tra cứu thông tin bảo hiểm và tiếp nhận yêu cầu hỗ trợ. Chưa phải sản phẩm đang phân phối hoặc quan hệ hợp tác đã xác nhận."
+      "meta_desc": "Mô hình hợp tác đề xuất về nhắc hạn, tra cứu thông tin bảo hiểm và tiếp nhận yêu cầu hỗ trợ. Chưa phải sản phẩm đang phân phối hoặc quan hệ hợp tác đã xác nhận.",
+      "updated_at": "2026-12-27"
     },
     {
       "artifact_slug": "545d6f71-46f1-4825-b3e1-29cecf9dc02d",
@@ -240,7 +246,8 @@
       "market": "Enterprise Systems",
       "status": "Mô hình khái niệm · không thay thế hỗ trợ chuyên môn",
       "noindex": true,
-      "meta_desc": "Mô hình tương tác trợ lý AI wellbeing tại nơi làm việc. Không phải dịch vụ y tế, chẩn đoán hoặc trị liệu; chưa triển khai."
+      "meta_desc": "Mô hình tương tác trợ lý AI wellbeing tại nơi làm việc. Không phải dịch vụ y tế, chẩn đoán hoặc trị liệu; chưa triển khai.",
+      "updated_at": "2026-12-27"
     },
     {
       "artifact_slug": "105125e9-f981-421c-8462-85a4784a5b59",
@@ -253,7 +260,8 @@
       "pillar": "Enterprise AI Architecture, Security & Governance",
       "market": "Public Services",
       "status": "Đề xuất kiến trúc · chưa triển khai",
-      "meta_desc": "Đề xuất kiến trúc chuyển tiếp thông báo thuế tới kênh điện tử người dùng đăng ký. Chưa triển khai; phụ thuộc thỏa thuận, căn cứ pháp lý và phê duyệt."
+      "meta_desc": "Đề xuất kiến trúc chuyển tiếp thông báo thuế tới kênh điện tử người dùng đăng ký. Chưa triển khai; phụ thuộc thỏa thuận, căn cứ pháp lý và phê duyệt.",
+      "updated_at": "2026-12-27"
     },
     {
       "artifact_slug": "3ea15c75-b69a-4ef0-9b80-a96cd37b251e",
@@ -266,7 +274,8 @@
       "pillar": "AI Agent & Workflow Automation",
       "market": "SME Business Operations",
       "status": "Mô hình đề xuất · cần kiểm thử và phê duyệt",
-      "noindex": true
+      "noindex": true,
+      "updated_at": "2026-12-27"
     },
     {
       "artifact_slug": "6e980770-5e84-43b6-b827-674db3882f8b",
@@ -280,7 +289,8 @@
       "market": "Public Services",
       "status": "Đề xuất kiến trúc · cần thẩm định pháp lý",
       "noindex": true,
-      "meta_desc": "Mô hình đề xuất về định danh, ghi nhận sự đồng ý và rút quyền nhận thông báo. Giá trị pháp lý, thời hạn xử lý và tích hợp cần được thẩm định."
+      "meta_desc": "Mô hình đề xuất về định danh, ghi nhận sự đồng ý và rút quyền nhận thông báo. Giá trị pháp lý, thời hạn xử lý và tích hợp cần được thẩm định.",
+      "updated_at": "2026-12-27"
     },
     {
       "artifact_slug": "648d4479-8b54-4f62-971c-367a718e7968",
@@ -320,7 +330,8 @@
       "market": "SME Business Operations",
       "status": "Mô hình tương tác · chưa triển khai",
       "noindex": true,
-      "meta_desc": "Mô hình minh họa trợ lý AI hỗ trợ đối chiếu và chuẩn bị bản nháp kế toán trên MISA. Chưa có connector MCP công khai; không phải dịch vụ kế toán."
+      "meta_desc": "Mô hình minh họa trợ lý AI hỗ trợ đối chiếu và chuẩn bị bản nháp kế toán trên MISA. Chưa có connector MCP công khai; không phải dịch vụ kế toán.",
+      "updated_at": "2026-12-27"
     },
     {
       "artifact_slug": "dvc-dvcbaohiemxahoi",
@@ -334,7 +345,8 @@
       "pillar": "AI Integration & MCP",
       "market": "Enterprise Systems",
       "status": "Bản demo · MCP chưa mở kết nối công khai · không lập chỉ mục cho tới khi dịch vụ được xác minh",
-      "noindex": true
+      "noindex": true,
+      "updated_at": "2026-12-27"
     },
     {
       "artifact_slug": "dvc-misaketoan",
@@ -348,7 +360,8 @@
       "pillar": "AI Integration & MCP",
       "market": "Enterprise Systems",
       "status": "Bản demo · MCP chưa mở kết nối công khai · không lập chỉ mục cho tới khi dịch vụ được xác minh",
-      "noindex": true
+      "noindex": true,
+      "updated_at": "2026-12-27"
     },
     {
       "artifact_slug": "site-phan-mem-tra-cuu-thong-tin",
@@ -375,7 +388,8 @@
       "market": "Enterprise Systems",
       "status": "Bản demo · MCP chưa mở kết nối công khai · không lập chỉ mục cho tới khi dịch vụ được xác minh",
       "noindex": true,
-      "meta_desc": "Bản demo minh họa tìm, đọc và chuẩn bị bản nháp email Microsoft 365. TORITECH MCP chưa mở kết nối công khai; gửi email chỉ sau khi được phê duyệt."
+      "meta_desc": "Bản demo minh họa tìm, đọc và chuẩn bị bản nháp email Microsoft 365. TORITECH MCP chưa mở kết nối công khai; gửi email chỉ sau khi được phê duyệt.",
+      "updated_at": "2026-12-27"
     },
     {
       "artifact_slug": "site-dvc-contentgenerator-phuong-an-ky-thuat",
@@ -416,7 +430,8 @@
       "market": "Enterprise Systems",
       "status": "Bản demo · MCP chưa mở kết nối công khai · không lập chỉ mục cho tới khi dịch vụ được xác minh",
       "noindex": true,
-      "meta_desc": "Bản demo minh họa tra cứu số dư và lịch sử SMS. TORITECH MCP chưa mở kết nối công khai; quyền truy cập cần xác nhận với chủ hệ thống."
+      "meta_desc": "Bản demo minh họa tra cứu số dư và lịch sử SMS. TORITECH MCP chưa mở kết nối công khai; quyền truy cập cần xác nhận với chủ hệ thống.",
+      "updated_at": "2026-12-27"
     },
     {
       "artifact_slug": "41fc1af6-3c79-4b15-8516-f67ef593b0ed",
