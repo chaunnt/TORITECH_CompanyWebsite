@@ -842,6 +842,15 @@ def p_profile():
     ])
     body = page_hero("Hồ sơ năng lực", "Dành cho cơ quan quản lý &amp; đối tác hạ tầng", "Năng lực triển khai giải pháp số và AI",
                      "Tài liệu tham chiếu để thẩm định pháp nhân, năng lực AI Vision/VMS, nền tảng đặt lịch, kết nối AI với phần mềm, mô hình triển khai và tiêu chuẩn áp dụng. Bấm “In / PDF” để lưu thành tệp PDF.", title="Hồ sơ năng lực TORITECH") + f'''
+<section><div class="wrap">
+<div class="prose" style="max-width:none"><h2>Ba nhóm năng lực cốt lõi</h2></div>
+<div class="grid g3">
+  <article class="card"><span class="eyebrow">01 · AI Integration</span><h3>Kết nối AI và tự động hóa</h3><p>Kết nối trợ lý AI với phần mềm, dữ liệu và quy trình qua MCP/API. Endpoint, quyền truy cập và module được xác nhận theo từng dự án; danh mục TORITECH MCP chưa mở công khai.</p></article>
+  <article class="card"><span class="eyebrow">02 · AI Vision / VMS</span><h3>Phân tích video và điều hành</h3><p>Phân tích video, phát hiện sự kiện, cảnh báo và báo cáo. Thiết bị, chức năng, nguồn dữ liệu và chỉ tiêu vận hành được xác định theo phạm vi dự án.</p></article>
+  <article class="card"><span class="eyebrow">03 · Mobility Platforms</span><h3>TTDK và TAMOVE</h3><p>Nền tảng đang vận hành phục vụ đặt lịch và dịch vụ liên quan đến phương tiện. Kênh thanh toán, thông báo và kết nối đối tác phụ thuộc thỏa thuận từng dịch vụ.</p></article>
+</div>
+<div class="card" style="margin-top:18px"><b>Lớp quản trị xuyên suốt</b><p>Phân quyền, quyền sở hữu dữ liệu, nhật ký, vị trí lưu trữ, nhà cung cấp phụ, thời hạn lưu và SLA/DPA được xác định theo từng triển khai; không mặc định giống nhau cho mọi sản phẩm.</p></div>
+</div></section>
 <section><div class="wrap"><div class="prose" style="max-width:none">
 <h2>1. Thông tin pháp nhân</h2>{entity_table()}
 <h2>2. Danh mục sản phẩm</h2><table><thead><tr><th>Sản phẩm</th><th>Chức năng chính</th><th>Đối tượng</th></tr></thead><tbody>{prod}</tbody></table>
