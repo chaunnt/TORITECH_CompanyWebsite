@@ -76,7 +76,32 @@ For a document that must not be published, use `--doc` so it is recorded in `ski
 - `tools/build.py` calls the latest-post generator when rebuilding the homepage. `tools/tin_moi.py` can refresh the marked latest-post block separately, but it is not a substitute for the full build after adding a page.
 - Keep dates in `YYYY-MM-DD` format. Do not backdate content to make it appear more recent.
 
-## 5. Editorial and factual guardrails
+## 5. Article/page template
+
+Use this structure for a new project story or technical article. Omit sections that do not apply; never fill gaps with invented claims.
+
+1. **Title:** customer problem or outcome, not internal project jargon.
+2. **Meta description:** one sentence describing who the page helps and what it explains.
+3. **H1:** one clear customer-facing heading.
+4. **Summary:** 2–3 sentences stating the problem, proposed/operating solution and status.
+5. **Context:** the customer/operational problem and why it matters.
+6. **How it works:** numbered steps or a simple workflow/architecture diagram.
+7. **Status and scope:** explicitly state operating, pilot, demo, prototype or proposal; identify dependencies and exclusions.
+8. **Evidence:** source links, measured results, date, sample size and measurement method. Label operator-reported or illustrative data.
+9. **Data and trust:** data categories, controller/processor boundary, access, retention and third-party dependencies only where verified.
+10. **Outcome and limitations:** what is improved, what is not yet measured, and what remains project-specific.
+11. **CTA:** one relevant next action with a working internal destination.
+12. **FAQ and related pages:** 3–5 real questions and 2–4 relevant internal links.
+
+### Update cadence
+
+- Check product/service status and broken links monthly.
+- Review project descriptions, evidence dates and screenshots quarterly.
+- Update legal, privacy, security and SLA wording immediately after an approved policy or contract change.
+- Recheck pricing and partner/integration status before every publication.
+- Do not silently change the publication date to make old content appear new.
+
+## 6. Editorial and factual guardrails
 
 - **MCP:** the TORITECH public module catalogue is not open for public connection. The NOVARIACE MCP endpoint is a separate service with OAuth; never present its endpoint or credentials as a TORITECH public endpoint or setup guide.
 - **MoMo/ZaloPay:** describe as integration directions unless a signed partnership and approved wording are available.
@@ -89,7 +114,7 @@ For a document that must not be published, use `--doc` so it is recorded in `ski
 - Use “vi phạm giao thông” rather than the retired term “phạt nguội” in new public copy.
 - Do not use “Xuất MP4”. The old `showcase/` routes are redirects; publish new work under `du-an/`.
 
-## 6. Page QA before opening a PR
+## 7. Page QA before opening a PR
 
 - [ ] One clear H1; title and meta description describe the customer task/outcome.
 - [ ] Claims are sourced; operating/demo/proposal status is explicit.
@@ -103,7 +128,7 @@ For a document that must not be published, use `--doc` so it is recorded in `ski
 
 The release CI currently builds 25 pages. A green build does not replace factual, legal or production verification.
 
-## 7. Release status at handoff preparation
+## 8. Release status at handoff preparation
 
 - PR #87 is open and unmerged.
 - Latest build-check #108 passed with no blocking errors and no whole-site generated-output drift warnings.
