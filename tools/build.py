@@ -332,33 +332,41 @@ SC = {
 
 def p_index():
     domains = '''<div class="grid g3">
-<article class="pillar reveal" style="--acc:#0891b2"><span class="eyebrow">Lĩnh vực 1</span><h3>Dịch vụ công</h3>
-<p style="margin:0">Trợ lý AI tra cứu, tải giấy tờ trên cổng dịch vụ công và ứng dụng của người dân, doanh nghiệp, sau khi người dùng tự liên kết tài khoản.</p>
-<ul class="check"><li><a href="du-an/dvc-dvcbaohiemxahoi.html">Tra cứu, tải thông báo C12 bảo hiểm xã hội</a></li><li><a href="du-an/tra-cuu-giay-to-xe-va-giay-phep-lai-xe-bang-tro-ly-ai.html">Tra cứu giấy tờ xe và giấy phép lái xe</a></li><li><a href="du-an/doc-giay-chung-nhan-dang-kiem-phu-hieu-xe-tu-ma-qr-bang-tro-ly-ai.html">Đọc giấy chứng nhận đăng kiểm, phù hiệu xe từ mã QR</a></li></ul></article>
-<article class="pillar reveal" style="--acc:#0d9488"><span class="eyebrow">Lĩnh vực 2</span><h3>Phần mềm quản trị doanh nghiệp</h3>
-<p style="margin:0">Trợ lý AI đọc số liệu kế toán, email và hệ thống nội bộ theo quyền được cấp; thao tác gửi hoặc ghi dữ liệu cần người dùng xác nhận.</p>
-<ul class="check"><li><a href="du-an/dvc-misaketoan.html">Hỏi số liệu tổng quan tài chính trên phần mềm kế toán MISA</a></li><li><a href="du-an/dvc-office365email.html">Đọc, lọc và soạn email Microsoft 365 doanh nghiệp</a></li><li><a href="ket-noi-ai-voi-phan-mem-va-du-lieu-mcp.html#doanh-nghiep">Kết nối AI với ERP, CRM, kho vận (theo dự án)</a></li></ul></article>
-<article class="pillar reveal" style="--acc:#7c3aed"><span class="eyebrow">Lĩnh vực 3</span><h3>Công cụ cho SME vận hành kinh doanh</h3>
-<p style="margin:0">Chủ cửa hàng, nhân viên chăm sóc khách hàng nhờ trợ lý AI soạn nội dung, tra cứu kênh nhắn tin, bớt việc lặp lại hằng ngày.</p>
-<ul class="check"><li><a href="du-an/dvc-gptcontentwriter-soan-bai-dang-theo-nganh-bang-tro-ly-ai.html">Soạn bản nháp bài đăng theo ngành, người phụ trách duyệt</a></li><li><a href="du-an/dvc-portalvmg.html">Tra cứu số dư, lịch sử tin nhắn SMS</a></li><li><a href="toritech-mcp-huong-dan-ket-noi-tro-ly-ai-va-danh-sach-module.html">Xem danh sách module TORITECH MCP</a></li></ul></article></div>'''
+<article class="pillar reveal" style="--acc:#0891b2"><span class="eyebrow">Thị trường 1</span><h3>Dịch vụ công</h3>
+<p style="margin:0">Mô hình AI hỗ trợ tra cứu, chuẩn bị hồ sơ, điều phối và thông báo theo căn cứ, quyền truy cập và phê duyệt của cơ quan có thẩm quyền.</p>
+<ul class="check"><li><a href="ai-cho-dich-vu-cong.html">Xem năng lực AI cho dịch vụ công</a></li><li><a href="du-an/dvc-connector-ai.html">Bản demo DVC Connector</a></li><li><a href="du-an/van-thu-so-vi-pham-giao-thong.html">Mô hình văn thư số</a></li></ul></article>
+<article class="pillar reveal" style="--acc:#0d9488"><span class="eyebrow">Thị trường 2</span><h3>Hệ thống doanh nghiệp</h3>
+<p style="margin:0">Kết nối AI với ERP, CRM, kế toán, email và dữ liệu nội bộ theo tenant, vai trò và quyền được phê duyệt.</p>
+<ul class="check"><li><a href="ai-cho-he-thong-doanh-nghiep.html">Xem năng lực AI cho hệ thống doanh nghiệp</a></li><li><a href="du-an/dvc-misaketoan.html">Bản demo MISA Kế toán</a></li><li><a href="du-an/dvc-office365email.html">Bản demo Microsoft 365 Email</a></li></ul></article>
+<article class="pillar reveal" style="--acc:#7c3aed"><span class="eyebrow">Thị trường 3</span><h3>SME Business Operations</h3>
+<p style="margin:0">Hỗ trợ tác vụ vận hành như chuẩn bị nội dung, tổng hợp dữ liệu, chăm sóc khách hàng và nhắc lịch; nhân viên kiểm tra trước khi thực hiện.</p>
+<ul class="check"><li><a href="ai-cho-doanh-nghiep-vua-va-nho.html">Xem năng lực AI cho SME</a></li><li><a href="du-an/tro-ly-ai-thue-ho-kinh-doanh.html">Mô hình trợ lý thuế hộ kinh doanh</a></li><li><a href="du-an/dvc-gptcontentwriter-soan-bai-dang-theo-nganh-bang-tro-ly-ai.html">Bản demo soạn nội dung</a></li></ul></article></div>'''
 
     how = "".join(f'<div class="card reveal"><div class="num">{i+1}</div><h3>{t}</h3><p>{d}</p></div>' for i, (t, d) in enumerate([
         ("Bạn hỏi bằng lời thường", "Trong trợ lý AI đang dùng, ví dụ: \u201ctháng này công ty đóng bảo hiểm xã hội bao nhiêu?\u201d hoặc \u201cxe nào của tôi sắp hết hạn đăng kiểm?\u201d."),
-        ("Trợ lý gọi đúng công cụ", "Qua MCP, trợ lý chỉ thấy các công cụ và dữ liệu đã được bật cho tài khoản của bạn, không thấy toàn bộ hệ thống."),
-        ("Bạn giữ quyền quyết định", "Bạn tự nhập tài khoản trên biểu mẫu liên kết, không gửi mật khẩu trong cuộc trò chuyện. Thao tác gửi, ghi hoặc phát sinh chi phí cần bạn xác nhận."),
+        ("Trợ lý gọi đúng công cụ", "Trong một triển khai đã được kích hoạt, trợ lý chỉ có thể gọi các công cụ và dữ liệu đã được cấp quyền; TORITECH MCP hiện chưa mở kết nối công khai."),
+        ("Bạn giữ quyền quyết định", "Cơ chế liên kết tài khoản phải theo phương thức xác thực được phê duyệt; không gửi mật khẩu, OTP hoặc secret key trong cuộc trò chuyện. Thao tác có tác động cần bước xác nhận theo cấu hình."),
         ("Kết quả và truy vết", "Trợ lý trả lời trong cuộc trò chuyện; phạm vi sự kiện được ghi nhận và thời hạn lưu nhật ký phụ thuộc cấu hình triển khai, được xác nhận trong hồ sơ dịch vụ. Khi hệ thống nguồn lỗi, trợ lý cần báo lại thay vì suy đoán."),
     ]))
 
     capabilities = '''<div class="grid g3">
-<article class="pillar reveal" style="--acc:#7c3aed"><div class="ico">''' + I["ai"] + '''</div><span class="eyebrow">Kết nối AI</span><h3>TORITECH MCP – kết nối trợ lý AI với phần mềm</h3>
-<ul><li>Module kết nối cho dịch vụ công, kế toán, email, nhắn tin và nhiều hệ thống khác</li><li>Danh mục module và ví dụ tích hợp cho các trợ lý AI hỗ trợ MCP; khả năng tương thích được xác nhận theo từng ứng dụng, phiên bản và triển khai</li><li>Hiện chỉ có tài liệu và danh mục tham khảo; dịch vụ chưa mở kết nối công khai, chưa cấp mã kết nối mới</li></ul>
-<a class="more" href="toritech-mcp-huong-dan-ket-noi-tro-ly-ai-va-danh-sach-module.html">Cài đặt và danh sách module →</a></article>
-<article class="pillar reveal" style="--acc:#0d9488"><div class="ico">''' + I["cal"] + '''</div><span class="eyebrow">Đang vận hành</span><h3>Nền tảng đặt lịch và điều phối dịch vụ</h3>
-<ul><li>Vận hành TTDK – Đặt lịch đăng kiểm, kết nối nhiều trung tâm đăng kiểm trên cả nước</li><li>Đặt lịch đa kênh trên một bộ đếm chỗ chung, nhắc hẹn, thanh toán, đối soát</li><li>Hướng mở rộng (đề xuất): kết nối để trợ lý AI tra cứu lịch, hỗ trợ khách hàng</li></ul>
-<a class="more" href="dat-lich.html">Tìm hiểu nền tảng đặt lịch →</a></article>
-<article class="pillar reveal" style="--acc:#0891b2"><div class="ico">''' + I["eye"] + '''</div><span class="eyebrow">Thị giác máy tính</span><h3>Camera AI và quản lý video tập trung (VMS)</h3>
-<ul><li>Nhận dạng phương tiện, biển số trên luồng video từ camera IP, đầu ghi sẵn có (ONVIF/RTSP)</li><li>Giám sát tập trung, phân quyền theo đơn vị, tìm lại sự kiện theo biển số, thời gian</li><li>Sự kiện từ camera có thể trở thành dữ liệu để trợ lý AI tổng hợp, theo quyền được cấp</li></ul>
-<a class="more" href="ai-vision-vms.html">Tìm hiểu camera AI &amp; VMS →</a></article></div>'''
+<article class="pillar reveal" style="--acc:#7c3aed"><div class="ico">''' + I["ai"] + '''</div><span class="eyebrow">Trụ cột 1</span><h3>AI Integration &amp; MCP</h3>
+<p>Kết nối trợ lý AI với phần mềm, dữ liệu và công cụ qua MCP, API và connector theo quyền được cấp.</p>
+<ul><li>Thiết kế tích hợp theo hệ thống nguồn và vai trò</li><li>Danh mục module TORITECH MCP hiện chỉ là tài liệu tham khảo</li><li>Dịch vụ MCP chưa mở kết nối công khai, chưa cấp mã mới</li></ul>
+<a class="more" href="ket-noi-ai-voi-phan-mem-va-du-lieu-mcp.html">Xem năng lực AI Integration &amp; MCP →</a></article>
+<article class="pillar reveal" style="--acc:#0d9488"><div class="ico">''' + I["cal"] + '''</div><span class="eyebrow">Trụ cột 2</span><h3>AI Agent &amp; Workflow Automation</h3>
+<p>Thiết kế workflow nhiều bước, sử dụng công cụ có giới hạn, có xác minh kết quả và chuyển ngoại lệ tới con người.</p>
+<ul><li>Phân rã tác vụ và điều phối công cụ</li><li>Phê duyệt thao tác có tác động</li><li>Đo lường chất lượng và chi phí theo quy trình</li></ul>
+<a class="more" href="ai-agent-workflow-automation.html">Xem năng lực AI Agent &amp; Workflow →</a></article>
+<article class="pillar reveal" style="--acc:#0891b2"><div class="ico">''' + I["eye"] + '''</div><span class="eyebrow">Trụ cột 3</span><h3>Enterprise AI Architecture, Security &amp; Governance</h3>
+<p>Thiết kế ranh giới hệ thống, luồng dữ liệu, quyền truy cập và trách nhiệm giữa khách hàng, TORITECH và nhà cung cấp AI.</p>
+<ul><li>Kiến trúc dữ liệu và kết nối</li><li>Quản trị quyền, nhật ký và phê duyệt</li><li>DPA, SLA và hồ sơ triển khai theo từng dịch vụ</li></ul>
+<a class="more" href="kien-truc-bao-mat-quan-tri-ai-doanh-nghiep.html">Xem kiến trúc, bảo mật &amp; quản trị →</a></article></div>'''
+
+    supporting = '''<div class="grid g2">
+<article class="card reveal"><span class="eyebrow">Nền tảng bổ trợ · đang vận hành</span><h3>TTDK – Booking &amp; Orchestration</h3><p>Nền tảng đặt lịch đăng kiểm của doanh nghiệp; có thể là một miền nghiệp vụ để khảo sát các workflow hỗ trợ khách hàng và điều phối lịch.</p><a href="dat-lich.html">Tìm hiểu nền tảng đặt lịch →</a></article>
+<article class="card reveal"><span class="eyebrow">Nền tảng bổ trợ · theo dự án</span><h3>AI Camera Vision &amp; VMS</h3><p>Năng lực thị giác máy tính và quản lý video; dữ liệu, thời hạn lưu, phân quyền và phương án vận hành được xác định riêng theo dự án.</p><a href="ai-vision-vms.html">Tìm hiểu AI Vision &amp; VMS →</a></article>
+</div>'''
 
     scenes = "".join([
         scene_block("mcp", "giai-phap-mcp", "Bớt việc mở từng cổng, chép từng con số",
@@ -416,7 +424,8 @@ def p_index():
 
 {tin_moi.khoi_tin(PUBLIC, CATS)}
 
-<section id="nang-luc"><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">Năng lực nền tảng</span><h2>Những hệ thống TORITECH đã xây dựng</h2><p class="lead">Kết nối AI là trọng tâm hiện nay. Nền tảng đặt lịch và camera AI là hệ thống đã làm, nay có thể trở thành nguồn dữ liệu, công cụ để trợ lý AI làm việc cùng.</p></div>{capabilities}</div></section>
+<section id="nang-luc"><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">Ba trụ cột chiến lược</span><h2>Năng lực Enterprise AI Integration &amp; Automation</h2><p class="lead">Ba trụ cột định hình cách TORITECH kết nối, điều phối và quản trị AI trong hệ thống nghiệp vụ.</p></div>{capabilities}</div></section>
+<section id="nen-tang-bo-tro" style="padding-top:0"><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">Nền tảng bổ trợ</span><h2>Các miền năng lực ứng dụng</h2></div>{supporting}</div></section>
 
 <section class="dark" id="van-de-giai-phap"><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">Vấn đề → Giải pháp</span><h2>Bốn bài toán thực tế và cách TORITECH tiếp cận</h2><p class="lead">Mỗi khối nêu vấn đề đang gặp, giải pháp tương ứng và ai là người quyết định.</p></div>
 <div class="stack">{scenes}</div></div></section>
