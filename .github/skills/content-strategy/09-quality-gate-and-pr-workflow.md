@@ -91,7 +91,15 @@ Block release for:
 - Missing baseline/final scorecards where required.
 - Build/workflow failure.
 
-## 8. Review and merge
+## 8. Security-claim review boundary
+For any security/privacy statement about AI or MCP, identify the component owner and evidence:
+- TORITECH-controlled MCP components and the exact deployment scope.
+- Customer-side configuration and responsibilities.
+- Third-party AI/model-provider processing and its own terms/settings.
+
+A TORITECH statement must not be worded as a guarantee about third-party model-provider storage, retention, training or internal security controls. Block publication of blanket claims unless architecture and operational evidence support the exact scope.
+
+## 9. Review and merge
 
 - AUREN prepares the implementation and opens the PR for Founder review.
 - Claude supplies article drafts only; AUREN integrates approved copy into the site and handles review comments/technical fixes.
