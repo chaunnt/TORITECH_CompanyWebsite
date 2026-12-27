@@ -66,7 +66,7 @@ Claude is article-writer only: receives approved briefs and returns drafts with 
 
 ## 6. Release and handoff checklist
 
-- [ ] Founder/technical owner confirms status of https://novariace.toritech.vn/MCP.
+- [x] Founder confirmed 27/12/2026: https://novariace.toritech.vn/MCP is active and OAuth is available; website copy must distinguish it from the inactive TORITECH module catalog.
 - [ ] Source generators corrected; generated HTML regenerated.
 - [ ] Build-check workflow green.
 - [ ] Broken benchmark link resolved.
