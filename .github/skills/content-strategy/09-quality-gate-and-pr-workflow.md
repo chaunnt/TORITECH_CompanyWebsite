@@ -2,17 +2,20 @@
 
 ## 1. Roles
 
+**AUREN (ChatGPT)**
+- Owns repository and website audits, baseline/final scorecards, content strategy, page taxonomy, URL/content architecture, SEO/GEO/AIO and editorial planning.
+- Prepares approved article briefs and the editorial backlog.
+- Reviews Claude's article drafts for evidence, factual accuracy, legal/privacy context, brand voice, SEO intent and internal links.
+- Handles technical/site changes, metadata, navigation, structured data, build coordination and PR preparation.
+- Reports unavailable checks and unresolved Founder inputs.
+
 **Claude**
-- Reads all shared skills and this strategy package.
-- Audits the current page, source files and evidence.
-- Prepares briefs and issues.
-- Researches, drafts and implements approved changes.
-- Runs available checks and reports unavailable checks.
-- Opens a PR and supplies baseline/final scorecards where required.
-- Does not merge or publish.
+- Writing specialist only. Receives an approved brief and researches/writes/revises the requested article body.
+- Does not independently audit the website, set strategy, choose page architecture/URLs, modify site templates/navigation/technical metadata, change sitemap/robots/llms.txt, run deployment, open/merge PRs or publish.
+- Flags missing evidence or unclear claims to AUREN instead of inventing details.
 
 **Founder**
-- Approves strategy changes, claims requiring internal confirmation, new public pages, URL changes, sensitive examples, status labels and PR merge.
+- Approves strategic changes, sensitive claims, new public pages, URL changes and final PR merge.
 - Reviews the final diff and evidence.
 - Merges only after release gates pass.
 
@@ -88,10 +91,18 @@ Block release for:
 - Missing baseline/final scorecards where required.
 - Build/workflow failure.
 
-## 8. Review and merge
+## 8. Security-claim review boundary
+For any security/privacy statement about AI or MCP, identify the component owner and evidence:
+- TORITECH-controlled MCP components and the exact deployment scope.
+- Customer-side configuration and responsibilities.
+- Third-party AI/model-provider processing and its own terms/settings.
 
-- Claude opens the PR and requests Founder review.
-- Claude may address review comments and push follow-up commits.
-- Claude must not merge, push directly to main, deploy or publish as part of this strategy workflow.
+A TORITECH statement must not be worded as a guarantee about third-party model-provider storage, retention, training or internal security controls. Block publication of blanket claims unless architecture and operational evidence support the exact scope.
+
+## 9. Review and merge
+
+- AUREN prepares the implementation and opens the PR for Founder review.
+- Claude supplies article drafts only; AUREN integrates approved copy into the site and handles review comments/technical fixes.
+- Claude must not independently open PRs, push code, merge, deploy or publish.
 - Founder approval is required before merge.
 - After merge, verify the deployed URL, sitemap, canonical, links and page rendering where tools permit.

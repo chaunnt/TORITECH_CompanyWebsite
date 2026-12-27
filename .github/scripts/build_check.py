@@ -3,7 +3,7 @@
 
 Lỗi (job đỏ):
   1. File trong PR khác với bản build.py sinh ra  -> PR chưa chạy build hoặc sửa tay phần do script làm.
-  2. Trang du-an/*.html trong PR thiếu marker <!-- toritech:meta|top|foot -->.
+  2. Trang du-an/*.html trong PR thiếu marker <!-- toritech:meta|top|foot --> (trừ redirect noindex có canonical/refresh).
   3. Dòng .html PR thêm/sửa có từ cấm ("phạt nguội", "Xuất MP4", "showcase" ngoài thư mục showcase/).
 Cảnh báo (không chặn):
   - projects.json đổi nhưng trang danh sách / llms.txt / sitemap.xml chưa được commit theo build.
@@ -40,9 +40,16 @@ for f in pr_files:
     except subprocess.CalledProcessError:
         continue
     if f.startswith("du-an/"):
-        miss = [k for k in ("meta", "top", "foot") if f"<!-- toritech:{k} -->" not in html]
-        if miss:
-            errors.append(f"`{f}`: thiếu marker toritech:{', toritech:'.join(miss)} (không xoá/viết tay phần do build chèn).")
+        # Legacy noindex redirect stubs intentionally contain no generated page sections.
+        is_redirect_stub = (
+            'name="robots" content="noindex"' in html
+            and 'http-equiv="refresh"' in html
+            and "location.replace(" in html
+        )
+        if not is_redirect_stub:
+            miss = [k for k in ("meta", "top", "foot") if f"<!-- toritech:{k} -->" not in html]
+            if miss:
+                errors.append(f"`{f}`: thiếu marker toritech:{', toritech:'.join(miss)} (không xoá/viết tay phần do build chèn).")
     added = "\n".join(l[1:] for l in git("diff", "-U0", f"origin/{BASE}...HEAD", "--", f).split("\n")
                       if l.startswith("+") and not l.startswith("+++"))
     text = re.sub(r"<[^>]+>", " ", added)  # chỉ xét dòng PR thêm/sửa, không chặn lỗi cũ của trang khác
