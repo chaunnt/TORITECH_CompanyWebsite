@@ -200,7 +200,7 @@ const FLOWS=[
  {id:4,color:'#a78bfa',title:'Ùn tắc đăng ký kiểm định',sub:'Trạm quá tải, xe xếp hàng',chip:'Ùn tắc đăng ký kiểm định'},
  {id:5,color:'#fb923c',title:'Kẹt xe trên đường',sub:'Tốc độ dòng xe giảm mạnh',chip:'Kẹt xe trên đường'},
  {id:6,color:'#f472b6',title:'Tai nạn giao thông',sub:'Sự cố, phong toả làn',chip:'Tai nạn giao thông'},
- {id:7,color:'#22d3ee',title:'Vi phạm – camera AI',sub:'Phát hiện vượt đèn, phạt nguội',chip:'Vi phạm qua camera AI'},
+ {id:7,color:'#22d3ee',title:'Vi phạm – camera AI',sub:'Phát hiện vượt đèn, thông tin vi phạm giao thông',chip:'Vi phạm qua camera AI'},
 ];
 const AG_COLOR='#93c5fd';
 
@@ -512,7 +512,7 @@ function makeNews(id){switch(id){
  case 4:return `Trạm đăng kiểm ${st()} quá tải: ${rnd(25,60)} xe chờ, ~${rnd(60,140)} phút; gợi ý trạm thay thế còn chỗ`;
  case 5:return `Ùn tắc đường ${pick(STREETS)} hướng ${pick(['trung tâm','sân bay','cảng','ngoại thành'])}, tốc độ TB ${rnd(5,14)} km/h`;
  case 6:return `Tai nạn giữa ${pick(['2 ô tô','ô tô và xe máy','xe tải và xe máy'])} tại ${pick(NODES)}, phong toả 1 làn, đề nghị đi đường khác`;
- case 7:return `Camera AI ghi nhận ${rnd(8,40)} trường hợp ${pick(['vượt đèn đỏ','đi sai làn','dừng đỗ sai quy định'])} tại ${pick(NODES)}, đã chuyển phạt nguội`;}}
+ case 7:return `Camera AI ghi nhận ${rnd(8,40)} trường hợp ${pick(['vượt đèn đỏ','đi sai làn','dừng đỗ sai quy định'])} tại ${pick(NODES)}, đã chuyển thông tin vi phạm giao thông`;}}
 const AG_NEWS=[a=>`Đồng bộ ${rnd(400,2400).toLocaleString('vi-VN')} hồ sơ kiểm định từ ${a}`,a=>`Nhận cập nhật dữ liệu điều hành từ ${a}`,a=>`Gửi báo cáo tổng hợp tình hình giao thông tới ${a}`];
 
 function addFeed(color,tag,text,targets){const ul=document.getElementById('feed');const li=document.createElement('li');li.style.borderLeftColor=color;
