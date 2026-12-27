@@ -137,8 +137,8 @@ body[data-mode=old] .newfocus{opacity:.16}
 .pulse{animation:pulse 2.4s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.35}}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Lên chiến dịch chăm sóc khách hàng đa kênh với trợ lý AI, dữ liệu vẫn ở CRM", "description": "Mô hình đề xuất: trợ lý AI lọc tệp khách trên CRM, soạn nội dung, tạo chiến dịch Zalo OA, OTT, SMS, Email ở trạng thái chờ duyệt và tổng hợp báo cáo qua MCP; nhân viên duyệt trước khi gửi.", "inLanguage": "vi", "datePublished": "2026-11-18", "dateModified": "2026-12-26", "url": "https://toritech.vn/du-an/claude-van-hanh-nhan-tin-cskh-mcp.html", "author": {"@type": "Organization", "name": "TORITECH", "url": "https://toritech.vn/"}, "publisher": {"@type": "Organization", "name": "CÔNG TY TNHH TORITECH", "url": "https://toritech.vn/"}, "about": ["Kết nối AI qua MCP", "Chăm sóc khách hàng đa kênh", "CRM", "Bảo vệ dữ liệu khách hàng"], "isPartOf": {"@type": "WebPage", "name": "Dự án MCP & AI Agent", "url": "https://toritech.vn/du-an-mcp-ai-agent.html"}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Trợ lý AI có tự gửi tin cho khách không?", "acceptedAnswer": {"@type": "Answer", "text": "Theo mô hình này thì không. Trợ lý tạo chiến dịch ở trạng thái chờ; nền tảng nhắn tin chỉ gửi sau khi nhân viên duyệt tệp khách, nội dung và lịch gửi."}}, {"@type": "Question", "name": "Danh sách khách hàng có đi qua trợ lý AI không?", "acceptedAnswer": {"@type": "Answer", "text": "Thiết kế đề xuất không chuyển danh sách chi tiết qua trợ lý: CRM lọc và chuyển thẳng sang nền tảng gửi tin. Trợ lý nhận số lượng, mã tệp và số liệu tổng hợp. Mức độ cụ thể phụ thuộc vào cách xây công cụ khi triển khai."}}, {"@type": "Question", "name": "Cần điều kiện gì để triển khai?", "acceptedAnswer": {"@type": "Answer", "text": "CRM và nền tảng nhắn tin cần có API cho các thao tác lọc tệp, tạo chiến dịch, đọc báo cáo; doanh nghiệp cần tài khoản trợ lý AI có hỗ trợ kết nối MCP và quy trình duyệt nội bộ."}}, {"@type": "Question", "name": "Đây là sản phẩm có sẵn hay phải làm riêng?", "acceptedAnswer": {"@type": "Answer", "text": "Đây là mô hình đề xuất. Máy chủ MCP được xây theo hệ thống của từng doanh nghiệp. Các module có sẵn của TORITECH được liệt kê ở trang TORITECH MCP."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Mô hình trợ lý AI chăm sóc khách hàng đa kênh với dữ liệu CRM","description":"Mô hình workflow đề xuất để AI Agent chuẩn bị nội dung chăm sóc khách hàng qua CRM và các kênh liên lạc, có phê duyệt của con người. Chưa phải connector đang hoạt động.","inLanguage":"vi-VN","mainEntityOfPage":{"@type":"WebPage","@id":"https://toritech.vn/du-an/claude-van-hanh-nhan-tin-cskh-mcp.html"},"publisher":{"@type":"Organization","name":"TORITECH","url":"https://toritech.vn/"}}</script>
+
 </head>
 <body data-mode="new">
 <!-- toritech:top -->
@@ -176,164 +176,15 @@ body[data-mode=old] .newfocus{opacity:.16}
 <!-- /toritech:top -->
 <a class="skip" href="#noi-dung">Bỏ qua tới nội dung</a>
 <main id="noi-dung">
-<div class="wrap">
-  <span class="eyebrow">Mô hình đề xuất · Chăm sóc khách hàng đa kênh</span>
-  <h1>Lên chiến dịch chăm sóc khách hàng qua Zalo OA, SMS, Email với trợ lý AI mà <em>không xuất danh sách khách ra file</em></h1>
-  <p class="lead">Dành cho doanh nghiệp đã có CRM và nền tảng gửi tin nhắn đa kênh (Zalo OA, OTT, SMS, Email) nhưng vẫn để nhân viên xuất danh sách khách ra Excel, lọc tay rồi nhập lại vào phần mềm gửi tin. Mô hình này để trợ lý AI <b>lọc tệp khách ngay trên CRM, soạn nội dung theo từng kênh, chuẩn bị chiến dịch và tổng hợp báo cáo</b> qua các công cụ được cấp quyền. Nhân viên duyệt tệp khách, nội dung và lịch gửi trước khi chiến dịch chạy.</p>
-  <p class="lead"><b>Trạng thái:</b> mô hình đề xuất để minh hoạ cách kết nối, chưa phải mô tả một hệ thống đang vận hành cho khách hàng cụ thể. Mức kết nối thực tế phụ thuộc vào API của CRM và nền tảng nhắn tin mà doanh nghiệp đang dùng.</p>
-  <div class="cta-row"><a class="cbtn p" href="../lien-he.html?topic=mcp">Trao đổi triển khai</a><a class="cbtn s" href="../toritech-mcp-huong-dan-ket-noi-tro-ly-ai-va-danh-sach-module.html">Xem các module TORITECH MCP</a></div>
-
-  <div class="controls">
-    <div class="seg" id="seg" role="group" aria-label="Chọn mô hình hiển thị trong cảnh minh hoạ">
-      <button type="button" data-m="old" aria-pressed="false">Mô hình cũ<small>Nhân viên thao tác tay</small></button>
-      <button type="button" data-m="new" class="on" aria-pressed="true">Mô hình đề xuất<small>Trợ lý AI qua MCP, người duyệt</small></button>
-    </div>
-    <button type="button" class="btn" id="play">Tạm dừng</button>
-  </div>
-
-  <div class="main">
-    <figure class="card stage">
-      <div class="modetag" id="modetag">MÔ HÌNH ĐỀ XUẤT · TRỢ LÝ AI + MCP</div>
-      <svg id="scene" viewBox="60 40 880 580" role="img" aria-label="Cảnh minh hoạ 2.5D: CRM, nền tảng nhắn tin, máy chủ MCP, trợ lý AI và nhân viên vận hành. Nội dung cảnh được giải thích bằng chữ ở mục Quy trình bên dưới."></svg>
-      <figcaption class="caption">
-        <div class="num" id="capNum">1</div>
-        <div>
-          <div class="t" id="capT">Trợ lý AI lọc tệp khách trên CRM qua MCP</div>
-          <div class="n" id="capN">Trợ lý gửi tiêu chí lọc và nhận về số lượng, mã tệp; không tải toàn bộ danh sách.</div>
-        </div>
-      </figcaption>
-    </figure>
-
-    <aside class="card side" aria-label="Quy trình trong cảnh minh hoạ">
-      <p class="sidettl"><b>Quy trình 4 bước</b></p>
-      <ol class="steps" id="steps">
-        <li><span class="k">1</span><span class="d">Trợ lý AI lập kế hoạch, lọc tệp khách trên CRM qua MCP</span></li>
-        <li><span class="k">2</span><span class="d">Trợ lý soạn nội dung từng kênh, tạo chiến dịch ở trạng thái chờ duyệt</span></li>
-        <li><span class="k">3</span><span class="d">Nhân viên duyệt, nền tảng nhắn tin gửi Zalo OA, OTT, SMS, Email</span></li>
-        <li><span class="k">4</span><span class="d">Trợ lý tổng hợp báo cáo; nhân viên đánh giá và duyệt kế hoạch kế tiếp</span></li>
-      </ol>
-      <div class="summary" id="summary"><b>Mô hình đề xuất:</b> trợ lý AI chuẩn bị bước 1, 2 và 4; nhân viên duyệt trước khi gửi và quyết định kế hoạch.</div>
-      <div class="legend" aria-hidden="true">
-        <span><i style="background:#a78bfa;transform:rotate(45deg) scale(.8)"></i>Lệnh MCP</span>
-        <span><i style="background:#ddd6fe"></i>Kết quả tổng hợp</span>
-        <span><i style="background:#34d399"></i>Dữ liệu khách (nội bộ)</span>
-        <span><i style="background:#fb923c"></i>Dữ liệu xuất tay</span>
-        <span><i style="background:#60a5fa"></i>Báo cáo</span>
-        <span><i style="background:#ef4444"></i>Rò rỉ / bị chặn</span>
-      </div>
-    </aside>
-  </div>
-  <p class="note">Cảnh minh hoạ mô hình, dữ liệu giả lập. Mọi thông tin trong cảnh đều có bằng chữ ở các mục dưới đây.</p>
-
-  <section class="sec" id="van-de">
-    <h2>Vấn đề: chiến dịch nào cũng bắt đầu bằng một file Excel</h2>
-    <p>Ở nhiều doanh nghiệp, nền tảng gửi tin đã tự động phần gửi. Phần còn lại vẫn làm tay: nhân viên vào CRM xuất danh sách khách, lọc theo điều kiện trên máy cá nhân, soạn tin cho từng kênh, nhập danh sách vào phần mềm gửi tin, rồi sau đó đọc báo cáo và tự rút kết luận.</p>
-    <p>Cách làm này có ba cái giá. Chậm và dễ sai: lọc nhầm điều kiện, sót hoặc trùng khách, sai định dạng số điện thoại. Lộ dữ liệu: mỗi file xuất ra là một bản sao danh sách khách hàng nằm ngoài CRM, có thể đi qua USB, email hay ứng dụng nhắn tin cá nhân. Báo cáo bị động: kết quả chiến dịch chỉ được xem khi có người hỏi.</p>
-    <p>Một cách "nhanh" khác là dán cả danh sách khách vào một công cụ AI để nhờ lọc và soạn tin. Cách đó đưa dữ liệu cá nhân ra khỏi hệ thống của doanh nghiệp, và với danh sách lớn còn dễ vượt giới hạn ngữ cảnh của mô hình.</p>
-  </section>
-
-  <section class="sec" id="giai-phap">
-    <h2>Giải pháp: trợ lý AI gọi công cụ, dữ liệu khách ở lại CRM</h2>
-    <p>TORITECH đề xuất xây máy chủ <b>MCP – Kết nối AI với công cụ, dữ liệu và ứng dụng</b> nối với CRM và nền tảng nhắn tin của doanh nghiệp. MCP giúp AI kết nối với phần mềm, dữ liệu và công cụ bên ngoài để thực hiện các tác vụ theo quyền được cấp. Trợ lý AI (ví dụ Claude, ứng dụng có hỗ trợ kết nối MCP) không nhận cả danh sách khách; nó gọi một số công cụ được thiết kế riêng và nhận về kết quả tổng hợp.</p>
-    <div class="cards">
-      <div class="c"><h3>Lọc tệp khách theo tiêu chí</h3><p>Trợ lý gửi điều kiện (ví dụ khách mua trong 6 tháng, chưa quay lại); CRM lọc, loại khách đã từ chối nhận tin hoặc chưa đồng ý, rồi trả về số lượng cùng mã tệp. Máy chủ MCP có thể được cấu hình để che tên, số điện thoại trong mẫu kết quả.</p></div>
-      <div class="c"><h3>Soạn nội dung theo kênh</h3><p>Trợ lý soạn bản tin phù hợp độ dài và cách trình bày của Zalo OA, SMS, Email. Nhân viên sửa và duyệt nội dung.</p></div>
-      <div class="c"><h3>Tạo chiến dịch chờ duyệt</h3><p>Trợ lý gắn mã tệp và nội dung vào chiến dịch trên nền tảng nhắn tin ở trạng thái chờ. Danh sách đi thẳng từ CRM sang nền tảng gửi trong hạ tầng của doanh nghiệp, không qua trợ lý.</p></div>
-      <div class="c"><h3>Tổng hợp báo cáo và đề xuất</h3><p>Trợ lý đọc số tin đã gửi, đã đọc, phản hồi, tóm tắt kết quả và đề xuất kế hoạch kế tiếp để nhân viên quyết định.</p></div>
-    </div>
-    <p>Không phải công cụ nào cũng có sẵn: các thao tác trên chỉ dùng được khi CRM và nền tảng nhắn tin có API tương ứng và được tích hợp vào máy chủ MCP. Mỗi công cụ chỉ làm đúng việc đã được lập trình và phân quyền.</p>
-  </section>
-
-  <section class="sec" id="quy-trinh">
-    <h2>Quy trình: ai làm bước nào</h2>
-    <h3>Mô hình cũ</h3>
-    <ol class="flow">
-      <li><span class="who u">Nhân viên</span>Lập kế hoạch, xuất danh sách từ CRM ra Excel, lọc tay, soạn tin.</li>
-      <li><span class="who u">Nhân viên</span>Nhập danh sách và nội dung vào phần mềm nhắn tin.</li>
-      <li><span class="who s">Hệ thống</span>Nền tảng nhắn tin gửi Zalo OA, OTT, SMS, Email (phần này đã tự động sẵn).</li>
-      <li><span class="who u">Nhân viên</span>Đọc báo cáo, đánh giá, lập kế hoạch mới.</li>
-    </ol>
-    <h3>Mô hình đề xuất</h3>
-    <ol class="flow">
-      <li><span class="who a">Trợ lý AI</span>Nhận yêu cầu bằng lời, lập kế hoạch, gọi công cụ lọc tệp trên CRM và báo lại số lượng khách phù hợp.</li>
-      <li><span class="who a">Trợ lý AI</span>Soạn nội dung từng kênh, tạo chiến dịch ở trạng thái chờ duyệt.</li>
-      <li><span class="who u">Nhân viên</span>Kiểm tra tệp khách, nội dung, kênh và lịch gửi rồi bấm duyệt; chỉ sau đó nền tảng nhắn tin mới gửi.</li>
-      <li><span class="who a">Trợ lý AI</span>Theo dõi tiến độ, tổng hợp báo cáo khi được yêu cầu hoặc theo lịch (cần nền tảng AI có tính năng chạy định kỳ và gói sử dụng cho phép); <span class="who u">Nhân viên</span>đánh giá và duyệt kế hoạch kế tiếp.</li>
-    </ol>
-    <h3>Khi có lỗi</h3>
-    <p>Nếu công cụ lọc trả về số lượng bất thường (quá ít, quá nhiều) hoặc lỗi kết nối, trợ lý báo lại và dừng, không tạo chiến dịch. Nếu nền tảng nhắn tin báo tin gửi lỗi (số không hợp lệ, hết hạn mức), trợ lý tổng hợp lỗi trong báo cáo để nhân viên quyết định gửi lại hay bỏ qua; việc gửi lại vẫn cần duyệt. Quyền của trợ lý có thể thu hồi bất cứ lúc nào bằng cách vô hiệu khoá kết nối.</p>
-  </section>
-
-  <section class="sec" id="du-lieu">
-    <h2>Dữ liệu đi qua đâu</h2>
-    <ol class="dflow" aria-label="Sơ đồ đường đi dữ liệu, giải thích bằng chữ ở đoạn ngay dưới">
-      <li><b>Nhân viên</b><span>giao việc, duyệt chiến dịch</span></li>
-      <li><b>Trợ lý AI</b><span>nhận lệnh và kết quả tổng hợp</span></li>
-      <li><b>Máy chủ MCP</b><span>kiểm quyền, ghi nhật ký từng lệnh</span></li>
-      <li><b>CRM và nền tảng nhắn tin</b><span>giữ danh sách khách, gửi tin</span></li>
-    </ol>
-    <p>Danh sách khách hàng chi tiết nằm ở CRM và được chuyển sang nền tảng gửi tin trong hạ tầng của doanh nghiệp. Những gì đi qua trợ lý AI là yêu cầu của nhân viên, tiêu chí lọc, nội dung tin, số lượng và số liệu báo cáo; các nội dung này được lưu trong lịch sử hội thoại theo chính sách của nhà cung cấp trợ lý. Mức che dữ liệu trong kết quả, thời gian lưu nhật ký và nơi đặt máy chủ MCP được thống nhất khi thiết kế triển khai. MCP là giao thức kết nối, bản thân nó không bảo đảm an toàn; an toàn phụ thuộc vào cách xây công cụ, phân quyền và cấu hình.</p>
-  </section>
-
-  <section class="sec" id="loi-ich">
-    <h2>Lợi ích theo vai trò</h2>
-    <div class="cards">
-      <div class="c"><h3>Nhân viên chăm sóc khách hàng</h3><p>Bớt các bước xuất file, lọc tay và nhập lại; dành thời gian cho việc duyệt nội dung và xử lý phản hồi của khách.</p></div>
-      <div class="c"><h3>Quản lý</h3><p>Nhận báo cáo tóm tắt khi cần, hoặc theo lịch nếu nền tảng AI hỗ trợ chạy định kỳ; mỗi chiến dịch có nhật ký ai yêu cầu, ai duyệt.</p></div>
-      <div class="c"><h3>Người phụ trách dữ liệu</h3><p>Giảm số bản sao danh sách khách nằm ngoài CRM; quyền truy cập của trợ lý được giới hạn theo từng công cụ.</p></div>
-    </div>
-    <p class="note">TORITECH chưa đo thời gian hay chi phí cho mô hình này nên trang không nêu số liệu tiết kiệm. Nếu có kết quả đo, kết quả sẽ được công bố riêng kèm phương pháp và điều kiện thử.</p>
-  </section>
-
-  <section class="sec" id="tuan-thu">
-    <h2>Tuân thủ pháp luật và bảo vệ dữ liệu</h2>
-    <p>Danh sách khách hàng, số điện thoại, lịch sử mua hàng là dữ liệu cá nhân; tin nhắn chăm sóc có thể là tin quảng cáo. Doanh nghiệp vẫn là bên quyết định mục đích xử lý và chịu trách nhiệm về việc gửi tin. Các văn bản dưới đây cần được sàng lọc theo cách triển khai thực tế (cập nhật ngày 26/12/2026):</p>
-    <div class="cards">
-      <div class="c law"><h3>Dữ liệu cá nhân</h3><p><a href="https://vanban.chinhphu.vn/?docid=214590&amp;pageid=27160" rel="noopener">Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15</a> và <a href="https://vanban.chinhphu.vn/?classid=1&amp;docid=216387&amp;pageid=27160" rel="noopener">Nghị định 356/2025/NĐ-CP</a>, hiệu lực từ 01/01/2026: căn cứ xử lý, sự đồng ý của khách, vai trò bên kiểm soát và bên xử lý (doanh nghiệp, TORITECH, nhà cung cấp trợ lý AI).</p></div>
-      <div class="c law"><h3>Tin nhắn, thư điện tử quảng cáo</h3><p><a href="https://vanban.chinhphu.vn/default.aspx?pageid=27160&amp;docid=200773" rel="noopener">Nghị định 91/2020/NĐ-CP về chống tin nhắn rác, thư điện tử rác, cuộc gọi rác</a> (hiệu lực 01/10/2020): gửi tin quảng cáo cần sự đồng ý của người nhận và cơ chế từ chối. Đang có dự thảo nghị định thay thế; cần kiểm tra văn bản hiện hành khi triển khai.</p></div>
-      <div class="c law"><h3>An ninh mạng và dữ liệu</h3><p><a href="https://vanban.chinhphu.vn/?classid=1&amp;docid=216499&amp;pageid=27160" rel="noopener">Luật An ninh mạng số 116/2025/QH15</a> (hiệu lực 01/07/2026) và <a href="https://chinhphu.vn/?classid=1&amp;docid=212488&amp;pageid=27160&amp;typegroupid=3" rel="noopener">Luật Dữ liệu số 60/2024/QH15</a> (hiệu lực 01/07/2025): bảo vệ hệ thống, nhật ký và dữ liệu khi kết nối CRM với dịch vụ bên ngoài.</p></div>
-      <div class="c law"><h3>Sắp có hiệu lực</h3><p><a href="https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/12/luat39.signed.pdf" rel="noopener">Luật An ninh dữ liệu số 39/2026/QH16</a> có hiệu lực từ 01/07/2027, chưa áp dụng tại thời điểm viết.</p></div>
-    </div>
-    <p class="note">Phần này giúp sàng lọc văn bản liên quan, không phải ý kiến pháp lý hay tuyên bố đã tuân thủ. Xem thêm <a href="../chinh-sach-bao-mat-ai-mcp.html">Chính sách bảo mật AI/MCP</a> và <a href="../chinh-sach-bao-ve-du-lieu-ca-nhan.html">Chính sách bảo vệ dữ liệu cá nhân</a> của TORITECH.</p>
-  </section>
-
-  <section class="sec faq" id="hoi-dap">
-    <h2>Câu hỏi thường gặp</h2>
-    <details><summary>Trợ lý AI có tự gửi tin cho khách không?</summary><p>Theo mô hình này thì không. Trợ lý tạo chiến dịch ở trạng thái chờ; nền tảng nhắn tin chỉ gửi sau khi nhân viên duyệt tệp khách, nội dung và lịch gửi.</p></details>
-    <details><summary>Danh sách khách hàng có đi qua trợ lý AI không?</summary><p>Thiết kế đề xuất không chuyển danh sách chi tiết qua trợ lý: CRM lọc và chuyển thẳng sang nền tảng gửi tin. Trợ lý nhận số lượng, mã tệp và số liệu tổng hợp. Mức độ cụ thể phụ thuộc vào cách xây công cụ khi triển khai.</p></details>
-    <details><summary>Cần điều kiện gì để triển khai?</summary><p>CRM và nền tảng nhắn tin cần có API cho các thao tác lọc tệp, tạo chiến dịch, đọc báo cáo; doanh nghiệp cần tài khoản trợ lý AI có hỗ trợ kết nối MCP và quy trình duyệt nội bộ.</p></details>
-    <details><summary>Đây là sản phẩm có sẵn hay phải làm riêng?</summary><p>Đây là mô hình đề xuất. Máy chủ MCP được xây theo hệ thống của từng doanh nghiệp. Các module có sẵn của TORITECH được liệt kê ở trang <a href="../toritech-mcp-huong-dan-ket-noi-tro-ly-ai-va-danh-sach-module.html">TORITECH MCP</a>.</p></details>
-  </section>
-
-  <section id="phan-bien" aria-labelledby="pb-h">
-    <h2 id="pb-h">Phản biện: có nên làm không?</h2>
-    <div class="cards">
-      <div class="c yes"><h3>Vì sao nên làm</h3><p>Chiến dịch chăm sóc khách hàng lặp lại hằng tuần với cùng các bước; đây là loại việc dễ chuẩn hoá thành công cụ, khác với việc nhờ AI đoán thao tác trên giao diện.</p><p>Bỏ được bước xuất file là bỏ đi một nguồn rò rỉ dữ liệu thường gặp ở bộ phận chăm sóc khách hàng, đồng thời giữ người duyệt ở điểm quan trọng nhất: trước khi tin đến tay khách.</p></div>
-      <div class="c no"><h3>Nếu không làm thì sao</h3><p>Mỗi chiến dịch tiếp tục sinh thêm file danh sách trên máy nhân viên, khó biết ai đang giữ bản sao nào. Nhân viên mất thời gian vào thao tác thay vì đọc phản hồi của khách.</p><p>Nhân viên có thể tự dán danh sách vào công cụ AI cá nhân để làm nhanh hơn, khi đó dữ liệu ra ngoài mà doanh nghiệp không kiểm soát được.</p></div>
-      <div class="c lim"><h3>Giới hạn cần nói rõ</h3><p>Cần CRM và nền tảng nhắn tin có API; nếu không có, phải tích hợp thêm hoặc mô hình không áp dụng được.</p><p>Nội dung do AI soạn có thể sai hoặc không phù hợp; báo cáo và đề xuất chỉ để tham khảo, không thay người hiểu khách hàng và thị trường.</p><p>Phụ thuộc dịch vụ trợ lý AI và hệ thống bên ngoài: có thể chậm, lỗi, đổi chính sách hoặc giới hạn sử dụng.</p></div>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="disc" role="note" aria-label="Tuyên bố miễn trừ trách nhiệm">
-      <h2>Tuyên bố miễn trừ trách nhiệm</h2>
-      <ul>
-        <li>Trang trình bày mô hình đề xuất và cảnh minh hoạ với dữ liệu giả lập, không phải kết quả vận hành thực tế.</li>
-        <li>TORITECH không cam kết về tính sẵn sàng, tính chính xác hay tính liên tục khi chưa có thoả thuận triển khai cụ thể.</li>
-        <li>Doanh nghiệp tự chịu trách nhiệm về dữ liệu khách hàng, sự đồng ý nhận tin và nội dung gửi đi.</li>
-        <li>Tên Zalo OA, Claude và các tên gọi, nhãn hiệu khác thuộc chủ sở hữu tương ứng, chỉ dùng để mô tả khả năng tích hợp; không có nghĩa các đơn vị đó hợp tác hay xác nhận mô hình này.</li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="sec" id="hop-tac">
-    <div class="ctab">
-      <h2>Bàn cách kết nối CRM và nền tảng nhắn tin của bạn với trợ lý AI</h2>
-      <p>Mô tả hệ thống đang dùng, TORITECH sẽ trao đổi phạm vi công cụ, bước duyệt và cách bảo vệ dữ liệu phù hợp.</p>
-      <div class="cta-row"><a class="cbtn p" href="../lien-he.html?topic=mcp">Trao đổi triển khai</a><a class="cbtn s" href="../ket-noi-ai-voi-phan-mem-va-du-lieu-mcp.html">Tìm hiểu kết nối AI với phần mềm</a></div>
-    </div>
-  </section>
-</div>
+<section class="hero"><div class="wrap"><span class="eyebrow">Mô hình đề xuất · AI Agent &amp; Workflow Automation</span>
+<h1>Mô hình trợ lý AI chăm sóc khách hàng đa kênh với dữ liệu CRM</h1>
+<p>Trang này mô tả một workflow tham khảo: trợ lý AI truy xuất ngữ cảnh khách hàng trong CRM theo quyền được cấp, chuẩn bị nội dung chăm sóc và tạo hàng đợi chờ nhân viên phê duyệt. Đây không phải connector đang hoạt động hoặc chiến dịch đã triển khai tại khách hàng.</p>
+<p><b>Trạng thái:</b> mô hình đề xuất; tích hợp CRM, Zalo OA, SMS và email phải được xác nhận riêng. TORITECH MCP hiện chưa mở kết nối công khai.</p>
+<div class="btns"><a class="btn p" href="../lien-he.html?topic=ai-agent">Trao đổi nhu cầu workflow</a><a class="btn s" href="../ai-agent-workflow-automation.html">Xem năng lực AI Agent</a></div></div></section>
+<section><div class="wrap"><h2>Workflow có thể khảo sát</h2><ol><li>Nhận yêu cầu chăm sóc hoặc trigger từ hệ thống CRM.</li><li>Truy xuất trường dữ liệu tối thiểu theo quyền được cấp và mục đích đã thông báo.</li><li>Phân nhóm khách hàng theo tiêu chí được doanh nghiệp phê duyệt.</li><li>Soạn nội dung phù hợp với ngữ cảnh và chính sách truyền thông của doanh nghiệp.</li><li>Đưa bản nháp vào hàng đợi để nhân viên kiểm tra, sửa và phê duyệt.</li><li>Chỉ gửi qua kênh đã tích hợp, có căn cứ liên hệ và quyền gửi phù hợp.</li><li>Ghi nhận trạng thái gửi và phản hồi theo phạm vi nhật ký đã thống nhất.</li></ol></div></section>
+<section class="alt"><div class="wrap"><h2>Kiểm soát dữ liệu và kênh liên lạc</h2><ul><li>Không mặc định dữ liệu CRM chỉ ở lại hệ thống nguồn; cần xác định dữ liệu nào được chuyển tới connector và nhà cung cấp AI.</li><li>Không sử dụng dữ liệu khách hàng cho mục đích tiếp thị ngoài phạm vi đã thông báo và có căn cứ.</li><li>Phải xác minh sự đồng ý/căn cứ liên hệ, danh sách từ chối và giới hạn tần suất trước khi gửi.</li><li>Quyền đọc CRM, soạn nội dung và gửi thông điệp là các quyền riêng; không gộp thành một quyền tự động.</li><li>Nhật ký, thời hạn lưu, nhà cung cấp phụ và quy trình xóa được xác định trong hồ sơ kỹ thuật/DPA.</li></ul></div></section>
+<section><div class="wrap"><h2>Chỉ tiêu đánh giá khi thí điểm</h2><p>Đo tỷ lệ bản nháp được nhân viên chấp nhận, tỷ lệ phải sửa, tỷ lệ gửi thành công, tỷ lệ từ chối/không mong muốn, thời gian xử lý và chi phí trên mỗi lượt chăm sóc. Không công bố mức tăng doanh thu hoặc tỷ lệ chuyển đổi nếu chưa có dữ liệu thử nghiệm được kiểm chứng.</p>
+<p><a href="../trust-center.html">Trust Center</a> · <a href="../thoa-thuan-xu-ly-du-lieu-dpa.html">DPA</a> · <a href="../ai-cho-he-thong-doanh-nghiep.html">AI cho hệ thống doanh nghiệp</a></p></div></section>
 </main>
 
 <script>
