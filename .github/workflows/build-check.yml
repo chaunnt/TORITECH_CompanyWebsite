@@ -3,7 +3,7 @@ on:
   pull_request:
     branches: [main]
 permissions:
-  contents: read
+  contents: write
 jobs:
   build-check:
     runs-on: ubuntu-latest
@@ -32,6 +32,20 @@ jobs:
         env:
           NODE_PATH: ${{ runner.temp }}/pw/node_modules
         run: python3 tools/build.py
+      - name: Commit HTML và sitemap được sinh từ nguồn chuẩn
+        if: github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- '*.html' sitemap.xml llms.txt robots.txt
+          if git diff --cached --quiet; then
+            echo "Generated files are already in sync."
+          else
+            git commit -m "chore: regenerate website from source"
+            git push origin "HEAD:$HEAD_REF"
+          fi
       - name: So sánh kết quả build với PR
         env:
           BASE_REF: ${{ github.base_ref }}
