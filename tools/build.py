@@ -237,7 +237,7 @@ def scene_block(key, anchor, title, problem, solution, bullets=None, flip=False,
 </div></article>'''
 
 
-def cta_band(h="Sẵn sàng đánh giá giải pháp cho đơn vị của bạn?", p="Đặt lịch demo 30 phút với kỹ sư giải pháp, hoặc nhận hồ sơ năng lực và tiêu chuẩn kỹ thuật để thẩm định."):
+def cta_band(h="Sẵn sàng đánh giá bài toán của đơn vị?", p="Trao đổi về hệ thống nguồn, luồng dữ liệu, quyền truy cập và hồ sơ kỹ thuật trước khi thống nhất phạm vi trình bày hoặc thử nghiệm."): 
     return f'''<section><div class="wrap"><div class="band reveal"><div><h2>{h}</h2><p>{p}</p></div>
 <div class="actions"><a class="btn btn-dark" href="lien-he.html?topic=demo">Đặt lịch Demo</a><a class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.5)" href="ho-so-nang-luc.html">Hồ sơ năng lực</a></div></div></div></section>'''
 
@@ -1031,16 +1031,16 @@ def p_profile():
 
 def p_contact():
     em = CO["email_support"]
-    body = page_hero("Liên hệ", "Liên hệ tư vấn", "Đặt lịch Demo &amp; Liên hệ tư vấn",
-                     "Gửi email hoặc gọi/Zalo trực tiếp cho kỹ sư giải pháp. Chúng tôi phản hồi trong giờ làm việc.", title="Liên hệ TORITECH") + f'''
+    body = page_hero("Liên hệ", "Liên hệ tư vấn", "Trao đổi nhu cầu tích hợp AI &amp; tự động hóa",
+                     "Gửi thông tin về quy trình, hệ thống nguồn và mục tiêu cần đạt. TORITECH sẽ trao đổi phạm vi phù hợp và thống nhất bước tiếp theo.", title="Liên hệ TORITECH") + f'''
 <section><div class="wrap grid g3" style="align-items:stretch">
 <a class="card contact-ch reveal" id="ct-email" href="mailto:{em}?subject=Li%C3%AAn%20h%E1%BB%87%20t%C6%B0%20v%E1%BA%A5n%20TORITECH"><span class="eyebrow">Email</span><h3>{em}</h3><p>Mô tả ngắn bài toán, quy mô, thời gian mong muốn. Có thể đính kèm tài liệu.</p><span class="btn btn-primary btn-sm">Gửi email →</span></a>
-<a class="card contact-ch reveal" href="tel:{CO["hotline_tel"]}"><span class="eyebrow">Điện thoại</span><h3>{CO["hotline"]}</h3><p>Gọi trực tiếp trong giờ làm việc để đặt lịch demo hoặc trao đổi nhanh.</p><span class="btn btn-dark btn-sm">Gọi ngay →</span></a>
-<a class="card contact-ch reveal" href="https://zalo.me/{CO["zalo"]}" rel="noopener" target="_blank"><span class="eyebrow">Zalo</span><h3>{CO["hotline"]}</h3><p>Nhắn Zalo để gửi hình ảnh, tài liệu hoặc hẹn lịch gọi video.</p><span class="btn btn-ghost btn-sm">Nhắn Zalo →</span></a>
+<a class="card contact-ch reveal" href="tel:{CO["hotline_tel"]}"><span class="eyebrow">Điện thoại</span><h3>{CO["hotline"]}</h3><p>Gọi trực tiếp trong giờ làm việc để trao đổi bài toán, phạm vi tích hợp hoặc hồ sơ thẩm định.</p><span class="btn btn-dark btn-sm">Gọi ngay →</span></a>
+<a class="card contact-ch reveal" href="https://zalo.me/{CO["zalo"]}" rel="noopener" target="_blank"><span class="eyebrow">Zalo</span><h3>{CO["hotline"]}</h3><p>Nhắn Zalo để gửi mô tả bài toán, tài liệu liên quan hoặc thống nhất lịch trao đổi.</p><span class="btn btn-ghost btn-sm">Nhắn Zalo →</span></a>
 </div></section>
 <section style="padding-top:0"><div class="wrap"><div class="card"><h3>Thông tin pháp nhân</h3><div class="prose" style="padding:0;border:0">{entity_table()}</div></div></div></section>
 <script>(function(){{var T={{demo:"Đặt lịch Demo giải pháp",vision:"Tư vấn AI Camera Vision & VMS",booking:"Tư vấn nền tảng đặt lịch",mcp:"Tư vấn kết nối AI với phần mềm (MCP)",hoso:"Yêu cầu hồ sơ năng lực",dulieu:"Yêu cầu về dữ liệu cá nhân"}};var t=new URLSearchParams(location.search).get("topic");if(t&&T[t]){{var a=document.getElementById("ct-email");a.href="mailto:{em}?subject="+encodeURIComponent(T[t]+" – TORITECH");}}}})();</script>'''
-    return layout("lien-he.html", "Liên hệ tư vấn & Đặt lịch Demo", f"Liên hệ TORITECH qua email {em} hoặc hotline/Zalo {CO['hotline']} để đặt lịch demo camera AI, nền tảng đặt lịch, kết nối AI với phần mềm.", body, scenes=False)
+    return layout("lien-he.html", "Liên hệ tư vấn & Tích hợp AI", f"Liên hệ TORITECH qua email {em} hoặc hotline/Zalo {CO['hotline']} để trao đổi về Enterprise AI Integration & Automation, kiến trúc, bảo mật và các nền tảng bổ trợ.", body, scenes=False)
 
 
 def p_legal(path, title, desc, sections, intro):
