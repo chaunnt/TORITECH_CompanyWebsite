@@ -343,10 +343,10 @@ def p_index():
 <ul class="check"><li><a href="ai-cho-doanh-nghiep-vua-va-nho.html">Xem năng lực AI cho SME</a></li><li><a href="du-an/tro-ly-ai-thue-ho-kinh-doanh.html">Mô hình trợ lý thuế hộ kinh doanh</a></li><li><a href="du-an/dvc-gptcontentwriter-soan-bai-dang-theo-nganh-bang-tro-ly-ai.html">Bản demo soạn nội dung</a></li></ul></article></div>'''
 
     how = "".join(f'<div class="card reveal"><div class="num">{i+1}</div><h3>{t}</h3><p>{d}</p></div>' for i, (t, d) in enumerate([
-        ("Bạn hỏi bằng lời thường", "Trong trợ lý AI đang dùng, ví dụ: \u201ctháng này công ty đóng bảo hiểm xã hội bao nhiêu?\u201d hoặc \u201cxe nào của tôi sắp hết hạn đăng kiểm?\u201d."),
+        ("Bạn mô tả việc cần làm", "Sau khi một connector được kích hoạt và cấp quyền, người dùng có thể yêu cầu trợ lý AI tra cứu, tổng hợp hoặc chuẩn bị bản nháp bằng ngôn ngữ tự nhiên."),
         ("Trợ lý gọi đúng công cụ", "Trong một triển khai đã được kích hoạt, trợ lý chỉ có thể gọi các công cụ và dữ liệu đã được cấp quyền; TORITECH MCP hiện chưa mở kết nối công khai."),
         ("Bạn giữ quyền quyết định", "Cơ chế liên kết tài khoản phải theo phương thức xác thực được phê duyệt; không gửi mật khẩu, OTP hoặc secret key trong cuộc trò chuyện. Thao tác có tác động cần bước xác nhận theo cấu hình."),
-        ("Kết quả và truy vết", "Trợ lý trả lời trong cuộc trò chuyện; phạm vi sự kiện được ghi nhận và thời hạn lưu nhật ký phụ thuộc cấu hình triển khai, được xác nhận trong hồ sơ dịch vụ. Khi hệ thống nguồn lỗi, trợ lý cần báo lại thay vì suy đoán."),
+        ("Kiểm tra và truy vết", "Người dùng đối chiếu kết quả với hệ thống nguồn. Sự kiện được ghi nhận, che/ẩn và lưu giữ theo cấu hình triển khai đã được xác nhận; không mặc định mọi thao tác đều được ghi nhật ký."),
     ]))
 
     capabilities = '''<div class="grid g3">
@@ -369,18 +369,18 @@ def p_index():
 </div>'''
 
     scenes = "".join([
-        scene_block("mcp", "giai-phap-mcp", "Bớt việc mở từng cổng, chép từng con số",
-                    "Kế toán, nhân sự phải đăng nhập từng cổng dịch vụ công và phần mềm kế toán, tải từng file, chép số liệu sang báo cáo. Việc lặp lại mỗi kỳ, dễ nhầm và khó biết ai đã lấy dữ liệu gì.",
-                    "Trợ lý AI dùng các module TORITECH MCP để tra cứu và tổng hợp theo quyền được cấp; người dùng tự liên kết tài khoản, thao tác ghi hoặc gửi cần xác nhận, mỗi lần gọi công cụ có nhật ký.",
-                    ["Phân quyền theo từng công cụ và từng tài khoản", "Người dùng duyệt thao tác ghi, gửi, phát sinh chi phí", "Nhật ký cho mỗi lần gọi công cụ"]),
+        scene_block("mcp", "giai-phap-mcp", "Mô hình mục tiêu: giảm thao tác tra cứu và nhập liệu lặp lại",
+                    "Nhân viên phải mở nhiều cổng và phần mềm, tải tài liệu, chép số liệu giữa các hệ thống; quy trình dễ phát sinh sai lệch và khó xác định trách nhiệm.",
+                    "Một workflow có thể kết nối trợ lý AI với công cụ được phê duyệt để tra cứu, tổng hợp và chuẩn bị bản nháp. TORITECH MCP hiện chưa mở kết nối công khai; đây là mô hình kiến trúc, không phải dịch vụ đang hoạt động.",
+                    ["Xác định quyền và dữ liệu theo từng connector", "Yêu cầu người có thẩm quyền duyệt thao tác có tác động", "Xác nhận phạm vi nhật ký và lưu giữ trong hồ sơ dịch vụ"]),
         scene_block("booking", "giai-phap-dat-lich", "Đặt lịch đông người mà không nghẽn",
                     "Nhiều người cùng đặt một khung giờ: hệ thống quá tải, khách đến trùng giờ, phải xếp hàng chờ.",
                     "Các kênh đặt lịch dùng chung một bộ đếm chỗ nên không bán trùng; khách nhận nhắc hẹn qua kênh quen thuộc. Đây là nền tảng đang vận hành cho TTDK.",
                     ["Một bộ đếm chỗ chung cho mọi kênh", "Nhắc hẹn qua Zalo, SMS, email", "Đối soát lượt đặt và thanh toán cuối ngày"], flip=True),
-        scene_block("vision", "giai-phap-vision", "Camera nhiều nhưng không ai xem hết",
-                    "Người trực phải nhìn nhiều màn hình, sự cố phát hiện muộn, tìm lại một đoạn video mất nhiều thời gian.",
-                    "Camera AI nhận dạng phương tiện, biển số và gửi cảnh báo theo quy tắc đơn vị đặt ra; VMS gom camera, đầu ghi về một nơi. Người trực xác nhận cảnh báo trước khi xử lý.",
-                    ["Dùng lại camera IP, đầu ghi đáp ứng yêu cầu luồng video", "Cảnh báo theo quy tắc nghiệp vụ, người trực xác nhận", "Tìm sự kiện theo biển số, thời gian, vị trí"]),
+        scene_block("vision", "giai-phap-vision", "Nền tảng bổ trợ: quản lý video và phân tích hình ảnh theo dự án",
+                    "Đơn vị vận hành có thể phải theo dõi nhiều luồng camera và cần tìm lại sự kiện theo thời gian, vị trí hoặc đối tượng.",
+                    "AI Vision/VMS là năng lực ứng dụng bổ trợ. Phạm vi nhận dạng, dữ liệu xử lý, cảnh báo, lưu giữ và tích hợp phải được khảo sát, kiểm thử và phê duyệt cho từng dự án.",
+                    ["Xác minh khả năng tương thích camera và luồng video", "Xác định mục đích, quyền truy cập và thời hạn lưu", "Có người kiểm tra cảnh báo trước khi xử lý"]),
         scene_block("notice", "giai-phap-van-thu", "Mô hình đề xuất: văn thư số gửi thông báo tới điện thoại người dân",
                     "Thông báo, quyết định gửi người dân bằng thư giấy: gấp phong bì, ghi địa chỉ, thư bị chuyển hoàn, người nhận biết muộn.",
                     "Mô hình đề xuất: văn thư quét tập hồ sơ, AI đọc và phân loại, cán bộ kiểm tra rồi mới gửi qua kênh điện tử người dân đã đăng ký nhận. Việc kết nối với hệ thống của cơ quan cần được phê duyệt; chưa triển khai.",
@@ -391,7 +391,7 @@ def p_index():
     steps = "".join(f'<div class="card reveal"><div class="num">{i+1}</div><h3>{t}</h3><p>{d}</p></div>' for i, (t, d) in enumerate([
         ("Khảo sát", "Xác định việc cần trợ lý AI hỗ trợ, hệ thống đang dùng, dữ liệu liên quan và yêu cầu pháp lý của đơn vị."),
         ("Thiết kế & DPA", "Chốt hệ thống nguồn, loại dữ liệu, quyền truy cập, bước phê duyệt, vị trí xử lý/lưu trữ, bên xử lý phụ và thời hạn lưu giữ theo kiến trúc thực tế, sau đó ghi nhận trong hồ sơ dịch vụ và DPA."),
-        ("Thí điểm", "Bật kết nối cho một nhóm người dùng, đo bằng chỉ tiêu thống nhất từ đầu, ghi lại lỗi và trường hợp cần người xử lý."),
+        ("Thí điểm", "Chỉ kích hoạt sau khi connector, quyền, DPA và kiểm thử được phê duyệt; đo bằng chỉ tiêu thống nhất từ đầu và ghi nhận ngoại lệ."),
         ("Mở rộng & vận hành", "Nhân rộng theo lộ trình, theo dõi vận hành và báo cáo định kỳ theo cam kết dịch vụ đã ký."),
     ]))
 
@@ -406,7 +406,7 @@ def p_index():
 <p class="lead">TORITECH xây dựng lớp kết nối để trợ lý AI tương thích có thể làm việc với phần mềm, cổng dịch vụ công và dữ liệu theo quyền được cấp: tra cứu, tổng hợp, soạn nháp; quyết định và thao tác quan trọng vẫn do người có thẩm quyền kiểm tra, phê duyệt.</p>
 <p class="lead" style="font-size:1rem"><b>MCP – Kết nối AI với công cụ, dữ liệu và ứng dụng.</b> MCP giúp AI kết nối với phần mềm, dữ liệu và công cụ bên ngoài để thực hiện các tác vụ theo quyền được cấp.</p>
 <div class="cta-split">
- <div class="cta-box"><small>Doanh nghiệp · Người dùng</small><div class="actions"><a class="btn btn-primary btn-sm" href="lien-he.html?topic=demo">Đặt lịch Demo</a><a class="btn btn-ghost btn-sm" href="toritech-mcp-huong-dan-ket-noi-tro-ly-ai-va-danh-sach-module.html">Khám phá TORITECH MCP</a></div></div>
+ <div class="cta-box"><small>Doanh nghiệp · Người dùng</small><div class="actions"><a class="btn btn-primary btn-sm" href="lien-he.html?topic=ai-integration">Trao đổi nhu cầu tích hợp AI</a><a class="btn btn-ghost btn-sm" href="kien-thuc-ai-doanh-nghiep.html">Trung tâm kiến thức</a></div></div>
  <div class="cta-box"><small>Cơ quan quản lý · Hạ tầng</small><div class="actions"><a class="btn btn-primary btn-sm" href="ho-so-nang-luc.html">Hồ sơ năng lực &amp; Tiêu chuẩn kỹ thuật</a></div></div>
 </div>
 {tools_bar(video="hero,vision,booking,mcp,notice,trust", video_name="toritech-gioi-thieu", title="TORITECH – Kết nối AI với phần mềm, dữ liệu và quy trình")}
@@ -420,7 +420,7 @@ def p_index():
 
 <section id="linh-vuc"><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">Ba lĩnh vực ứng dụng</span><h2>Trợ lý AI làm được gì khi được kết nối?</h2><p class="lead">Phần lớn ví dụ dưới đây là module đang demo, mỗi module có bài viết mô tả đúng các thao tác thật; kết nối ERP, CRM làm theo từng dự án.</p></div>{domains}</div></section>
 
-<section style="padding-top:0" id="cach-hoat-dong"><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">Cách hoạt động</span><h2>Trợ lý AI làm việc với phần mềm của bạn như thế nào?</h2><p class="lead">MCP là cách kết nối, không tự làm AI thông minh hơn và không tự bảo đảm an toàn. An toàn đến từ cách phân quyền, bước duyệt và cách vận hành kết nối.</p></div><div class="grid g4">{how}</div></div></section>
+<section style="padding-top:0" id="cach-hoat-dong"><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">Cách hoạt động</span><h2>Workflow AI được thiết kế và kiểm soát như thế nào?</h2><p class="lead">MCP là giao thức kết nối, không tự làm AI thông minh hơn và không tự bảo đảm an toàn. TORITECH MCP hiện chưa mở kết nối công khai; nội dung dưới đây mô tả quy trình tham khảo khi một connector được kích hoạt.</p></div><div class="grid g4">{how}</div></div></section>
 
 {tin_moi.khoi_tin(PUBLIC, CATS)}
 
