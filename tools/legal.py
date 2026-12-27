@@ -10,6 +10,7 @@ PHIEN_BAN = {
     "dieu-khoan-su-dung.html": ("1.1", "25/12/2026"),
     "chinh-sach-bao-ve-du-lieu-ca-nhan.html": ("1.1", "25/12/2026"),
     "chinh-sach-bao-mat-ai-mcp.html": ("1.2", "27/12/2026"),
+    "thoa-thuan-xu-ly-du-lieu-dpa.html": ("1.1", "27/12/2026"),
 }
 TRANG_MCP = '<a href="toritech-mcp-huong-dan-ket-noi-tro-ly-ai-va-danh-sach-module.html">TORITECH MCP</a>'
 
