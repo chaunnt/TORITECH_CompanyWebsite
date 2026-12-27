@@ -737,7 +737,7 @@ Content-Type: application/json
 <p>Thông tin vận hành, lịch bảo trì và mức hỗ trợ được xác định theo từng dịch vụ và thỏa thuận với khách hàng. Không suy diễn cam kết của một nhà cung cấp hạ tầng thành cam kết sẵn sàng của toàn bộ giải pháp.</p>
 <h2 id="faq">7. Câu hỏi thường gặp</h2>{faq_html(FAQ_HOME[4:7])}
 </div></div></section>'''
-    return layout("tai-lieu.html", "Tài liệu tích hợp AI với phần mềm và API | TORITECH", "Kiến trúc và ví dụ tham khảo để kết nối trợ lý AI với phần mềm qua MCP hoặc API. Endpoint, quyền truy cập và môi trường thử nghiệm được cấp riêng theo từng dự án.", body, scenes=False)
+    return layout("tai-lieu.html", "Tài liệu tích hợp AI với phần mềm và API", "Kiến trúc và ví dụ tham khảo để kết nối trợ lý AI với phần mềm qua MCP hoặc API. Endpoint, quyền truy cập và môi trường thử nghiệm được cấp riêng theo từng dự án.", body, scenes=False)
 
 
 
@@ -815,7 +815,7 @@ def p_about():
 <h2 id="hoi-dap">Hỏi – đáp</h2>{faq_html(FAQ_ABOUT)}
 <h2 id="lien-he">Liên hệ</h2><p>Hotline/Zalo: <a href="tel:{CO["hotline_tel"]}">{CO["hotline"]}</a> · Trụ sở: {CO["address"]}</p>
 <p>Yêu cầu về dữ liệu cá nhân và báo cáo bảo mật hiện nhận qua cùng hộp thư {CO["email_dpo"]}; ghi rõ chủ đề "Yêu cầu về dữ liệu cá nhân" hoặc "Báo cáo bảo mật" để được chuyển đúng người xử lý – <a href="lien-he.html?topic=dulieu">gửi yêu cầu về dữ liệu cá nhân</a>.</p><p><a class="btn btn-primary" href="lien-he.html">Gửi yêu cầu tư vấn</a></p></div></div></section>'''
-    return layout("ve-chung-toi.html", "Về TORITECH – Kết nối AI và tự động hóa quy trình",
+    return layout("ve-chung-toi.html", "Về chúng tôi – Kết nối AI và tự động hóa quy trình",
                   "TORITECH kết nối trợ lý AI với phần mềm, dữ liệu và công cụ; tự động hóa tác vụ, đồng thời phát triển AI Vision/VMS, TTDK và TAMOVE cho doanh nghiệp và cơ quan quản lý.",
                   body, scenes=False, jsonld=[faq_ld(FAQ_ABOUT), {"@context": "https://schema.org", "@type": "AboutPage", "url": SITE_URL + "ve-chung-toi.html", "name": "Về TORITECH",
                   "about": {"@type": "Organization", "name": CO["short"], "legalName": CO["legal_name"], "taxID": CO["tax_id"], "url": SITE_URL},
@@ -852,7 +852,7 @@ def p_profile():
 <h2>6. Bộ tài liệu tuân thủ</h2><ul>{"".join(f'<li><a href="{h}">{t}</a></li>' for h, t in LEGAL_LINKS)}</ul>
 <div class="note">Hợp đồng, phụ lục SLA, DPA và hồ sơ pháp lý (giấy chứng nhận đăng ký doanh nghiệp…) được cung cấp bản chính thức khi có yêu cầu thẩm định.</div>
 </div></div></section>{cta_band("Cần trao đổi trực tiếp với kỹ sư giải pháp?", "Chúng tôi sẵn sàng trình bày kiến trúc và demo trên hạ tầng thử nghiệm của đơn vị.")}'''
-    return layout("ho-so-nang-luc.html", "Hồ sơ năng lực TORITECH – Giải pháp số và AI", "Hồ sơ năng lực TORITECH: pháp nhân, AI Vision/VMS, nền tảng đặt lịch, kết nối AI với phần mềm, mô hình triển khai và tiêu chuẩn áp dụng.", body, scenes=False)
+    return layout("ho-so-nang-luc.html", "Hồ sơ năng lực – Giải pháp số và AI", "Hồ sơ năng lực TORITECH: pháp nhân, AI Vision/VMS, nền tảng đặt lịch, kết nối AI với phần mềm, mô hình triển khai và tiêu chuẩn áp dụng.", body, scenes=False)
 
 
 def p_contact():
