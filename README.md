@@ -1,24 +1,62 @@
-# TORITECH_CompanyWebsite
+# TORITECH Company Website
 
-Landing page HTML5 đa trang của **CÔNG TY TNHH TORITECH** – AI Camera Vision & VMS, Nền tảng đặt lịch quy mô lớn, Hệ sinh thái MCP & AI Agent.
+Website tĩnh đa trang của thương hiệu **TORITECH**, tập trung vào kết nối AI với phần mềm, dữ liệu và quy trình; các năng lực ứng dụng gồm AI Vision/VMS, TTDK và TAMOVE.
 
-- Site: https://toritech.vn/ (bản GitHub Pages: https://chaunnt.github.io/TORITECH_CompanyWebsite/)
-- Quy tắc nội dung, trình bày, build và quy trình làm việc: `.github/skills/` (nguồn duy nhất, đọc `.github/skills/README.md` trước)
-- Khối **Vấn đề → Giải pháp** tĩnh cho từng giải pháp (đã bỏ canvas 2.5D `scenes.js` ngày 20/12/2026)
-- Nút **Chia sẻ** (Facebook, Zalo, LinkedIn, X, Telegram, Email, sao chép, Web Share), **In / PDF** (đã bỏ nút Xuất MP4 ngày 20/12/2026)
-- Trang pháp lý: Điều khoản, Bảo vệ DLCN (Luật 91/2025/QH15, NĐ 356/2025/NĐ-CP), Bảo mật AI & MCP, Miễn trừ DVC, DPA, SLA, Thanh toán & hoàn huỷ, Cookie
-- `du-an/`: các trang dự án (artifact) theo 4 hạng mục; `du-an-*.html`: trang hạng mục; `showcase/`: chỉ chuyển hướng link cũ
-- Quy trình - `showcase/`: các bản trình diễn (artifact) hiện có, phân theo 3 trụ cột tiêu chí: `.github/skills/toritech-build-script-them-du-an-artifact-va-deploy.md` (thêm dự án: `tools/add_work.py`, build: `tools/build.py`)
-- SEO/GEO: Open Graph, JSON-LD (Organization, FAQPage), `sitemap.xml`, `robots.txt`, `llms.txt`
+- Website: https://toritech.vn/
+- GitHub Pages preview: https://chaunnt.github.io/TORITECH_CompanyWebsite/
+- Content strategy and publishing rules: `.github/skills/`
+- VERAN publishing handoff: `.github/skills/content-strategy/15-veran-content-publishing-handoff.md`
+- Release plan and acceptance criteria: `.github/skills/content-strategy/14-website-release-execution-plan.md`
+- Release tracker: [Issue #88](https://github.com/chaunnt/TORITECH_CompanyWebsite/issues/88)
 
-## Chỉnh sửa
-Site là HTML tĩnh. Cách sửa (qua `tools/` rồi build, hay sửa trực tiếp `.html`) theo `.github/skills/toritech-build-script-them-du-an-artifact-va-deploy.md`; đồng bộ `tools/` với HTML hiện tại là việc riêng chưa làm, xem mục D trong `.github/skills/toritech-quy-tac-dang-mau-thuan-cho-chu-so-huu-chon.md`.
+## Site structure
 
-`tools/` là công cụ sinh trang (tuỳ chọn, chạy trên máy): `tools/build.py` (trang), `tools/legal.py` (chính sách), `tools/site_config.py` (pháp nhân, email, URL).
+- `index.html`: homepage and latest published items.
+- `du-an/`: canonical project, model and article pages.
+- `du-an-*.html`: category/listing pages.
+- `showcase/`: legacy routes that redirect to canonical `du-an/` pages; do not publish new content here.
+- Legal and trust pages: terms, personal-data policy, AI/MCP privacy policy, DPA, SLA, public-service disclaimer, payment/refund and cookie policy.
+
+The current project catalogue uses the category keys `vision`, `booking`, `mcp` and `game`. The information architecture is being reviewed; do not add new category keys without approval.
+
+## Content sources
+
+| Source | Purpose |
+|---|---|
+| `tools/projects.json` | Project/article catalogue, category, artefact type, description and publication date |
+| `tools/add_work.py` | Adds a project page and records its publication date |
+| `tools/tin_moi.py` | Generates the homepage's six newest dated items |
+| `tools/build.py` | Generates HTML pages, metadata, shared header/footer, thumbnails and listings |
+| `tools/legal.py` | Legal and policy page content |
+| `tools/site_config.py` | Shared site configuration |
+
+## Local build and preview
+
+Python 3.12 and Pillow are used in CI.
 
 ```bash
-python3 tools/build.py          # sinh lại toàn bộ HTML – GHI ĐÈ các file .html đã sửa tay
-python3 -m http.server 8000     # xem thử tại http://localhost:8000
+python3 -m pip install pillow
+python3 tools/build.py
+python3 .github/scripts/build_check.py
+python3 -m http.server 8000
 ```
 
-Deploy: GitHub Actions (`.github/workflows/pages.yml`) chép file lên Pages khi push `main`, không chạy build, và **không** đưa `.github/`, `tools/`, `README.md` lên site.
+Open http://localhost:8000 to preview the site.
+
+**Important:** `tools/build.py` regenerates HTML and may overwrite manual HTML edits. Update the source generator or catalogue first, then rebuild and commit the generated output in the same PR. Do not commit a source-only change that leaves generated pages stale.
+
+## Deployment
+
+- `.github/workflows/build-check.yml` validates generated output and project-page markers on pull requests.
+- `.github/workflows/pages.yml` publishes the static site from `main`; it does not run the build for you.
+- Merge to `main` is the deployment trigger. Do not assume a feature/release branch is live.
+
+## Release status
+
+- Release PR: [#87](https://github.com/chaunnt/TORITECH_CompanyWebsite/pull/87) — open, not merged.
+- Latest build-check #108 passed with no blocking errors or whole-site generated-output drift warnings.
+- Production deployment has not been performed from this branch.
+- Legal-entity details currently shown in the About/Profile pages are under verification. Do not copy or treat the tax code, registered address or representative as confirmed until matched against the current GCN ĐKDN/official registry record.
+- Privacy/DPA/SLA legal approval, repeatable independent MCP benchmark evidence, full-site accessibility/performance QA and production smoke testing remain release gates.
+
+For routine editorial publishing, follow the [VERAN handoff guide](.github/skills/content-strategy/15-veran-content-publishing-handoff.md) and issue #88.
