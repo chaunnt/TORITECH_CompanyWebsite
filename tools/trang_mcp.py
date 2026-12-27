@@ -6,7 +6,7 @@ import lich_bai_mcp
 
 PATH = "toritech-mcp-huong-dan-ket-noi-tro-ly-ai-va-danh-sach-module.html"
 TITLE = "TORITECH MCP – Hướng dẫn kết nối trợ lý AI và danh sách module"
-DESC = "Cách kết nối Claude, Claude Code và ứng dụng AI hỗ trợ MCP với dịch vụ công, kế toán, email, Zalo OA qua TORITECH MCP; danh sách module, quyền và cách bảo vệ dữ liệu."
+DESC = "Danh mục module và tài liệu tham khảo về cách kết nối trợ lý AI với dịch vụ công, phần mềm kế toán, email và công cụ doanh nghiệp qua MCP. Dịch vụ chưa mở kết nối công khai."
 KEY = "MA_KET_NOI_CUA_BAN"
 
 CSS = """<style>
@@ -61,10 +61,12 @@ def _mod(m, d, active=False):
 
 def noi_dung(B):
     d = lich_bai_mcp.tai()
-    configured_url = d["dia_chi_mcp"]
-    host = configured_url.split("//")[1].split("/")[0]
     active = bool(d["dang_hoat_dong"])
-    # Never expose a copyable endpoint or actionable setup string while the service is inactive.
+    configured_url = (d.get("dia_chi_mcp") or "").strip() if active else ""
+    if active and not configured_url.startswith("https://"):
+        raise ValueError("MCP đang bật nhưng chưa có endpoint HTTPS hợp lệ trong tools/mcp_modules.json")
+    host = configured_url.split("//", 1)[1].split("/", 1)[0] if configured_url else ""
+    # Không đọc hoặc render endpoint thật khi dịch vụ chưa được xác nhận kích hoạt.
     url = configured_url if active else "ENDPOINT_SE_DUOC_CUNG_CAP_KHI_DICH_VU_KICH_HOAT"
     copy = (f'<div class="mcp-url"><code>{url}</code><button class="btn btn-primary btn-sm" type="button" data-mcp-copy="{url}">Sao chép</button></div>' if active else "")
     trang_thai = "" if active else (
