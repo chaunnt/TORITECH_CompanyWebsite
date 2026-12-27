@@ -1119,22 +1119,32 @@ def main():
     write("robots.txt", ROBOTS.format(site=SITE_URL))
     llms = f"""# TORITECH
 
-> {CO["legal_name"]} (MST {CO["tax_id"]}) cung cấp hạ tầng thị giác máy tính (AI Camera Vision & VMS), nền tảng đặt lịch hẹn & điều phối dịch vụ quy mô lớn, và công cụ kết nối AI với phần mềm, dữ liệu (MCP – Model Context Protocol, giao thức kết nối AI với công cụ, dữ liệu và ứng dụng bên ngoài) cho cơ quan quản lý (B2G), doanh nghiệp (B2B) và người dân (B2C) tại Việt Nam.
+> {CO["legal_name"]} (MST {CO["tax_id"]}) tập trung vào Enterprise AI Integration & Automation tại Việt Nam. Ba trụ cột nội dung và năng lực là AI Integration & MCP; AI Agent & Workflow Automation; Enterprise AI Architecture, Security & Governance. AI Camera Vision & VMS và Booking & Orchestration là các năng lực ứng dụng bổ trợ.
 
 Liên hệ: hotline/Zalo {CO["hotline"]} · Email: {CO["email_support"]} · Trụ sở: {CO["address"]}
 Đầu mối bảo vệ dữ liệu cá nhân: {CO["email_dpo"] or CO["email_support"]} · Báo cáo bảo mật: {CO["email_security"] or CO["email_support"]}
 
-Lưu ý phạm vi: danh mục tích hợp (ngân hàng, ví điện tử, cổng dịch vụ công…) thể hiện khả năng kỹ thuật, không phải danh sách đối tác đã ký kết. Các dự án dưới đây là mô hình trình diễn, dữ liệu mẫu hoặc giả lập.
+Lưu ý phạm vi: danh mục tích hợp không đồng nghĩa với quan hệ đối tác đã ký kết. TORITECH MCP hiện chưa mở kết nối công khai và chưa cấp mã kết nối mới. Các dự án được gắn nhãn trạng thái trên từng trang; bản demo, mô hình tương tác và đề xuất kiến trúc không phải bằng chứng triển khai production.
 
-## Giải pháp
-- [AI Camera Vision & VMS]({SITE_URL}ai-vision-vms.html): phân tích video thời gian thực, quản lý tập trung camera/đầu ghi (ONVIF/RTSP), cảnh báo, báo cáo.
-- [Nền tảng Đặt lịch & Điều phối]({SITE_URL}dat-lich.html): bộ đếm slot chung chịu tải cao, đa kênh qua ngân hàng/ví điện tử, thông báo, thanh toán, đối soát ký số.
-- [Kết nối AI với phần mềm và dữ liệu (MCP)]({SITE_URL}ket-noi-ai-voi-phan-mem-va-du-lieu-mcp.html): AI cho dịch vụ công, phần mềm doanh nghiệp và trợ lý AI cho nhân viên. Biện pháp xác thực, phân quyền, nhật ký, phê duyệt và phạm vi xử lý dữ liệu được xác định theo từng triển khai; không đại diện chính sách lưu giữ/huấn luyện của nhà cung cấp AI bên thứ ba.
+## Ba trụ cột Enterprise AI Integration & Automation
+- [AI Integration & MCP]({SITE_URL}ket-noi-ai-voi-phan-mem-va-du-lieu-mcp.html): kết nối trợ lý AI với phần mềm, dữ liệu và công cụ qua MCP/API/connector. TORITECH MCP chưa mở kết nối công khai.
+- [AI Agent & Workflow Automation]({SITE_URL}ai-agent-workflow-automation.html): thiết kế workflow, điều phối công cụ, phê duyệt, kiểm tra kết quả và xử lý ngoại lệ.
+- [Enterprise AI Architecture, Security & Governance]({SITE_URL}kien-truc-bao-mat-quan-tri-ai-doanh-nghiep.html): ranh giới hệ thống, luồng dữ liệu, quyền, trách nhiệm, DPA/SLA và quản trị nhà cung cấp AI.
+
+## Thị trường
+- [AI cho dịch vụ công]({SITE_URL}ai-cho-dich-vu-cong.html): mô hình hỗ trợ tra cứu, hồ sơ, thông báo và điều phối; quyền và căn cứ chia sẻ dữ liệu phải được phê duyệt.
+- [AI cho hệ thống doanh nghiệp]({SITE_URL}ai-cho-he-thong-doanh-nghiep.html): ERP, CRM, kế toán, email, SMS và hệ thống nội bộ.
+- [AI cho SME]({SITE_URL}ai-cho-doanh-nghiep-vua-va-nho.html): hỗ trợ kế toán, chăm sóc khách hàng, nội dung và vận hành.
+
+## Nền tảng bổ trợ
+- [AI Camera Vision & VMS]({SITE_URL}ai-vision-vms.html): thị giác máy tính và quản lý video; phạm vi tích hợp và dữ liệu xác định theo dự án.
+- [Booking & Orchestration]({SITE_URL}dat-lich.html): nền tảng đặt lịch và điều phối; TTDK là nền tảng của doanh nghiệp.
 
 ## Tin cậy & pháp lý
 - [Trust Center]({SITE_URL}trust-center.html)
 """ + "".join(f"- [{t}]({SITE_URL}{h})\n" for h, t in LEGAL_LINKS) + f"""
-## Tài nguyên
+## Kiến thức và tài nguyên
+- [Kiến thức AI doanh nghiệp]({SITE_URL}kien-thuc-ai-doanh-nghiep.html): các trụ cột, thị trường và nguyên tắc xuất bản.
 - [{trang_mcp.TITLE}]({SITE_URL}{trang_mcp.PATH}): {trang_mcp.DESC}
 - [Tài liệu kỹ thuật]({SITE_URL}tai-lieu.html)
 - [Hồ sơ năng lực & tiêu chuẩn kỹ thuật]({SITE_URL}ho-so-nang-luc.html)
