@@ -824,11 +824,11 @@ def p_about():
 
 def p_profile():
     prod = "".join(f"<tr><td><b>{a}</b></td><td>{b}</td><td>{c}</td></tr>" for a, b, c in [
-        ("AI Camera Vision & VMS", "Phân tích video thời gian thực, quản lý tập trung camera/đầu ghi, cảnh báo, báo cáo", "Sở/ngành, cơ sở đăng kiểm, trung tâm vận hành"),
-        ("Nền tảng Đặt lịch & Điều phối", "Đặt lịch đa kênh chịu tải cao, thông báo, thanh toán, đối soát", "Trung tâm đăng kiểm, kiểm định khí thải, dịch vụ công"),
-        ("Kết nối AI với dịch vụ công (MCP)", "Tra cứu, tải hồ sơ theo lịch, nhắc hạn tuân thủ", "Doanh nghiệp, kế toán dịch vụ, đại lý"),
-        ("Kết nối AI với phần mềm doanh nghiệp (MCP)", "Kết nối AI với ERP, CRM, kế toán, thuế, kho vận", "Doanh nghiệp vừa và lớn"),
-        ("Trợ lý AI cho nhân viên / Văn thư số", "Làm thay tác vụ lặp lại, số hoá và gửi thông báo", "Cơ quan, đơn vị hành chính"),
+        ("AI Camera Vision & VMS", "Phân tích video thời gian thực, quản lý camera/đầu ghi, cảnh báo và báo cáo; phạm vi thiết bị, chức năng và tích hợp được xác định theo từng dự án.", "Sở/ngành, cơ sở đăng kiểm, trung tâm vận hành"),
+        ("Nền tảng Đặt lịch & Điều phối", "Nền tảng đang vận hành qua TTDK/TAMOVE; các kênh thanh toán, thông báo và kết nối đối tác phụ thuộc phạm vi triển khai.", "Trung tâm đăng kiểm, kiểm định khí thải, dịch vụ công"),
+        ("Kết nối AI với dịch vụ công (MCP)", "Connector C12 BHXH đã được xây dựng ở dạng demo; danh mục module TORITECH MCP chưa mở kết nối công khai. Quyền và phạm vi thử nghiệm được cấp riêng.", "Doanh nghiệp, kế toán dịch vụ, đại lý"),
+        ("Kết nối AI với phần mềm doanh nghiệp (MCP)", "Mô hình tích hợp AI với ERP, CRM, kế toán, thuế và kho vận theo dự án; không phải danh mục module TORITECH đang mở công khai.", "Doanh nghiệp vừa và lớn"),
+        ("Trợ lý AI cho nhân viên / Văn thư số", "Mô hình tự động hóa tác vụ lặp lại, số hóa và chuẩn bị thông báo; thao tác gửi hoặc cập nhật cần quyền và phê duyệt theo quy trình.", "Cơ quan, đơn vị hành chính"),
     ])
     std = "".join(f"<tr><td>{a}</td><td>{b}</td></tr>" for a, b in [
         ("Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15; Nghị định 356/2025/NĐ-CP", "Xử lý dữ liệu cá nhân, dữ liệu nhạy cảm (hình ảnh, CCCD, biển số)"),
@@ -840,19 +840,19 @@ def p_profile():
         ("Model Context Protocol (MCP)", "Giao thức kết nối AI với công cụ, dữ liệu và ứng dụng bên ngoài"),
         ("OAuth 2.0, TLS", "Xác thực, mã hoá kênh truyền"),
     ])
-    body = page_hero("Hồ sơ năng lực", "Dành cho cơ quan quản lý &amp; đối tác hạ tầng", "Hồ sơ năng lực &amp; Tiêu chuẩn kỹ thuật",
-                     "Bản tóm tắt để thẩm định: pháp nhân, danh mục sản phẩm, mô hình triển khai, tiêu chuẩn áp dụng và các dự án, mô hình đã thực hiện. Bấm “In / PDF” để lưu thành tệp PDF.", title="Hồ sơ năng lực TORITECH") + f'''
+    body = page_hero("Hồ sơ năng lực", "Dành cho cơ quan quản lý &amp; đối tác hạ tầng", "Năng lực triển khai giải pháp số và AI",
+                     "Tài liệu tham chiếu để thẩm định pháp nhân, năng lực AI Vision/VMS, nền tảng đặt lịch, kết nối AI với phần mềm, mô hình triển khai và tiêu chuẩn áp dụng. Bấm “In / PDF” để lưu thành tệp PDF.", title="Hồ sơ năng lực TORITECH") + f'''
 <section><div class="wrap"><div class="prose" style="max-width:none">
 <h2>1. Thông tin pháp nhân</h2>{entity_table()}
 <h2>2. Danh mục sản phẩm</h2><table><thead><tr><th>Sản phẩm</th><th>Chức năng chính</th><th>Đối tượng</th></tr></thead><tbody>{prod}</tbody></table>
 <h2>3. Mô hình triển khai</h2><table><thead><tr><th>Mô hình</th><th>Phù hợp</th></tr></thead><tbody>
-<tr><td>SaaS – Cloud đặt tại Việt Nam</td><td>Doanh nghiệp cần triển khai nhanh</td></tr><tr><td>Private Cloud</td><td>Doanh nghiệp lớn, ngân hàng, ví điện tử</td></tr><tr><td>On-Premise</td><td>Cơ quan nhà nước, dữ liệu không rời hạ tầng nội bộ</td></tr></tbody></table>
+<tr><td>SaaS / Cloud</td><td>Có thể xem xét theo từng dịch vụ; vị trí lưu trữ và nhà cung cấp hạ tầng phải được ghi trong hợp đồng/phụ lục.</td></tr><tr><td>Private Cloud</td><td>Phương án cho khách hàng có yêu cầu hạ tầng riêng; cần thẩm định kỹ thuật và thống nhất phạm vi.</td></tr><tr><td>On-Premise</td><td>Chỉ áp dụng khi kiến trúc và điều kiện vận hành được xác nhận; không mặc định mọi dịch vụ đều sẵn sàng hoặc dữ liệu luôn nằm trong hạ tầng nội bộ.</td></tr></tbody></table><p class="meta-line">Các mô hình trên là phương án tham chiếu, không phải cam kết mọi sản phẩm có đủ ba cách triển khai. Vị trí dữ liệu, bên xử lý phụ, biện pháp bảo mật và SLA được xác định theo từng dịch vụ.</p>
 <h2>4. Tiêu chuẩn &amp; căn cứ áp dụng</h2><table><thead><tr><th>Văn bản / tiêu chuẩn</th><th>Phạm vi</th></tr></thead><tbody>{std}</tbody></table>
-<h2>5. Dự án &amp; mô hình trình diễn</h2><ul>{"".join(f"<li><b>{w['title']}</b> – {w['desc']}</li>" for w in PUBLIC + DOCS)}</ul>
+<h2>5. Dự án, mô hình và bản trình diễn</h2><p class="meta-line">Phân loại bên dưới mô tả dạng tài liệu/artefact, không đồng nghĩa dự án đang vận hành hoặc connector đã mở công khai. Xem từng trang để biết phạm vi và trạng thái cụ thể.</p><ul>{"".join(f"<li><span class='eyebrow'>{w.get('kind', 'Tài liệu')}</span> <a href='{w['href']}'><b>{w['title']}</b></a></li>" for w in PUBLIC + DOCS)}</ul>
 <h2>6. Bộ tài liệu tuân thủ</h2><ul>{"".join(f'<li><a href="{h}">{t}</a></li>' for h, t in LEGAL_LINKS)}</ul>
 <div class="note">Hợp đồng, phụ lục SLA, DPA và hồ sơ pháp lý (giấy chứng nhận đăng ký doanh nghiệp…) được cung cấp bản chính thức khi có yêu cầu thẩm định.</div>
 </div></div></section>{cta_band("Cần trao đổi trực tiếp với kỹ sư giải pháp?", "Chúng tôi sẵn sàng trình bày kiến trúc và demo trên hạ tầng thử nghiệm của đơn vị.")}'''
-    return layout("ho-so-nang-luc.html", "Hồ sơ năng lực & Tiêu chuẩn kỹ thuật", "Hồ sơ năng lực TORITECH: pháp nhân, sản phẩm, mô hình triển khai, tiêu chuẩn áp dụng và dự án tiêu biểu – in thành PDF để thẩm định.", body, scenes=False)
+    return layout("ho-so-nang-luc.html", "Hồ sơ năng lực TORITECH – Giải pháp số và AI", "Hồ sơ năng lực TORITECH: pháp nhân, AI Vision/VMS, nền tảng đặt lịch, kết nối AI với phần mềm, mô hình triển khai và tiêu chuẩn áp dụng.", body, scenes=False)
 
 
 def p_contact():
