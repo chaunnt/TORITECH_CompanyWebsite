@@ -64,18 +64,23 @@ CATS = {
 }
 
 NAV = [
-    ("Giải pháp", [
+    ("Giải pháp AI", [
+        ("ket-noi-ai-voi-phan-mem-va-du-lieu-mcp.html", "AI Integration & MCP", "Kết nối AI với phần mềm, dữ liệu và hệ thống"),
+        ("du-an-mcp-ai-agent.html", "AI Agent & Workflow", "Tự động hoá tác vụ, quy trình có kiểm soát"),
+        ("trust-center.html", "AI Architecture & Governance", "Kiến trúc, bảo mật và quản trị AI"),
+    ]),
+    ("Năng lực liền kề", [
         ("ai-vision-vms.html", "AI Camera Vision & VMS", "Thị giác máy tính, giám sát tập trung"),
-        ("dat-lich.html", "Nền tảng Đặt lịch & Điều phối", "Chịu tải cao, đa kênh, chống nghẽn"),
-        ("ket-noi-ai-voi-phan-mem-va-du-lieu-mcp.html", "Kết nối AI với phần mềm (MCP)", "Dịch vụ công · Doanh nghiệp · Nhân sự"),
+        ("dat-lich.html", "Booking & Orchestration", "Đặt lịch, điều phối và giao dịch đa kênh"),
     ]),
-    ("Dự án", [("du-an.html", "Tất cả dự án & mô hình", "Toàn bộ theo hạng mục")] + [(c["page"], c["name"], c["lead"].split(":")[0].split(",")[0]) for c in CATS.values() if not c.get("noindex")]),
-    ("trust-center.html", "Bảo mật & Tuân thủ"),
-    ("Tài liệu kỹ thuật", [
-        ("toritech-mcp-huong-dan-ket-noi-tro-ly-ai-va-danh-sach-module.html", "TORITECH MCP", "Cài đặt cho trợ lý AI, danh sách module"),
-        ("tai-lieu.html", "Tài liệu MCP / API", "Kiến trúc, ví dụ thử nghiệm, API"),
+    ("Thị trường & Dự án", [("du-an.html", "Tất cả dự án & mô hình", "Theo lĩnh vực và trạng thái")] + [(c["page"], c["name"], c["lead"].split(":")[0].split(",")[0]) for c in CATS.values() if not c.get("noindex")]),
+    ("Tài liệu", [
+        ("toritech-mcp-huong-dan-ket-noi-tro-ly-ai-va-danh-sach-module.html", "Hướng dẫn TORITECH MCP", "Hướng dẫn kỹ thuật và danh mục module"),
+        ("tai-lieu.html", "Tài liệu kỹ thuật", "Kiến trúc, API và tài liệu tích hợp"),
+        ("ho-so-nang-luc.html", "Hồ sơ năng lực", "Thông tin phục vụ thẩm định"),
     ]),
-    ("ve-chung-toi.html", "Về chúng tôi"),
+    ("trust-center.html", "Trust Center"),
+    ("ve-chung-toi.html", "Về TORITECH"),
 ]
 LEGAL_LINKS = [
     ("dieu-khoan-su-dung.html", "Điều khoản sử dụng"),
@@ -121,10 +126,14 @@ def footer():
   <p>Hỗ trợ kỹ thuật: {email_or(CO["email_support"])}</p>
   <p>Báo cáo bảo mật: {email_or(CO["email_security"], "qua hotline / trang Trust Center")}</p>
  </div>
- <div><h4>Sản phẩm</h4><ul>
-  <li><a href="ai-vision-vms.html">AI Camera &amp; VMS</a></li><li><a href="dat-lich.html">Hệ thống Đặt lịch</a></li>
-  <li><a href="ket-noi-ai-voi-phan-mem-va-du-lieu-mcp.html#dvc">AI cho dịch vụ công</a></li><li><a href="ket-noi-ai-voi-phan-mem-va-du-lieu-mcp.html#doanh-nghiep">AI cho phần mềm doanh nghiệp</a></li><li><a href="ket-noi-ai-voi-phan-mem-va-du-lieu-mcp.html#nhan-su">Trợ lý AI cho nhân viên</a></li>
-  <li><a href="du-an.html">Dự án &amp; Mô hình</a></li></ul></div>
+ <div><h4>Giải pháp AI</h4><ul>
+  <li><a href="ket-noi-ai-voi-phan-mem-va-du-lieu-mcp.html">AI Integration &amp; MCP</a></li>
+  <li><a href="du-an-mcp-ai-agent.html">AI Agent &amp; Workflow</a></li>
+  <li><a href="trust-center.html">Kiến trúc, bảo mật &amp; quản trị AI</a></li>
+  <li><a href="du-an.html">Dự án &amp; mô hình ứng dụng</a></li></ul>
+  <h4>Năng lực liền kề</h4><ul>
+  <li><a href="ai-vision-vms.html">AI Camera Vision &amp; VMS</a></li>
+  <li><a href="dat-lich.html">Booking &amp; Orchestration</a></li></ul></div>
  <div><h4>Tài nguyên</h4><ul>
   <li><a href="{trang_mcp.PATH}">Cài đặt TORITECH MCP</a></li><li><a href="tai-lieu.html#api">Tài liệu API / MCP</a></li><li><a href="tai-lieu.html#kien-truc">Kiến trúc hệ thống</a></li>
   <li><a href="tai-lieu.html#trang-thai">Trạng thái dịch vụ</a></li><li><a href="tai-lieu.html#faq">Câu hỏi thường gặp</a></li>
@@ -398,13 +407,31 @@ def p_index():
 </ul></aside>
 </div></section>
 
+<section id="content-pillars"><div class="wrap">
+<div class="sec-head reveal"><span class="eyebrow">Ba trụ cột nội dung &amp; giải pháp</span><h2>Enterprise AI Integration &amp; Automation</h2>
+<p class="lead">TORITECH tập trung vào ba lớp năng lực bổ trợ nhau: kết nối hệ thống, tự động hoá quy trình bằng AI Agent, và kiến trúc – quản trị để triển khai có kiểm soát.</p></div>
+<div class="grid g3">
+<article class="pillar reveal" style="--acc:#0891b2"><span class="eyebrow">P1 · AI Integration &amp; MCP</span><h3>Kết nối AI với phần mềm và dữ liệu</h3>
+<p>Thiết kế MCP Server, API và connector để trợ lý AI truy cập đúng công cụ, đúng dữ liệu và đúng phạm vi được cấp.</p>
+<ul class="check"><li>Kiến trúc MCP, API và tích hợp ERP/CRM</li><li>Xác thực, phân quyền và least privilege</li><li>Kiểm thử connector và luồng dữ liệu</li></ul>
+<a class="more" href="ket-noi-ai-voi-phan-mem-va-du-lieu-mcp.html">Khám phá AI Integration →</a></article>
+<article class="pillar reveal" style="--acc:#0d9488"><span class="eyebrow">P2 · AI Agent &amp; Workflow Automation</span><h3>Tự động hoá quy trình nghiệp vụ</h3>
+<p>Đưa AI Agent vào các tác vụ nhiều bước, phối hợp công cụ và xử lý ngoại lệ; người có thẩm quyền vẫn giữ quyền duyệt.</p>
+<ul class="check"><li>Agent gọi công cụ và kiểm tra kết quả</li><li>Human-in-the-loop cho thao tác có tác động</li><li>Đo completion, lỗi và can thiệp của con người</li></ul>
+<a class="more" href="du-an-mcp-ai-agent.html">Xem dự án AI Agent →</a></article>
+<article class="pillar reveal" style="--acc:#7c3aed"><span class="eyebrow">P3 · Enterprise AI Architecture, Security &amp; Governance</span><h3>Kiến trúc, bảo mật và quản trị AI</h3>
+<p>Đánh giá luồng dữ liệu, quyền truy cập, nhà cung cấp AI, nhật ký và trách nhiệm vận hành theo từng triển khai.</p>
+<ul class="check"><li>Data governance và quản lý rủi ro</li><li>Kiểm soát truy cập, audit và ứng phó sự cố</li><li>Trust Center và tài liệu theo phạm vi dịch vụ</li></ul>
+<a class="more" href="trust-center.html">Xem Trust Center →</a></article>
+</div></div></section>
+
 <section id="linh-vuc"><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">Ba lĩnh vực ứng dụng</span><h2>Trợ lý AI làm được gì khi được kết nối?</h2><p class="lead">Phần lớn ví dụ dưới đây là module đang demo, mỗi module có bài viết mô tả đúng các thao tác thật; kết nối ERP, CRM làm theo từng dự án.</p></div>{domains}</div></section>
 
 <section style="padding-top:0" id="cach-hoat-dong"><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">Cách hoạt động</span><h2>Trợ lý AI làm việc với phần mềm của bạn như thế nào?</h2><p class="lead">MCP là cách kết nối, không tự làm AI thông minh hơn và không tự bảo đảm an toàn. An toàn đến từ cách phân quyền, bước duyệt và cách vận hành kết nối.</p></div><div class="grid g4">{how}</div></div></section>
 
 {tin_moi.khoi_tin(PUBLIC, CATS)}
 
-<section id="nang-luc"><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">Năng lực nền tảng</span><h2>Những hệ thống TORITECH đã xây dựng</h2><p class="lead">Kết nối AI là trọng tâm hiện nay. Nền tảng đặt lịch và camera AI là hệ thống đã làm, nay có thể trở thành nguồn dữ liệu, công cụ để trợ lý AI làm việc cùng.</p></div>{capabilities}</div></section>
+<section id="nang-luc"><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">Năng lực liền kề &amp; bằng chứng triển khai</span><h2>Những nền tảng bổ trợ cho hệ sinh thái AI</h2><p class="lead">AI Camera Vision &amp; VMS và Booking &amp; Orchestration là các năng lực kỹ thuật liền kề, đồng thời là kinh nghiệm xây dựng hệ thống thực tế. Chúng không thay thế ba trụ cột Enterprise AI Integration &amp; Automation.</p></div>{capabilities}</div></section>
 
 <section class="dark" id="van-de-giai-phap"><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">Vấn đề → Giải pháp</span><h2>Bốn bài toán thực tế và cách TORITECH tiếp cận</h2><p class="lead">Mỗi khối nêu vấn đề đang gặp, giải pháp tương ứng và ai là người quyết định.</p></div>
 <div class="stack">{scenes}</div></div></section>
