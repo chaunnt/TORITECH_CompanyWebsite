@@ -56,8 +56,8 @@ CATS = {
                "lead": "Giám sát bằng camera AI, quản lý video tập trung (VMS) và dữ liệu đăng kiểm, giao thông đô thị."},
     "booking": {"name": "Đặt lịch & Điều phối", "cls": "b", "page": "du-an-dat-lich.html", "solution": "dat-lich.html",
                 "lead": "Đặt lịch hẹn quy mô lớn, điều phối dịch vụ, kiểm định, thanh toán và danh bạ cơ sở dịch vụ."},
-    "mcp": {"name": "MCP & AI Agent", "cls": "m", "page": "du-an-mcp-ai-agent.html", "solution": "ket-noi-ai-voi-phan-mem-va-du-lieu-mcp.html",
-            "lead": "Kết nối trợ lý AI với phần mềm và dữ liệu: dịch vụ công, văn thư, vận hành doanh nghiệp, theo quyền được cấp (MCP)."},
+    "mcp": {"name": "AI Integration & Automation", "cls": "m", "page": "du-an-mcp-ai-agent.html", "solution": "ket-noi-ai-voi-phan-mem-va-du-lieu-mcp.html",
+            "lead": "Danh mục dự án và mô hình liên quan đến AI Integration, AI Agent và workflow automation; mỗi mục có nhãn trạng thái, thị trường và trụ cột nội dung."},
     "game": {"name": "Game & Giải trí", "cls": "g", "page": "du-an-game-giai-tri.html", "solution": None,
              "lead": "Game và ứng dụng giải trí chạy trực tiếp trên trình duyệt do TORITECH phát triển."},
              # Muốn ẩn một hạng mục khỏi tìm kiếm: thêm "noindex": True (noindex, bỏ khỏi menu, sitemap, llms.txt). Game giữ hiển thị theo chủ sở hữu 12/12/2026.
