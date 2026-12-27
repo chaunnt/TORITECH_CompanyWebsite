@@ -647,7 +647,7 @@ def p_trust():
     ]))
     body = page_hero("Bảo mật &amp; Tuân thủ", "Trust &amp; Governance Center", "Bảo mật &amp; Tuân thủ",
                      "Tài liệu về quản trị dữ liệu và các biện pháp bảo mật thuộc phạm vi TORITECH trực tiếp thiết kế, phát triển hoặc vận hành. Các cam kết kỹ thuật trong mục này tập trung vào lớp MCP, API và connector; không thay thế hoặc bảo đảm thay cho chính sách xử lý dữ liệu của nhà cung cấp mô hình AI bên thứ ba.",
-                     video="trust", title="Bảo mật & Tuân thủ – TORITECH") + f\'''
+                     video="trust", title="Bảo mật & Tuân thủ – TORITECH") + f'''
 <section><div class="wrap stack"><article class="scene scene-static" id="minh-hoa">
 <div class="scene-copy"><h3>Kiểm soát bảo mật tại lớp tích hợp MCP</h3>
 <div class="ps"><div class="p"><b>Phạm vi kiểm soát</b>MCP Server, API, connector, xác thực, quyền gọi công cụ, dữ liệu được chuyển tiếp và nhật ký do TORITECH trực tiếp quản lý theo từng triển khai.</div><div class="s"><b>Ranh giới tích hợp</b>Khi dữ liệu được gửi tới nhà cung cấp AI để suy luận, chính sách lưu giữ, huấn luyện và xử lý nội bộ của nhà cung cấp đó do điều khoản và cấu hình của họ điều chỉnh; TORITECH không tuyên bố kiểm soát phần này.</div></div>
@@ -661,7 +661,7 @@ def p_trust():
 <div class="card reveal" id="bao-cao-lo-hong"><h3>Báo cáo lỗ hổng bảo mật</h3><p style="margin-bottom:10px">Chúng tôi trân trọng các nhà nghiên cứu báo cáo lỗ hổng một cách có trách nhiệm.</p>
 <ul class="check"><li>Liên hệ: {email_or(CO["email_security"], "hotline/Zalo " + CO["hotline"])}</li><li>Mô tả lỗ hổng, bước tái hiện, phạm vi ảnh hưởng</li><li>Không truy cập, sửa, xoá dữ liệu của người khác; không tấn công từ chối dịch vụ</li><li>Chúng tôi xác nhận tiếp nhận và thông báo tiến độ xử lý</li></ul></div>
 </div></section>{cta_band("Cần bộ hồ sơ tuân thủ cho thẩm định?", "Nhận DPA mẫu, phụ lục SLA, mô tả kiến trúc bảo mật và danh mục tiêu chuẩn kỹ thuật.")}
-\'''
+'''
     return layout("trust-center.html", "Bảo mật & Tuân thủ – Trust Center", "Phạm vi kiểm soát bảo mật của TORITECH đối với MCP, API và connector do TORITECH phát triển hoặc vận hành; tài liệu về dữ liệu cá nhân và tuân thủ.", body)
 
 def p_projects():
