@@ -280,11 +280,14 @@ def cat_cards(cat):
 
 
 INTEGRATIONS = [
-    ("Camera IP · ONVIF / RTSP", "đa hãng"), ("Đầu ghi NVR", "sẵn có; cơ sở đăng kiểm theo yêu cầu hình ảnh của QCVN 103:2024/BGTVT"),
-    ("Ví điện tử", "các ví điện tử phổ biến"), ("Ngân hàng", "app ngân hàng số, cổng thanh toán"),
-    ("Thu phí tự động", "ví thu phí ETC"), ("Hoá đơn điện tử", "theo NĐ 123/2020/NĐ-CP"),
-    ("Thông báo đa kênh", "Zalo OA/ZNS, SMS, Email, Push"), ("Trợ lý AI hỗ trợ MCP", "Các ứng dụng có hỗ trợ MCP; khả năng tương thích được xác nhận theo phiên bản, gói dịch vụ và cấu hình của từng connector"),
-    ("Lưu trữ & văn phòng", "Google Drive, OneDrive, Excel, Gmail, Outlook"), ("Dịch vụ công", "cổng BHXH điện tử, tra cứu cảnh báo thuế công khai, ứng dụng giao thông"),
+    ("Camera IP · ONVIF / RTSP", "Kiểm tra tương thích theo model, firmware và luồng video"),
+    ("ERP / CRM / Kế toán", "Phụ thuộc API, phiên bản, quyền truy cập và thỏa thuận với chủ hệ thống"),
+    ("Email / Văn phòng", "Microsoft 365, Google Workspace và kho tệp; cần xác minh OAuth, quyền tenant và chính sách nhà cung cấp"),
+    ("SMS / Zalo OA / ZNS", "Chỉ tích hợp khi có quyền API, tài khoản hợp lệ và thỏa thuận với nhà cung cấp"),
+    ("Ngân hàng / Ví / Thanh toán", "Chỉ triển khai khi đối tác, giấy phép, API và trách nhiệm dữ liệu được xác nhận"),
+    ("Thu phí tự động / Hóa đơn điện tử", "Phụ thuộc hợp đồng, API và quy định chuyên ngành áp dụng"),
+    ("Dịch vụ công", "Chỉ truy cập dữ liệu được công khai hoặc chia sẻ hợp pháp; không mặc định có quyền vào hệ thống"),
+    ("Trợ lý AI qua MCP", "TORITECH MCP chưa mở kết nối công khai; tương thích được xác nhận theo phiên bản và cấu hình"),
 ]
 
 
@@ -850,7 +853,7 @@ def p_projects():
                      "Các dự án và mô hình trình diễn của TORITECH, chia theo hạng mục. Mở từng dự án để xem trực tiếp.", extra=jump, title="Dự án & Hồ sơ – TORITECH") + "".join(secs) + f'''
 <section><div class="wrap"><div class="prose reveal" style="max-width:none"><h2>Danh mục theo hạng mục</h2><table><thead><tr><th>Hạng mục</th><th>Tên</th><th>Loại</th></tr></thead><tbody>{"".join(table)}</tbody></table>
 <p class="meta-line">Dữ liệu trong các dự án trình diễn là dữ liệu mẫu hoặc dữ liệu công khai của cơ sở kinh doanh (địa chỉ, giờ làm việc, hotline); thông tin cá nhân đã được che hoặc thay bằng dữ liệu giả lập.</p>{f'<p class="meta-line">Ngoài các hạng mục giải pháp trên, TORITECH có khu trình diễn giải trí riêng, không thuộc danh mục giải pháp cho cơ quan và doanh nghiệp: {side}.</p>' if side else ''}</div></div></section>{cta_band()}'''
-    return layout("du-an.html", "Dự án & Mô hình", "Dự án và mô hình trình diễn của TORITECH theo hạng mục: AI Vision & VMS, Đặt lịch & Điều phối, MCP & AI Agent, Game & Giải trí.", body, scenes=False)
+    return layout("du-an.html", "Dự án & Mô hình", "Danh mục dự án và mô hình TORITECH theo AI Integration & Automation, AI Vision & VMS, Booking & Orchestration; từng trang có nhãn trạng thái, thị trường và trụ cột.", body, scenes=False)
 
 
 def p_category(k):
