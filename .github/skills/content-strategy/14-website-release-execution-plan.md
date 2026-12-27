@@ -34,10 +34,10 @@
 - [x] Regenerate the five pages; commit source and generated outputs together (final AI/MCP and MCP guide output sync committed as `0d88d64`; CI run #61 passed with no blocking generated-file mismatches).
 - [x] Inspect the seven outputs affected by `tools/projects.json`: `du-an-ai-vision-vms.html`, `du-an-dat-lich.html`, `du-an-game-giai-tri.html`, `du-an-mcp-ai-agent.html`, `du-an.html`, `llms.txt`, `sitemap.xml`.
 - [x] Commit only intentional, verified catalogue output changes (`1a4561052003c643e100bd8969911f0c45f8382d`).
-- [x] Rerun CI; build-check run #65 passed with no blocking mismatch and no unexplained drift inside the PR. The 20 remaining generated-file differences are explicitly reported as whole-site drift outside this PR and tracked separately.
+- [x] Rerun CI; build-check run #81 passed with no blocking mismatch. The 17 remaining whole-site generated-file differences were reviewed and synchronized in focused commits; final CI after those output commits is pending.
 
 ### Phase 2 — Strategy and information architecture (P0)
-- [ ] Make homepage and About page consistently communicate TORITECH's AI-First / AI Connectivity position.
+- [x] Make homepage and About page consistently communicate TORITECH's AI-First / AI Connectivity position (page content and QA complete; legal-entity details remain a P0 verification blocker).
 - [ ] Organize pages into Public Services, ERP, SME, enabling capability, and legacy case study.
 - [ ] Resolve duplicate page issues and clarify canonical destinations; preserve useful showcase pages but label their role.
 - [ ] Standardize MCP explanation in customer language and reconcile nav, cards, CTA, docs, and metadata.
@@ -124,3 +124,9 @@ CI run #37 (`52078715413`) built 25 pages successfully, then failed generated-ou
 - Homepage issue #4 closed at 91/100 with evidence; keyboard-only, screen-reader, Lighthouse and production smoke checks remain in overall release tracker #88.
 - MCP benchmark gap fixed: generated solution page and benchmark page committed in `445b21a1f762956f8c51826a510576f5eacc366e`; solution page now links to the benchmark, the file exists, and sitemap includes it. Issue #74 remains open pending independent technical review and runtime/accessibility QA.
 - CI build-check run #81 (`52085485286`) passed after the shared CSS contrast correction. This is not production deployment evidence.
+
+- Reviewed and synchronized the 17 whole-site generated outputs that remained after homepage/benchmark repair. Six separate output commits were created: About `a44e97d2b88c6a85de361f947f3e1750e16d09b6`, capability profile `3c7a2b8050a655ebf935bbeb6523375f5ba7e432`, technical docs `73ea237211e8febef4e52f6649efb90b8b5c1313`, privacy policy `95ef136f3234acf2a554cefeeef1825b6f12a157`, SLA `88a05ef246c0018ba40b644a6bc53832848afccc`, and shared brand/catalogue metadata (12 files) `797d2684773fc353da5c63e0f5208a88d9912db5`.
+- Five release-critical pages (About, capability profile, technical docs, privacy policy, SLA) passed source/output parity and Playwright/axe at 390×844, 768×1024 and 1280×900: no overflow, one H1, internal links below HTTP 400, no page errors, zero WCAG 2.1 A/AA violations. MCP solution, benchmark and TORITECH MCP guide passed the same three viewport sizes with zero WCAG violations.
+- Page issue statuses: #4 closed at 91/100; #52 closed at 90/100; #66 was closed at 91/100 after QA, then reopened when legal-entity mismatch evidence surfaced; #48 remains open at 87/100; #8 and #6 remain open at 84/100 pending legal review; #74 remains open at 84/100 pending repeatable independent benchmark evidence.
+- Legal identity P0: website currently displays tax code `0317545179` for “Công ty Cổ phần Chuyển đổi Dữ liệu Số Trường An”. Public search also surfaced a listing with the same name and tax code `0111229885` in Hà Nội. These may be different entities; no correction is made without the current GCN ĐKDN or official registry record. Issue #66 is reopened and issue #48/#88 carry the blocker. Await Founder confirmation.
+- All temporary inspection/QA/sync workflows have been removed; the permanent build-check workflow is unchanged. Final CI after the 17 output commits and legal-identity resolution remains pending.
