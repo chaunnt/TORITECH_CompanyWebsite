@@ -156,11 +156,11 @@ nav.top a:hover,nav.top a:focus-visible{background:var(--pan);outline:none}
 <p class="mut">Các ví dụ dưới đây là khả năng có thể thiết kế nếu có connector phù hợp, quyền truy cập hợp lệ và kiểm thử với hệ thống nguồn; không mô tả tính năng đang hoạt động.</p>
 <div class="cols">
  <div class="card" style="background:var(--bg)">
-  <h3>Thuê kế toán cố định <small>~190–220 triệu/năm cho 1 người</small></h3>
+  <h3>Chi phí nhân sự kế toán <small>Nhập theo mức thực tế</small></h3>
   <ul class="iss" id="iss1"></ul>
  </div>
  <div class="card" style="background:var(--bg)">
-  <h3>Thuê đại lý thuế, dịch vụ kế toán <small>~4–60 triệu/năm</small></h3>
+  <h3>Chi phí đại lý thuế/dịch vụ kế toán <small>Nhập theo báo giá</small></h3>
   <ul class="iss" id="iss2"></ul>
  </div>
 </div>
@@ -287,10 +287,10 @@ tr:last-child td{border-bottom:0}
 @media(max-width:820px){.calc{grid-template-columns:minmax(0,1fr)}.res{position:static}}
 </style>
 <section class="band" id="tinh"><div class="wrap">
-<h2>Tự tính với số liệu của doanh nghiệp bạn</h2>
+<h2>Tự nhập giả định để tham khảo · không phải báo giá hoặc ROI cam kết</h2>
 <div class="calc">
  <div class="inp">
-  <div class="mode" role="group" aria-label="Quy mô"><button id="mS" aria-pressed="true">DN nhỏ: thay thế</button><button id="mL" aria-pressed="false">DN vừa, lớn: tăng cường</button></div>
+  <div class="mode" role="group" aria-label="Quy mô"><button id="mS" aria-pressed="true">DN nhỏ: hỗ trợ</button><button id="mL" aria-pressed="false">DN vừa, lớn: hỗ trợ</button></div>
   <label for="iL">Lương kế toán/tháng (triệu) <span>Kế toán tổng hợp tại thành phố lớn</span><input id="iL" type="number" min="0" step="0.5" value="12"></label>
   <label for="iO">Chi phí khác cho 1 kế toán/năm (triệu) <span>Máy tính, đào tạo, chỗ ngồi, tuyển dụng thay thế</span><input id="iO" type="number" min="0" value="12"></label>
   <label for="iF" class="sm">Phí đại lý thuế/tháng (triệu) <span>Cộng thêm 1 tháng phí cho quyết toán năm</span><input id="iF" type="number" min="0" step="0.1" value="2.5"></label>
@@ -301,7 +301,7 @@ tr:last-child td{border-bottom:0}
   <label for="iT" class="lg hid">Phần trăm thời gian dành cho nhập liệu, đối chiếu <span>AI gánh phần này</span><input id="iT" type="number" min="0" max="100" value="40"></label>
  </div>
  <div class="res" aria-live="polite">
-  <p class="mut" id="rl" style="margin:0 0 6px">Tiết kiệm mỗi năm so với thuê kế toán cố định</p>
+  <p class="mut" id="rl" style="margin:0 0 6px">Chênh lệch chi phí ước tính theo giả định nhập vào</p>
   <div class="big" id="rv">0</div>
   <p id="rs" style="margin-top:10px"></p>
   <div class="cmp" id="cmp2"></div>
@@ -417,10 +417,10 @@ const calc=()=>{
   rows($('cmp2'),[
    {n:"Phòng kế toán hiện tại",v:team,tg:[K+" người","Nhập liệu chiếm "+Math.round(Tp*100)+"%"]},
    {n:"Giá trị giờ công AI gánh",v:free,tg:["Dành cho phân tích, kiểm soát"]},
-   {n:"Chi phí thêm cho AI",v:addon,ai:1,tg:["Kiểm tra 24/7","Dự báo dòng tiền"]}]);
-  $('rl').textContent='Giờ công được giải phóng mỗi năm, quy ra tiền';
+   {n:"Chi phí thêm cho AI",v:addon,ai:1,tg:["Kiểm tra theo lịch được cấu hình","Dự báo dòng tiền"]}]);
+  $('rl').textContent='Giờ công có thể giảm theo giả định, không phải kết quả đo thực tế';
   $('rv').textContent=fm(free);
-  $('rs').innerHTML=`Tương đương <b>${(K*Tp).toFixed(1)} người</b> làm toàn thời gian, với chi phí thêm ${fm(addon)}/năm. Có thể không tuyển thêm khi doanh nghiệp tăng trưởng, hoặc chuyển người sang kiểm soát nội bộ.`;
+  $('rs').innerHTML=`Ước tính tương đương <b>${(K*Tp).toFixed(1)} FTE</b> theo giả định đầu vào; không phải cam kết giảm nhân sự hay kết quả đã đo. Chi phí thêm ${fm(addon)}/năm.`;
  }
 };
 const setMode=b=>{big=b;$('mS').setAttribute('aria-pressed',!b);$('mL').setAttribute('aria-pressed',b);document.querySelectorAll('.lg').forEach(e=>e.classList.toggle('hid',!b));document.querySelectorAll('.sm').forEach(e=>e.classList.toggle('hid',b));calc()};
