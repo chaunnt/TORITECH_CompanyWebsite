@@ -1006,24 +1006,26 @@ def p_profile():
         ("AI Agent &amp; Workflow Automation", "Mô hình workflow hỗ trợ tác vụ lặp lại, có kiểm tra và phê duyệt của con người", "Cơ quan, doanh nghiệp và SME"),
     ])
     std = "".join(f"<tr><td>{a}</td><td>{b}</td></tr>" for a, b in [
-        ("Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15; Nghị định 356/2025/NĐ-CP", "Xử lý dữ liệu cá nhân, dữ liệu nhạy cảm (hình ảnh, CCCD, biển số)"),
-        ("Luật Dữ liệu số 60/2024/QH15", "Quản trị, chia sẻ dữ liệu số"),
-        ("Luật Giao dịch điện tử số 20/2023/QH15", "Văn bản, chữ ký, thông báo điện tử"),
-        ("Luật Thương mại điện tử số 122/2025/QH15", "Công bố thông tin trên website, giao dịch trực tuyến"),
-        ("QCVN 103:2024/BGTVT", "Cơ sở vật chất kỹ thuật, vị trí cơ sở đăng kiểm (hình ảnh giám sát)"),
-        ("ONVIF Profile S/T, RTSP", "Kết nối camera IP, đầu ghi NVR đa hãng"),
-        ("Model Context Protocol (MCP)", "Giao thức kết nối AI với công cụ, dữ liệu và ứng dụng bên ngoài"),
-        ("OAuth 2.0, TLS", "Xác thực, mã hoá kênh truyền"),
+        ('<a href="https://vanban.chinhphu.vn/?classid=1&amp;docid=214590&amp;pageid=27160" rel="noopener">Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15</a>', "Có hiệu lực 01/01/2026. Phạm vi áp dụng phụ thuộc vai trò, loại dữ liệu và hoạt động xử lý."),
+        ('<a href="https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-356-2025-nd-cp-468371.htm" rel="noopener">Nghị định 356/2025/NĐ-CP</a>', "Có hiệu lực 01/01/2026; quy định chi tiết một số điều và biện pháp thi hành Luật Bảo vệ dữ liệu cá nhân."),
+        ('<a href="https://vanban.chinhphu.vn/?classid=1&amp;docid=212488&amp;pageid=27160" rel="noopener">Luật Dữ liệu 60/2024/QH15</a>', "Có hiệu lực 01/07/2025; tham chiếu khi quản trị, kết nối, chia sẻ và sử dụng dữ liệu."),
+        ('<a href="https://vanban.chinhphu.vn/?docid=208421&amp;pageid=27160" rel="noopener">Luật Giao dịch điện tử 20/2023/QH15</a>', "Có hiệu lực 01/07/2024; tham chiếu với thông điệp dữ liệu và giao dịch điện tử."),
+        ('<a href="https://vanban.chinhphu.vn/?classid=1&amp;docid=216503&amp;pageid=27160&amp;typegroupid=3" rel="noopener">Luật Thương mại điện tử 122/2025/QH15</a>', "Có hiệu lực 01/07/2026; áp dụng khi hoạt động/dịch vụ thuộc phạm vi điều chỉnh."),
+    ])
+    tech = "".join(f"<tr><td>{a}</td><td>{b}</td></tr>" for a, b in [
+        ('<a href="https://modelcontextprotocol.io/specification" rel="noopener">Model Context Protocol (MCP)</a>', "Đặc tả giao thức kết nối AI với công cụ và ngữ cảnh; khả năng tương thích phải kiểm thử theo phiên bản."),
+        ('<a href="https://www.onvif.org/profiles/" rel="noopener">ONVIF Profiles</a> / <a href="https://datatracker.ietf.org/doc/html/rfc2326" rel="noopener">RTSP</a>', "Tham chiếu khi khảo sát kết nối camera IP và đầu ghi; tương thích phụ thuộc thiết bị/firmware."),
+        ('<a href="https://datatracker.ietf.org/doc/html/rfc6749" rel="noopener">OAuth 2.0</a> / <a href="https://datatracker.ietf.org/doc/html/rfc8446" rel="noopener">TLS 1.3</a>', "Các lựa chọn kỹ thuật; phương thức cụ thể phải được xác nhận theo kiến trúc và hợp đồng."),
     ])
     body = page_hero("Hồ sơ năng lực", "Dành cho cơ quan quản lý &amp; đối tác hạ tầng", "Hồ sơ năng lực &amp; Tiêu chuẩn kỹ thuật",
-                     "Bản tóm tắt để thẩm định: pháp nhân, danh mục sản phẩm, mô hình triển khai, tiêu chuẩn áp dụng và các dự án, mô hình đã thực hiện. Bấm “In / PDF” để lưu thành tệp PDF.", title="Hồ sơ năng lực TORITECH") + f'''
+                     "Bản tóm tắt để thẩm định: pháp nhân, ba trụ cột Enterprise AI Integration &amp; Automation, nền tảng bổ trợ, căn cứ pháp lý tham chiếu và mô hình/dự án có nhãn trạng thái. Bấm “In / PDF” để lưu thành tệp PDF.", title="Hồ sơ năng lực TORITECH") + f'''
 <section><div class="wrap"><div class="prose" style="max-width:none">
 <h2>1. Thông tin pháp nhân</h2>{entity_table()}
 <h2>2. Danh mục sản phẩm</h2><table><thead><tr><th>Sản phẩm</th><th>Chức năng chính</th><th>Đối tượng</th></tr></thead><tbody>{prod}</tbody></table>
 <h2>3. Mô hình triển khai</h2><p>Kiến trúc hạ tầng và vị trí xử lý/lưu trữ dữ liệu được xác định riêng theo hệ thống nguồn, yêu cầu của khách hàng, nhà cung cấp hạ tầng và hợp đồng. SaaS/Cloud, Private Cloud hoặc On-Premise chỉ là các phương án cần khảo sát và xác nhận; website không mặc nhiên cam kết mọi phương án đều sẵn có.</p>
-<h2>4. Tiêu chuẩn &amp; căn cứ áp dụng</h2><table><thead><tr><th>Văn bản / tiêu chuẩn</th><th>Phạm vi</th></tr></thead><tbody>{std}</tbody></table>
-<h2>5. Dự án &amp; mô hình trình diễn</h2><ul>{"".join(f"<li><b>{w['title']}</b> – {w['desc']}</li>" for w in PUBLIC + DOCS)}</ul>
-<h2>6. Bộ tài liệu tuân thủ</h2><ul>{"".join(f'<li><a href="{h}">{t}</a></li>' for h, t in LEGAL_LINKS)}</ul>
+<h2>4. Văn bản pháp lý tham chiếu</h2><p>Các văn bản dưới đây là căn cứ cần rà soát theo vai trò xử lý dữ liệu, loại dịch vụ và nghiệp vụ cụ thể; việc liệt kê không đồng nghĩa TORITECH đã được chứng nhận tuân thủ hoặc mọi điều khoản đều áp dụng cho mọi dự án.</p><table><thead><tr><th>Văn bản</th><th>Phạm vi tham chiếu</th></tr></thead><tbody>{std}</tbody></table><h2>5. Giao thức và tiêu chuẩn kỹ thuật tham chiếu</h2><table><thead><tr><th>Giao thức / tiêu chuẩn</th><th>Phạm vi</th></tr></thead><tbody>{tech}</tbody></table>
+<h2>6. Dự án &amp; mô hình trình diễn</h2><ul>{"".join(f"<li><b>{w['title']}</b> – {w['desc']}</li>" for w in PUBLIC + DOCS)}</ul>
+<h2>7. Bộ tài liệu chính sách và hợp đồng</h2><ul>{"".join(f'<li><a href="{h}">{t}</a></li>' for h, t in LEGAL_LINKS)}</ul>
 <div class="note">Hợp đồng, phụ lục SLA, DPA và hồ sơ pháp lý chính thức được cung cấp theo phạm vi thẩm định và thỏa thuận với khách hàng. Nội dung website không thay thế hồ sơ triển khai hoặc cam kết trong hợp đồng.</div>
 </div></div></section>{cta_band("Cần thẩm định bài toán tích hợp AI?", "Trao đổi về hệ thống nguồn, luồng dữ liệu, quyền truy cập và phương án thử nghiệm phù hợp.")}'''
     return layout("ho-so-nang-luc.html", "Hồ sơ năng lực & Tiêu chuẩn kỹ thuật", "Hồ sơ năng lực TORITECH: pháp nhân, sản phẩm, mô hình triển khai, tiêu chuẩn áp dụng và dự án tiêu biểu – in thành PDF để thẩm định.", body, scenes=False)
