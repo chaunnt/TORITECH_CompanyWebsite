@@ -39,8 +39,8 @@ navigator.clipboard?navigator.clipboard.writeText(t).then(ok,loi):loi()})})})();
 
 def faq(d):
     return [
-        ("TORITECH MCP là gì?", "TORITECH MCP là giải pháp kết nối trợ lý AI với phần mềm, dữ liệu và công cụ bên ngoài qua giao thức MCP. Danh mục module trên website hiện là tài liệu tham khảo; dịch vụ chưa mở kết nối công khai và chưa cấp mã mới."),
-        ("Tôi có cần biết lập trình không?", "Khi dịch vụ được kích hoạt, cách cấu hình sẽ phụ thuộc ứng dụng AI và phương thức kết nối được cấp. Hiện chưa có endpoint hoặc mã kết nối công khai để người dùng tự cấu hình."),
+        ("TORITECH MCP là gì?", "Trang này mô tả danh mục module TORITECH MCP; danh mục hiện chưa mở kết nối công khai và chưa cấp mã mới. Đây là trạng thái riêng, không đồng nghĩa NOVARIACE MCP đã ngừng hoạt động: Founder xác nhận endpoint https://novariace.toritech.vn/MCP đang hoạt động và hỗ trợ OAuth. Hai dịch vụ có endpoint, phạm vi module và quy trình cấp quyền riêng; không dùng hướng dẫn hoặc thông tin xác thực của dịch vụ này cho dịch vụ kia."),
+        ("Tôi có cần biết lập trình không?", "Với danh mục TORITECH MCP trên trang này, hiện chưa có endpoint hoặc mã kết nối công khai để người dùng tự cấu hình. NOVARIACE MCP là endpoint riêng, đang hoạt động với OAuth; việc tiếp cận và cấp quyền cần theo hướng dẫn chính thức của NOVARIACE."),
         ("Trợ lý AI có thấy mật khẩu của tôi không?", "Điều này phụ thuộc cơ chế liên kết tài khoản được phê duyệt cho từng connector. Không gửi mật khẩu hoặc mã xác minh trong cuộc trò chuyện AI; phương thức tiếp nhận, bảo vệ và thu hồi thông tin xác thực phải được xác nhận trước khi triển khai."),
         ("Trợ lý AI có tự gửi hoặc xoá dữ liệu không?", "Quyền đọc, tạo, sửa, xoá và gửi ra ngoài được phân định theo từng connector và hợp đồng. Các thao tác có tác động cần được giới hạn hoặc yêu cầu người có thẩm quyền xác nhận theo cấu hình triển khai; không mặc định mọi connector đều có cùng cơ chế."),
         ("Chi phí thế nào?", "Điều kiện thương mại được xác định theo phạm vi module, hệ thống nguồn, số lượng tài khoản và thỏa thuận triển khai. TORITECH MCP hiện chưa mở kết nối công khai nên chưa công bố mức phí áp dụng chung."),
@@ -68,8 +68,7 @@ def noi_dung(B):
     url = configured_url if active else "ENDPOINT_SE_DUOC_CUNG_CAP_KHI_DICH_VU_KICH_HOAT"
     copy = (f'<div class="mcp-url"><code>{url}</code><button class="btn btn-primary btn-sm" type="button" data-mcp-copy="{url}">Sao chép</button></div>' if active else "")
     trang_thai = "" if active else (
-        '<p class="note" style="color:#713f12"><b>Trạng thái dịch vụ:</b> TORITECH MCP hiện chưa mở kết nối công khai và chưa cấp mã kết nối mới. '
-        'Danh mục module và hướng dẫn bên dưới chỉ nhằm tham khảo năng lực, chưa phải hướng dẫn có thể thực hiện để kết nối. Vui lòng không cấu hình endpoint cho tới khi TORITECH xác nhận dịch vụ đã được kích hoạt.</p>')
+        '<p class="note" style="color:#713f12"><b>Trạng thái danh mục:</b> Danh mục module TORITECH MCP trên trang này chưa mở kết nối công khai và chưa cấp mã kết nối mới. Đây không phải trạng thái của NOVARIACE MCP: endpoint riêng https://novariace.toritech.vn/MCP đang hoạt động và hỗ trợ OAuth theo xác nhận của Founder ngày 27/12/2026. Không sử dụng hướng dẫn hoặc thông tin xác thực của hai dịch vụ thay thế cho nhau.</p>')
     module_endpoint_note = (f'Kết nối địa chỉ chung để dùng mọi module được cấp. Muốn giới hạn trong một module, dùng <code>https://{host}</code> kèm đường dẫn ghi trên thẻ.' if active else 'Địa chỉ kết nối và đường dẫn từng module sẽ được cung cấp sau khi dịch vụ được kích hoạt và phạm vi quyền được xác nhận.')
     hd = {b["id"]: b for b in d["huong_dan"] if b["trang_thai"] == "da_dang"}
 
@@ -92,7 +91,7 @@ def noi_dung(B):
 <p class="meta-line" style="color:#cbd5e1">Có tài liệu tham khảo cho Claude, Claude Code và ứng dụng AI hỗ trợ MCP qua HTTP. Trạng thái kết nối được thông báo riêng.</p>{copy}{trang_thai}'''
     body = CSS + B.page_hero('<a href="tai-lieu.html">Tài liệu kỹ thuật</a> / TORITECH MCP', "TORITECH MCP · Cài đặt và module",
         'Giao việc cho trợ lý AI trên <span class="hl">phần mềm bạn đang dùng</span>',
-        ("Thêm địa chỉ MCP vào trợ lý AI để tra cứu dữ liệu nghiệp vụ theo quyền được cấp. TORITECH MCP kết nối trợ lý với các hệ thống được tích hợp." if active else "Danh mục module và hướng dẫn kỹ thuật tham khảo về cách TORITECH kết nối trợ lý AI với phần mềm nghiệp vụ. Dịch vụ MCP hiện chưa mở kết nối công khai."),
+        ("Thêm địa chỉ MCP vào trợ lý AI để tra cứu dữ liệu nghiệp vụ theo quyền được cấp. TORITECH MCP kết nối trợ lý với các hệ thống được tích hợp." if active else "Danh mục module TORITECH MCP và hướng dẫn kỹ thuật tham khảo. Danh mục này chưa mở kết nối công khai; NOVARIACE MCP là dịch vụ riêng, có endpoint OAuth đang hoạt động."),
         extra=hero, title=TITLE) + f'''
 <section id="minh-hoa" style="padding-bottom:0"><div class="wrap grid g2" style="align-items:center">
 <div><span class="eyebrow">Ví dụ</span><h2>Bạn giao việc bằng lời, trợ lý chọn đúng module</h2>
