@@ -27,7 +27,7 @@ Read first:
 
 ## 3. Release blockers — do not publish or promote until resolved
 
-1. **Build check:** PR #87 currently has a failed workflow. `tools/build.py` runs, but four generated HTML files do not match their generators. Fix the source generators first, regenerate output, and require a green build check before merge.
+1. **Build check:** PR #87 currently has a failed workflow. `tools/build.py` runs, but five generated HTML files do not match their generators. Fix the source generators first, regenerate output, and require a green build check before merge.
 2. **MCP availability:** `tools/mcp_modules.json` has `dang_hoat_dong: false`. The MCP guide says the service is not publicly open, but `tai-lieu.html` and the commercial solution page still show a live endpoint/configuration and actionable setup. Do not tell prospects to connect until the service owner confirms the NOVARIACE endpoint is separately active and supported.
 3. **Security boundary:** TORITECH commitments cover only MCP/API/connectors and related components TORITECH directly designs, develops or operates, for the exact deployment verified. Do not promise how Claude, ChatGPT, Gemini, Copilot or another model provider stores, retains, trains on or processes inference data.
 4. **Generator claims:** `tools/legal.py` and `tools/build.py` still contain implementation-specific claims (encryption algorithm, retention periods, audit-log behavior, data location, On-Premise, uptime/RTO/RPO). Verify each with the technical owner or rewrite as per-deployment controls in a signed appendix. Do not manually edit generated HTML as the only fix.
