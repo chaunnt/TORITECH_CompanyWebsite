@@ -6,7 +6,7 @@ This is the strategy index for the approved 2027 content program. Read every doc
 - Brand positioning: **Enterprise AI Integration & Automation**.
 - Core capability narrative: connect AI models and agents to existing enterprise software, data and workflows through MCP, APIs and governed integrations; then automate bounded business tasks with explicit permissions and human oversight.
 - Primary language: Vietnamese for the Vietnam market, with a deliberate English edition for priority pages and articles. Do not mix two full language versions into one page.
-- Execution: Claude researches, audits, drafts, implements content changes and opens a PR. Founder reviews and approves before merge. Claude must not merge or publish.
+- Operating roles: AUREN (ChatGPT) owns content strategy, site audits, page/URL architecture, SEO/GEO, content briefs, evidence checks, technical implementation and PR preparation. Claude is a writing specialist only: researches and drafts/revises articles from an approved brief. Claude does not own site audits or strategy, choose URL architecture, edit site templates/navigation/technical metadata, run deployment or merge. Founder approves strategic changes and merges PRs.
 - Strategic markets remain three: Public Services, Enterprise Systems (ERP and related enterprise software), and SME Business Operations.
 - Core content pillars remain three: AI Integration & MCP; AI Agent & Workflow Automation; Enterprise AI Architecture, Security & Governance.
 - AI Vision & VMS and Booking & Orchestration are adjacent capabilities / proof domains, not equal fourth and fifth brand pillars.
@@ -26,6 +26,8 @@ This strategy supplements, and does not replace, the existing skills listed in `
 9. `content-strategy/08-roadmap-90-days.md`
 10. `content-strategy/09-quality-gate-and-pr-workflow.md`
 11. `content-strategy/10-entity-and-llm-guidelines.md`
+12. `content-strategy/11-repository-audit-baseline.md`
+13. `content-strategy/12-claude-writer-handoff.md`
 
 ## Non-negotiable operating rules
 - Audit the current site and repository before proposing a new page. Prefer improving, consolidating or linking existing pages over creating near-duplicates.
@@ -36,6 +38,12 @@ This strategy supplements, and does not replace, the existing skills listed in `
 - Existing daily MCP/module publishing is a separate operational stream. Do not cancel, silently replace or conflate it with this 90-day editorial roadmap.
 - New or materially revised public pages must meet the existing Content Quality Gate: at least 90/100 and no critical failures.
 - Work is complete only when a PR is open with baseline/final scorecards where required, source/evidence notes, page mapping, QA results and explicit unverified items. Founder merges.
+
+## Security and data-responsibility boundary
+- Public security commitments in this content program are scoped to the MCP server, connectors, APIs, authorization controls, transport, logs and storage components that TORITECH directly designs, develops or operates, and only to features verified for the specific deployment.
+- Do not imply TORITECH controls how Claude, ChatGPT, Gemini, Copilot or another third-party model provider stores, retains, trains on or otherwise processes prompts and inference data. Those practices are governed by the provider's current terms, product settings and customer account configuration.
+- Explain the MCP data path: what the connector receives, what it forwards to the model/provider, what it stores or logs, and which party controls each stage. Never use blanket claims such as end-to-end encryption, all data stored in Vietnam, On-Premise availability, zero retention or immutable audit logs unless the exact scope is technically verified and documented for that deployment.
+- Distinguish a TORITECH commitment (what our MCP components do) from a customer configuration requirement and a third-party provider commitment. Missing facts must be marked `[FOUNDER INPUT REQUIRED]` in internal drafts.
 
 ## Initial execution order
 1. Read all shared skills.
