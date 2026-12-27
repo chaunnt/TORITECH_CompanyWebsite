@@ -189,14 +189,15 @@
       "artifact_slug": "5fb07d09-0c0e-48ae-8279-456526268702",
       "href": "du-an/tro-ly-giao-thong-bao-hiem-tnds.html",
       "cat": "mcp",
-      "title": "Tặng gói trợ lý giao thông kèm bảo hiểm TNDS ô tô, xe máy",
+      "title": "Mô hình trợ lý giao thông và bảo hiểm TNDS cho chủ xe",
       "desc": "Mô hình hợp tác đề xuất giữa doanh nghiệp bảo hiểm và nền tảng dịch vụ xe: cung cấp tiện ích nhắc hạn, hỗ trợ thông tin và tiếp nhận yêu cầu bồi thường. Điều kiện tặng gói, chi phí, dữ liệu chia sẻ và phân phối sản phẩm cần được thỏa thuận; chưa phải kết quả hợp tác hoặc doanh thu đã xác nhận.",
       "kind": "Mô hình tương tác",
       "date": "2026-11-21",
       "pillar": "AI Agent & Workflow Automation",
       "market": "SME Business Operations",
       "status": "Mô hình hợp tác đề xuất · chưa triển khai",
-      "noindex": true
+      "noindex": true,
+      "meta_desc": "Mô hình hợp tác đề xuất về nhắc hạn, tra cứu thông tin bảo hiểm và tiếp nhận yêu cầu hỗ trợ. Chưa phải sản phẩm đang phân phối hoặc quan hệ hợp tác đã xác nhận."
     },
     {
       "artifact_slug": "545d6f71-46f1-4825-b3e1-29cecf9dc02d",
