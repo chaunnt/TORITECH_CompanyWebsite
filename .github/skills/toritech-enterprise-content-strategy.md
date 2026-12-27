@@ -6,7 +6,7 @@ This is the strategy index for the approved 2027 content program. Read every doc
 - Brand positioning: **Enterprise AI Integration & Automation**.
 - Core capability narrative: connect AI models and agents to existing enterprise software, data and workflows through MCP, APIs and governed integrations; then automate bounded business tasks with explicit permissions and human oversight.
 - Primary language: Vietnamese for the Vietnam market, with a deliberate English edition for priority pages and articles. Do not mix two full language versions into one page.
-- Execution: Claude researches, audits, drafts, implements content changes and opens a PR. Founder reviews and approves before merge. Claude must not merge or publish.
+- Operating roles: AUREN (ChatGPT) owns content strategy, site audits, page/URL architecture, SEO/GEO, content briefs, evidence checks, technical implementation and PR preparation. Claude is a writing specialist only: researches and drafts/revises articles from an approved brief. Claude does not own site audits or strategy, choose URL architecture, edit site templates/navigation/technical metadata, run deployment or merge. Founder approves strategic changes and merges PRs.
 - Strategic markets remain three: Public Services, Enterprise Systems (ERP and related enterprise software), and SME Business Operations.
 - Core content pillars remain three: AI Integration & MCP; AI Agent & Workflow Automation; Enterprise AI Architecture, Security & Governance.
 - AI Vision & VMS and Booking & Orchestration are adjacent capabilities / proof domains, not equal fourth and fifth brand pillars.
