@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benchmark đánh giá hiệu quả kết nối AI | TORITECH</title>
+<meta name="description" content="Phương pháp và ghi nhận đo kiểm khi kết nối AI với phần mềm qua MCP và API.">
+<link rel="canonical" href="https://toritech.vn/benchmark-danh-gia-hieu-qua-mcp.html">
+<meta name="theme-color" content="#0b1426">
+<meta property="og:type" content="website"><meta property="og:site_name" content="TORITECH">
+<meta property="og:title" content="Benchmark đánh giá hiệu quả kết nối AI | TORITECH"><meta property="og:description" content="Phương pháp và ghi nhận đo kiểm khi kết nối AI với phần mềm qua MCP và API.">
+<meta property="og:url" content="https://toritech.vn/benchmark-danh-gia-hieu-qua-mcp.html"><meta property="og:image" content="https://toritech.vn/assets/img/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="vi_VN">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Benchmark đánh giá hiệu quả kết nối AI | TORITECH"><meta name="twitter:description" content="Phương pháp và ghi nhận đo kiểm khi kết nối AI với phần mềm qua MCP và API."><meta name="twitter:image" content="https://toritech.vn/assets/img/og.png">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "TORITECH", "legalName": "CÔNG TY TNHH TORITECH", "url": "https://toritech.vn/", "logo": "https://toritech.vn/assets/img/logo.svg", "taxID": "0317545179", "telephone": "+84343902960", "address": {"@type": "PostalAddress", "streetAddress": "139/21/2A Thạnh Lộc 27, Khu phố 3C, Phường An Phú Đông", "addressLocality": "Thành phố Hồ Chí Minh", "addressCountry": "VN"}, "founder": {"@type": "Person", "name": "Nguyễn Ngọc Thạch Châu"}, "email": "chau.nguyen@toritech.vn", "contactPoint": [{"@type": "ContactPoint", "contactType": "customer support", "telephone": "+84343902960", "email": "chau.nguyen@toritech.vn", "availableLanguage": ["vi"], "areaServed": "VN"}]}</script>
+<script>window.TORI_CFG={"email": "chau.nguyen@toritech.vn", "zalo": "0343902960"};</script>
+</head>
+<body>
+<a class="skip" href="#main">Bỏ qua điều hướng</a>
+<header class="site-header"><div class="wrap hdr">
+<a class="brand" href="./" aria-label="TORITECH – Trang chủ"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#14b8a6"/></linearGradient></defs><path d="M20 3l15 8.5v17L20 37 5 28.5v-17z" fill="url(#lg)"/><path d="M20 3l15 8.5L20 20 5 11.5z" fill="#a5f3fc" opacity=".55"/><path d="M13 15h14M20 15v13" stroke="#062029" stroke-width="3.2" stroke-linecap="round"/></svg><span>TORITECH<small>ENTERPRISE AI INTEGRATION &amp; AUTOMATION</small></span></a>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">☰</button>
+<nav class="site-nav" id="nav" aria-label="Điều hướng chính"><ul><li class="has-sub"><button type="button" aria-expanded="false">Giải pháp ▾</button><div class="sub"><a href="ai-vision-vms.html"><b>AI Camera Vision & VMS</b><span>Thị giác máy tính, giám sát tập trung</span></a><a href="dat-lich.html"><b>Nền tảng Đặt lịch & Điều phối</b><span>Chịu tải cao, đa kênh, chống nghẽn</span></a><a href="ket-noi-ai-voi-phan-mem-va-du-lieu-mcp.html"><b>Kết nối AI với phần mềm (MCP)</b><span>Dịch vụ công · Doanh nghiệp · Nhân sự</span></a></div></li><li class="has-sub"><button type="button" aria-expanded="false">Dự án ▾</button><div class="sub"><a href="du-an.html"><b>Tất cả dự án & mô hình</b><span>Toàn bộ theo hạng mục</span></a><a href="du-an-ai-vision-vms.html"><b>AI Vision & VMS</b><span>Giám sát bằng camera AI</span></a><a href="du-an-dat-lich.html"><b>Đặt lịch & Điều phối</b><span>Đặt lịch hẹn quy mô lớn</span></a><a href="du-an-mcp-ai-agent.html"><b>MCP & AI Agent</b><span>Kết nối trợ lý AI với phần mềm và dữ liệu</span></a><a href="du-an-game-giai-tri.html"><b>Game & Giải trí</b><span>Game và ứng dụng giải trí chạy trực tiếp trên trình duyệt do TORITECH phát triển.</span></a></div></li><li><a href="trust-center.html">Bảo mật & Tuân thủ</a></li><li class="has-sub"><button type="button" aria-expanded="false">Tài liệu kỹ thuật ▾</button><div class="sub"><a href="toritech-mcp-huong-dan-ket-noi-tro-ly-ai-va-danh-sach-module.html"><b>TORITECH MCP</b><span>Cài đặt cho trợ lý AI, danh sách module</span></a><a href="tai-lieu.html"><b>Tài liệu MCP / API</b><span>Kiến trúc, ví dụ thử nghiệm, API</span></a></div></li><li><a href="ve-chung-toi.html">Về chúng tôi</a></li></ul>
+<a class="btn btn-primary btn-sm nav-cta" href="lien-he.html">Liên hệ tư vấn</a></nav>
+</div></header>
+<main id="main">
+<section class="dark page-hero"><div class="wrap">
+<div class="crumbs"><a href="./">Trang chủ</a> / Tài liệu / Đo kiểm</div>
+<span class="eyebrow">Benchmark · MCP / API</span><h1>Đánh giá hiệu quả kết nối AI</h1><p class="lead">Trang theo dõi phương pháp và kết quả đo kiểm của các quy trình kết nối AI. Kết quả được cập nhật khi có lượt chạy thực tế và đủ thông tin về điều kiện thử nghiệm.</p>
+<div class="toolbar no-print-inner"><button class="tool" type="button" data-share data-share-title="Benchmark kết nối AI qua MCP và API – TORITECH"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Chia sẻ</button><button class="tool" type="button" data-print><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>In / PDF</button></div>
+</div></section>
+<section><div class="wrap"><div class="note"><b>Trạng thái:</b> đang tích lũy kết quả thực tế. Nội dung ở đây không phải cam kết hiệu năng chung cho mọi hệ thống hoặc khách hàng.</div>
+<div class="sec-head"><span class="eyebrow">Mục tiêu đo kiểm</span><h2>So sánh các cách hoàn thành cùng một công việc</h2><p class="lead">Mục tiêu là hiểu giá trị của từng cách triển khai, không mặc định MCP luôn nhanh hơn hoặc tốt hơn. Mỗi lượt đo cần cùng nghiệp vụ, dữ liệu được phép, quyền truy cập và tiêu chí xác nhận.</p></div>
+<article class="card"><h3>Nhóm A – Nhân viên thao tác trực tiếp</h3><p>Ghi nhận thời gian và công sức khi nhân viên tự đăng nhập, tra cứu, tải tệp và tổng hợp kết quả bằng cách làm hiện tại.</p></article>
+<article class="card"><h3>Nhóm B – AI thao tác trên màn hình</h3><p>Ghi nhận khi AI tương tác với giao diện như người dùng, bao gồm thời gian chờ, lỗi giao diện và các bước cần người can thiệp.</p></article>
+<article class="card"><h3>Nhóm C – AI gọi API trực tiếp</h3><p>Đánh giá cách AI hoặc ứng dụng gọi giao diện kết nối thông thường trực tiếp tới hệ thống, nếu có thể thực hiện cùng nghiệp vụ và cùng quyền.</p></article>
+<article class="card"><h3>Nhóm D – AI sử dụng MCP</h3><p>Đối chiếu với nhóm C trên cùng hệ thống và cùng phần xử lý phía sau. Khác biệt cần đo là cách AI tìm và gọi công cụ.</p></article>
+<article class="card"><h3>Nhóm E – Nền tảng NOVARIACE × TORITECH</h3><p>Ghi nhận phần giá trị tăng thêm từ điều phối công việc, kiểm soát quyền, phê duyệt, nhật ký và vận hành tập trung khi các chức năng này thực sự được bật.</p></article>
+<p>So sánh nhóm C và D giúp tách riêng tác động của cách kết nối MCP. So sánh nhóm D và E giúp xem xét giá trị của lớp điều phối và quản trị. Nếu một phương án không thể thực hiện cùng nghiệp vụ, cần ghi rõ không thể so sánh thay vì tạo kết luận thiếu công bằng.</p></div></section>
+<section><div class="wrap"><div class="sec-head"><span class="eyebrow">Tình huống cần kiểm tra</span><h2>Đo cả trường hợp bình thường và khi có sự cố</h2></div>
+<p>Thử nghiệm cần bao gồm phiên đăng nhập còn hiệu lực, phiên hết hạn, yêu cầu xác minh bổ sung, CAPTCHA, hệ thống nguồn thay đổi cách hiển thị hoặc cấu trúc dữ liệu, kết nối chậm, giới hạn truy cập, xử lý một phần thành công và yêu cầu bị gửi lặp.</p>
+<p>Không tìm cách vượt CAPTCHA hoặc cơ chế xác minh. Khi cần OTP, phê duyệt hay xác nhận của người dùng, phải ghi nhận thời gian chờ và phần việc con người thực hiện. Các lượt lỗi và lượt cần can thiệp vẫn phải được tính vào kết quả.</p></div></section>
+<section><div class="wrap"><div class="sec-head"><span class="eyebrow">Chỉ số theo dõi</span><h2>Đo thời gian, kết quả đúng và chi phí thực tế</h2></div>
+<p>Mỗi đợt đo ghi nhận tổng thời gian hoàn thành, thời gian người dùng thao tác, thời gian AI xử lý, thời gian chờ, số lần thử lại và số lần cần con người can thiệp. Khi có đủ mẫu, báo cáo thêm thời gian trung vị và các mốc phân vị cao.</p>
+<p>Kết quả phải được đối chiếu độc lập với hệ thống nguồn. Một lần gọi thành công không đồng nghĩa công việc đã hoàn thành đúng. Cần ghi nhận kết quả sai, thiếu, trùng, xử lý một phần và các trường hợp phải khôi phục.</p>
+<p>Chi phí được tính trên mỗi công việc hoàn thành đúng, gồm nhân công, dịch vụ AI, kết nối, hạ tầng, kiểm tra lại, xử lý lỗi và phần chi phí triển khai được phân bổ. Subscription, phí sử dụng theo lượt và khoản vượt hạn mức phải được tách riêng.</p></div></section>
+<section><div class="wrap"><div class="sec-head"><span class="eyebrow">Ghi nhận bước đầu</span><h2>Tra cứu C12 – quan sát từ một lượt chạy</h2></div>
+<p>Trong một lượt kiểm tra C12 gồm tra cứu tám kỳ và tải một tệp, operator ghi nhận tổng thời gian khoảng 11 giây và khoảng 2.000 token ước tính. Thời gian thành phần gồm đăng nhập lại khoảng 5 giây, tra cứu khoảng 3,2 giây và tải một tệp khoảng 2,9 giây. Một lần gọi ban đầu báo phiên hết hạn trước khi đăng nhập lại.</p>
+<p>Token được ước tính từ độ dài dữ liệu, không phải số liệu sử dụng do nhà cung cấp AI báo cáo. Thời gian được tính từ mốc ghi nhận trước và sau mỗi lần gọi, có trừ độ trễ lượt theo phương pháp operator mô tả. Email trong các lượt thử chỉ được đọc; không có email nào được gửi. Tệp PDF được tải riêng bằng công cụ ngoài MCP nên không tính token MCP.</p>
+<p><b>Giới hạn:</b> đây là quan sát do operator cung cấp trong một lượt chạy, không phải kết quả kiểm định độc lập, không đủ để tính p50/p95, tỷ lệ thành công dài hạn, uptime hoặc chi phí trên mỗi tác vụ thành công. Các lượt đo tiếp theo sẽ được bổ sung khi có nhật ký và điều kiện đo đầy đủ.</p></div></section>
+<section><div class="wrap"><div class="sec-head"><span class="eyebrow">Nguyên tắc công bố</span><h2>Không biến ước tính thành kết quả đo</h2></div>
+<p>Mỗi kết quả công bố phải ghi ngày đo, môi trường, hệ thống và phiên bản, số lượt chạy, cách tính, điều kiện truy cập, giới hạn và nguồn dữ liệu. Số liệu do operator cung cấp, ước tính từ độ dài dữ liệu hoặc tài liệu do nhà cung cấp công bố phải được gắn nhãn đúng bản chất.</p>
+<p>Chỉ sử dụng tài khoản được ủy quyền và dữ liệu giả lập hoặc dữ liệu đã được phép. Không đưa mật khẩu, mã xác minh, cookie, khóa truy cập hoặc dữ liệu cá nhân vào báo cáo công khai.</p>
+<p>Trang giới thiệu giải pháp chỉ dẫn tới trang benchmark này; phương pháp và kết quả đo sẽ được cập nhật tập trung tại đây.</p>
+<p><a class="btn btn-ghost btn-sm" href="ket-noi-ai-voi-phan-mem-va-du-lieu-mcp.html">Quay lại trang giải pháp</a> <a class="btn btn-ghost btn-sm" href="tai-lieu.html#thu-nghiem-mcp">Tài liệu thử nghiệm và ví dụ tích hợp</a></p></div></section>
+</main>
+<footer class="site-footer"><div class="wrap">
+<div class="foot">
+ <div class="entity"><a class="brand" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#14b8a6"/></linearGradient></defs><path d="M20 3l15 8.5v17L20 37 5 28.5v-17z" fill="url(#lg)"/><path d="M20 3l15 8.5L20 20 5 11.5z" fill="#a5f3fc" opacity=".55"/><path d="M13 15h14M20 15v13" stroke="#062029" stroke-width="3.2" stroke-linecap="round"/></svg><span>TORITECH</span></a><br>
+  <p><b>CÔNG TY TNHH TORITECH</b></p>
+  <p>MST: 0317545179 · cấp ngày 31/10/2022</p>
+  <p>Người đại diện theo pháp luật: Nguyễn Ngọc Thạch Châu</p>
+  <p>Trụ sở: 139/21/2A Thạnh Lộc 27, Khu phố 3C, Phường An Phú Đông, Thành phố Hồ Chí Minh, Việt Nam</p>
+  <p>Hotline: <a href="tel:+84343902960">0343 902 960</a> · Zalo: <a href="https://zalo.me/0343902960" rel="noopener">0343 902 960</a></p>
+  <p>Hỗ trợ kỹ thuật: <a href="mailto:chau.nguyen@toritech.vn">chau.nguyen@toritech.vn</a></p>
+  <p>Báo cáo bảo mật: <a href="mailto:chau.nguyen@toritech.vn">chau.nguyen@toritech.vn</a></p>
+ </div>
+ <div><h4>Sản phẩm</h4><ul>
+  <li><a href="ai-vision-vms.html">AI Camera &amp; VMS</a></li><li><a href="dat-lich.html">Hệ thống Đặt lịch</a></li>
+  <li><a href="ket-noi-ai-voi-phan-mem-va-du-lieu-mcp.html#dvc">AI cho dịch vụ công</a></li><li><a href="ket-noi-ai-voi-phan-mem-va-du-lieu-mcp.html#doanh-nghiep">AI cho phần mềm doanh nghiệp</a></li><li><a href="ket-noi-ai-voi-phan-mem-va-du-lieu-mcp.html#nhan-su">Trợ lý AI cho nhân viên</a></li>
+  <li><a href="du-an.html">Dự án &amp; Mô hình</a></li></ul></div>
+ <div><h4>Tài nguyên</h4><ul>
+  <li><a href="toritech-mcp-huong-dan-ket-noi-tro-ly-ai-va-danh-sach-module.html">Cài đặt TORITECH MCP</a></li><li><a href="tai-lieu.html#api">Tài liệu API / MCP</a></li><li><a href="tai-lieu.html#kien-truc">Kiến trúc hệ thống</a></li>
+  <li><a href="tai-lieu.html#trang-thai">Trạng thái dịch vụ</a></li><li><a href="tai-lieu.html#faq">Câu hỏi thường gặp</a></li>
+  <li><a href="ho-so-nang-luc.html">Hồ sơ năng lực</a></li><li><a href="trust-center.html">Trust Center</a></li></ul></div>
+ <div><h4>Pháp lý &amp; Chính sách</h4><ul><li><a href="dieu-khoan-su-dung.html">Điều khoản sử dụng</a></li><li><a href="chinh-sach-bao-ve-du-lieu-ca-nhan.html">Chính sách bảo vệ dữ liệu cá nhân</a></li><li><a href="chinh-sach-bao-mat-ai-mcp.html">Chính sách bảo mật AI & MCP</a></li><li><a href="mien-tru-trach-nhiem-dich-vu-cong.html">Miễn trừ trách nhiệm dữ liệu dịch vụ công</a></li><li><a href="thoa-thuan-xu-ly-du-lieu-dpa.html">Thỏa thuận xử lý dữ liệu (DPA)</a></li><li><a href="cam-ket-chat-luong-sla.html">Cam kết chất lượng dịch vụ (SLA)</a></li><li><a href="chinh-sach-thanh-toan-hoan-huy.html">Chính sách thanh toán & hoàn huỷ</a></li><li><a href="chinh-sach-cookie.html">Chính sách Cookie</a></li></ul></div>
+</div>
+<div class="legal-strip"><span>© <span data-year>2026</span> CÔNG TY TNHH TORITECH. Bảo lưu mọi quyền.</span>
+<nav aria-label="Pháp lý"><a href="dieu-khoan-su-dung.html">Điều khoản</a><a href="chinh-sach-bao-ve-du-lieu-ca-nhan.html">Bảo vệ dữ liệu cá nhân</a><a href="chinh-sach-cookie.html">Cookie</a><button type="button" class="tool" style="padding:2px 10px;font-size:.78rem" data-cookie-reset>Tuỳ chọn cookie</button><a href="llms.txt">llms.txt</a></nav></div>
+</div></footer>
+<div class="overlay" id="share-sheet" hidden><div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sh-t" tabindex="-1">
+<h3 id="sh-t">Chia sẻ trang này <button class="x" type="button" data-close aria-label="Đóng">×</button></h3>
+<div class="nets">
+<a data-net="facebook" href="#" rel="noopener"><i style="background:#1877f2">f</i>Facebook</a>
+<button type="button" data-zalo><i style="background:#0068ff">Z</i>Zalo</button>
+<a data-net="linkedin" href="#" rel="noopener"><i style="background:#0a66c2">in</i>LinkedIn</a>
+<a data-net="x" href="#" rel="noopener"><i style="background:#0f1419">X</i>X / Twitter</a>
+<a data-net="telegram" href="#" rel="noopener"><i style="background:#229ed9">✈</i>Telegram</a>
+<a data-net="email" href="#"><i style="background:#475569">@</i>Email</a>
+<button type="button" data-copy><i style="background:#0e7490">⧉</i>Sao chép</button>
+<button type="button" data-share-native hidden><i style="background:#14b8a6">↗</i>Khác…</button>
+</div>
+<div class="copyrow"><input id="share-url" readonly aria-label="Liên kết"><button class="btn btn-dark btn-sm" type="button" data-copy>Sao chép</button></div>
+</div></div>
+<div id="cookie-banner" hidden role="region" aria-label="Thông báo cookie"><p>Website chỉ dùng cookie/bộ nhớ trình duyệt <b>thiết yếu</b> (ghi nhớ lựa chọn này). Chúng tôi không cài mã theo dõi quảng cáo. <a href="chinh-sach-cookie.html">Tìm hiểu thêm</a></p>
+<div class="actions"><button class="btn btn-ghost btn-sm" type="button" data-cookie="essential">Chỉ thiết yếu</button><button class="btn btn-primary btn-sm" type="button" data-cookie="all">Đồng ý</button></div></div>
+
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>
