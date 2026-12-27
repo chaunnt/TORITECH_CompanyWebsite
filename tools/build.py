@@ -336,7 +336,7 @@ def p_index():
         ("Bạn hỏi bằng lời thường", "Trong trợ lý AI đang dùng, ví dụ: \u201ctháng này công ty đóng bảo hiểm xã hội bao nhiêu?\u201d hoặc \u201cxe nào của tôi sắp hết hạn đăng kiểm?\u201d."),
         ("Trợ lý gọi đúng công cụ", "Qua MCP, trợ lý chỉ thấy các công cụ và dữ liệu đã được bật cho tài khoản của bạn, không thấy toàn bộ hệ thống."),
         ("Bạn giữ quyền quyết định", "Bạn tự nhập tài khoản trên biểu mẫu liên kết, không gửi mật khẩu trong cuộc trò chuyện. Thao tác gửi, ghi hoặc phát sinh chi phí cần bạn xác nhận."),
-        ("Kết quả và nhật ký", "Trợ lý trả lời gọn trong cuộc trò chuyện; mỗi lần gọi công cụ được ghi nhật ký để tra lại. Khi hệ thống nguồn lỗi, trợ lý báo lại thay vì đoán."),
+        ("Kết quả và nhật ký", "Trợ lý trả lời gọn trong cuộc trò chuyện; phạm vi nhật ký phụ thuộc cấu hình của từng triển khai. Khi hệ thống nguồn lỗi, trợ lý báo lại thay vì đoán."),
     ]))
 
     capabilities = '''<div class="grid g3">
@@ -353,7 +353,7 @@ def p_index():
     scenes = "".join([
         scene_block("mcp", "giai-phap-mcp", "Bớt việc mở từng cổng, chép từng con số",
                     "Kế toán, nhân sự phải đăng nhập từng cổng dịch vụ công và phần mềm kế toán, tải từng file, chép số liệu sang báo cáo. Việc lặp lại mỗi kỳ, dễ nhầm và khó biết ai đã lấy dữ liệu gì.",
-                    "Trợ lý AI dùng các module TORITECH MCP để tra cứu và tổng hợp theo quyền được cấp; người dùng tự liên kết tài khoản, thao tác ghi hoặc gửi cần xác nhận, mỗi lần gọi công cụ có nhật ký.",
+                    "Trợ lý AI dùng các module TORITECH MCP để tra cứu và tổng hợp theo quyền được cấp; người dùng tự liên kết tài khoản, thao tác ghi hoặc gửi cần xác nhận, phạm vi nhật ký theo cấu hình triển khai.",
                     ["Phân quyền theo từng công cụ và từng tài khoản", "Người dùng duyệt thao tác ghi, gửi, phát sinh chi phí", "Nhật ký cho mỗi lần gọi công cụ"]),
         scene_block("booking", "giai-phap-dat-lich", "Đặt lịch đông người mà không nghẽn",
                     "Nhiều người cùng đặt một khung giờ: hệ thống quá tải, khách đến trùng giờ, phải xếp hàng chờ.",
@@ -377,12 +377,10 @@ def p_index():
         ("Mở rộng & vận hành", "Nhân rộng theo lộ trình, theo dõi vận hành và báo cáo định kỳ theo cam kết dịch vụ đã ký."),
     ]))
 
-    status = '''<div class="grid g3" style="margin-bottom:22px">
-<div class="card reveal"><h3>Đang vận hành</h3><p>TTDK – Đặt lịch đăng kiểm và TAMOVE – nền tảng giao thông số: người dân, doanh nghiệp đang dùng hằng ngày.</p></div>
-<div class="card reveal"><h3>Danh mục TORITECH MCP</h3><p>Danh mục module TORITECH MCP chưa mở kết nối công khai. NOVARIACE MCP là dịch vụ riêng có endpoint OAuth đang hoạt động; phạm vi tích hợp và quyền truy cập phải theo hướng dẫn của dịch vụ đó.</p></div>
-<div class="card reveal"><h3>Mô phỏng, kiến trúc tham chiếu</h3><p>Phần lớn mô hình trong Dự án &amp; Mô hình: minh hoạ cách làm bằng dữ liệu mẫu hoặc giả lập, không phải hệ thống đã triển khai.</p></div></div>'''
-
-    body = f'''<section class="dark hero"><div class="wrap hero-grid">
+    body = f'''<style>
+#main p a:not(.btn), #main li a:not(.btn) {{ display:inline-block; min-height:24px; line-height:1.5; padding-block:2px; vertical-align:middle; }}
+</style>
+<section class="dark hero"><div class="wrap hero-grid">
 <div><span class="eyebrow">Enterprise AI Integration &amp; Automation</span>
 <h1>Kết nối AI với phần mềm, dữ liệu và quy trình để thực hiện <span class="hl">công việc thực tế</span></h1>
 <p class="lead">TORITECH xây dựng các kết nối giúp trợ lý AI như Claude làm việc với phần mềm, cổng dịch vụ công và dữ liệu bạn đang dùng: tra cứu, tổng hợp, soạn nháp theo quyền được cấp, còn quyết định và thao tác quan trọng vẫn do người duyệt.</p>
@@ -421,7 +419,6 @@ def p_index():
 <section style="padding-top:0"><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">Khả năng tích hợp</span><h2>Kết nối với hệ thống sẵn có</h2></div>{integrations_html()}</div></section>
 
 <section style="background:#eef3fa"><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">Dự án &amp; Mô hình</span><h2>Dự án và mô hình tiêu biểu</h2><p class="lead">Mỗi dự án ghi rõ trạng thái: đang vận hành, demo hay mô hình đề xuất.</p></div>
-{status}
 <div class="grid g3">{featured}</div><p style="margin-top:22px"><a class="btn btn-dark" href="du-an.html">Xem tất cả dự án →</a></p></div></section>
 
 <section><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">Mô hình hợp tác</span><h2>Triển khai theo 4 bước, bắt đầu bằng thí điểm</h2></div><div class="grid g4">{steps}</div></div></section>
