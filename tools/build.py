@@ -947,13 +947,13 @@ def p_about():
          "Chủ xe chọn trung tâm đăng kiểm, ngày giờ phù hợp và nhận nhắc hẹn; kết nối nhiều trung tâm đăng kiểm trên cả nước. Có ứng dụng TTDK và mini app trên Zalo (ra mắt tháng 6/2023 theo báo Người Đô Thị).",
          "https://ttdk.com.vn/", "ttdk.com.vn"),
         ("Đang vận hành · Giao thông số", "TAMOVE – Nền tảng giao thông số",
-         "Gom các tiện ích cho chủ xe vào một nơi: đặt lịch đăng kiểm, bảo hiểm điện tử và hỗ trợ cứu hộ 24/7.",
+         "Cung cấp các tiện ích giao thông số cho chủ xe như đặt lịch đăng kiểm, thông tin bảo hiểm và hỗ trợ cứu hộ theo phạm vi dịch vụ công bố.",
          "https://tamove.vn/", "tamove.vn"),
     ])
     vals = "".join(f'<div class="card reveal"><h3>{a}</h3><p>{b}</p></div>' for a, b in [
         ("Bám sát bài toán vận hành", "Các hướng giải pháp được xây dựng từ những quy trình cụ thể như điều phối lịch hẹn, xử lý hồ sơ và thao tác nghiệp vụ lặp lại."),
         ("Ranh giới trách nhiệm rõ ràng", "Phân biệt thành phần do TORITECH kiểm soát, cấu hình do khách hàng quản lý và hoạt động xử lý của nhà cung cấp AI bên thứ ba."),
-        ("Mở và tương thích", "Dùng chuẩn mở (ONVIF, RTSP, MCP, REST) để khách hàng không bị khoá chặt vào một nhà cung cấp. MCP (Model Context Protocol) là giao thức kết nối AI với công cụ, dữ liệu và ứng dụng bên ngoài."),
+        ("Dùng giao thức và API phù hợp", "Đánh giá các giao thức như ONVIF, RTSP, MCP và REST theo hệ thống nguồn, khả năng tương thích và yêu cầu của từng dự án."),
     ])
     body = page_hero("Về chúng tôi", "Về TORITECH", 'TORITECH phát triển <span class="hl">Enterprise AI Integration &amp; Automation</span>',
                      "TORITECH kết nối AI với phần mềm và dữ liệu, tự động hóa tác vụ và quy trình, đồng thời xây dựng kiến trúc, bảo mật và quản trị AI. AI Vision/VMS, TTDK và TAMOVE là các năng lực ứng dụng và nền tảng bổ trợ.",
@@ -969,7 +969,7 @@ def p_about():
 <section style="padding-top:0"><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">Nguyên tắc</span><h2>Cách chúng tôi làm việc</h2></div><div class="grid g3">{vals}</div></div></section>
 <section style="padding-top:0"><div class="wrap legal"><aside><b>Nội dung</b><a href="#phap-nhan">Thông tin pháp nhân</a><a href="#nang-luc">Năng lực &amp; mốc chính</a><a href="#vai-tro">Vai trò và giới hạn</a><a href="#hoi-dap">Hỏi – đáp</a><a href="#lien-he">Liên hệ</a></aside>
 <div class="prose"><h2 id="phap-nhan">Thông tin pháp nhân</h2>{entity_table()}
-<p class="meta-line">Thông tin công bố theo quy định về thương mại điện tử (Luật Thương mại điện tử số 122/2025/QH15 và văn bản hướng dẫn).</p>
+<p class="meta-line">Thông tin pháp nhân được công bố theo hồ sơ doanh nghiệp và các thông tin liên hệ chính thức của TORITECH.</p>
 <h2 id="nang-luc">Năng lực</h2><ul>
 <li><b>Đang vận hành:</b> TTDK – nền tảng đặt lịch đăng kiểm ô tô kết nối nhiều trung tâm đăng kiểm trên cả nước (<a href="https://ttdk.com.vn/" rel="noopener" target="_blank">ttdk.com.vn</a>), có mini app trên Zalo từ tháng 6/2023 – xem thêm <a href="du-an-dat-lich.html">các dự án đặt lịch &amp; điều phối</a>.</li>
 <li><b>Đang vận hành:</b> TAMOVE – nền tảng giao thông số cho chủ xe (<a href="https://tamove.vn/" rel="noopener" target="_blank">tamove.vn</a>).</li>
