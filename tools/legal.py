@@ -125,13 +125,13 @@ def pages(CO):
     ]))
 
     # 6. SLA
-    out.append(("cam-ket-chat-luong-sla.html", "Cam kết chất lượng dịch vụ (SLA) & Quy chuẩn kỹ thuật",
-                "Khung cam kết Uptime, thời gian phản hồi sự cố, RTO/RPO, sao lưu và tiêu chuẩn kỹ thuật áp dụng cho dịch vụ TORITECH.",
-                "Hệ thống camera giám sát và đặt lịch hẹn phải hoạt động liên tục. Trang này nêu khung cam kết tham chiếu; mức chính thức được ghi trong Phụ lục SLA của hợp đồng.", [
+    out.append(("cam-ket-chat-luong-sla.html", "Mức dịch vụ và hỗ trợ kỹ thuật theo hợp đồng",
+                "Khung xác định mức sẵn sàng, thời gian phản hồi, sao lưu và khôi phục cho từng dịch vụ TORITECH; chỉ tiêu cụ thể được xác nhận trong hợp đồng/phụ lục SLA.",
+                "Trang này giải thích cách xác định mức dịch vụ, hỗ trợ sự cố, sao lưu và khôi phục. TORITECH không áp dụng mặc định một tỷ lệ uptime, thời gian phản hồi, RPO hoặc RTO chung cho mọi sản phẩm; chỉ tiêu có hiệu lực khi được ghi rõ trong phụ lục SLA đã ký.", [
         ("Mức sẵn sàng (Uptime)", "<p>Thời gian sẵn sàng, phạm vi đo, lịch bảo trì, ngoại lệ và cách tính bồi hoàn được xác định riêng trong phụ lục SLA đã ký cho từng dịch vụ. Không áp dụng mặc định một tỷ lệ uptime chung cho mọi sản phẩm hoặc mô hình triển khai.</p>"),
         ("Phân loại và thời gian phản hồi sự cố", "<p>Mức độ sự cố, đầu mối tiếp nhận, thời gian phản hồi, thời gian khắc phục hoặc giải pháp tạm được thỏa thuận theo từng dịch vụ trong phụ lục SLA. Các mốc thời gian chỉ có hiệu lực khi được ghi rõ trong hợp đồng đã ký.</p>"),
         ("Sao lưu và khôi phục", "<p>Phạm vi sao lưu, chu kỳ, vị trí bản sao, thời gian lưu, RPO và RTO được xác định theo kiến trúc và phụ lục SLA của từng dịch vụ. Không mặc nhiên cam kết cùng một vị trí lưu trữ, chu kỳ sao lưu hoặc chỉ số khôi phục cho mọi khách hàng.</p>"),
-        ("Báo cáo và bồi hoàn", "<p>Khách hàng nhận báo cáo SLA định kỳ. Khi không đạt mức cam kết, khách hàng được bồi hoàn bằng tín dụng dịch vụ theo tỷ lệ quy định trong Phụ lục SLA.</p>"),
+        ("Báo cáo và bồi hoàn", "<p>Tần suất báo cáo, dữ liệu đo, điều kiện xác định vi phạm và cơ chế bồi hoàn (nếu có) được quy định trong phụ lục SLA đã ký của từng dịch vụ. Không mặc định mọi gói dịch vụ đều có cùng chế độ báo cáo hoặc tín dụng bồi hoàn.</p>"),
         ("Tiêu chuẩn & quy chuẩn kỹ thuật áp dụng", ul("QCVN 103:2024/BGTVT – yêu cầu hình ảnh giám sát tại cơ sở đăng kiểm (đối với giải pháp camera đăng kiểm).", "ONVIF Profile S/T, RTSP – kết nối camera, đầu ghi.", "Model Context Protocol (MCP), OAuth 2.0, TLS.", f"{LAWS}.", "Luật Dữ liệu số 60/2024/QH15; Luật Giao dịch điện tử số 20/2023/QH15.")),
     ]))
 
