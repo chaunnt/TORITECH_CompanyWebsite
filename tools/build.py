@@ -631,24 +631,28 @@ def p_toritech_mcp():
 def p_trust():
     pol = "".join(f'<a class="card reveal" style="text-decoration:none" href="{h}"><h3>{t} →</h3><p>{d}</p></a>' for h, t, d in [
         ("chinh-sach-bao-ve-du-lieu-ca-nhan.html", "Bảo vệ dữ liệu cá nhân & sinh trắc học", "Mục đích xử lý, thời hạn lưu video/ảnh, ẩn danh hoá, quy trình tiếp nhận yêu cầu xoá dữ liệu."),
-        ("chinh-sach-bao-mat-ai-mcp.html", "Bảo mật & Quản trị AI / MCP", "Phạm vi kiểm soát của TORITECH đối với MCP/API/connector và ranh giới trách nhiệm với nhà cung cấp AI bên thứ ba."),
+        ("chinh-sach-bao-mat-ai-mcp.html", "Bảo mật & Quản trị AI / MCP", "Phạm vi bảo mật của MCP do TORITECH kiểm soát và ranh giới trách nhiệm với nhà cung cấp AI bên thứ ba."),
         ("mien-tru-trach-nhiem-dich-vu-cong.html", "Miễn trừ trách nhiệm dữ liệu dịch vụ công", "Vai trò trung gian công nghệ; dữ liệu gốc thuộc cổng thông tin chính thức tại thời điểm truy vấn."),
         ("thoa-thuan-xu-ly-du-lieu-dpa.html", "Thỏa thuận xử lý dữ liệu (DPA)", "Trách nhiệm của TORITECH với tư cách bên xử lý dữ liệu cho VMS, SaaS đặt lịch và MCP."),
         ("cam-ket-chat-luong-sla.html", "Cam kết chất lượng dịch vụ (SLA)", "Uptime, thời gian phản hồi sự cố, RTO/RPO, sao lưu và tiêu chuẩn kỹ thuật áp dụng."),
         ("chinh-sach-cookie.html", "Chính sách Cookie", "Website chỉ dùng bộ nhớ trình duyệt thiết yếu, không mã theo dõi quảng cáo."),
     ])
     arch = "".join(f'<div class="card reveal"><div class="num">{i+1}</div><h3>{a}</h3><p>{b}</p></div>' for i, (a, b) in enumerate([
-        ("Xác thực kết nối", "Cơ chế xác thực và thu hồi thông tin truy cập được xác định theo phiên bản, kiến trúc và hợp đồng của từng triển khai MCP."),
-        ("Phân quyền công cụ", "Phạm vi công cụ và dữ liệu được cấp theo vai trò, mục đích và quyền do khách hàng phê duyệt."),
-        ("Tối thiểu hoá dữ liệu", "Chỉ chuyển tiếp trường dữ liệu cần thiết cho tác vụ trong phạm vi tích hợp đã thống nhất."),
-        ("Bảo vệ thông tin xác thực", "Cách tiếp nhận, lưu trữ, che giấu và thu hồi thông tin xác thực được mô tả theo triển khai thực tế."),
-        ("Nhật ký và truy vết", "Sự kiện được ghi nhận, thời hạn lưu và quyền truy xuất phụ thuộc cấu hình, cần được xác nhận trong hồ sơ dịch vụ."),
-        ("Phê duyệt và tối thiểu hoá", "Có thể giới hạn thao tác, yêu cầu xác nhận của người có thẩm quyền và chỉ xử lý dữ liệu cần thiết theo cấu hình được duyệt."),
+        ("Xác thực kết nối", "Quản lý định danh kết nối và khả năng thu hồi thông tin xác thực theo cấu hình triển khai."),
+        ("Phân quyền công cụ", "Giới hạn tool và phạm vi dữ liệu theo quyền được khách hàng cấp; không mặc định cho phép mọi thao tác."),
+        ("Tối thiểu hoá dữ liệu", "Chỉ chuyển tiếp những trường dữ liệu cần thiết cho tác vụ và được phép trong luồng tích hợp."),
+        ("Bảo vệ thông tin xác thực", "Không đưa mật khẩu, API key hoặc token vào nội dung phản hồi cho mô hình; biện pháp lưu trữ phụ thuộc kiến trúc triển khai."),
+        ("Nhật ký và truy vết", "Phạm vi sự kiện được ghi nhận, thời hạn lưu và quyền truy xuất được xác định theo cấu hình và thỏa thuận từng triển khai."),
+        ("Phê duyệt thao tác", "Các thao tác có tác động tới hệ thống nguồn có thể được giới hạn hoặc yêu cầu xác nhận theo chính sách khách hàng."),
     ]))
     body = page_hero("Bảo mật &amp; Tuân thủ", "Trust &amp; Governance Center", "Bảo mật &amp; Tuân thủ",
-                     "Tài liệu mô tả phạm vi kiểm soát dữ liệu và biện pháp bảo mật thuộc trách nhiệm TORITECH trực tiếp thiết kế, phát triển hoặc vận hành. Cam kết cụ thể được xác định theo từng dịch vụ và hồ sơ triển khai.", video="trust", title="Bảo mật & Tuân thủ – TORITECH") + f'''
-<section><div class="wrap stack">{scene_block("trust", "minh-hoa", "Nhiều lớp bảo vệ quanh dữ liệu của bạn", *SC["trust"], page="trust-center.html")}</div></section>
-<section style="padding-top:0"><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">Kiến trúc bảo mật</span><h2>Sáu nguyên tắc thiết kế</h2></div><div class="grid g3">{arch}</div></div></section>
+                     "Tài liệu về quản trị dữ liệu và các biện pháp bảo mật thuộc phạm vi TORITECH trực tiếp thiết kế, phát triển hoặc vận hành. Các cam kết kỹ thuật trong mục này tập trung vào lớp MCP, API và connector; không thay thế hoặc bảo đảm thay cho chính sách xử lý dữ liệu của nhà cung cấp mô hình AI bên thứ ba.",
+                     video="trust", title="Bảo mật & Tuân thủ – TORITECH") + f\'''
+<section><div class="wrap stack"><article class="scene scene-static" id="minh-hoa">
+<div class="scene-copy"><h3>Kiểm soát bảo mật tại lớp tích hợp MCP</h3>
+<div class="ps"><div class="p"><b>Phạm vi kiểm soát</b>MCP Server, API, connector, xác thực, quyền gọi công cụ, dữ liệu được chuyển tiếp và nhật ký do TORITECH trực tiếp quản lý theo từng triển khai.</div><div class="s"><b>Ranh giới tích hợp</b>Khi dữ liệu được gửi tới nhà cung cấp AI để suy luận, chính sách lưu giữ, huấn luyện và xử lý nội bộ của nhà cung cấp đó do điều khoản và cấu hình của họ điều chỉnh; TORITECH không tuyên bố kiểm soát phần này.</div></div>
+</div></article></div></section>
+<section style="padding-top:0"><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">Kiến trúc bảo mật</span><h2>Nguyên tắc kiểm soát trong phạm vi MCP</h2></div><div class="grid g3">{arch}</div></div></section>
 <section style="padding-top:0"><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">Chính sách &amp; văn bản</span><h2>Bộ tài liệu tuân thủ</h2></div><div class="grid g3">{pol}</div></div></section>
 <section style="padding-top:0"><div class="wrap grid g2">
 <div class="card reveal" id="quyen-chu-the"><h3>Thực hiện quyền của chủ thể dữ liệu</h3><p style="margin-bottom:10px">Công dân có thể yêu cầu xem, chỉnh sửa, xoá, hạn chế xử lý hoặc rút lại sự đồng ý đối với dữ liệu cá nhân.</p>
@@ -656,9 +660,9 @@ def p_trust():
 <p style="margin-top:12px"><a class="btn btn-dark btn-sm" href="lien-he.html?topic=dulieu">Gửi yêu cầu</a></p></div>
 <div class="card reveal" id="bao-cao-lo-hong"><h3>Báo cáo lỗ hổng bảo mật</h3><p style="margin-bottom:10px">Chúng tôi trân trọng các nhà nghiên cứu báo cáo lỗ hổng một cách có trách nhiệm.</p>
 <ul class="check"><li>Liên hệ: {email_or(CO["email_security"], "hotline/Zalo " + CO["hotline"])}</li><li>Mô tả lỗ hổng, bước tái hiện, phạm vi ảnh hưởng</li><li>Không truy cập, sửa, xoá dữ liệu của người khác; không tấn công từ chối dịch vụ</li><li>Chúng tôi xác nhận tiếp nhận và thông báo tiến độ xử lý</li></ul></div>
-</div></section>{cta_band("Cần bộ hồ sơ tuân thủ cho thẩm định?", "Nhận DPA mẫu, phụ lục SLA, mô tả kiến trúc bảo mật và danh mục tiêu chuẩn kỹ thuật.")}'''
-    return layout("trust-center.html", "Bảo mật & Tuân thủ – Trust Center", "Phạm vi bảo mật và quản trị dữ liệu đối với các thành phần MCP, API và connector do TORITECH trực tiếp kiểm soát.", body)
-
+</div></section>{cta_band("Cần bộ hồ sơ tuân thủ cho thẩm định?", "Nhận DPA mẫu, phụ lục SLA, mô tả kiến trúc bảo mật và danh mục tiêu chuẩn kỹ thuật.")}
+\'''
+    return layout("trust-center.html", "Bảo mật & Tuân thủ – Trust Center", "Phạm vi kiểm soát bảo mật của TORITECH đối với MCP, API và connector do TORITECH phát triển hoặc vận hành; tài liệu về dữ liệu cá nhân và tuân thủ.", body)
 
 def p_projects():
     secs, table = [], []
