@@ -205,8 +205,9 @@
       "artifact_slug": "6e980770-5e84-43b6-b827-674db3882f8b",
       "href": "du-an/dang-ky-kenh-nhan-thong-bao-dong-y-ky-so.html",
       "cat": "mcp",
-      "title": "Đăng ký kênh nhận thông báo với sự đồng ý ký số, rút đồng ý trong 24 giờ",
-      "desc": "Lớp nền cho mọi mô hình chuyển tiếp thông báo: xác thực định danh mức 2, đồng ý trên màn hình riêng, bản ghi đồng ý ký số để cơ quan phát hành xác minh. Người dùng rút đồng ý bằng một chạm hoặc một câu với trợ lý AI, và hệ thống ngừng gửi trong 24 giờ.",
+      "title": "Mô hình ghi nhận và quản lý sự đồng ý nhận thông báo",
+      "desc": "Mô hình đề xuất xác thực chủ thể, ghi nhận sự đồng ý có thể kiểm chứng và hỗ trợ rút quyền. Thời hạn ngừng gửi, xóa dữ liệu, lưu nhật ký và vai trò các bên phải được xác định theo pháp luật hiện hành, hợp đồng và kiểm thử; đây không phải cam kết SLA 24 giờ.",
+      "meta_desc": "Mô hình đề xuất ghi nhận sự đồng ý có thể kiểm chứng và hỗ trợ rút quyền; thời hạn ngừng gửi, xóa dữ liệu cần được xác định trước triển khai.",
       "kind": "Mô hình tương tác",
       "date": "2026-12-02"
     },
