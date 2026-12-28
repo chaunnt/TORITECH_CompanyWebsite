@@ -33,6 +33,7 @@ errors, warns = [], []
 SAFE_HTTP_LITERALS = (
     "http://www.w3.org/2000/svg",
     "http://www.sitemaps.org/schemas/sitemap/0.9",
+    "http://www.google.com/schemas/sitemap-image/1.1",
 )
 for path in git("ls-files").splitlines():
     if path == ".github/scripts/build_check.py" or os.path.splitext(path)[1].lower() not in {".html", ".htm", ".css", ".js", ".mjs", ".md", ".json", ".xml", ".txt", ".py"}:
