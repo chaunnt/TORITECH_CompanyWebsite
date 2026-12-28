@@ -51,6 +51,59 @@ for path in git("ls-files").splitlines():
     except (OSError, UnicodeError):
         continue
 
+# Full-site metadata hygiene: every indexable HTML page needs a unique HTTPS canonical.
+html_paths = [p for p in git("ls-files").splitlines() if p.lower().endswith((".html", ".htm"))]
+canonical_owners = {}
+metadata_pages = 0
+noindex_excluded = 0
+for path in html_paths:
+    try:
+        with open(path, encoding="utf-8") as fh:
+            html = fh.read()
+    except (OSError, UnicodeError):
+        continue
+
+    head_match = re.search(r"<head\b[^>]*>([\s\S]*?)</head>", html, re.I)
+    if not head_match:
+        errors.append(f"{path}: thiếu phần <head>.")
+        continue
+    head = head_match.group(1)
+    robots_tags = re.findall(r"<meta\b[^>]*>", head, re.I)
+    noindex = any(
+        re.search(r'\bname="robots"', tag, re.I)
+        and re.search(r'\bcontent="[^"]*noindex', tag, re.I)
+        for tag in robots_tags
+    )
+    if noindex:
+        noindex_excluded += 1
+        continue
+
+    metadata_pages += 1
+    titles = re.findall(r"<title\b[^>]*>(.*?)</title>", head, re.I | re.S)
+    descriptions = re.findall(r'<meta\b(?=[^>]*\bname="description")[^>]*\bcontent="([^"]*)', head, re.I)
+    canonicals = re.findall(r'<link\b(?=[^>]*\brel="canonical")[^>]*\bhref="([^"]*)', head, re.I)
+    og_urls = re.findall(r'<meta\b(?=[^>]*\bproperty="og:url")[^>]*\bcontent="([^"]*)', head, re.I)
+
+    if len(titles) != 1 or not re.sub(r"<[^>]+>", "", titles[0]).strip():
+        errors.append(f"{path}: cần đúng một thẻ <title> trong <head> có nội dung.")
+    if len(descriptions) != 1 or not descriptions[0].strip():
+        errors.append(f"{path}: cần đúng một meta description có nội dung.")
+    if len(canonicals) != 1 or not canonicals[0].strip():
+        errors.append(f"{path}: cần đúng một canonical URL.")
+        continue
+
+    canonical = canonicals[0].strip()
+    if not re.match(r"^https://toritech\.vn(?:/|$)", canonical, re.I):
+        errors.append(f"{path}: canonical phải là URL HTTPS chính thức của toritech.vn, hiện là {canonical}.")
+    if canonical in canonical_owners:
+        errors.append(f"{path}: canonical trùng với {canonical_owners[canonical]} ({canonical}).")
+    else:
+        canonical_owners[canonical] = path
+    if og_urls and og_urls[0].strip() != canonical:
+        warns.append(f"{path}: og:url khác canonical ({og_urls[0].strip()} != {canonical}).")
+    if descriptions and descriptions[0].strip() and len(descriptions[0].strip()) > 220:
+        warns.append(f"{path}: meta description dài {len(descriptions[0].strip())} ký tự; cân nhắc rút gọn, không nhồi từ khóa.")
+
 not_built = [f for f in pr_files if f in built and not f.lower().endswith(BIN)]
 for f in not_built:
     errors.append(f"`{f}`: khác với kết quả `python3 tools/build.py` – PR chưa chạy build hoặc sửa tay phần do script sinh.")
@@ -92,7 +145,7 @@ others = sorted(f for f in built if f not in pr_files)
 if others:
     warns.append(f"Build thay đổi thêm {len(others)} file ngoài PR (lệch giữa tools/ và HTML trên main – việc riêng, không chặn PR).")
 
-out = ["## Kiểm tra build website", ""]
+out = ["## Kiểm tra build website", "", f"- Metadata audit: {metadata_pages} trang indexable, {noindex_excluded} trang noindex đã loại khỏi kiểm tra canonical."]
 out += ["### Lỗi", *[f"- {e}" for e in errors], ""] if errors else ["Không có lỗi chặn.", ""]
 if warns:
     out += ["### Cảnh báo", *[f"- {w}" for w in warns], ""]
