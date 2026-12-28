@@ -417,7 +417,7 @@ const calc=()=>{
   rows($('cmp2'),[
    {n:"Phòng kế toán hiện tại",v:team,tg:[K+" người","Nhập liệu chiếm "+Math.round(Tp*100)+"%"]},
    {n:"Giá trị giờ công AI gánh",v:free,tg:["Dành cho phân tích, kiểm soát"]},
-   {n:"Chi phí thêm cho AI",v:addon,ai:1,tg:["Kiểm tra 24/7","Dự báo dòng tiền"]}]);
+   {n:"Chi phí thêm cho AI",v:addon,ai:1,tg:["Kiểm tra theo lịch","Tổng hợp dòng tiền dự kiến"]}]);
   $('rl').textContent='Giờ công được giải phóng mỗi năm, quy ra tiền';
   $('rv').textContent=fm(free);
   $('rs').innerHTML=`Tương đương <b>${(K*Tp).toFixed(1)} người</b> làm toàn thời gian, với chi phí thêm ${fm(addon)}/năm. Có thể không tuyển thêm khi doanh nghiệp tăng trưởng, hoặc chuyển người sang kiểm soát nội bộ.`;
