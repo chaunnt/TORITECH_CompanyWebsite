@@ -65,20 +65,20 @@ for path in html_paths:
 
     robots_tags = re.findall(r"<meta\\b[^>]*>", html, re.I)
     noindex = any(
-        re.search(r"\\bname=[\\\"]robots[\\\"]", tag, re.I)
-        and re.search(r"\\bcontent=[\\\"][^\\\"]*noindex", tag, re.I)
+        re.search(r"\\bname=[\"']robots[\"']", tag, re.I)
+        and re.search(r"\\bcontent=[\"'][^\"']*noindex", tag, re.I)
         for tag in robots_tags
     )
-    is_redirect_stub = noindex and re.search(r"<meta\\b[^>]*http-equiv=[\\\"]refresh[\\\"]", html, re.I) and "location.replace(" in html
+    is_redirect_stub = noindex and re.search(r"<meta\\b[^>]*http-equiv=[\"']refresh[\"']", html, re.I) and "location.replace(" in html
     if is_redirect_stub:
         redirect_stubs += 1
         continue
 
     metadata_pages += 1
     titles = re.findall(r"<title\\b[^>]*>(.*?)</title>", html, re.I | re.S)
-    descriptions = re.findall(r"<meta\\b(?=[^>]*\\bname=[\\\"]description[\\\"])[^>]*\\bcontent=[\\\"]([^\\\"]*)", html, re.I)
-    canonicals = re.findall(r"<link\\b(?=[^>]*\\brel=[\\\"]canonical[\\\"])[^>]*\\bhref=[\\\"]([^\\\"]*)", html, re.I)
-    og_urls = re.findall(r"<meta\\b(?=[^>]*\\bproperty=[\\\"]og:url[\\\"])[^>]*\\bcontent=[\\\"]([^\\\"]*)", html, re.I)
+    descriptions = re.findall(r"<meta\\b(?=[^>]*\\bname=[\"']description[\"'])[^>]*\\bcontent=[\"']([^\"']*)", html, re.I)
+    canonicals = re.findall(r"<link\\b(?=[^>]*\\brel=[\"']canonical[\"'])[^>]*\\bhref=[\"']([^\"']*)", html, re.I)
+    og_urls = re.findall(r"<meta\\b(?=[^>]*\\bproperty=[\"']og:url[\"'])[^>]*\\bcontent=[\"']([^\"']*)", html, re.I)
 
     if len(titles) != 1 or not re.sub(r"<[^>]+>", "", titles[0]).strip():
         errors.append(f"`{path}`: cần đúng một thẻ <title> có nội dung.")
