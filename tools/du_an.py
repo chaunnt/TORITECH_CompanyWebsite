@@ -111,12 +111,40 @@ def _meta(w, cat_name, site_url, noindex=False):
             f'<!-- /toritech:meta -->\n')
 
 
-def _top(w, cat_name, cat_page, logo):
+def _top(w, cat_name, cat_page, logo, mcp_catalog_inactive=False):
+    notice = ""
+    if mcp_catalog_inactive:
+        notice = (
+            '<div class="tt-mcp-status" role="note" style="max-width:1120px;margin:0 auto 14px;padding:12px 16px;'
+            'border:1px solid #f59e0b;background:#fffbeb;color:#78350f;border-radius:12px;font-size:14px;line-height:1.5">'
+            '<b>Trạng thái kết nối:</b> Danh mục module TORITECH MCP hiện chưa mở kết nối công khai. '
+            'Trang này mô tả chức năng module, không xác nhận module có thể kết nối và sử dụng ngay. '
+            '<a href="../toritech-mcp-huong-dan-ket-noi-tro-ly-ai-va-danh-sach-module.html" '
+            'style="color:#92400e;text-decoration:underline">Xem trạng thái danh mục</a>.'
+            '</div>\n'
+        )
     return (f'<!-- toritech:top -->\n{CSS}\n<div id="tt-top" role="banner"><div class="tt-in">'
             f'<a class="tt-brand" href="../" aria-label="TORITECH – Trang chủ">{logo}TORITECH</a>'
             f'<nav class="tt-crumb" aria-label="Vị trí"><a href="../du-an.html">Dự án</a> / <a href="../{cat_page}">{escape(cat_name)}</a> / {escape(w["title"])}</nav>'
             f'<a class="tt-btn" href="../{cat_page}">← Về hạng mục {escape(cat_name)}</a>'
-            f'<a class="tt-btn tt-cta" href="../lien-he.html">Liên hệ</a></div></div>\n<!-- /toritech:top -->\n')
+            f'<a class="tt-btn tt-cta" href="../lien-he.html">Liên hệ</a></div></div>\n{notice}<!-- /toritech:top -->\n')
+
+
+def _inactive_mcp_module_pages():
+    path = os.path.join(ROOT, "tools", "mcp_modules.json")
+    try:
+        with open(path, encoding="utf-8") as fh:
+            catalogue = json.load(fh)
+    except (OSError, ValueError):
+        return set()
+    if catalogue.get("dang_hoat_dong", True):
+        return set()
+    return {
+        item["href"]
+        for module in catalogue.get("modules", [])
+        for item in module.get("bai", [])
+        if item.get("href")
+    }
 
 
 def _foot(w, cat_name, cat_page, works, docs, cats, co):
@@ -157,6 +185,7 @@ def _foot(w, cat_name, cat_page, works, docs, cats, co):
 
 
 def inject_chrome(works, docs, cats, co, site_url, logo):
+    inactive_mcp_pages = _inactive_mcp_module_pages()
     logo = logo.replace('id="lg"', 'id="tt-lg"').replace("url(#lg)", "url(#tt-lg)")
     for w in works:
         fp = os.path.join(ROOT, w["href"])
@@ -169,7 +198,7 @@ def inject_chrome(works, docs, cats, co, site_url, logo):
         html = html[:m.end()] + nl + _meta(w, cat_name, site_url, bool(cats[w["cat"]].get("noindex"))) + html[m.end():]
         m = re.search(r"<body[^>]*>\n?", html, flags=re.I)
         nl = "" if html[m.end() - 1] == "\n" else "\n"
-        html = html[:m.end()] + nl + _top(w, cat_name, cat_page, logo) + html[m.end():]
+        html = html[:m.end()] + nl + _top(w, cat_name, cat_page, logo, w["href"] in inactive_mcp_pages) + html[m.end():]
         i = html.lower().rfind("</body>")
         html = html[:i] + _foot(w, cat_name, cat_page, works, docs, cats, co) + html[i:]
         with open(fp, "w", encoding="utf-8") as f:
