@@ -33,7 +33,7 @@ This is a repository-based inventory, not a verified crawl of the deployed produ
 - `du-an-game-giai-tri.html` — Game portfolio category. Keep as secondary portfolio content.
 
 ### Documentation and trust
-- `tai-lieu.html` — Technical documentation hub. Retain; technical code/config belongs here, not in commercial solution articles.
+- `tai-lieu.html` — Removed 28/12/2026 by the Founder; the old URL redirects to `toritech-mcp-huong-dan-ket-noi-tro-ly-ai-va-danh-sach-module.html`, which now holds connection/setup instructions together with the agent prompt `prompt-ket-noi-mcp-dich-vu-cong.md`.
 - `trust-center.html` — Trust Center. Retain as canonical security/governance hub; verify every claim and policy link.
 - `dieu-khoan-su-dung.html` — Terms.
 - `chinh-sach-bao-ve-du-lieu-ca-nhan.html` — Personal data protection.

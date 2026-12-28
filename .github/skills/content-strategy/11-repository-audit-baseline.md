@@ -1,6 +1,7 @@
 # TORITECH Website — Repository Audit Baseline
 
 **Audit date:** 2026-12-27  
+**Update 2026-12-28:** `tai-lieu.html` was removed by the Founder (old URL redirects to `toritech-mcp-huong-dan-ket-noi-tro-ly-ai-va-danh-sach-module.html`) and TORITECH MCP was confirmed production (`dang_hoat_dong: true`). Findings below that mention `tai-lieu.html` or the inactive status are historical.  
 **Scope:** complete sitemap URL inventory and source-level checks across all 58 entries (homepage + 57 HTML URLs), including title, description, canonical, H1, headings, approximate word count, links, tables and representative content review. All sitemap pages received a content-structure pass; priority solution, legal, MCP, project-directory and portfolio pages received deeper review. This remains a repository-source audit, not a production crawl or a completed seven-dimension 90/100 scorecard for every URL.
 
 ## 1. Inventory verified

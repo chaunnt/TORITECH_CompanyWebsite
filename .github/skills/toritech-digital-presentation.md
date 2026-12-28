@@ -127,4 +127,4 @@ The order may be adapted to the solution, but problem → solution → customer 
 
 ## 12. Technical material and benchmark separation
 
-The solution article is not the API manual or test report. Link to tai-lieu.html#thu-nghiem-mcp for MCP/API setup, sanitized examples, routes and code. Link to benchmark-danh-gia-hieu-qua-mcp.html for methodology, test conditions and actual measurement updates. Keep the links visible and descriptive. The benchmark page is updated over time; do not duplicate its content in each solution article.
+The solution article is not the API manual or test report. Link to toritech-mcp-huong-dan-ket-noi-tro-ly-ai-va-danh-sach-module.html for MCP setup and the module list, and to prompt-ket-noi-mcp-dich-vu-cong.md for the agent install prompt. Link to benchmark-danh-gia-hieu-qua-mcp.html for methodology, test conditions and actual measurement updates. Keep the links visible and descriptive. The benchmark page is updated over time; do not duplicate its content in each solution article.
