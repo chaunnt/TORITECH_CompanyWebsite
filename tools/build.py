@@ -141,11 +141,15 @@ def header(active):
 </div></header>'''
 
 
+# Logo ở footer dùng id gradient riêng: header và footer cùng trang không được trùng id="lg" (HTML5 hợp lệ).
+LOGO_FOOT = LOGO.replace('id="lg"', 'id="lg-foot"').replace("url(#lg)", "url(#lg-foot)")
+
+
 def footer():
     legal_li = legal_nav()
     return f'''<footer class="site-footer"><div class="wrap">
 <div class="foot">
- <div class="entity"><a class="brand" href="./">{LOGO}<span>TORITECH</span></a><br>
+ <div class="entity"><a class="brand" href="./">{LOGO_FOOT}<span>TORITECH</span></a><br>
   <p><b>{CO["legal_name"]}</b></p>
   <p>MST: {CO["tax_id"]} · cấp ngày {CO["tax_date"]}</p>
   <p>Người đại diện theo pháp luật: {CO["rep"]}</p>
@@ -154,19 +158,19 @@ def footer():
   <p>Hỗ trợ kỹ thuật: {email_or(CO["email_support"])}</p>
   <p>Báo cáo bảo mật: {email_or(CO["email_security"], "qua hotline / trang Trust Center")}</p>
  </div>
- <div><h4>Giải pháp AI</h4><ul>
+ <div><h2 class="foot-h">Giải pháp AI</h2><ul>
   <li><a href="ket-noi-ai-voi-phan-mem-va-du-lieu-mcp.html">AI Integration &amp; MCP</a></li>
   <li><a href="du-an-mcp-ai-agent.html">AI Agent &amp; Workflow</a></li>
   <li><a href="trust-center.html">Kiến trúc, bảo mật &amp; quản trị AI</a></li>
   <li><a href="du-an.html">Dự án &amp; mô hình ứng dụng</a></li><li><a href="noi-dau-va-lieu-thuoc-ai.html">Nỗi đau và liều thuốc AI</a></li></ul>
-  <h4>Năng lực liền kề</h4><ul>
+  <h2 class="foot-h">Năng lực liền kề</h2><ul>
   <li><a href="ai-vision-vms.html">AI Camera Vision &amp; VMS</a></li>
   <li><a href="dat-lich.html">Booking &amp; Orchestration</a></li></ul></div>
- <div><h4>Tài nguyên</h4><ul>
+ <div><h2 class="foot-h">Tài nguyên</h2><ul>
   <li><a href="{trang_mcp.PATH}">Cài đặt TORITECH MCP</a></li><li><a href="{trang_mcp.PROMPT_PATH}">Prompt cài MCP cho trợ lý AI</a></li><li><a href="{trang_mcp.PATH}#module">Danh sách module MCP</a></li>
   <li><a href="benchmark-danh-gia-hieu-qua-mcp.html">Benchmark MCP / API</a></li>
   <li><a href="ho-so-nang-luc.html">Hồ sơ năng lực</a></li><li><a href="trust-center.html">Trust Center</a></li></ul></div>
- <div><h4>Pháp lý &amp; Chính sách</h4>{legal_li}</div>
+ <div><h2 class="foot-h">Pháp lý &amp; Chính sách</h2>{legal_li}</div>
 </div>
 <div class="legal-strip"><span>© <span data-year>2026</span> {CO["legal_name"]}. Bảo lưu mọi quyền.</span>
 <nav aria-label="Pháp lý"><a href="dieu-khoan-su-dung.html">Điều khoản</a><a href="chinh-sach-bao-ve-du-lieu-ca-nhan.html">Bảo vệ dữ liệu cá nhân</a><a href="chinh-sach-cookie.html">Cookie</a><button type="button" class="tool" style="padding:2px 10px;font-size:.78rem" data-cookie-reset>Tuỳ chọn cookie</button><a href="llms.txt">llms.txt</a></nav></div>
