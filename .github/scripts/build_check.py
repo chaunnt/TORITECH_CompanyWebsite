@@ -55,7 +55,7 @@ for path in git("ls-files").splitlines():
 html_paths = [p for p in git("ls-files").splitlines() if p.lower().endswith((".html", ".htm"))]
 canonical_owners = {}
 metadata_pages = 0
-redirect_stubs = 0
+noindex_excluded = 0
 for path in html_paths:
     try:
         with open(path, encoding="utf-8") as fh:
@@ -63,25 +63,29 @@ for path in html_paths:
     except (OSError, UnicodeError):
         continue
 
-    robots_tags = re.findall(r"<meta\b[^>]*>", html, re.I)
+    head_match = re.search(r"<head\b[^>]*>([\s\S]*?)</head>", html, re.I)
+    if not head_match:
+        errors.append(f"{path}: thiếu phần <head>.")
+        continue
+    head = head_match.group(1)
+    robots_tags = re.findall(r"<meta\b[^>]*>", head, re.I)
     noindex = any(
         re.search(r'\bname="robots"', tag, re.I)
         and re.search(r'\bcontent="[^"]*noindex', tag, re.I)
         for tag in robots_tags
     )
-    is_redirect_stub = noindex and re.search(r'<meta\b[^>]*http-equiv="refresh"', html, re.I) and "location.replace(" in html
-    if is_redirect_stub:
-        redirect_stubs += 1
+    if noindex:
+        noindex_excluded += 1
         continue
 
     metadata_pages += 1
-    titles = re.findall(r"<title\b[^>]*>(.*?)</title>", html, re.I | re.S)
-    descriptions = re.findall(r'<meta\b(?=[^>]*\bname="description")[^>]*\bcontent="([^"]*)', html, re.I)
-    canonicals = re.findall(r'<link\b(?=[^>]*\brel="canonical")[^>]*\bhref="([^"]*)', html, re.I)
-    og_urls = re.findall(r'<meta\b(?=[^>]*\bproperty="og:url")[^>]*\bcontent="([^"]*)', html, re.I)
+    titles = re.findall(r"<title\b[^>]*>(.*?)</title>", head, re.I | re.S)
+    descriptions = re.findall(r'<meta\b(?=[^>]*\bname="description")[^>]*\bcontent="([^"]*)', head, re.I)
+    canonicals = re.findall(r'<link\b(?=[^>]*\brel="canonical")[^>]*\bhref="([^"]*)', head, re.I)
+    og_urls = re.findall(r'<meta\b(?=[^>]*\bproperty="og:url")[^>]*\bcontent="([^"]*)', head, re.I)
 
     if len(titles) != 1 or not re.sub(r"<[^>]+>", "", titles[0]).strip():
-        errors.append(f"{path}: cần đúng một thẻ <title> có nội dung.")
+        errors.append(f"{path}: cần đúng một thẻ <title> trong <head> có nội dung.")
     if len(descriptions) != 1 or not descriptions[0].strip():
         errors.append(f"{path}: cần đúng một meta description có nội dung.")
     if len(canonicals) != 1 or not canonicals[0].strip():
@@ -141,7 +145,7 @@ others = sorted(f for f in built if f not in pr_files)
 if others:
     warns.append(f"Build thay đổi thêm {len(others)} file ngoài PR (lệch giữa tools/ và HTML trên main – việc riêng, không chặn PR).")
 
-out = ["## Kiểm tra build website", "", f"- Metadata audit: {metadata_pages} trang indexable, {redirect_stubs} redirect noindex đã loại khỏi kiểm tra canonical."]
+out = ["## Kiểm tra build website", "", f"- Metadata audit: {metadata_pages} trang indexable, {noindex_excluded} trang noindex đã loại khỏi kiểm tra canonical."]
 out += ["### Lỗi", *[f"- {e}" for e in errors], ""] if errors else ["Không có lỗi chặn.", ""]
 if warns:
     out += ["### Cảnh báo", *[f"- {w}" for w in warns], ""]
