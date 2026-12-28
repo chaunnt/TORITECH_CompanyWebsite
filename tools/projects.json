@@ -125,7 +125,8 @@
       "href": "du-an/tu-dong-ban-bao-hiem-xe-qua-zalo.html",
       "cat": "mcp",
       "title": "Tự động bán bảo hiểm xe qua Zalo",
-      "desc": "AI Agent mỗi ngày chọn chủ xe sắp đến hạn đăng kiểm, gửi ưu đãi bảo hiểm xe qua Zalo ZNS, tự kiểm tra lịch hẹn và đơn hàng, rồi báo cáo chuyển đổi. Ai cũng triển khai được (đại lý, đăng kiểm, garage, nền tảng) và bán được sản phẩm của nhiều hãng bảo hiểm.",
+      "desc": "Mô hình quy trình đề xuất: dùng dữ liệu chủ xe đã đồng ý, Zalo ZNS và nguồn lịch hẹn/đơn hàng được cấp quyền để gợi ý chiến dịch bảo hiểm, kiểm tra trùng và báo cáo. Khả năng triển khai phụ thuộc quyền đại lý, mẫu ZNS được duyệt, API đối tác, hợp đồng và sự đồng ý của khách; không phải giải pháp plug-and-play cho mọi đơn vị.",
+      "meta_desc": "Mô hình AI hỗ trợ chiến dịch bảo hiểm qua Zalo ZNS; cần quyền dữ liệu, mẫu tin được duyệt, API đối tác và sự đồng ý của khách.",
       "kind": "Trang sản phẩm",
       "date": "2026-11-20"
     },
@@ -185,7 +186,8 @@
       "href": "du-an/cong-chuyen-tiep-thong-bao-thue.html",
       "cat": "mcp",
       "title": "Cổng chuyển tiếp thông báo thuế lên ứng dụng ngân hàng, ví điện tử",
-      "desc": "Thông báo thuế đã ký số được chuyển tới mini app trên ứng dụng ngân hàng, ví điện tử mà hộ kinh doanh mở hằng ngày. Nội dung được mã hoá đầu-cuối và nộp được ngay trên cùng ứng dụng. Trợ lý AI của người dùng đọc, kiểm tra chữ ký và nhắc hạn qua MCP.",
+      "desc": "Mô hình đề xuất chuyển tiếp thông báo thuế đã ký số tới mini app trên ứng dụng ngân hàng hoặc ví điện tử mà người nộp thuế tự đăng ký. Việc tích hợp với cơ quan thuế, ngân hàng/ví, xác thực, mã hóa, lưu trữ và kênh nộp thuế cần được các bên thẩm định, ký kết và kiểm thử; đây chưa phải dịch vụ đang vận hành.",
+      "meta_desc": "Mô hình đề xuất chuyển tiếp thông báo thuế đã ký số tới mini app ngân hàng/ví; tích hợp, mã hóa và lưu trữ cần được các bên thẩm định trước triển khai.",
       "kind": "Mô hình tương tác",
       "date": "2026-12-02"
     },
@@ -194,7 +196,8 @@
       "href": "du-an/tro-ly-ai-thue-ho-kinh-doanh.html",
       "cat": "mcp",
       "title": "Trợ lý AI thuế cho hộ kinh doanh: nhắc hạn, tổng hợp doanh thu, chuẩn bị tờ khai",
-      "desc": "AI Agent nhắc hạn kê khai, gom doanh thu từ hoá đơn và sao kê mà chủ hộ tự kết nối, dựng nháp tờ khai và giải thích từng chỉ tiêu. Chủ hộ duyệt và tự nộp. Gói tự nguyện, không tự gia hạn thu phí, dùng được qua Zalo, mini app hoặc trợ lý AI riêng qua MCP.",
+      "desc": "Mô hình tương tác minh họa trợ lý AI hỗ trợ hộ kinh doanh nhắc hạn, tổng hợp dữ liệu do chủ hộ tự kết nối và chuẩn bị bản nháp tờ khai. Chủ hộ kiểm tra và tự nộp trên kênh chính thức; tính năng, kênh Zalo/mini app và chính sách phí chỉ áp dụng sau khi có tích hợp, thỏa thuận và công bố.",
+      "meta_desc": "Mô hình AI hỗ trợ hộ kinh doanh nhắc hạn và chuẩn bị nháp tờ khai; chủ hộ kiểm tra, tự nộp. Tính năng và kênh cần tích hợp, xác nhận.",
       "kind": "Mô hình tương tác",
       "date": "2026-12-02"
     },
