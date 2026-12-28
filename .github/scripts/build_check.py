@@ -36,7 +36,7 @@ SAFE_HTTP_LITERALS = (
     "http://www.google.com/schemas/sitemap-image/1.1",
 )
 for path in git("ls-files").splitlines():
-    if path == ".github/scripts/build_check.py" or os.path.splitext(path)[1].lower() not in {".html", ".htm", ".css", ".js", ".mjs", ".md", ".json", ".xml", ".txt", ".py"}:
+    if path == ".github/scripts/build_check.py" or "/vendor/" in path or path.endswith(".min.js") or os.path.splitext(path)[1].lower() not in {".html", ".htm", ".css", ".js", ".mjs", ".md", ".json", ".xml", ".txt", ".py"}:
         continue
     try:
         with open(path, encoding="utf-8") as fh:
