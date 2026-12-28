@@ -53,10 +53,12 @@ Open http://localhost:8000 to preview the site.
 
 ## Release status
 
-- Release PR: [#87](https://github.com/chaunnt/TORITECH_CompanyWebsite/pull/87) — open, not merged.
-- Latest build-check #108 passed with no blocking errors or whole-site generated-output drift warnings.
-- Production deployment has not been performed from this branch.
-- Legal-entity details currently shown in the About/Profile pages are under verification. Do not copy or treat the tax code, registered address or representative as confirmed until matched against the current GCN ĐKDN/official registry record.
-- Privacy/DPA/SLA legal approval, repeatable independent MCP benchmark evidence, full-site accessibility/performance QA and production smoke testing remain release gates.
+- Release PR [#87](https://github.com/chaunnt/TORITECH_CompanyWebsite/pull/87) is merged.
+- Generated HTML was synchronized from `tools/build.py` in commit [`7c011e6`](https://github.com/chaunnt/TORITECH_CompanyWebsite/commit/7c011e68736937a31e751a4271f0e83164e4f564).
+- GitHub Pages deployment run [#93](https://github.com/chaunnt/TORITECH_CompanyWebsite/actions/runs/52193851560) completed successfully for that commit.
+- The Pages workflow deploys automatically on pushes to `main`. It runs `tools/tin_moi.py` before publishing; the full `tools/build.py` generation and parity check are performed before merge by the build-check workflow. Keep generated outputs committed with their source changes.
+- The legal entity is confirmed as **CÔNG TY TNHH TORITECH**, MST **0317545179**; see `.github/skills/content-strategy/15-legal-entity-verification.md`.
+- Privacy/DPA/SLA legal review and the full-site content, SEO, accessibility and handoff audit remain tracked in [Issue #88](https://github.com/chaunnt/TORITECH_CompanyWebsite/issues/88).
+- The MCP benchmark method and page are published. Repeatable run logs are not yet available, so no performance guarantee or benchmark result should be claimed. This evidence collection is a follow-up, not a production deployment blocker.
 
 For routine editorial publishing, follow the [VERAN handoff guide](.github/skills/content-strategy/15-veran-content-publishing-handoff.md) and issue #88.

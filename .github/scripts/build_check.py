@@ -28,6 +28,29 @@ BIN = (".jpg", ".jpeg", ".png", ".webp", ".gif", ".svg", ".ico")
 
 errors, warns = [], []
 
+# E-E-A-T / crawl hygiene: inspect tracked sources and generated pages for insecure URL references.
+# W3C/Sitemap namespace identifiers are URIs, not fetched resources; localhost is dev-only.
+SAFE_HTTP_LITERALS = (
+    "http://www.w3.org/2000/svg",
+    "http://www.sitemaps.org/schemas/sitemap/0.9",
+    "http://www.google.com/schemas/sitemap-image/1.1",
+)
+for path in git("ls-files").splitlines():
+    if path == ".github/scripts/build_check.py" or "/vendor/" in path or path.endswith(".min.js") or os.path.splitext(path)[1].lower() not in {".html", ".htm", ".css", ".js", ".mjs", ".md", ".json", ".xml", ".txt", ".py"}:
+        continue
+    try:
+        with open(path, encoding="utf-8") as fh:
+            for line_no, line in enumerate(fh, 1):
+                candidate = line
+                for safe in SAFE_HTTP_LITERALS:
+                    candidate = candidate.replace(safe, "")
+                if path == "README.md":
+                    candidate = candidate.replace("http://localhost:8000", "")
+                if "http://" in candidate:
+                    errors.append(f"{path}:{line_no}: insecure HTTP reference: {candidate.strip()[:240]}. Replace external links/resources with HTTPS.")
+    except (OSError, UnicodeError):
+        continue
+
 not_built = [f for f in pr_files if f in built and not f.lower().endswith(BIN)]
 for f in not_built:
     errors.append(f"`{f}`: khác với kết quả `python3 tools/build.py` – PR chưa chạy build hoặc sửa tay phần do script sinh.")
