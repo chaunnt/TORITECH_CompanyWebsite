@@ -124,7 +124,7 @@
       "artifact_slug": "site-bao-hiem-zns",
       "href": "du-an/tu-dong-ban-bao-hiem-xe-qua-zalo.html",
       "cat": "mcp",
-      "title": "Tự động bán bảo hiểm xe qua Zalo",
+      "title": "Mô hình tự động hóa chiến dịch bảo hiểm xe qua Zalo",
       "desc": "Mô hình quy trình đề xuất: dùng dữ liệu chủ xe đã đồng ý, Zalo ZNS và nguồn lịch hẹn/đơn hàng được cấp quyền để gợi ý chiến dịch bảo hiểm, kiểm tra trùng và báo cáo. Khả năng triển khai phụ thuộc quyền đại lý, mẫu ZNS được duyệt, API đối tác, hợp đồng và sự đồng ý của khách; không phải giải pháp plug-and-play cho mọi đơn vị.",
       "meta_desc": "Mô hình AI hỗ trợ chiến dịch bảo hiểm qua Zalo ZNS; cần quyền dữ liệu, mẫu tin được duyệt, API đối tác và sự đồng ý của khách.",
       "kind": "Trang sản phẩm",
