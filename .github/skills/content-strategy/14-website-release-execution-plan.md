@@ -157,3 +157,12 @@ CI run #37 (`52078715413`) built 25 pages successfully, then failed generated-ou
 - Merged PR #92 (`3958722`): corrected unverified automation/data-handling claims in the public-service model (#18) and MISA accounting model (#34); source project descriptions, generated listing pages, metadata and `llms.txt` were synchronized. Build-check run #52200361977 passed. The page-specific issues remain open for independent review, responsive/accessibility QA and final scorecards.
 - Issue #74 remains open for technical-page review and future benchmark logs. Founder confirms the MCP benchmark has not yet accumulated sufficient run logs; no performance results are published and this is not a production deployment blocker.
 - Remaining focus: #73 strategy/page classification, #67 residual MCP wording, #68 full-site metadata/SEO inventory, legal review for privacy/AI-MCP/DPA/SLA/Trust Center, remaining page audits and VERAN handoff.
+
+
+## Progress log — 28/12/2026 (strategy and trust follow-up)
+
+- PR #94 merged: `tools/du_an.py` now reads `tools/mcp_modules.json` and automatically places an inactive-public-catalogue notice on each listed module article when `dang_hoat_dong: false`. Eight module pages were synchronized. The QR vehicle-document page no longer presents the inactive public module as immediately connectable.
+- PR #95 merged: corrected the tax-notification gateway (#20), household-business tax assistant (#44), and Zalo insurance automation (#45). Proposal status, partner dependencies, user consent, security controls, pricing and measurement assumptions are now qualified. Legal references on the tax-gateway model are explicitly preliminary and require review.
+- Legal/trust issues #6, #7, #8, #12, #51, #53 and #54 remain open for named owner/legal/security review. Technical editing and CI success are not legal or security sign-off.
+- Issues #18, #20, #34, #44 and #45 remain open for independent page review, responsive/accessibility QA and final scorecards. Their content corrections are merged and build-check passed.
+- Current high-level status: build/deploy pipeline and HTTPS hygiene are in place; the remaining work is primarily strategy-wide page classification, full-site metadata/SEO QA, legal/trust sign-off, page-by-page acceptance and VERAN handoff.
