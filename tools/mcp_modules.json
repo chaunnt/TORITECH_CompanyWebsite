@@ -1,7 +1,7 @@
 {
  "_note": "Nguồn duy nhất cho danh sách module TORITECH MCP và lịch viết bài. Mỗi ngày 1 bài: lấy bài đầu tiên của lệnh `python3 tools/lich_bai_mcp.py`. Trang toritech-mcp-*.html tự đọc file này khi build. Không ghi tài khoản, mật khẩu, khoá kết nối vào đây.",
  "dia_chi_mcp": "https://torimcp.toritech.vn/mcp",
- "dang_hoat_dong": false,
+ "dang_hoat_dong": true,
  "nhom": {
   "dvc": "Dịch vụ công và tra cứu",
   "vanphong": "Kế toán, văn phòng và nội dung",

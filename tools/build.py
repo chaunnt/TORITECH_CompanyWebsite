@@ -76,7 +76,7 @@ NAV = [
     ("Thị trường & Dự án", [("du-an.html", "Tất cả dự án & mô hình", "Theo lĩnh vực và trạng thái")] + [(c["page"], c["name"], c["lead"].split(":")[0].split(",")[0]) for c in CATS.values() if not c.get("noindex")]),
     ("Tài liệu", [
         ("toritech-mcp-huong-dan-ket-noi-tro-ly-ai-va-danh-sach-module.html", "Hướng dẫn TORITECH MCP", "Hướng dẫn kỹ thuật và danh mục module"),
-        ("tai-lieu.html", "Tài liệu kỹ thuật", "Kiến trúc, API và tài liệu tích hợp"),
+        ("prompt-ket-noi-mcp-dich-vu-cong.md", "Prompt cài MCP cho trợ lý AI", "Dán vào Claude Code, Codex, Cursor để tự cài"),
         ("ho-so-nang-luc.html", "Hồ sơ năng lực", "Thông tin phục vụ thẩm định"),
     ]),
     ("trust-center.html", "Trust Center"),
@@ -162,8 +162,8 @@ def footer():
   <li><a href="ai-vision-vms.html">AI Camera Vision &amp; VMS</a></li>
   <li><a href="dat-lich.html">Booking &amp; Orchestration</a></li></ul></div>
  <div><h4>Tài nguyên</h4><ul>
-  <li><a href="{trang_mcp.PATH}">Cài đặt TORITECH MCP</a></li><li><a href="tai-lieu.html#api">Tài liệu API / MCP</a></li><li><a href="tai-lieu.html#kien-truc">Kiến trúc hệ thống</a></li>
-  <li><a href="tai-lieu.html#trang-thai">Trạng thái dịch vụ</a></li><li><a href="tai-lieu.html#faq">Câu hỏi thường gặp</a></li>
+  <li><a href="{trang_mcp.PATH}">Cài đặt TORITECH MCP</a></li><li><a href="{trang_mcp.PROMPT_PATH}">Prompt cài MCP cho trợ lý AI</a></li><li><a href="{trang_mcp.PATH}#module">Danh sách module MCP</a></li>
+  <li><a href="benchmark-danh-gia-hieu-qua-mcp.html">Benchmark MCP / API</a></li>
   <li><a href="ho-so-nang-luc.html">Hồ sơ năng lực</a></li><li><a href="trust-center.html">Trust Center</a></li></ul></div>
  <div><h4>Pháp lý &amp; Chính sách</h4>{legal_li}</div>
 </div>
@@ -321,12 +321,12 @@ def integrations_html():
 
 FAQ_HOME = [
     ("TORITECH làm gì?", "TORITECH là công ty công nghệ AI-First, hiện tập trung xây dựng kết nối AI: các module và máy chủ MCP giúp trợ lý AI như Claude làm việc với phần mềm, cổng dịch vụ công và dữ liệu sẵn có của khách hàng, theo quyền được cấp. TORITECH không xây dựng mô hình AI nền tảng."),
-    ("MCP là gì, có cần cài phần mềm riêng không?", "MCP (Model Context Protocol) là giao thức kết nối AI với công cụ, dữ liệu và ứng dụng bên ngoài. Danh mục module TORITECH MCP trên website chưa mở kết nối công khai. NOVARIACE MCP là dịch vụ riêng, có endpoint https://novariace.toritech.vn/MCP đang hoạt động với OAuth theo xác nhận ngày 27/12/2026. Endpoint, module và quyền truy cập của hai dịch vụ không dùng thay thế cho nhau."),
+    ("MCP là gì, có cần cài phần mềm riêng không?", "MCP (Model Context Protocol) là giao thức kết nối AI với công cụ, dữ liệu và ứng dụng bên ngoài. Không cần cài phần mềm riêng: TORITECH MCP chạy tại https://torimcp.toritech.vn/mcp. Bạn dán một câu lệnh vào trợ lý AI (Claude Code, Codex, Cursor…) để trợ lý tự cài, hoặc thêm connector trong ứng dụng Claude."),
     ("AI và camera có làm lộ dữ liệu của chúng tôi không?", "Rủi ro phụ thuộc từng hệ thống, dữ liệu và cấu hình triển khai. Với MCP/API/connector do TORITECH trực tiếp kiểm soát, các biện pháp xác thực, phân quyền, xử lý dữ liệu và nhật ký được xác định trong hồ sơ kỹ thuật hoặc hợp đồng tương ứng. Khi dữ liệu được chuyển tới nhà cung cấp AI để suy luận, việc lưu giữ và xử lý nội bộ tuân theo điều khoản của nhà cung cấp đó."),
     ("Dữ liệu của khách hàng có được dùng để huấn luyện AI không?", "TORITECH không sử dụng dữ liệu khách hàng mà mình tiếp nhận hoặc xử lý trong các thành phần MCP/API/connector do TORITECH trực tiếp kiểm soát để huấn luyện, tinh chỉnh hoặc đánh giá mô hình AI của TORITECH. Việc nhà cung cấp AI bên thứ ba xử lý dữ liệu khi suy luận tuân theo điều khoản và cấu hình của họ. Xem Chính sách bảo mật AI & MCP."),
     ("Trợ lý AI có thể tự ý sửa, xoá dữ liệu không?", "Quyền đọc, tạo, sửa, xoá, gửi ra ngoài và cơ chế xác nhận phụ thuộc từng connector, hệ thống nguồn và cấu hình đã được phê duyệt. Không mặc định mọi kết nối có cùng quyền hoặc cùng phạm vi nhật ký; chi tiết cần được ghi trong hồ sơ kỹ thuật/hợp đồng."),
     ("Có tận dụng được camera và đầu ghi đang có không?", "Thường là có. Nền tảng VMS kết nối camera IP và đầu ghi qua chuẩn ONVIF/RTSP; thiết bị cần đáp ứng yêu cầu tối thiểu về luồng video, được kiểm tra ở bước khảo sát."),
-    ("Thời gian triển khai thường mất bao lâu?", "Thời gian phụ thuộc hệ thống nguồn, phạm vi dữ liệu, quyền truy cập và kiểm thử. Danh mục module TORITECH MCP chưa mở kết nối công khai. NOVARIACE MCP là endpoint riêng đang hoạt động với OAuth; thời gian triển khai phụ thuộc phạm vi quyền, module và hệ thống nguồn được xác nhận. Kết nối mới hoặc dự án camera được ước tính sau khảo sát."),
+    ("Thời gian triển khai thường mất bao lâu?", "Thời gian phụ thuộc hệ thống nguồn, phạm vi dữ liệu, quyền truy cập và kiểm thử. Với các module có sẵn của TORITECH MCP, bạn kết nối được ngay khi có mã kết nối. Kết nối mới hoặc dự án camera được ước tính sau khảo sát."),
     ("Có xuất hoá đơn VAT và hợp đồng theo quy định không?", "Có. TORITECH xuất hoá đơn điện tử theo quy định và ký hợp đồng kèm Phụ lục SLA và Thỏa thuận xử lý dữ liệu (DPA) khi khách hàng là bên kiểm soát dữ liệu."),
 ]
 
@@ -377,7 +377,7 @@ def p_index():
 
     capabilities = '''<div class="grid g3">
 <article class="pillar reveal" style="--acc:#7c3aed"><div class="ico">''' + I["ai"] + '''</div><span class="eyebrow">Kết nối AI</span><h3>TORITECH MCP – kết nối trợ lý AI với phần mềm</h3>
-<ul><li>Module kết nối cho dịch vụ công, kế toán, email, nhắn tin và nhiều hệ thống khác</li><li>Có hướng dẫn cài đặt cho Claude, Claude Code, Cursor; người dùng ChatGPT liên hệ để được tư vấn phương án</li><li>Danh mục TORITECH MCP chưa mở kết nối công khai; NOVARIACE MCP là endpoint riêng đang hoạt động với OAuth, theo phạm vi cấp quyền riêng</li></ul>
+<ul><li>Module kết nối cho dịch vụ công, kế toán, email, nhắn tin và nhiều hệ thống khác</li><li>Cài bằng một câu lệnh cho Claude Code, Codex, Gemini CLI, Cursor, VS Code + GitHub Copilot; có hướng dẫn cho ứng dụng Claude</li><li>Kết nối tại https://torimcp.toritech.vn/mcp, mã kết nối cấp riêng cho từng khách hàng</li></ul>
 <a class="more" href="toritech-mcp-huong-dan-ket-noi-tro-ly-ai-va-danh-sach-module.html">Cài đặt và danh sách module →</a></article>
 <article class="pillar reveal" style="--acc:#0d9488"><div class="ico">''' + I["cal"] + '''</div><span class="eyebrow">Đang vận hành</span><h3>Nền tảng đặt lịch và điều phối dịch vụ</h3>
 <ul><li>Vận hành TTDK – Đặt lịch đăng kiểm, kết nối nhiều trung tâm đăng kiểm trên cả nước</li><li>Đặt lịch đa kênh trên một bộ đếm chỗ chung, nhắc hẹn, thanh toán, đối soát</li><li>Hướng mở rộng (đề xuất): kết nối để trợ lý AI tra cứu lịch, hỗ trợ khách hàng</li></ul>
@@ -429,7 +429,7 @@ def p_index():
 </div>
 <aside class="hero-facts" aria-label="Tóm tắt TORITECH"><h2>TORITECH đang làm gì</h2><ul>
 <li><b>Đang vận hành:</b> <a href="ve-chung-toi.html#nang-luc">TTDK – Đặt lịch đăng kiểm</a> kết nối nhiều trung tâm đăng kiểm trên cả nước; TAMOVE – nền tảng giao thông số cho chủ xe.</li>
-<li><b>Danh mục TORITECH MCP:</b> <a href="toritech-mcp-huong-dan-ket-noi-tro-ly-ai-va-danh-sach-module.html">module và mô hình tích hợp tham khảo</a>, hiện chưa mở kết nối công khai. NOVARIACE MCP là endpoint riêng đang hoạt động với OAuth.</li>
+<li><b>Danh mục TORITECH MCP:</b> <a href="toritech-mcp-huong-dan-ket-noi-tro-ly-ai-va-danh-sach-module.html">hướng dẫn kết nối và danh sách module</a>, kết nối tại https://torimcp.toritech.vn/mcp.</li>
 <li><b>Mô hình &amp; kiến trúc tham chiếu:</b> camera AI cho đăng kiểm và giao thông đô thị, văn thư số – xem <a href="du-an.html">Dự án &amp; Mô hình</a>.</li>
 </ul></aside>
 </div></section>
@@ -553,7 +553,7 @@ FAQ_MCP = [
     ("Thông tin đăng nhập được bảo vệ thế nào?", "Thông tin đăng nhập cần được cung cấp qua cơ chế xác thực được phê duyệt, không gửi mật khẩu hoặc mã xác minh trong cuộc trò chuyện. Cách lưu, thời hạn phiên và khả năng thu hồi phụ thuộc cấu hình của từng connector."),
     ("Nếu hệ thống nguồn thay đổi thì sao?", "Connector cần được kiểm tra và cập nhật tương ứng. Trong thời gian chưa tương thích, hệ thống nên thông báo lỗi và dừng thao tác có rủi ro thay vì tự suy đoán kết quả."),
     ("Có cần bật máy tính để AI làm việc không?", "Nếu connector và lịch chạy được triển khai trên hạ tầng luôn hoạt động, người dùng không cần để máy tính cá nhân mở. Việc thực thi vẫn phụ thuộc kết nối, dịch vụ nguồn, giới hạn tài khoản và giám sát vận hành."),
-    ("Dùng được với trợ lý AI nào?", "Về nguyên tắc, MCP tương thích với trợ lý AI có hỗ trợ giao thức và cho phép cấu hình máy chủ bên ngoài. Endpoint NOVARIACE MCP https://novariace.toritech.vn/MCP đang hoạt động với OAuth theo xác nhận ngày 27/12/2026. Danh mục module TORITECH MCP trên website là dịch vụ riêng và chưa mở kết nối công khai."),
+    ("Dùng được với trợ lý AI nào?", "MCP dùng được với trợ lý AI hỗ trợ giao thức và cho phép cấu hình máy chủ bên ngoài. TORITECH MCP dùng được với Claude Code, Codex, Gemini CLI, Cursor, VS Code + GitHub Copilot và ứng dụng Claude; ChatGPT chưa gửi được mã kết nối qua header nên chưa dùng được."),
     ("Đây có phải kênh chính thức của cơ quan nhà nước không?", "Không. TORITECH cung cấp giải pháp kết nối kỹ thuật, không đại diện cơ quan nhà nước và không thay đổi kết quả thủ tục. Kết quả chính thức vẫn do cơ quan có thẩm quyền quyết định.")
 ];
 
@@ -630,8 +630,8 @@ def p_mcp():
 <p class="arch-note" style="margin-top:14px">MCP không phải nơi lưu trữ dữ liệu nghiệp vụ và không tự tạo quyền truy cập. API trực tiếp là một phương án khác khi ứng dụng và hệ thống đã có tích hợp phù hợp.</p>
 </div></section>
 <section id="benchmark"><div class="wrap"><div class="sec-head"><span class="eyebrow">Kết quả đo kiểm</span><h2>Benchmark được công bố riêng, cập nhật theo vận hành</h2><p class="lead">Trang giải pháp tập trung vào vấn đề, cách giải quyết và khả năng ứng dụng. Phương pháp đo, kết quả chạy thử và giới hạn được lưu tại trang benchmark riêng.</p></div><div class="card"><h3>Tham khảo phương pháp và kết quả đo</h3><p>Trang benchmark ghi nhận điều kiện thử nghiệm, cách so sánh, kết quả thực tế và giới hạn áp dụng. Số liệu chưa được kiểm chứng độc lập sẽ được ghi rõ trạng thái.</p><p><a class="btn btn-dark btn-sm" href="benchmark-danh-gia-hieu-qua-mcp.html">Xem trang Benchmark MCP / API</a></p></div></div></section>
-<section id="tai-lieu"><div class="wrap"><div class="sec-head"><span class="eyebrow">Tài liệu dành cho đội tích hợp</span><h2>Hướng dẫn kết nối và ví dụ thử nghiệm được tách riêng</h2></div><p>Thông tin cấu hình, địa chỉ kết nối, ví dụ trao đổi dữ liệu và mẫu gọi API được đặt trong tài liệu kỹ thuật. Khách hàng có thể bắt đầu bằng việc trao đổi quy trình cần tự động hóa.</p><p><a class="btn btn-ghost btn-sm" href="tai-lieu.html#thu-nghiem-mcp">Mở tài liệu kết nối và thử nghiệm MCP / API</a></p></div></section>
-<section id="tac-gia"><div class="wrap"><div class="card"><span class="eyebrow">Phát triển giải pháp</span><h2>NOVARIACE × TORITECH</h2><p>Giải pháp kết nối AI/MCP được phát triển bởi NOVARIACE và TORITECH. Phạm vi công việc, vai trò triển khai và trách nhiệm của từng bên được xác định theo từng sản phẩm và thỏa thuận cụ thể.</p><p>MCP Server (endpoint cấp theo từng triển khai) · <a href="du-an/dvc-connector-ai.html">Mô hình DVC Connector</a> · <a href="tai-lieu.html#thu-nghiem-mcp">Tài liệu kết nối</a></p></div></div></section>
+<section id="huong-dan-ket-noi"><div class="wrap"><div class="sec-head"><span class="eyebrow">Dành cho đội tích hợp</span><h2>Hướng dẫn kết nối được tách riêng</h2></div><p>Địa chỉ kết nối, câu lệnh cài đặt cho từng trợ lý AI và danh sách module được đặt ở trang hướng dẫn TORITECH MCP. Khách hàng có thể bắt đầu bằng việc trao đổi quy trình cần tự động hóa.</p><p><a class="btn btn-ghost btn-sm" href="{trang_mcp.PATH}#cai-dat">Mở hướng dẫn kết nối TORITECH MCP</a></p></div></section>
+<section id="tac-gia"><div class="wrap"><div class="card"><span class="eyebrow">Phát triển giải pháp</span><h2>NOVARIACE × TORITECH</h2><p>Giải pháp kết nối AI/MCP được phát triển bởi NOVARIACE và TORITECH. Phạm vi công việc, vai trò triển khai và trách nhiệm của từng bên được xác định theo từng sản phẩm và thỏa thuận cụ thể.</p><p>MCP Server <code>{trang_mcp.lich_bai_mcp.tai()["dia_chi_mcp"]}</code> · <a href="du-an/dvc-connector-ai.html">Mô hình DVC Connector</a> · <a href="{trang_mcp.PATH}">Hướng dẫn kết nối</a></p></div></div></section>
 <section><div class="wrap" style="max-width:880px"><div class="sec-head"><span class="eyebrow">Câu hỏi thường gặp</span><h2>Giải đáp về kết nối AI với phần mềm</h2></div>{faq_html(FAQ_MCP)}</div></section>
 <section style="background:#eef3fa"><div class="wrap"><div class="sec-head"><span class="eyebrow">Mô hình và ứng dụng</span><h2>Các trường hợp kết nối AI tiêu biểu</h2><p class="lead">Mỗi mô hình có phạm vi và trạng thái riêng; vui lòng xem mô tả của từng trường hợp trước khi áp dụng.</p></div><div class="grid g3">{featured}</div><p style="margin-top:22px"><a class="btn btn-dark" href="{CATS["mcp"]["page"]}">Xem các mô hình kết nối AI →</a></p></div></section>
 {cta_band("Bắt đầu từ một quy trình cần tự động hóa", "Trao đổi với TORITECH để xác định phần mềm, dữ liệu, quyền truy cập và cách triển khai phù hợp.")}
@@ -666,7 +666,7 @@ def p_benchmark():
 <p>Mỗi kết quả công bố phải ghi ngày đo, môi trường, hệ thống và phiên bản, số lượt chạy, cách tính, điều kiện truy cập, giới hạn và nguồn dữ liệu. Số liệu do operator cung cấp, ước tính từ độ dài dữ liệu hoặc tài liệu do nhà cung cấp công bố phải được gắn nhãn đúng bản chất.</p>
 <p>Chỉ sử dụng tài khoản được ủy quyền và dữ liệu giả lập hoặc dữ liệu đã được phép. Không đưa mật khẩu, mã xác minh, cookie, khóa truy cập hoặc dữ liệu cá nhân vào báo cáo công khai.</p>
 <p>Trang giới thiệu giải pháp chỉ dẫn tới trang benchmark này; phương pháp và kết quả đo sẽ được cập nhật tập trung tại đây.</p>
-<p><a class="btn btn-ghost btn-sm" href="ket-noi-ai-voi-phan-mem-va-du-lieu-mcp.html">Quay lại trang giải pháp</a> <a class="btn btn-ghost btn-sm" href="tai-lieu.html#thu-nghiem-mcp">Tài liệu thử nghiệm và ví dụ tích hợp</a></p></div></section>'''
+<p><a class="btn btn-ghost btn-sm" href="ket-noi-ai-voi-phan-mem-va-du-lieu-mcp.html">Quay lại trang giải pháp</a> <a class="btn btn-ghost btn-sm" href="{trang_mcp.PATH}">Hướng dẫn kết nối TORITECH MCP</a></p></div></section>'''
     return layout("benchmark-danh-gia-hieu-qua-mcp.html", "Benchmark đánh giá hiệu quả kết nối AI", "Phương pháp và ghi nhận đo kiểm khi kết nối AI với phần mềm qua MCP và API.", body, scenes=False)
 
 
@@ -745,54 +745,6 @@ def p_category(k):
     ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": f'Dự án {c["name"]}', "url": SITE_URL + c["page"], "mainEntity": {"@type": "ItemList", "itemListElement": items}}]
     return layout(c["page"], f'Dự án {c["name"]}', f'{c["lead"]} Danh sách dự án và mô hình của TORITECH.', body + cta_band(), active="du-an.html", jsonld=ld, scenes=False,
                   og_image=SITE_URL + du_an.img_rel(first) if first else None, noindex=bool(c.get("noindex")))
-
-
-MCP_LINK = f'<p>Cần cài đặt cho Claude, Claude Code hoặc xem danh sách module dịch vụ công, kế toán, email, Zalo? Xem trang <a href="{trang_mcp.PATH}">TORITECH MCP – Hướng dẫn kết nối và danh sách module</a>.</p>'
-
-
-def p_docs():
-    body = page_hero("Tài liệu tích hợp", "Dành cho đội tích hợp kỹ thuật · ví dụ tham khảo", "Tài liệu kết nối trợ lý AI với phần mềm",
-                     "Tài liệu kiến trúc và ví dụ tham khảo cho đội tích hợp. Danh mục module TORITECH MCP chưa mở kết nối công khai. NOVARIACE MCP là endpoint riêng đang hoạt động với OAuth; quyền truy cập được cấp theo phạm vi dịch vụ.", title="Tài liệu kết nối trợ lý AI với phần mềm") + f'''
-<section><div class="wrap legal"><aside><b>Mục lục</b><a href="#kien-truc">Kiến trúc hệ thống</a><a href="#api">Kết nối MCP</a><a href="#thu-nghiem-mcp">Tài liệu thử nghiệm MCP/API</a><a href="#dat-lich-api">API đặt lịch</a><a href="#vms-api">Sự kiện VMS</a><a href="#trang-thai">Trạng thái dịch vụ</a><a href="#faq">Câu hỏi thường gặp</a></aside>
-<div class="prose">
-<h2 id="kien-truc">1. Kiến trúc hệ thống</h2>
-<p>Giải pháp kết nối AI gồm trợ lý AI, lớp kết nối và phần mềm nghiệp vụ. Trợ lý AI có thể sử dụng MCP để gọi công cụ hoặc ứng dụng có thể gọi API trực tiếp. Phần mềm nghiệp vụ tiếp tục quản lý dữ liệu riêng và kiểm soát quyền truy cập.</p>
-<p>Với hệ thống camera và quản lý video, việc kết nối phụ thuộc thiết bị, luồng hình ảnh và phạm vi triển khai. Với hệ thống đặt lịch, việc kết nối phụ thuộc cấu hình cơ sở, khung giờ, trạng thái đặt chỗ và quyền của từng đối tác.</p>
-<h2 id="api">2. Kết nối MCP Server và API chung</h2>
-<p><b>Trạng thái:</b> Danh mục module TORITECH MCP chưa mở kết nối công khai. NOVARIACE MCP là endpoint riêng đang hoạt động với OAuth theo xác nhận ngày 27/12/2026; quyền truy cập và hướng dẫn sử dụng phải theo phạm vi được NOVARIACE cấp. Tài liệu trên trang này không phải hướng dẫn cấu hình cho endpoint NOVARIACE.</p>
-<p>TORITECH đồng thời cung cấp API chung cho ứng dụng, hệ thống phía máy chủ và đối tác. MCP phù hợp khi trợ lý AI cần tìm và sử dụng công cụ; API phù hợp khi ứng dụng cần kết nối trực tiếp. Hai cách kết nối có thể bổ trợ nhau.</p>
-<p>Thông tin xác thực được cấp theo từng khách hàng và phạm vi sử dụng. Không gửi mật khẩu, mã xác minh hoặc khóa truy cập trong cuộc trò chuyện, tài liệu công khai hay ví dụ mã nguồn. Khi nghi ngờ thông tin truy cập bị lộ, cần thu hồi và cấp lại theo quy trình quản trị.</p>
-{MCP_LINK}
-<h2 id="thu-nghiem-mcp">3. Ví dụ giao thức tham khảo</h2>
-<p>Ví dụ dưới đây chỉ minh họa cấu trúc thông điệp, không phải endpoint đang hoạt động. Chỉ thử nghiệm trong môi trường, tài khoản và thời điểm đã được TORITECH xác nhận bằng văn bản.</p>
-<h3>Kiểm tra danh sách công cụ MCP</h3>
-<pre style="background:#0b1426;color:#e2e8f0;padding:16px;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere;overflow-x:hidden;font-size:.85rem">POST /MCP
-Content-Type: application/json
-
-{{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{{}}}}
-
-Response (rút gọn):
-{{"jsonrpc":"2.0","id":1,"result":{{"tools":[{{"name":"example_tool","description":"Mô tả công cụ được cấp"}}]}}}}</pre>
-<p>example_tool là tên minh họa, không phải danh sách công cụ đang được cung cấp. Khi thử nghiệm, chỉ gọi công cụ xuất hiện trong danh sách của tài khoản được cấp quyền.</p>
-<h3>Ví dụ gọi API TaskBoard</h3>
-<p>API dưới đây là một đường dẫn cụ thể dùng để gửi yêu cầu lên hàng đợi điều phối. Chỉ sử dụng trên môi trường và tài khoản đã được cho phép; không gửi dữ liệu cá nhân hoặc thông tin xác thực thật trong ví dụ.</p>
-<pre style="background:#0b1426;color:#e2e8f0;padding:16px;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere;overflow-x:hidden;font-size:.85rem">POST API_ENDPOINT_DO_DUOC_CAP_TRONG_HO_SO_KY_THUAT
-Content-Type: application/json
-
-{{"requestTitle":"Yêu cầu kiểm tra mẫu","requesterName":"Demo Agent","requestCategory":"OTHER"}}</pre>
-<p>Đây là ví dụ rút gọn, không đại diện toàn bộ danh mục API. Trường bắt buộc, xác thực và phản hồi thực tế phải theo tài liệu tích hợp được cấp. Không gửi yêu cầu thử nghiệm vào hệ thống thật nếu chưa được chủ hệ thống chấp thuận.</p>
-<p>Không đặt mã nguồn, ví dụ gọi API hoặc dữ liệu thử nghiệm trong trang giới thiệu giải pháp. Kết quả đo hiệu năng được cập nhật tại <a href="benchmark-danh-gia-hieu-qua-mcp.html">trang Benchmark MCP / API</a>.</p>
-<h2 id="dat-lich-api">4. API đặt lịch</h2>
-<p>Ứng dụng có thể kiểm tra khung giờ còn trống, giữ chỗ, xác nhận, hủy hoặc đổi lịch theo quyền được cấp. Việc ghi nhận lịch sử cập nhật và thời hạn lưu được xác định theo cấu hình hệ thống, phạm vi tích hợp và thỏa thuận với đối tác.</p>
-<p>Tài liệu tích hợp đầy đủ và môi trường thử nghiệm được cấp cho đối tác sau khi thống nhất phạm vi và điều kiện kết nối.</p>
-<h2 id="vms-api">5. Sự kiện VMS</h2>
-<p>Sự kiện từ hệ thống camera có thể được chuyển tới ứng dụng khác theo cấu hình, ví dụ trạng thái thiết bị, cảnh báo khu vực hoặc sự kiện được hệ thống nhận diện. Hình ảnh và nhật ký dùng trong tài liệu minh họa phải được làm mờ hoặc thay bằng dữ liệu giả lập.</p>
-<h2 id="trang-thai">6. Trạng thái dịch vụ</h2>
-<p>Thông tin vận hành, lịch bảo trì và mức hỗ trợ được xác định theo từng dịch vụ và thỏa thuận với khách hàng. Không suy diễn cam kết của một nhà cung cấp hạ tầng thành cam kết sẵn sàng của toàn bộ giải pháp.</p>
-<h2 id="faq">7. Câu hỏi thường gặp</h2>{faq_html(FAQ_HOME[4:7])}
-</div></div></section>'''
-    return layout("tai-lieu.html", "Tài liệu tích hợp AI với phần mềm và API", "Kiến trúc và ví dụ tham khảo để kết nối trợ lý AI với phần mềm qua MCP hoặc API. Endpoint, quyền truy cập và môi trường thử nghiệm được cấp riêng theo từng dự án.", body, scenes=False)
-
 
 
 def entity_table():
@@ -880,7 +832,7 @@ def p_profile():
     prod = "".join(f"<tr><td><b>{a}</b></td><td>{b}</td><td>{c}</td></tr>" for a, b, c in [
         ("AI Camera Vision & VMS", "Phân tích video thời gian thực, quản lý camera/đầu ghi, cảnh báo và báo cáo; phạm vi thiết bị, chức năng và tích hợp được xác định theo từng dự án.", "Sở/ngành, cơ sở đăng kiểm, trung tâm vận hành"),
         ("Nền tảng Đặt lịch & Điều phối", "Nền tảng đang vận hành qua TTDK/TAMOVE; các kênh thanh toán, thông báo và kết nối đối tác phụ thuộc phạm vi triển khai.", "Trung tâm đăng kiểm, kiểm định khí thải, dịch vụ công"),
-        ("Kết nối AI với dịch vụ công (MCP)", "Connector C12 BHXH đã được xây dựng ở dạng demo; danh mục module TORITECH MCP chưa mở kết nối công khai. Quyền và phạm vi thử nghiệm được cấp riêng.", "Doanh nghiệp, kế toán dịch vụ, đại lý"),
+        ("Kết nối AI với dịch vụ công (MCP)", "Connector dịch vụ công (C12 BHXH và các module khác) hoạt động qua TORITECH MCP; mã kết nối và quyền được cấp riêng cho từng khách hàng.", "Doanh nghiệp, kế toán dịch vụ, đại lý"),
         ("Kết nối AI với phần mềm doanh nghiệp (MCP)", "Mô hình tích hợp AI với ERP, CRM, kế toán, thuế và kho vận theo dự án; không phải danh mục module TORITECH đang mở công khai.", "Doanh nghiệp vừa và lớn"),
         ("Trợ lý AI cho nhân viên / Văn thư số", "Mô hình tự động hóa tác vụ lặp lại, số hóa và chuẩn bị thông báo; thao tác gửi hoặc cập nhật cần quyền và phê duyệt theo quy trình.", "Cơ quan, đơn vị hành chính"),
     ])
@@ -968,7 +920,8 @@ ROBOTS = ("# robots.txt – TORITECH (sinh bởi tools/build.py)\n# Bản đồ 
           + "User-agent: *\nAllow: /\nDisallow: /cdn-cgi/\n\nSitemap: {site}sitemap.xml\n")
 
 
-SITE_REDIRECTS = {"mcp.html": "ket-noi-ai-voi-phan-mem-va-du-lieu-mcp.html"}  # 20/12/2026: URL tối thiểu 5 từ, khớp tiêu đề
+SITE_REDIRECTS = {"mcp.html": "ket-noi-ai-voi-phan-mem-va-du-lieu-mcp.html",  # 20/12/2026: URL tối thiểu 5 từ, khớp tiêu đề
+                  "tai-lieu.html": trang_mcp.PATH}  # 28/12/2026: gỡ trang Tài liệu kỹ thuật theo chủ sở hữu, link cũ về trang hướng dẫn MCP
 
 
 def main():
@@ -976,7 +929,7 @@ def main():
     pages = {
         "index.html": p_index(), "ai-vision-vms.html": p_vision(), "dat-lich.html": p_booking(), "ket-noi-ai-voi-phan-mem-va-du-lieu-mcp.html": p_mcp(),
         "benchmark-danh-gia-hieu-qua-mcp.html": p_benchmark(),
-        trang_mcp.PATH: p_toritech_mcp(), "trust-center.html": p_trust(), "du-an.html": p_projects(), "tai-lieu.html": p_docs(), "ve-chung-toi.html": p_about(),
+        trang_mcp.PATH: p_toritech_mcp(), "trust-center.html": p_trust(), "du-an.html": p_projects(), "ve-chung-toi.html": p_about(),
         "ho-so-nang-luc.html": p_profile(), "lien-he.html": p_contact(), "404.html": p_404(),
     }
     for path, title, desc, intro, sections in legal.pages(CO):
@@ -985,6 +938,7 @@ def main():
         pages[CATS[k]["page"]] = p_category(k)
     for p, c in pages.items():
         write(p, c)
+    write(trang_mcp.PROMPT_PATH, trang_mcp.prompt_md(SITE_URL))
     du_an.inject_chrome(WORKS, DOCS, CATS, CO, SITE_URL, LOGO)
     du_an.write_redirects(WORKS, SITE_URL)
     # Trang site đổi URL (đường dẫn cũ -> mới): sinh trang chuyển hướng để giữ link đã chia sẻ và chỉ mục Google.
@@ -1022,7 +976,7 @@ Lưu ý phạm vi: danh mục tích hợp (ngân hàng, ví điện tử, cổng
 """ + "".join(f"- [{t}]({SITE_URL}{h})\n" for h, t in LEGAL_LINKS) + f"""
 ## Tài nguyên
 - [{trang_mcp.TITLE}]({SITE_URL}{trang_mcp.PATH}): {trang_mcp.DESC}
-- [Tài liệu kỹ thuật]({SITE_URL}tai-lieu.html)
+- [Prompt cài MCP Dịch vụ công cho AI agent]({SITE_URL}{trang_mcp.PROMPT_PATH}): dán một câu vào Claude Code, Codex, Gemini CLI, Cursor, VS Code + GitHub Copilot để agent tự cài TORITECH MCP.
 - [Hồ sơ năng lực & tiêu chuẩn kỹ thuật]({SITE_URL}ho-so-nang-luc.html)
 - [Dự án & mô hình]({SITE_URL}du-an.html)
 """ + "".join(f"  - [{w['title']}]({SITE_URL}{w['href']}): {w['desc']}\n" for w in PUBLIC)

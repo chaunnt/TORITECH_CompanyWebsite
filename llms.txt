@@ -25,7 +25,7 @@ Lưu ý phạm vi: danh mục tích hợp (ngân hàng, ví điện tử, cổng
 
 ## Tài nguyên
 - [TORITECH MCP – Hướng dẫn kết nối trợ lý AI và danh sách module](https://toritech.vn/toritech-mcp-huong-dan-ket-noi-tro-ly-ai-va-danh-sach-module.html): Cách kết nối Claude, Claude Code và ứng dụng AI hỗ trợ MCP với dịch vụ công, kế toán, email, Zalo OA qua TORITECH MCP; danh sách module, quyền và cách bảo vệ dữ liệu.
-- [Tài liệu kỹ thuật](https://toritech.vn/tai-lieu.html)
+- [Prompt cài MCP Dịch vụ công cho AI agent](https://toritech.vn/prompt-ket-noi-mcp-dich-vu-cong.md): dán một câu vào Claude Code, Codex, Gemini CLI, Cursor, VS Code + GitHub Copilot để agent tự cài TORITECH MCP.
 - [Hồ sơ năng lực & tiêu chuẩn kỹ thuật](https://toritech.vn/ho-so-nang-luc.html)
 - [Dự án & mô hình](https://toritech.vn/du-an.html)
   - [Kiến trúc dữ liệu đăng kiểm cho Đô thị thông minh](https://toritech.vn/du-an/kien-truc-du-lieu-dang-kiem.html): Bộ mô hình 2.5D: cơ quan quản lý địa phương tiếp nhận, giám sát và điều hành dữ liệu đăng kiểm theo thời gian thực; trung tâm điều hành (IOC) phát hiện xe hết hạn, điều phối hạ tầng.

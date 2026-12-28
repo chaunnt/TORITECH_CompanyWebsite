@@ -5,11 +5,15 @@ Ghi các chỗ hai quy tắc nói ngược nhau và quyết định của chủ 
 ## Đang chờ
 (Không có.)
 
+## Đã chốt ngày 28/12/2026
+- **O. TORITECH MCP là production (thay mục N):** chủ sở hữu: "Đây là production luôn rồi, không phải thử nghiệm nên đừng viết tham khảo nữa. MCP production đang là https://torimcp.toritech.vn/mcp". `dang_hoat_dong: true`; biểu mẫu CredentialVault đã mở ngày 28/12/2026. Nội dung cài đặt viết như dịch vụ đang chạy, không gắn nhãn "tham khảo"/"thử nghiệm".
+- **P. Gỡ trang Tài liệu kỹ thuật:** chủ sở hữu yêu cầu xoá `tai-lieu.html` (28/12/2026). Đường dẫn cũ chuyển hướng về `toritech-mcp-huong-dan-ket-noi-tro-ly-ai-va-danh-sach-module.html` (qua `SITE_REDIRECTS`), menu, chân trang, sitemap, llms.txt và các skill trỏ về trang hướng dẫn MCP hoặc trang prompt `prompt-ket-noi-mcp-dich-vu-cong.md`.
+
 ## Đã chốt ngày 27/12/2026
 - **K. Định vị và kiến trúc Content Strategy:** định vị thương hiệu TORITECH là **Enterprise AI Integration & Automation**. AI Connectivity (MCP/API/connectors) là năng lực kỹ thuật cốt lõi; AI Agent & Workflow Automation là năng lực thực thi; Enterprise AI Architecture, Security & Governance là năng lực kiến trúc và tin cậy. Giữ ba thị trường Public Services, Enterprise Systems và SME Business Operations. Giữ ba content pillar tương ứng; AI Vision & VMS và Booking & Orchestration là năng lực/dải bằng chứng liền kề, không phải pillar chiến lược ngang hàng. Bộ tài liệu chuẩn: `.github/skills/toritech-enterprise-content-strategy.md` và `.github/skills/content-strategy/`.
 - **L. Ngôn ngữ nội dung:** song ngữ Việt–Anh; tiếng Việt là ngôn ngữ chính cho thị trường Việt Nam. Mỗi trang indexable chỉ dùng một ngôn ngữ; tiếng Anh dùng URL riêng sau khi kiểm tra build, canonical, sitemap và hreflang. Không xuất bản bản dịch mỏng.
 - **M. Quyền Claude trong Content Strategy:** Claude chỉ là người viết bài. Claude nhận brief đã được duyệt, nghiên cứu và soạn/chỉnh sửa phần nội dung bài viết; không tự audit website, lập chiến lược, quyết định kiến trúc/URL, sửa template/navigation/metadata kỹ thuật, cập nhật sitemap/robots/llms.txt, tạo PR, deploy, merge hoặc xuất bản. AUREN phụ trách audit, chiến lược, brief, kiểm chứng, SEO/GEO, tích hợp nội dung, kỹ thuật và PR. Founder review và merge.
-- **N. MCP service status:** giữ `tools/mcp_modules.json` với `dang_hoat_dong: false` cho đến khi endpoint chính thức và luồng CredentialVault được xác minh theo skill MCP. Nội dung không được tuyên bố dịch vụ MCP đang hoạt động/production trước xác minh và phê duyệt.
+- **N. MCP service status** (đã thay bằng mục O ngày 28/12/2026): giữ `tools/mcp_modules.json` với `dang_hoat_dong: false` cho đến khi endpoint chính thức và luồng CredentialVault được xác minh theo skill MCP. Nội dung không được tuyên bố dịch vụ MCP đang hoạt động/production trước xác minh và phê duyệt.
 
 ## Đã chốt ngày 23/12/2026
 - **I. Tên Airbnb:** được nêu khi viết về module Airbnb của connector Dịch vụ công – xem `toritech-bao-mat-noi-dung-ten-doi-tac-va-tu-ngu-cam.md`.

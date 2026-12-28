@@ -2,8 +2,11 @@
 
 Quy tắc riêng của website TORITECH (chủ sở hữu ban hành 20/12/2026). Áp dụng cho mọi trang mới và mọi lần sửa trang.
 
-## 1. Tên URL
-- Tối thiểu **5 từ**, không dấu, nối bằng gạch ngang, phản ánh tiêu đề trang.
+## 1. Tên URL và tên trang (quy tắc đặt tên)
+- Chủ sở hữu nhắc lại 28/12/2026: "các tên page phải tối thiểu 5 từ". Áp dụng cho **mọi tên file được đăng lên site**: trang `.html` ở gốc, bài `du-an/*.html`, trang hạng mục, trang chuyển hướng mới, và cả file tài liệu/prompt khác như `.md`, `.txt` (vd. `prompt-ket-noi-mcp-dich-vu-cong.md`). File hệ thống có tên cố định theo chuẩn (`index.html`, `404.html`, `robots.txt`, `sitemap.xml`, `llms.txt`, `CNAME`) không thuộc quy tắc này.
+- Tối thiểu **5 từ**, không dấu, chữ thường, nối bằng gạch ngang, phản ánh tiêu đề trang. Đếm từ bằng số đoạn giữa các gạch ngang (bỏ đuôi file): `prompt-ket-noi-mcp-dich-vu-cong` = 7 từ.
+- Đặt tên khi tạo trang (`--name` của `add_work.py`, khoá trong `pages` của `tools/build.py`, hằng số đường dẫn trong `tools/*.py`). Không tạo trang mới tên dưới 5 từ rồi đổi sau.
+- Kiểm tra nhanh tên file mới trong PR: `git diff --name-only --diff-filter=A origin/main | grep -vE '^(tools|\.github|assets)/' | xargs -n1 basename | sed 's/\.[a-z]*$//' | awk -F- 'NF<5'` phải rỗng.
   - Tốt: `ket-noi-ai-voi-phan-mem-va-du-lieu-mcp.html` ↔ "Kết nối AI với phần mềm và dữ liệu (MCP)".
   - Tránh: `mcp.html`, `dat-lich.html`.
 - Đổi URL của trang đã đăng thì luôn giữ đường dẫn cũ bằng trang chuyển hướng (noindex + canonical + meta refresh về URL mới):
