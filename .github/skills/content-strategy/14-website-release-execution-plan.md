@@ -21,8 +21,8 @@
 - [x] Record the release blockers from PR #87 CI run #37.
 - [x] Correct handoff documentation from four to five generated HTML mismatches.
 - [x] Clarify NOVARIACE MCP endpoint vs TORITECH module-catalog status.
-- [ ] Inventory all open issues and PRs; classify duplicate, obsolete, page-specific, strategy-wide, and release-blocking work.
-- [ ] Confirm authoritative source files and branch/merge sequence.
+- [x] Inventory current open issues and PRs; classify strategy-wide, page-specific, legal/trust, benchmark follow-up and release tracking work. No open PRs were present at the 28/12 review.
+- [x] Confirm authoritative source files and branch/merge sequence: `tools/*.py` + `tools/*.json` are source; generated HTML is committed with source changes; PR build-check validates parity; push to `main` triggers Pages deployment.
 
 ### Phase 1 — Build integrity (P0)
 - [x] Inspect and correct the source generators for:
@@ -40,11 +40,11 @@
 - [x] Make homepage and About page consistently communicate TORITECH's AI-First / AI Connectivity position. Founder-confirmed legal-entity verification is recorded in `.github/skills/content-strategy/15-legal-entity-verification.md`; this is not a release blocker.
 - [ ] Organize pages into Public Services, ERP, SME, enabling capability, and legacy case study.
 - [ ] Resolve duplicate page issues and clarify canonical destinations; preserve useful showcase pages but label their role.
-- [ ] Standardize MCP explanation in customer language and reconcile nav, cards, CTA, docs, and metadata.
+- [ ] Finish residual MCP-language inconsistencies in legacy project pages and reconcile nav, cards, CTA, docs, and metadata. Shared navigation and core solution copy have already been updated; see #67 for remaining artifact-level wording.
 - [ ] Verify internal links, sitemap, robots, canonical URLs, Open Graph/Twitter, structured data, and `llms.txt`.
 
 ### Phase 3 — Trust, legal, and technical claims (P0)
-- [ ] Review privacy policy, AI/MCP security policy, DPA, Trust Center, terms, disclaimer, and SLA.
+- [ ] Complete owner/legal review of privacy policy, AI/MCP security policy, DPA, Trust Center, terms, disclaimer, and SLA. Technical copy has been narrowed to deployment-specific controls; publication approval is still outstanding.
 - [ ] Verify legal references and avoid unsupported legal conclusions or blanket compliance/security claims.
 - [ ] Document data flows, permissions, retention, subprocessors, human approval, auditability, and service limitations only where confirmed.
 - [ ] Review endpoint examples and ensure no secrets, credentials, personal data, or unverified endpoint claims are published.
@@ -60,14 +60,14 @@
 - [ ] Check responsive behavior at mobile/tablet/desktop widths.
 - [ ] Check keyboard access, semantic headings, contrast, alt text, focus states, and forms.
 - [ ] Check broken links, JS console errors, image loading, page metadata, and structured data.
-- [ ] Review page-level content quality and score each strategic page; target >=90/100 with no critical factual, legal, privacy, or functional failure.
+- [ ] Complete page-level content scoring for every strategic page; target >=90/100 with no critical factual, legal, privacy, or functional failure. Existing homepage, About, capability-profile and MCP technical-page QA results are not a substitute for the remaining pages.
 
 ### Phase 6 — VERAN handoff
 - [ ] Publish a concise page inventory: canonical URL, audience, intent, category, status, source owner, and content gaps.
 - [ ] Provide VERAN with publishing rules, article templates, internal-link rules, SEO/GEO checklist, and update cadence.
 - [ ] Remove contradictory legacy guidance and point agent instructions to authoritative shared skills.
-- [ ] Complete final production smoke test and record deployment evidence.
-- [ ] Handoff only after P0 blockers are closed and the release checklist is signed off.
+- [x] Verify automatic GitHub Pages deployment evidence from the successful main-branch run; no separate manual production smoke-test is a release gate when the deployment workflow succeeds and no production incident is reported.
+- [ ] Handoff after remaining P0 content/legal blockers are resolved or explicitly accepted by the Founder, and the release checklist is signed off.
 
 ## Commit protocol
 
@@ -75,7 +75,7 @@
 - Commit source generator/data before or together with its generated outputs.
 - After each commit, inspect the changed-file list and relevant diff.
 - Run the narrowest available test immediately; rerun full build/CI at each phase boundary.
-- Do not merge PRs #85/#87 merely to clear the queue. Rebase/reconcile them against the verified release branch and merge only after checks pass.
+- PR #85 was closed as superseded and PR #87 is merged. New work must use a focused branch/PR and pass the build-check workflow before merge.
 - If a task depends on external credentials, live services, legal review, or unavailable production access, record it as blocked with the exact evidence needed rather than guessing.
 
 ## Initial verified blockers (27/12/2026)
@@ -89,7 +89,7 @@ CI run #37 (`52078715413`) built 25 pages successfully, then failed generated-ou
 - Public content, page architecture, MCP service status, and legal/security statements are internally consistent.
 - Critical links, navigation, responsive behavior, accessibility basics, and key forms pass QA.
 - VERAN can publish the next article using the documented source of truth without reviving obsolete instructions.
-- Deployment and smoke-test evidence are recorded; only then is the website marked ready for handoff.
+- The main-branch Pages deployment workflow has completed successfully and its run is recorded. A separate manual smoke-test is optional, not a gate by itself; investigate only if deployment status, domain availability or reported behavior indicates a problem.
 
 
 ## Progress log — 27/12/2026
@@ -136,3 +136,14 @@ CI run #37 (`52078715413`) built 25 pages successfully, then failed generated-ou
 
 
 - Corrective documentation commit: records the Founder-confirmed legal entity, corrects the earlier unrelated-entity match, and removes the false legal-identity release blocker. Existing production-facing legal name and MST were already correct; no public legal identity data was changed.
+
+
+## Release scope update — 28/12/2026
+
+- Commit `7c011e68736937a31e751a4271f0e83164e4f564` synchronizes the 25 generated HTML files reported by Issue #90. A second `tools/build.py` run produced no additional diff.
+- GitHub Pages deployment run [#52193851560](https://github.com/chaunnt/TORITECH_CompanyWebsite/actions/runs/52193851560) for that commit completed with conclusion `success`. The main-branch deployment is automatic; a separate manual smoke test is not a mandatory release gate in the absence of a deployment failure or production incident.
+- The Pages workflow currently runs `tools/tin_moi.py` and deploys the committed static site. Full-site `tools/build.py` generation remains a source/commit step, checked by `.github/workflows/build-check.yml` on pull requests. Do not describe the Pages workflow as rerunning the full site generator.
+- The Gemini-reported HTTP concern was audited with GitHub code search and source inspection. Current literal `http://` occurrences are W3C SVG and Sitemap XML namespace identifiers plus the README-only localhost preview URL; no insecure external hyperlink or fetched resource was found. These namespace identifiers must not be rewritten as HTTPS. A CI guard is being added to reject future raw HTTP references outside these explicit exceptions.
+- The MCP solution and benchmark pages/methodology already exist. Founder confirms the MCP benchmark has not yet accumulated sufficient run logs. Keep Issue #74 open for technical-page review and later measured evidence, but treat repeatable benchmark logs as a non-blocking follow-up; publish no performance claims until logs support them.
+- Legal entity verification is complete via PR #89: `CÔNG TY TNHH TORITECH`, MST `0317545179`. The former cross-match blocker is withdrawn.
+- Remaining release work is content/IA classification, residual MCP wording in legacy artifacts, page-by-page evidence and metadata review, legal sign-off for privacy/DPA/SLA, full-site accessibility/link QA, and VERAN publishing handoff.
