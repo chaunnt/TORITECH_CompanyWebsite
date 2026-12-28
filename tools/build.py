@@ -68,6 +68,7 @@ NAV = [
         ("ket-noi-ai-voi-phan-mem-va-du-lieu-mcp.html", "AI Integration & MCP", "Kết nối AI với phần mềm, dữ liệu và hệ thống"),
         ("du-an-mcp-ai-agent.html", "AI Agent & Workflow", "Tự động hoá tác vụ, quy trình có kiểm soát"),
         ("trust-center.html", "AI Architecture & Governance", "Kiến trúc, bảo mật và quản trị AI"),
+        ("noi-dau-va-lieu-thuoc-ai.html", "Nỗi đau và liều thuốc AI", "Tra cứu vấn đề thực tế và cách AI có thể hỗ trợ"),
     ]),
     ("Năng lực liền kề", [
         ("ai-vision-vms.html", "AI Camera Vision & VMS", "Thị giác máy tính, giám sát tập trung"),
@@ -157,7 +158,7 @@ def footer():
   <li><a href="ket-noi-ai-voi-phan-mem-va-du-lieu-mcp.html">AI Integration &amp; MCP</a></li>
   <li><a href="du-an-mcp-ai-agent.html">AI Agent &amp; Workflow</a></li>
   <li><a href="trust-center.html">Kiến trúc, bảo mật &amp; quản trị AI</a></li>
-  <li><a href="du-an.html">Dự án &amp; mô hình ứng dụng</a></li></ul>
+  <li><a href="du-an.html">Dự án &amp; mô hình ứng dụng</a></li><li><a href="noi-dau-va-lieu-thuoc-ai.html">Nỗi đau và liều thuốc AI</a></li></ul>
   <h4>Năng lực liền kề</h4><ul>
   <li><a href="ai-vision-vms.html">AI Camera Vision &amp; VMS</a></li>
   <li><a href="dat-lich.html">Booking &amp; Orchestration</a></li></ul></div>
@@ -272,6 +273,7 @@ def cta_band(h="Sẵn sàng đánh giá giải pháp cho đơn vị của bạn?
 import du_an  # noqa: E402
 import tin_moi  # noqa: E402
 import trang_mcp  # noqa: E402
+import pain_ai  # noqa: E402
 
 with open(os.path.join(os.path.dirname(__file__), "projects.json"), encoding="utf-8") as _f:
     _PRJ = json.load(_f)
@@ -930,7 +932,7 @@ def main():
         "index.html": p_index(), "ai-vision-vms.html": p_vision(), "dat-lich.html": p_booking(), "ket-noi-ai-voi-phan-mem-va-du-lieu-mcp.html": p_mcp(),
         "benchmark-danh-gia-hieu-qua-mcp.html": p_benchmark(),
         trang_mcp.PATH: p_toritech_mcp(), "trust-center.html": p_trust(), "du-an.html": p_projects(), "ve-chung-toi.html": p_about(),
-        "ho-so-nang-luc.html": p_profile(), "lien-he.html": p_contact(), "404.html": p_404(),
+        "ho-so-nang-luc.html": p_profile(), "lien-he.html": p_contact(), "noi-dau-va-lieu-thuoc-ai.html": layout("noi-dau-va-lieu-thuoc-ai.html", "Nỗi đau và liều thuốc AI", "Danh sách các vấn đề thực tế của người dân và doanh nghiệp, ví dụ câu hỏi tự nhiên và năng lực AI của TORITECH; phân biệt bài viết hiện có, nhu cầu cần tư vấn và yêu cầu mới.", pain_ai.body_html(), scenes=False, jsonld=[{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Nỗi đau và liều thuốc AI", "description": "Danh sách pain points và giải pháp AI của TORITECH.", "url": SITE_URL + "noi-dau-va-lieu-thuoc-ai.html"}]), "404.html": p_404(),
     }
     for path, title, desc, intro, sections in legal.pages(CO):
         pages[path] = p_legal(path, title, desc, sections, intro)
@@ -979,6 +981,7 @@ Lưu ý phạm vi: danh mục tích hợp (ngân hàng, ví điện tử, cổng
 - [Prompt cài MCP Dịch vụ công cho AI agent]({SITE_URL}{trang_mcp.PROMPT_PATH}): dán một câu vào Claude Code, Codex, Gemini CLI, Cursor, VS Code + GitHub Copilot để agent tự cài TORITECH MCP.
 - [Hồ sơ năng lực & tiêu chuẩn kỹ thuật]({SITE_URL}ho-so-nang-luc.html)
 - [Dự án & mô hình]({SITE_URL}du-an.html)
+- [Nỗi đau và liều thuốc AI]({SITE_URL}noi-dau-va-lieu-thuoc-ai.html): danh sách tình huống thực tế, truy vấn tự nhiên và trạng thái năng lực tương ứng.
 """ + "".join(f"  - [{w['title']}]({SITE_URL}{w['href']}): {w['desc']}\n" for w in PUBLIC)
     write("llms.txt", llms)
     write(".nojekyll", "")
