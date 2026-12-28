@@ -7,6 +7,7 @@
   không nhân bản; nội dung artifact giữ nguyên.
 - write_redirects(): trang chuyển hướng cho đường dẫn cũ (old_href trong projects.json).
 """
+import json
 import os
 import re
 import subprocess
