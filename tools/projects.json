@@ -157,7 +157,8 @@
       "href": "du-an/ai-ho-tro-thu-tuc-hanh-chinh-cong.html",
       "cat": "mcp",
       "title": "Mô hình AI hỗ trợ thủ tục hành chính công",
-      "desc": "AI Model đọc hiểu thủ tục trên Cổng Dịch vụ công, chỉ truy cập hồ sơ được người dân, doanh nghiệp cấp quyền rồi điền form và nộp hồ sơ thay con người. Mô hình gồm cầu nối (connector/skill) chuẩn hoá từng cổng, phân công trách nhiệm và hướng kinh doanh.",
+      "desc": "Mô hình đề xuất minh họa trợ lý AI đọc hướng dẫn thủ tục, kiểm tra thành phần hồ sơ và điền trước biểu mẫu theo quyền người dùng cấp. Người dân/doanh nghiệp kiểm tra, xác nhận và tự nộp qua cổng chính thức; khả năng tích hợp phụ thuộc từng hệ thống và phê duyệt.",
+      "meta_desc": "Mô hình AI hỗ trợ đọc hướng dẫn, kiểm tra hồ sơ và điền trước biểu mẫu; người dân/doanh nghiệp kiểm tra và tự nộp qua cổng chính thức.",
       "kind": "Mô hình tương tác",
       "date": "2026-11-22"
     },
@@ -229,7 +230,8 @@
       "href": "du-an/ke-toan-ai-mcp.html",
       "cat": "mcp",
       "title": "Kế toán AI trên phần mềm MISA: chủ doanh nghiệp duyệt sổ sách trên điện thoại",
-      "desc": "AI Agent kết nối phần mềm kế toán MISA qua MCP để hỗ trợ hạch toán hoá đơn, đối chiếu ngân hàng, nhắc công nợ, lập tờ khai nháp và báo dòng tiền mỗi ngày; mọi khoản chi vẫn cần người duyệt. Kèm mô phỏng thông báo và máy tính so sánh chi phí với thuê kế toán hoặc đại lý thuế.",
+      "desc": "Mô hình tương tác minh họa trợ lý AI có thể kết nối phần mềm kế toán MISA qua MCP/API để hỗ trợ phân loại chứng từ, đối chiếu và chuẩn bị bút toán, tờ khai nháp. Người có thẩm quyền kiểm tra, phê duyệt trước khi ghi sổ hoặc gửi ra ngoài; đây không phải xác nhận connector đang vận hành. Kèm mô phỏng thông báo và máy tính chi phí tham khảo.",
+      "meta_desc": "Mô hình minh họa AI hỗ trợ kế toán trên MISA: phân loại chứng từ, đối chiếu và chuẩn bị bút toán nháp; người có thẩm quyền duyệt trước khi ghi sổ.",
       "kind": "Mô hình tương tác",
       "date": "2026-12-06"
     },
