@@ -345,7 +345,8 @@
       "href": "du-an/doc-giay-chung-nhan-dang-kiem-phu-hieu-xe-tu-ma-qr-bang-tro-ly-ai.html",
       "cat": "mcp",
       "title": "Đọc giấy chứng nhận đăng kiểm, phù hiệu xe từ mã QR bằng trợ lý AI",
-      "desc": "Dán liên kết trong mã QR của giấy chứng nhận đăng kiểm hoặc phù hiệu xe, trợ lý AI đọc thông tin từ trang tra cứu và tóm tắt để bạn đối chiếu với giấy tờ. Qua TORITECH MCP, chỉ đọc, không cần đăng nhập.",
+      "desc": "Tài liệu mô tả module dự kiến đọc thông tin giấy chứng nhận đăng kiểm và phù hiệu xe từ liên kết mã QR. Danh mục module công khai TORITECH MCP hiện chưa mở kết nối, nên module chưa thể sử dụng trực tiếp qua endpoint công khai.",
+      "meta_desc": "Mô tả module đọc thông tin giấy chứng nhận đăng kiểm và phù hiệu xe từ mã QR; danh mục TORITECH MCP hiện chưa mở kết nối công khai.",
       "kind": "Trang sản phẩm",
       "date": "2026-12-27"
     }
