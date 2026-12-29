@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+  <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet">
+  <meta name="referrer" content="no-referrer">
+  <title>Turnstile Token Test</title>
+  <meta name="description" content="Trang kiểm thử nội bộ Cloudflare Turnstile.">
+  <link rel="canonical" href="https://toritech.vn/cloudflare-turnstile-captcha-token-test.html">
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    body { margin: 0; padding: 32px 16px; background: #f4f7fb; color: #172033; }
+    main { width: min(100%, 680px); margin: 0 auto; padding: 24px; box-sizing: border-box; background: #fff; border: 1px solid #dce3ed; border-radius: 16px; }
+    h1 { margin: 0 0 8px; font-size: 1.35rem; }
+    p { line-height: 1.55; color: #526078; }
+    #widget { margin: 22px 0; min-height: 66px; }
+    #status { padding: 10px 12px; border-radius: 8px; background: #f1f5f9; font-size: .92rem; }
+    textarea { width: 100%; min-height: 128px; box-sizing: border-box; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; resize: vertical; font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+    button { border: 0; border-radius: 8px; padding: 10px 14px; background: #0f766e; color: white; font-weight: 600; cursor: pointer; }
+    button.secondary { background: #475569; }
+    button:disabled { opacity: .45; cursor: not-allowed; }
+    .note { margin-top: 18px; padding: 12px; border-left: 3px solid #d97706; background: #fffbeb; color: #78350f; font-size: .9rem; }
+    code { overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Cloudflare Turnstile — Token Test</h1>
+    <p>Hoàn tất widget để nhận token từ callback chính thức của Turnstile. Trang này chỉ hiển thị token; không gửi token tới backend nào.</p>
+    <div id="widget" aria-label="Cloudflare Turnstile"></div>
+    <div id="status" role="status" aria-live="polite">Đang tải Turnstile…</div>
+    <p><label for="token"><strong>Token</strong></label></p>
+    <textarea id="token" readonly spellcheck="false" placeholder="Token sẽ xuất hiện tại đây sau khi xác minh thành công."></textarea>
+    <div class="actions">
+      <button id="copy" type="button" disabled>Copy token</button>
+      <button id="reset" class="secondary" type="button" disabled>Thử lại</button>
+      <button id="clear" class="secondary" type="button">Xoá token</button>
+    </div>
+    <div class="note">
+      Site Key được trích xuất từ ứng dụng VR. Cloudflare chỉ cấp token nếu Site Key cho phép hostname hiện tại và cấu hình challenge hợp lệ. Không dùng token giả hoặc token đã hết hạn để kiểm thử API.
+    </div>
+  </main>
+  <script>
+    (() => {
+      "use strict";
+      const SITE_KEY = "0x4AAAAAADqmGZSfGLxoQorZ";
+      const tokenField = document.getElementById("token");
+      const status = document.getElementById("status");
+      const copyButton = document.getElementById("copy");
+      const resetButton = document.getElementById("reset");
+      let widgetId = null;
+
+      function setStatus(message) {
+        status.textContent = message;
+      }
+
+      function renderWidget() {
+        if (!window.turnstile) {
+          setStatus("Đang tải thư viện Turnstile…");
+          window.setTimeout(renderWidget, 400);
+          return;
+        }
+        if (widgetId !== null) return;
+        widgetId = window.turnstile.render("#widget", {
+          sitekey: SITE_KEY,
+          theme: "light",
+          callback(token) {
+            tokenField.value = token;
+            copyButton.disabled = !token;
+            resetButton.disabled = false;
+            setStatus("Đã nhận token. Token có thời hạn ngắn và thường chỉ xác minh được một lần.");
+          },
+          "expired-callback"() {
+            tokenField.value = "";
+            copyButton.disabled = true;
+            setStatus("Token đã hết hạn. Hãy xác minh lại.");
+          },
+          "error-callback"(code) {
+            tokenField.value = "";
+            copyButton.disabled = true;
+            setStatus("Turnstile error: " + String(code));
+          }
+        });
+        resetButton.disabled = false;
+        setStatus("Widget đã khởi tạo. Hãy hoàn tất bước xác minh.");
+      }
+
+      copyButton.addEventListener("click", async () => {
+        if (!tokenField.value) return;
+        try {
+          await navigator.clipboard.writeText(tokenField.value);
+          setStatus("Đã copy token.");
+        } catch {
+          tokenField.focus();
+          tokenField.select();
+          setStatus("Không truy cập được clipboard. Token đã được chọn để copy thủ công.");
+        }
+      });
+
+      resetButton.addEventListener("click", () => {
+        tokenField.value = "";
+        copyButton.disabled = true;
+        if (widgetId !== null && window.turnstile) window.turnstile.reset(widgetId);
+        setStatus("Đã reset. Hãy xác minh lại.");
+      });
+
+      document.getElementById("clear").addEventListener("click", () => {
+        tokenField.value = "";
+        copyButton.disabled = true;
+        setStatus("Đã xoá token khỏi trang.");
+      });
+
+      renderWidget();
+    })();
+  </script>
+</body>
+</html>
