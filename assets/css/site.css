@@ -195,7 +195,7 @@ details p{margin:10px 0 0;color:var(--muted)}
 /* footer */
 .site-footer{background:var(--ink);color:#9fb0c9;padding:60px 0 0;font-size:.92rem}
 .foot{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:30px}
-.site-footer h4{color:#fff;font-size:.92rem;margin-bottom:14px;letter-spacing:.02em}
+.site-footer h4,.site-footer h2.foot-h{color:#fff;font-size:.92rem;font-weight:700;line-height:1.22;margin:0 0 14px;padding:0;letter-spacing:.02em}
 .site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .site-footer a{color:#cbd5e1;text-decoration:none}.site-footer a:hover{color:var(--cyan)}
 .entity p{margin:0 0 6px}.entity b{color:#fff}

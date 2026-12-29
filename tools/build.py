@@ -141,11 +141,15 @@ def header(active):
 </div></header>'''
 
 
+# Logo ở footer dùng id gradient riêng: header và footer cùng trang không được trùng id="lg" (HTML5 hợp lệ).
+LOGO_FOOT = LOGO.replace('id="lg"', 'id="lg-foot"').replace("url(#lg)", "url(#lg-foot)")
+
+
 def footer():
     legal_li = legal_nav()
     return f'''<footer class="site-footer"><div class="wrap">
 <div class="foot">
- <div class="entity"><a class="brand" href="./">{LOGO}<span>TORITECH</span></a><br>
+ <div class="entity"><a class="brand" href="./">{LOGO_FOOT}<span>TORITECH</span></a><br>
   <p><b>{CO["legal_name"]}</b></p>
   <p>MST: {CO["tax_id"]} · cấp ngày {CO["tax_date"]}</p>
   <p>Người đại diện theo pháp luật: {CO["rep"]}</p>
@@ -154,19 +158,19 @@ def footer():
   <p>Hỗ trợ kỹ thuật: {email_or(CO["email_support"])}</p>
   <p>Báo cáo bảo mật: {email_or(CO["email_security"], "qua hotline / trang Trust Center")}</p>
  </div>
- <div><h4>Giải pháp AI</h4><ul>
+ <div><h2 class="foot-h">Giải pháp AI</h2><ul>
   <li><a href="ket-noi-ai-voi-phan-mem-va-du-lieu-mcp.html">AI Integration &amp; MCP</a></li>
   <li><a href="du-an-mcp-ai-agent.html">AI Agent &amp; Workflow</a></li>
   <li><a href="trust-center.html">Kiến trúc, bảo mật &amp; quản trị AI</a></li>
   <li><a href="du-an.html">Dự án &amp; mô hình ứng dụng</a></li><li><a href="noi-dau-va-lieu-thuoc-ai.html">Nỗi đau và liều thuốc AI</a></li></ul>
-  <h4>Năng lực liền kề</h4><ul>
+  <h2 class="foot-h">Năng lực liền kề</h2><ul>
   <li><a href="ai-vision-vms.html">AI Camera Vision &amp; VMS</a></li>
   <li><a href="dat-lich.html">Booking &amp; Orchestration</a></li></ul></div>
- <div><h4>Tài nguyên</h4><ul>
+ <div><h2 class="foot-h">Tài nguyên</h2><ul>
   <li><a href="{trang_mcp.PATH}">Cài đặt TORITECH MCP</a></li><li><a href="{trang_mcp.PROMPT_PATH}">Prompt cài MCP cho trợ lý AI</a></li><li><a href="{trang_mcp.PATH}#module">Danh sách module MCP</a></li>
   <li><a href="benchmark-danh-gia-hieu-qua-mcp.html">Benchmark MCP / API</a></li>
   <li><a href="ho-so-nang-luc.html">Hồ sơ năng lực</a></li><li><a href="trust-center.html">Trust Center</a></li></ul></div>
- <div><h4>Pháp lý &amp; Chính sách</h4>{legal_li}</div>
+ <div><h2 class="foot-h">Pháp lý &amp; Chính sách</h2>{legal_li}</div>
 </div>
 <div class="legal-strip"><span>© <span data-year>2026</span> {CO["legal_name"]}. Bảo lưu mọi quyền.</span>
 <nav aria-label="Pháp lý"><a href="dieu-khoan-su-dung.html">Điều khoản</a><a href="chinh-sach-bao-ve-du-lieu-ca-nhan.html">Bảo vệ dữ liệu cá nhân</a><a href="chinh-sach-cookie.html">Cookie</a><button type="button" class="tool" style="padding:2px 10px;font-size:.78rem" data-cookie-reset>Tuỳ chọn cookie</button><a href="llms.txt">llms.txt</a></nav></div>
@@ -273,7 +277,6 @@ def cta_band(h="Sẵn sàng đánh giá giải pháp cho đơn vị của bạn?
 import du_an  # noqa: E402
 import tin_moi  # noqa: E402
 import trang_mcp  # noqa: E402
-import pain_ai  # noqa: E402
 
 with open(os.path.join(os.path.dirname(__file__), "projects.json"), encoding="utf-8") as _f:
     _PRJ = json.load(_f)
@@ -926,13 +929,33 @@ SITE_REDIRECTS = {"mcp.html": "ket-noi-ai-voi-phan-mem-va-du-lieu-mcp.html",  # 
                   "tai-lieu.html": trang_mcp.PATH}  # 28/12/2026: gỡ trang Tài liệu kỹ thuật theo chủ sở hữu, link cũ về trang hướng dẫn MCP
 
 
+# Trang tĩnh (chủ sở hữu 28/12/2026): nội dung viết thẳng trong file .html ở thư mục gốc, KHÔNG sinh bằng Python.
+# Build chỉ làm mới header/footer chung giữa các marker <!-- toritech:site-header|site-footer --> để menu luôn đồng bộ,
+# không đụng tới nội dung trong <main>; trang vẫn được đưa vào sitemap.xml.
+STATIC_PAGES = ["noi-dau-va-lieu-thuoc-ai.html"]
+STATIC_MARKS = (("site-header", header), ("site-footer", lambda _p: footer()))
+
+
+def refresh_static_chrome(path):
+    full = os.path.join(ROOT, path)
+    with open(full, encoding="utf-8") as f:
+        html = f.read()
+    for mark, fn in STATIC_MARKS:
+        start, end = f"<!-- toritech:{mark} -->\n", f"\n<!-- /toritech:{mark} -->"
+        i, j = html.find(start), html.find(end)
+        if i < 0 or j < i or html.count(start) != 1:
+            raise SystemExit(f"{path}: thiếu hoặc trùng marker toritech:{mark} – không sửa tay/xoá marker của trang tĩnh")
+        html = html[:i + len(start)] + fn(path) + html[j:]
+    write(path, html)
+
+
 def main():
     du_an.ensure_images(WORKS)
     pages = {
         "index.html": p_index(), "ai-vision-vms.html": p_vision(), "dat-lich.html": p_booking(), "ket-noi-ai-voi-phan-mem-va-du-lieu-mcp.html": p_mcp(),
         "benchmark-danh-gia-hieu-qua-mcp.html": p_benchmark(),
         trang_mcp.PATH: p_toritech_mcp(), "trust-center.html": p_trust(), "du-an.html": p_projects(), "ve-chung-toi.html": p_about(),
-        "ho-so-nang-luc.html": p_profile(), "lien-he.html": p_contact(), "noi-dau-va-lieu-thuoc-ai.html": layout("noi-dau-va-lieu-thuoc-ai.html", "Nỗi đau và liều thuốc AI", "Danh sách các vấn đề thực tế của người dân và doanh nghiệp, ví dụ câu hỏi tự nhiên và năng lực AI của TORITECH; phân biệt bài viết hiện có, nhu cầu cần tư vấn và yêu cầu mới.", pain_ai.body_html(), scenes=False, jsonld=[{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Nỗi đau và liều thuốc AI", "description": "Danh sách pain points và giải pháp AI của TORITECH.", "url": SITE_URL + "noi-dau-va-lieu-thuoc-ai.html"}]), "404.html": p_404(),
+        "ho-so-nang-luc.html": p_profile(), "lien-he.html": p_contact(), "404.html": p_404(),
     }
     for path, title, desc, intro, sections in legal.pages(CO):
         pages[path] = p_legal(path, title, desc, sections, intro)
@@ -940,6 +963,8 @@ def main():
         pages[CATS[k]["page"]] = p_category(k)
     for p, c in pages.items():
         write(p, c)
+    for p in STATIC_PAGES:
+        refresh_static_chrome(p)
     write(trang_mcp.PROMPT_PATH, trang_mcp.prompt_md(SITE_URL))
     du_an.inject_chrome(WORKS, DOCS, CATS, CO, SITE_URL, LOGO)
     du_an.write_redirects(WORKS, SITE_URL)
@@ -953,7 +978,7 @@ def main():
 
     # sitemap / robots / llms.txt
     hidden = {c["page"] for c in CATS.values() if c.get("noindex")}
-    urls = [p for p in pages if p != "404.html" and p not in hidden] + [w["href"] for w in PUBLIC]
+    urls = [p for p in pages if p != "404.html" and p not in hidden] + STATIC_PAGES + [w["href"] for w in PUBLIC]
     # Không ghi <lastmod>: ngày cố định cho mọi trang là tín hiệu sai; Google bỏ qua lastmod không chính xác.
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
         f"  <url><loc>{SITE_URL}{'' if u == 'index.html' else u}</loc></url>\n" for u in urls) + "</urlset>\n"

@@ -51,5 +51,12 @@ Tác vụ đồng bộ artifact hằng ngày chạy ở nơi khác và giữ cá
 Loại "Mô phỏng 2.5D" được giữ (chủ sở hữu chốt 20/12/2026): canvas chỉ minh hoạ thêm, chữ và số liệu vẫn phải có trong HTML tĩnh.
 
 ## 6. Khi được yêu cầu "bổ sung trang"  _(chuyển từ SITE_GUIDE mục 6)_
-Thêm hàm `p_<ten>()` trong `tools/build.py` (hoặc trang pháp lý trong `tools/legal.py`), thêm vào `pages` trong `main()`, thêm link ở `NAV`/footer nếu cần, build, kiểm tra, push. Giữ đúng mục 2–4.
+Thêm hàm `p_<ten>()` trong `tools/build.py` (hoặc trang pháp lý trong `tools/legal.py`), thêm vào `pages` trong `main()`, thêm link ở `NAV`/footer nếu cần, build, kiểm tra, push. Giữ đúng mục 2–4. Trang nội dung tĩnh viết thẳng HTML: xem mục 7.
 
+
+## 7. Trang HTML5 tĩnh ở thư mục gốc (chủ sở hữu 28/12/2026)
+- Một số trang là **nguồn nội dung tĩnh**: nội dung viết thẳng trong file `.html`, không sinh bằng Python. Danh sách ở `STATIC_PAGES` trong `tools/build.py` (hiện có `noi-dau-va-lieu-thuoc-ai.html`).
+- Sửa nội dung: sửa trực tiếp trong `<main>` của file đó (agent không chạy được Python cũng làm được). Không tạo lại file Python sinh nội dung cho trang, để không có hai nguồn.
+- Build chỉ thay phần giữa `<!-- toritech:site-header -->…<!-- /toritech:site-header -->` và `<!-- toritech:site-footer -->…<!-- /toritech:site-footer -->` bằng header/footer chung, và đưa trang vào `sitemap.xml`. Không xoá hay sửa tay các marker này; thiếu marker thì build dừng báo lỗi.
+- Thẻ `<head>` (title, description, canonical, OG/Twitter, JSON-LD) của trang tĩnh do người sửa trang tự giữ đúng; thêm dòng mô tả trang vào `llms.txt` qua `tools/build.py`.
+- Trang `noi-dau-va-lieu-thuoc-ai.html`: không đổi trạng thái năng lực (`data-status` = `view` / `consult` / `request`) nếu chưa có bài viết hoặc xác nhận của chủ sở hữu; số đếm ở thẻ thống kê, số tình huống trong heading nhóm và `numberOfItems` trong JSON-LD phải cập nhật cùng lúc khi thêm/bớt dòng.
