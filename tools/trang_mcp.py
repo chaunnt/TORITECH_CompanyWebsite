@@ -75,7 +75,9 @@ def _mod(m, d, active=False):
     return (f'<article class="card mcp-mod" id="module-{m["bai"][0]["id"]}"><h4>{escape(m["ten"])}</h4><p>{escape(m["mo_ta"])}</p><ul>{li}</ul>'
             f'<p class="q"><b>Quyền:</b> {escape(m["quyen"])}.</p>'
             # an_ten_ky_thuat: tên module trùng tên riêng chưa được phép nêu trên website -> không hiện đường dẫn
-            + (f'<p class="q"><code>/mcp/{m["module"]}</code></p>' if active and not m.get("an_ten_ky_thuat") else "")
+            # dia_chi_rieng: module có địa chỉ MCP riêng (đăng nhập OAuth), không nằm dưới /mcp/<module>
+            + (f'<p class="q"><b>Địa chỉ riêng:</b> <code>{escape(m["dia_chi_rieng"])}</code></p>' if active and m.get("dia_chi_rieng")
+               else f'<p class="q"><code>/mcp/{m["module"]}</code></p>' if active and not m.get("an_ten_ky_thuat") else "")
             + (f'<div class="links">{bai}</div>' if bai else "") + "</article>")
 
 
