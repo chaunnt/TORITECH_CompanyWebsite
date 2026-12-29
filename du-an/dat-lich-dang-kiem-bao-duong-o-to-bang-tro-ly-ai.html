@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<!-- toritech:meta -->
+<meta name="description" content="Trợ lý AI tìm trung tâm đăng kiểm hoặc garage trên nền tảng TTDK, xem ngày giờ còn trống, đặt, xem và huỷ lịch hẹn bằng tài khoản TTDK của chủ xe."><link rel="canonical" href="https://toritech.vn/du-an/dat-lich-dang-kiem-bao-duong-o-to-bang-tro-ly-ai.html">
+<link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml">
+<meta property="og:type" content="article"><meta property="og:site_name" content="TORITECH"><meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Đặt lịch đăng kiểm, bảo dưỡng ô tô bằng trợ lý AI qua TTDK – MCP &amp; AI Agent | TORITECH"><meta property="og:description" content="Trợ lý AI tìm trung tâm đăng kiểm hoặc garage trên nền tảng TTDK, xem ngày giờ còn trống, đặt, xem và huỷ lịch hẹn bằng tài khoản TTDK của chủ xe."><meta property="og:url" content="https://toritech.vn/du-an/dat-lich-dang-kiem-bao-duong-o-to-bang-tro-ly-ai.html">
+<meta property="og:image" content="https://toritech.vn/assets/img/du-an/dat-lich-dang-kiem-bao-duong-o-to-bang-tro-ly-ai.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Đặt lịch đăng kiểm, bảo dưỡng ô tô bằng trợ lý AI qua TTDK – MCP &amp; AI Agent | TORITECH"><meta name="twitter:description" content="Trợ lý AI tìm trung tâm đăng kiểm hoặc garage trên nền tảng TTDK, xem ngày giờ còn trống, đặt, xem và huỷ lịch hẹn bằng tài khoản TTDK của chủ xe."><meta name="twitter:image" content="https://toritech.vn/assets/img/du-an/dat-lich-dang-kiem-bao-duong-o-to-bang-tro-ly-ai.jpg">
+<!-- /toritech:meta -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đặt lịch đăng kiểm, bảo dưỡng ô tô bằng trợ lý AI qua TTDK | TORITECH</title>
+<style>
+:root{--ink:#0f172a;--muted:#475569;--line:#e2e8f0;--bg:#f6f8fb;--brand:#0e7490;--brand2:#14b8a6;--warn:#b45309;--warnbg:#fffbeb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+.hero{background:linear-gradient(150deg,#0b1426,#12305a 60%,#0e7490);color:#e2e8f0;padding:48px 0 40px}
+.eyebrow{display:inline-block;font-size:13px;letter-spacing:.02em;background:rgba(255,255,255,.1);color:#67e8f9;padding:4px 12px;border-radius:99px}
+.hero h1{color:#fff;font-size:clamp(26px,4vw,40px);line-height:1.2;margin:14px 0 10px}
+.hero p{color:#cbd5e1;margin:0 0 12px;max-width:760px}
+.hero a{color:#67e8f9}
+section{padding:40px 0}
+section.alt{background:#eef3fa}
+h2{font-size:clamp(22px,3vw,28px);line-height:1.3;margin:0 0 12px}
+h3{font-size:18px;margin:22px 0 6px}
+p{margin:0 0 14px}
+a{color:var(--brand)}
+.steps{list-style:none;padding:0;margin:16px 0;display:grid;gap:10px}
+.steps li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.steps b{color:var(--brand)}
+.chat{background:#0b1426;border-radius:16px;padding:16px;display:grid;gap:10px;margin:18px 0}
+.bub{max-width:88%;padding:10px 13px;border-radius:14px;font-size:15px;line-height:1.5}
+.bub.u{justify-self:end;background:var(--brand2);color:#04201c}
+.bub.a{background:#1e2a44;color:#e2e8f0}
+.tool{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;color:#a5f3fc;background:#111c33;border:1px solid #1e2a44;border-radius:10px;padding:7px 10px;justify-self:start;max-width:100%;overflow-wrap:anywhere}
+.note{font-size:14px;color:var(--muted)}
+.skip{position:absolute;left:-9999px;top:0}.skip:focus{left:8px;top:8px;z-index:2147483647;background:#fff;color:var(--ink);padding:8px 12px;border-radius:8px}
+.dflow{list-style:none;padding:0;margin:14px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
+.dflow li{flex:1 1 150px;background:#fff;border:1px solid var(--line);border-top:4px solid var(--brand2);border-radius:12px;padding:10px 12px;font-size:14.5px}
+.dflow li b{display:block;color:var(--brand)}
+.dflow li span{color:var(--muted)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.card p{margin:0 0 8px}.card p:last-child{margin-bottom:0}
+.card.law{border-top:4px solid var(--brand)}
+.card.yes{border-left:5px solid var(--brand2)}
+.card.no{border-left:5px solid #f97316}
+.card.lim{border-left:5px solid #64748b}
+.card h3{margin-top:0}
+.card h4{margin:0 0 6px;font-size:17px}
+.disc{background:var(--warnbg);border:2px solid #f59e0b;border-radius:14px;padding:18px 20px;margin:0}
+.disc h2{color:var(--warn);font-size:20px}
+.disc ul{margin:0;padding-left:20px}
+.disc li{margin-bottom:6px}
+.cta{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.btn{display:inline-block;padding:10px 18px;border-radius:10px;text-decoration:none;font-weight:600}
+.btn.p{background:var(--brand);color:#fff}
+.btn.s{border:1px solid var(--brand);color:var(--brand);background:#fff}
+.hero .btn.s{background:transparent;color:#fff;border-color:#67e8f9}
+.btn:focus-visible,a:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.flow{counter-reset:f;list-style:none;padding:0;margin:14px 0;display:grid;gap:8px}
+.flow li{position:relative;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px 10px 50px}
+.flow li:before{counter-increment:f;content:counter(f);position:absolute;left:12px;top:10px;width:26px;height:26px;border-radius:50%;background:var(--brand);color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:14px}
+.flow .who{display:inline-block;font-size:12.5px;font-weight:700;padding:1px 8px;border-radius:99px;margin-right:6px}
+.who.u{background:#ccfbf1;color:#134e4a}.who.a{background:#e0e7ff;color:#3730a3}.who.s{background:#f1f5f9;color:#334155}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0}
+.faq summary{font-weight:600;cursor:pointer}
+.faq details p{margin:8px 0 0}
+@media (max-width:560px){body{font-size:16px}.bub{max-width:96%}}
+.scene{background:#0b1426;border-radius:16px;padding:10px;margin:18px 0}
+canvas{display:block;width:100%;height:auto}
+table.tools{width:100%;border-collapse:collapse;background:#fff;font-size:14.5px}
+table.tools th,table.tools td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.tools th{background:#eef3fa}
+table.tools code{font-size:13px}
+.en{border-left:5px solid var(--brand);background:#fff;border-radius:12px;padding:16px 18px}
+</style>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Đặt lịch đăng kiểm, bảo dưỡng ô tô bằng trợ lý AI qua TTDK", "description": "Trợ lý AI tìm trung tâm đăng kiểm hoặc garage trên nền tảng TTDK, xem ngày giờ còn trống, đặt, xem và huỷ lịch hẹn bằng tài khoản TTDK của chủ xe, kết nối qua TORITECH MCP với đăng nhập OAuth.", "inLanguage": "vi", "datePublished": "2026-12-29", "dateModified": "2026-12-29", "url": "https://toritech.vn/du-an/dat-lich-dang-kiem-bao-duong-o-to-bang-tro-ly-ai.html", "author": {"@type": "Organization", "name": "TORITECH", "url": "https://toritech.vn/"}, "publisher": {"@type": "Organization", "name": "CÔNG TY TNHH TORITECH", "url": "https://toritech.vn/"}, "about": ["Kết nối AI qua MCP", "Đặt lịch đăng kiểm ô tô", "Đặt lịch bảo dưỡng ô tô", "TTDK – Đặt lịch đăng kiểm"], "isPartOf": {"@type": "WebPage", "name": "Dự án MCP & AI Agent", "url": "https://toritech.vn/du-an-mcp-ai-agent.html"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Tôi có phải gửi mật khẩu TTDK cho trợ lý AI không?", "acceptedAnswer": {"@type": "Answer", "text": "Không. Khi kết nối, ứng dụng AI mở trang đăng nhập của TORITECH để bạn tự nhập số điện thoại và mật khẩu TTDK. Trợ lý chỉ nhận một mã truy cập có thời hạn, không thấy mật khẩu."}}, {"@type": "Question", "name": "Chưa có tài khoản TTDK thì sao?", "acceptedAnswer": {"@type": "Answer", "text": "Trang đăng nhập có phần đăng ký bằng số điện thoại. Bạn tự tạo tài khoản ở đó rồi tiếp tục kết nối."}}, {"@type": "Question", "name": "Trợ lý có tự đặt hoặc huỷ lịch không?", "acceptedAnswer": {"@type": "Answer", "text": "Đặt và huỷ lịch là thao tác ghi, được đánh dấu riêng để ứng dụng AI xin bạn xác nhận trước khi chạy. Hãy giữ bật bước xác nhận công cụ trong ứng dụng bạn dùng."}}, {"@type": "Question", "name": "Đặt xong là chắc chắn có chỗ chưa?", "acceptedAnswer": {"@type": "Answer", "text": "Lịch mới ở trạng thái chờ trung tâm xác nhận. Trung tâm hoặc garage có thể xác nhận, đổi hoặc từ chối. Trợ lý xem lại được trạng thái lịch hẹn bất cứ lúc nào."}}, {"@type": "Question", "name": "Ngắt kết nối thế nào?", "acceptedAnswer": {"@type": "Answer", "text": "Xoá connector trong ứng dụng AI. Mã truy cập hết hạn theo thời hạn cấp; lịch hẹn đã đặt vẫn nằm trên tài khoản TTDK của bạn."}}]}</script>
+</head>
+<body>
+<!-- toritech:top -->
+<style>
+#tt-top,#tt-top :not(svg,svg *),#tt-foot,#tt-foot :not(svg,svg *){all:revert;box-sizing:border-box}
+#tt-top{display:block;width:100%;align-self:stretch;justify-self:stretch;grid-column:1/-1;margin:0;background:#0b1426;color:#e2e8f0;font:500 14px/1.4 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;border-bottom:1px solid #1e2a44;position:relative;z-index:2147483000}
+#tt-top .tt-in{max-width:1200px;margin:0 auto;padding:9px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#tt-top a{color:inherit;text-decoration:none}
+#tt-top .tt-brand{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.04em;color:#fff}
+#tt-top .tt-brand svg{width:26px;height:26px;display:block}
+#tt-top .tt-crumb{flex:1;min-width:0;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+#tt-top .tt-crumb a{color:#cbd5e1}#tt-top .tt-crumb a:hover{color:#22d3ee}
+#tt-top .tt-btn{display:inline-block;padding:6px 12px;border-radius:999px;border:1px solid #334155;font-size:13px;font-weight:600;white-space:nowrap}
+#tt-top .tt-btn:hover{border-color:#22d3ee;color:#22d3ee}
+#tt-top .tt-cta{background:#14b8a6;border-color:#14b8a6;color:#04201c}
+#tt-top .tt-cta:hover{background:#2dd4bf;color:#04201c}
+#tt-foot{display:block;width:100%;align-self:stretch;justify-self:stretch;grid-column:1/-1;margin:0;background:#0b1426;color:#cbd5e1;font:400 14px/1.55 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;position:relative;z-index:2}
+#tt-foot .tt-in{max-width:1200px;margin:0 auto;padding:32px 16px 22px}
+#tt-foot h2{margin:0 0 4px;font-size:20px;font-weight:700;color:#fff}
+#tt-foot .tt-sub{margin:0 0 18px;color:#94a3b8;font-size:13.5px}
+#tt-foot a{color:inherit;text-decoration:none}
+#tt-foot ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+#tt-foot li{margin:0;padding:0}
+#tt-foot li a{display:flex;gap:12px;align-items:flex-start;padding:10px;border:1px solid #1e2a44;border-radius:12px;background:#111c33;height:100%}
+#tt-foot li a:hover{border-color:#22d3ee}
+#tt-foot li img{width:112px;height:59px;object-fit:cover;border-radius:6px;flex:none;background:#1e2a44;display:block}
+#tt-foot li b{display:block;color:#fff;font-size:14px;font-weight:600;line-height:1.35}
+#tt-foot li small{display:block;color:#94a3b8;font-size:12px;margin-top:3px}
+#tt-foot .tt-more{display:inline-block;margin-top:16px;color:#22d3ee;font-weight:600}
+#tt-foot .tt-legal{margin-top:24px;padding-top:14px;border-top:1px solid #1e2a44;font-size:12.5px;color:#94a3b8;display:flex;gap:6px 16px;flex-wrap:wrap}
+#tt-foot .tt-legal a:hover{color:#22d3ee}
+@media print{#tt-top,#tt-foot{display:none}}
+</style>
+<div id="tt-top" role="banner"><div class="tt-in"><a class="tt-brand" href="../" aria-label="TORITECH – Trang chủ"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="tt-lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#14b8a6"/></linearGradient></defs><path d="M20 3l15 8.5v17L20 37 5 28.5v-17z" fill="url(#tt-lg)"/><path d="M20 3l15 8.5L20 20 5 11.5z" fill="#a5f3fc" opacity=".55"/><path d="M13 15h14M20 15v13" stroke="#062029" stroke-width="3.2" stroke-linecap="round"/></svg>TORITECH</a><nav class="tt-crumb" aria-label="Vị trí"><a href="../du-an.html">Dự án</a> / <a href="../du-an-mcp-ai-agent.html">MCP &amp; AI Agent</a> / Đặt lịch đăng kiểm, bảo dưỡng ô tô bằng trợ lý AI qua TTDK</nav><a class="tt-btn" href="../du-an-mcp-ai-agent.html">← Về hạng mục MCP &amp; AI Agent</a><a class="tt-btn tt-cta" href="../lien-he.html">Liên hệ</a></div></div>
+<!-- /toritech:top -->
+<a class="skip" href="#noi-dung">Bỏ qua tới nội dung</a>
+
+<main id="noi-dung">
+<div class="hero"><div class="wrap">
+  <span class="eyebrow">Module TORITECH MCP · TTDK – Đặt lịch đăng kiểm</span>
+  <h1>Đặt lịch đăng kiểm, bảo dưỡng ô tô bằng trợ lý AI qua TTDK</h1>
+  <p>Dành cho chủ xe và người quản lý đội xe. Bạn nói với trợ lý AI xe nào, cần đăng kiểm hay bảo dưỡng, muốn đi ngày nào. Trợ lý tìm trung tâm trên nền tảng TTDK, xem ngày giờ còn trống, đặt lịch bằng tài khoản TTDK của bạn sau khi bạn xác nhận, rồi theo dõi trạng thái lịch hẹn.</p>
+  <p>Module có địa chỉ kết nối riêng <code>https://torimcp.toritech.vn/ttdk/mcp</code> và đăng nhập bằng tài khoản TTDK qua OAuth, nên dùng được với Claude và ChatGPT mà không cần mã kết nối.</p>
+  <div class="btns"><a class="btn p" href="#ket-noi">Xem cách kết nối</a><a class="btn s" href="../lien-he.html?topic=mcp">Trao đổi triển khai</a></div>
+</div></div>
+
+<section><div class="wrap">
+  <h2>Tình huống: hạn đăng kiểm sắp tới mà chưa kịp gọi điện</h2>
+  <p class="note">Tình huống giả định để minh hoạ.</p>
+  <p>Anh Minh có chiếc ô tô sắp hết hạn đăng kiểm. Anh biết phải đặt lịch trước nhưng ban ngày bận họp, tối mới mở điện thoại thì không biết trung tâm nào gần, còn chỗ ngày nào. Mở từng ứng dụng, chọn từng trạm, thử từng ngày, mất cả buổi tối.</p>
+  <p>Chị Hà quản lý năm xe của công ty. Mỗi tháng chị phải đặt lịch bảo dưỡng cho vài xe ở garage quen, ghi lại mã lịch hẹn và nhắc tài xế. Việc không khó nhưng lặp lại, và dễ quên xe nào đã đặt.</p>
+  <p>Cả hai cần cùng một thứ: nói một câu, nhận lại vài lựa chọn còn trống, đồng ý thì có lịch. Module này để trợ lý AI làm phần tìm, xem và đặt trên nền tảng TTDK.</p>
+  <figure class="scene"><canvas id="cv" width="860" height="300" role="img" aria-label="Minh hoạ 2.5D: chủ xe nhắn trợ lý AI trên điện thoại, trợ lý tra lịch trống của trung tâm đăng kiểm trên nền tảng TTDK và đặt một khung giờ. Nội dung được mô tả bằng chữ ở phần Cách hoạt động."></canvas>
+  <figcaption class="note" style="color:#cbd5e1;padding:6px 6px 2px">Minh hoạ: điện thoại của chủ xe, trợ lý AI, lịch còn trống và trung tâm đăng kiểm trên nền tảng TTDK.</figcaption></figure>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <h2>Module làm được gì?</h2>
+  <p>Module nối trợ lý AI với nền tảng TTDK – Đặt lịch đăng kiểm qua <b>MCP – Kết nối AI với công cụ, dữ liệu và ứng dụng</b>. MCP giúp AI kết nối với phần mềm, dữ liệu và công cụ bên ngoài để thực hiện các tác vụ theo quyền được cấp. Module có bảy thao tác, mỗi thao tác làm một việc:</p>
+  <table class="tools"><thead><tr><th>Thao tác</th><th>Việc làm</th><th>Loại</th></tr></thead><tbody><tr><td><code>search_inspection_centers</code></td><td>Tìm trung tâm đăng kiểm, garage, cơ sở chăm sóc xe theo tên, khu vực</td><td>Đọc</td></tr><tr><td><code>get_available_dates</code></td><td>Xem ngày còn nhận lịch của một trung tâm (tối đa 31 ngày)</td><td>Đọc</td></tr><tr><td><code>get_available_time_slots</code></td><td>Xem khung giờ còn trống trong một ngày</td><td>Đọc</td></tr><tr><td><code>list_my_appointments</code></td><td>Xem danh sách lịch hẹn của chính bạn</td><td>Đọc</td></tr><tr><td><code>get_appointment</code></td><td>Xem chi tiết và trạng thái một lịch hẹn</td><td>Đọc</td></tr><tr><td><code>book_appointment</code></td><td>Đặt lịch đăng kiểm hoặc bảo dưỡng cho một xe</td><td>Ghi, cần xác nhận</td></tr><tr><td><code>cancel_appointment</code></td><td>Huỷ một lịch hẹn của bạn</td><td>Ghi, không hoàn tác được, cần xác nhận</td></tr></tbody></table>
+  <p style="margin-top:14px">Lịch hẹn có hai loại: <b>đăng kiểm</b> tại trung tâm đăng kiểm và <b>bảo dưỡng</b> tại garage. Thao tác đọc không thay đổi gì. Thao tác đặt và huỷ được đánh dấu là thao tác ghi để ứng dụng AI hỏi bạn trước khi chạy. Kết quả chỉ giữ thông tin cần dùng như tên trung tâm, địa chỉ, ngày giờ, trạng thái, mã lịch hẹn; không trả dữ liệu nội bộ của trung tâm.</p>
+  <p>Muốn xem hạn đăng kiểm trên tài khoản giao thông của mình trước khi đặt, xem bài <a href="tra-cuu-giay-to-xe-va-giay-phep-lai-xe-bang-tro-ly-ai.html">tra cứu giấy tờ xe và giấy phép lái xe bằng trợ lý AI</a>. Bài <a href="dieu-phoi-lich-dang-kiem-khi-thai-xe-may.html">điều phối lịch đăng kiểm ô tô và kiểm định khí thải xe máy</a> mô tả cách TTDK sắp xếp lịch ở phía trung tâm.</p>
+
+  <h3>Ví dụ hội thoại</h3>
+  <div class="chat" role="group" aria-label="Ví dụ hội thoại minh hoạ">
+    <div class="bub u">Đặt giúp tôi lịch đăng kiểm cho xe 30A-XXX.XX ở trung tâm nào gần Cầu Giấy, sáng thứ Bảy tuần sau.</div>
+    <div class="tool">search_inspection_centers · get_available_dates · get_available_time_slots</div>
+    <div class="bub a">Có hai trung tâm còn chỗ sáng thứ Bảy: trung tâm A còn 7:30 và 9:00, trung tâm B còn 8:00. Anh chọn trung tâm và giờ nào để tôi đặt?</div>
+    <div class="bub u">Trung tâm A, 7:30.</div>
+    <div class="tool">book_appointment (ứng dụng AI xin anh xác nhận trước khi chạy)</div>
+    <div class="bub a">Đã đặt lịch đăng kiểm 7:30 thứ Bảy tại trung tâm A cho xe 30A-XXX.XX. Lịch đang chờ trung tâm xác nhận, mã lịch hẹn là …</div>
+  </div>
+  <p class="note">Hội thoại minh hoạ, tên trung tâm, biển số và giờ là dữ liệu giả lập. Khung chữ nhỏ cho biết trợ lý gọi thao tác nào.</p>
+</div></section>
+
+<section id="ket-noi"><div class="wrap">
+  <h2>Cách kết nối</h2>
+  <p>Địa chỉ kết nối: <code>https://torimcp.toritech.vn/ttdk/mcp</code>. Không cần mã kết nối; bạn đăng nhập bằng tài khoản TTDK khi ứng dụng AI yêu cầu.</p>
+  <h3>Claude</h3>
+  <ol class="flow">
+    <li><span class="who u">Bạn</span>Mở <a href="https://claude.ai/customize/connectors" rel="noopener">Customize → Connectors</a>, chọn <b>Add custom connector</b>, đặt tên <b>TTDK Đặt lịch đăng kiểm</b> và dán địa chỉ trên. Gói Team, Enterprise: chủ tổ chức thêm trong phần quản trị connector.</li>
+    <li><span class="who s">Claude</span>Mở trang đăng nhập của TORITECH tại <code>torimcp.toritech.vn</code>.</li>
+    <li><span class="who u">Bạn</span>Kiểm tra địa chỉ trang, nhập số điện thoại và mật khẩu TTDK, hoặc đăng ký tài khoản mới bằng số điện thoại.</li>
+    <li><span class="who a">Trợ lý AI</span>Nhận mã truy cập có thời hạn. Mở cuộc trò chuyện mới, bật connector và hỏi: “Tôi có lịch hẹn đăng kiểm nào?”</li>
+  </ol>
+  <h3>ChatGPT</h3>
+  <p>ChatGPT nhận máy chủ MCP có đăng nhập OAuth. Thêm ứng dụng mới với địa chỉ trên theo <a href="https://developers.openai.com/api/docs/guides/developer-mode" rel="noopener">tài liệu của OpenAI</a>, chọn xác thực OAuth rồi đăng nhập bằng tài khoản TTDK như với Claude.</p>
+  <h3>Trợ lý AI trên máy tính</h3>
+  <p>Claude Code, Codex, Cursor, VS Code và các ứng dụng hỗ trợ MCP qua HTTP có OAuth: thêm máy chủ với địa chỉ trên, ứng dụng sẽ mở trình duyệt để bạn đăng nhập. Muốn dùng mọi module của TORITECH MCP bằng mã kết nối, xem <a href="../toritech-mcp-huong-dan-ket-noi-tro-ly-ai-va-danh-sach-module.html#cai-dat">hướng dẫn chung</a>.</p>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <h2>Cách hoạt động từng bước</h2>
+  <ol class="flow">
+    <li><span class="who u">Chủ xe</span>Nói xe nào, loại lịch (đăng kiểm hay bảo dưỡng), khu vực và khoảng ngày muốn đi.</li>
+    <li><span class="who a">Trợ lý AI</span>Tìm trung tâm phù hợp, xem ngày và giờ còn trống, đưa ra vài lựa chọn.</li>
+    <li><span class="who u">Chủ xe</span>Chọn một lựa chọn. Ứng dụng AI hỏi xác nhận trước khi đặt.</li>
+    <li><span class="who s">Nền tảng TTDK</span>Ghi lịch hẹn vào tài khoản TTDK của chủ xe và gửi tới trung tâm. Lịch ở trạng thái chờ xác nhận.</li>
+    <li><span class="who s">Trung tâm</span>Xác nhận, đổi hoặc từ chối lịch theo năng lực thực tế.</li>
+    <li><span class="who a">Trợ lý AI</span>Khi được hỏi, xem lại trạng thái lịch hẹn; huỷ lịch khi chủ xe yêu cầu và xác nhận.</li>
+  </ol>
+  <h3>Khi có lỗi thì sao</h3>
+  <p>Ngày sai định dạng, ngày đã qua, biển số không hợp lệ hoặc khoảng tra quá 31 ngày thì thao tác bị từ chối và trợ lý được báo rõ trường nào sai để hỏi lại bạn. Phiên đăng nhập hết hạn thì ứng dụng AI yêu cầu bạn đăng nhập lại. TTDK từ chối lịch (ví dụ khung giờ vừa hết chỗ) thì trợ lý nhận lý do và đề xuất khung giờ khác, không tự đặt lại.</p>
+  <h3>Dữ liệu đi qua đâu</h3>
+  <ol class="dflow" aria-label="Sơ đồ đường đi dữ liệu, giải thích bằng chữ ở đoạn ngay dưới">
+    <li><b>Chủ xe</b><span>nói yêu cầu, chọn lịch</span></li>
+    <li><b>Nền tảng trợ lý AI</b><span>lưu hội thoại theo chính sách nhà cung cấp</span></li>
+    <li><b>Máy chủ TORITECH MCP</b><span>kiểm tra đăng nhập, chuyển yêu cầu</span></li>
+    <li><b>Nền tảng TTDK</b><span>dữ liệu trung tâm, tài khoản và lịch hẹn</span></li>
+  </ol>
+  <p>Yêu cầu của bạn đi qua ứng dụng AI tới máy chủ TORITECH MCP. Máy chủ kiểm tra mã truy cập rồi gọi nền tảng TTDK bằng tài khoản của chính bạn. Dữ liệu trung tâm, tài khoản và lịch hẹn nằm trên TTDK; máy chủ MCP không lưu mật khẩu và không giữ danh sách lịch hẹn riêng.</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Lợi ích khi sử dụng</h2>
+  <h3>Ai hưởng lợi</h3>
+  <p><b>Chủ xe</b> đặt lịch bằng một câu nói thay vì thử từng trạm, từng ngày. <b>Người quản lý đội xe</b> nhờ trợ lý liệt kê các lịch đã đặt và trạng thái của từng xe. <b>Trung tâm đăng kiểm và garage</b> trên TTDK nhận lịch qua cùng một hệ thống đang dùng, không thêm kênh mới phải theo dõi.</p>
+  <h3>Làm tay và dùng module khác nhau ở đâu</h3>
+  <div class="grid2">
+    <div class="card"><h4>Tìm chỗ còn trống</h4><p>Làm tay: chọn từng trung tâm, thử từng ngày. Dùng module: nói khu vực và khoảng ngày, trợ lý gom lựa chọn còn trống.</p></div>
+    <div class="card"><h4>Theo dõi nhiều xe</h4><p>Làm tay: ghi mã lịch hẹn vào sổ. Dùng module: hỏi “xe nào đã có lịch tháng này”, trợ lý đọc danh sách lịch hẹn.</p></div>
+    <div class="card"><h4>Đổi kế hoạch</h4><p>Làm tay: tìm lại lịch, gọi trung tâm. Dùng module: nhờ trợ lý huỷ lịch cũ sau khi bạn xác nhận, rồi tìm khung giờ mới.</p></div>
+  </div>
+  <p class="note">TORITECH chưa đo thời gian thực tế cho module này nên bài không nêu số phút tiết kiệm. Kết quả đo, khi có, sẽ được công bố ở <a href="../benchmark-danh-gia-hieu-qua-mcp.html">trang benchmark</a> kèm phương pháp.</p>
+</div></section>
+
+<section class="alt" id="bao-mat"><div class="wrap">
+  <h2>Bảo mật dữ liệu và căn cứ pháp luật</h2>
+  <p>Bạn đăng nhập trên trang của TORITECH, không gửi mật khẩu trong cuộc trò chuyện. Ứng dụng AI chỉ giữ mã truy cập có thời hạn, gắn với tài khoản TTDK của bạn, nên trợ lý chỉ thấy và đặt lịch trên tài khoản đó. Đặt và huỷ lịch luôn được đánh dấu để ứng dụng AI xin xác nhận. Xem <a href="../chinh-sach-bao-mat-ai-mcp.html">Chính sách bảo mật AI/MCP</a>, <a href="../chinh-sach-bao-ve-du-lieu-ca-nhan.html">Chính sách bảo vệ dữ liệu cá nhân</a> và <a href="../dieu-khoan-su-dung.html">Điều khoản sử dụng</a>.</p>
+  <p>Các văn bản dưới đây cần được sàng lọc theo cách dùng thực tế (cập nhật ngày 29/12/2026):</p>
+  <div class="grid2">
+    <div class="card law"><h3>Dữ liệu cá nhân</h3><p><a href="https://vanban.chinhphu.vn/?docid=214590&amp;pageid=27160" rel="noopener">Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15</a> và <a href="https://vanban.chinhphu.vn/?classid=1&amp;docid=216387&amp;pageid=27160" rel="noopener">Nghị định 356/2025/NĐ-CP</a>, hiệu lực từ 01/01/2026. Số điện thoại, biển số và lịch hẹn gắn với một người cụ thể là dữ liệu cá nhân.</p></div>
+    <div class="card law"><h3>Kiểm định xe</h3><p><a href="https://thuvienphapluat.vn/van-ban/Giao-thong-Van-tai/Luat-trat-tu-an-toan-giao-thong-duong-bo-2024-so-36-2024-QH15-444251.aspx" rel="noopener">Luật Trật tự, an toàn giao thông đường bộ số 36/2024/QH15</a>, hiệu lực từ 01/01/2025, quy định điều kiện xe tham gia giao thông, trong đó có kiểm định. Module chỉ giúp đặt lịch; việc kiểm định do trung tâm có thẩm quyền thực hiện.</p></div>
+    <div class="card law"><h3>An ninh mạng và dữ liệu</h3><p><a href="https://vanban.chinhphu.vn/?classid=1&amp;docid=216499&amp;pageid=27160" rel="noopener">Luật An ninh mạng số 116/2025/QH15</a> (hiệu lực 01/07/2026) và <a href="https://chinhphu.vn/?classid=1&amp;docid=212488&amp;pageid=27160&amp;typegroupid=3" rel="noopener">Luật Dữ liệu số 60/2024/QH15</a> (hiệu lực 01/07/2025). Liên quan tới cách truyền và xác thực yêu cầu.</p></div>
+    <div class="card law"><h3>Sắp có hiệu lực</h3><p><a href="https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/12/luat39.signed.pdf" rel="noopener">Luật An ninh dữ liệu số 39/2026/QH16</a> có hiệu lực từ 01/07/2027, chưa áp dụng tại thời điểm viết.</p></div>
+  </div>
+  <p class="note">Phần này giúp sàng lọc văn bản liên quan, không phải ý kiến pháp lý hay tuyên bố đã tuân thủ.</p>
+</div></section>
+
+<section id="phan-bien"><div class="wrap">
+  <h2>Phản biện: có thật sự cần module này?</h2>
+  <div class="grid2">
+    <div class="card yes">
+      <h3>Vì sao nên dùng</h3>
+      <p>Đặt lịch là việc nhỏ nhưng hay bị để muộn. Khi chỉ cần một câu nói lúc rảnh, chủ xe đặt sớm hơn và ít phải chen vào ngày cận hạn.</p>
+      <p>Thao tác đọc và ghi tách riêng, đặt và huỷ luôn qua bước xác nhận, đăng nhập không qua cuộc trò chuyện. Trợ lý không làm được gì ngoài tài khoản của chính bạn.</p>
+    </div>
+    <div class="card no">
+      <h3>Nếu không dùng thì sao</h3>
+      <p>Bạn vẫn đặt lịch được trên ứng dụng hoặc trang web TTDK, chỉ là tự chọn từng trạm, từng ngày. Với một xe thì không mất nhiều; với đội xe hoặc khi bận, phần lặp lại này dễ bị bỏ quên.</p>
+    </div>
+    <div class="card lim">
+      <h3>Giới hạn cần nói rõ</h3>
+      <p>Chỉ có các trung tâm và garage đang nhận lịch trên TTDK. Lịch mới phải chờ trung tâm xác nhận; trung tâm có thể đổi hoặc từ chối.</p>
+      <p>Xem ngày giờ trống chỉ hỗ trợ một số loại xe như ô tô, rơ moóc. Khoảng tra tối đa 31 ngày, mỗi lần tối đa 20 kết quả.</p>
+      <p>Module không thanh toán phí đăng kiểm, không nộp hồ sơ và không thay quyết định của trung tâm kiểm định.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="alt" id="for-reviewers" lang="en"><div class="wrap">
+  <div class="en">
+    <h2>For AI assistant directory reviewers</h2>
+    <p><b>TTDK Vehicle Inspection Booking</b> lets a signed-in vehicle owner find inspection centers and garages on the TTDK platform, check open dates and time slots, and book, view or cancel their own appointments.</p>
+    <ul>
+      <li>MCP endpoint (Streamable HTTP): <code>https://torimcp.toritech.vn/ttdk/mcp</code></li>
+      <li>Authentication: OAuth 2.1 with PKCE (S256), dynamic client registration and client ID metadata documents. Users sign in with their own TTDK account (phone number); passwords are never sent through the chat.</li>
+      <li>Data source: the TTDK – Đặt lịch đăng kiểm platform, operated with TORITECH as its system builder. The server does not store passwords or a copy of appointments.</li>
+      <li>Policies: <a href="../chinh-sach-bao-mat-ai-mcp.html">AI/MCP privacy policy</a>, <a href="../chinh-sach-bao-ve-du-lieu-ca-nhan.html">personal data protection policy</a>, <a href="../dieu-khoan-su-dung.html">terms of use</a> (Vietnamese).</li>
+      <li>Support: <a href="../lien-he.html?topic=mcp">contact page</a>, CÔNG TY TNHH TORITECH.</li>
+    </ul>
+    <table class="tools"><thead><tr><th>Tool</th><th>Type</th></tr></thead><tbody><tr><td><code>search_inspection_centers</code></td><td>read-only</td></tr><tr><td><code>get_available_dates</code></td><td>read-only</td></tr><tr><td><code>get_available_time_slots</code></td><td>read-only</td></tr><tr><td><code>list_my_appointments</code></td><td>read-only</td></tr><tr><td><code>get_appointment</code></td><td>read-only</td></tr><tr><td><code>book_appointment</code></td><td>write (creates a booking at a real center)</td></tr><tr><td><code>cancel_appointment</code></td><td>write, destructive</td></tr></tbody></table>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="disc" role="note" aria-label="Tuyên bố miễn trừ trách nhiệm">
+    <h2>Tuyên bố miễn trừ trách nhiệm</h2>
+    <ul>
+      <li>TORITECH không cam kết về tính sẵn sàng của khung giờ, việc trung tâm xác nhận lịch hay tính liên tục của dịch vụ.</li>
+      <li>Người dùng tự kiểm tra lịch hẹn trước khi đến trung tâm và tự chịu trách nhiệm về thông tin xe, tài khoản và quyết định của mình.</li>
+      <li>Đây không phải dịch vụ của cơ quan nhà nước hay của nhà cung cấp ứng dụng AI được kết nối.</li>
+      <li>Các tên gọi, nhãn hiệu được nhắc đến thuộc về chủ sở hữu tương ứng và chỉ dùng để mô tả chức năng.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="faq alt"><div class="wrap">
+  <h2>Câu hỏi thường gặp</h2>
+  <details><summary>Tôi có phải gửi mật khẩu TTDK cho trợ lý AI không?</summary><p>Không. Khi kết nối, ứng dụng AI mở trang đăng nhập của TORITECH để bạn tự nhập số điện thoại và mật khẩu TTDK. Trợ lý chỉ nhận một mã truy cập có thời hạn, không thấy mật khẩu.</p></details><details><summary>Chưa có tài khoản TTDK thì sao?</summary><p>Trang đăng nhập có phần đăng ký bằng số điện thoại. Bạn tự tạo tài khoản ở đó rồi tiếp tục kết nối.</p></details><details><summary>Trợ lý có tự đặt hoặc huỷ lịch không?</summary><p>Đặt và huỷ lịch là thao tác ghi, được đánh dấu riêng để ứng dụng AI xin bạn xác nhận trước khi chạy. Hãy giữ bật bước xác nhận công cụ trong ứng dụng bạn dùng.</p></details><details><summary>Đặt xong là chắc chắn có chỗ chưa?</summary><p>Lịch mới ở trạng thái chờ trung tâm xác nhận. Trung tâm hoặc garage có thể xác nhận, đổi hoặc từ chối. Trợ lý xem lại được trạng thái lịch hẹn bất cứ lúc nào.</p></details><details><summary>Ngắt kết nối thế nào?</summary><p>Xoá connector trong ứng dụng AI. Mã truy cập hết hạn theo thời hạn cấp; lịch hẹn đã đặt vẫn nằm trên tài khoản TTDK của bạn.</p></details>
+  <p style="margin-top:14px">Xem thêm: <a href="../toritech-mcp-huong-dan-ket-noi-tro-ly-ai-va-danh-sach-module.html">danh sách module TORITECH MCP</a> và trang <a href="../dat-lich.html">đặt lịch và điều phối</a>.</p>
+</div></section>
+
+<section id="hop-tac"><div class="wrap">
+  <div class="cta">
+    <h2>Bắt đầu dùng hoặc trao đổi triển khai</h2>
+    <p>Thêm địa chỉ <code>https://torimcp.toritech.vn/ttdk/mcp</code> vào trợ lý AI và đăng nhập bằng tài khoản TTDK. Trung tâm đăng kiểm hoặc garage muốn nhận lịch qua trợ lý AI có thể liên hệ TORITECH.</p>
+    <div class="btns">
+      <a class="btn p" href="#ket-noi">Xem cách kết nối</a>
+      <a class="btn s" href="../lien-he.html?topic=mcp">Trao đổi triển khai</a>
+    </div>
+  </div>
+</div></section>
+
+</main>
+<script>
+(function(){var c=document.getElementById("cv");if(!c||!c.getContext)return;var x=c.getContext("2d");
+function iso(px,py,w,d,h,top,left,right){var a=0.5;x.beginPath();x.moveTo(px,py-h);x.lineTo(px+w,py-h-w*a);x.lineTo(px+w+d,py-h-w*a+d*a);x.lineTo(px+d,py-h+d*a);x.closePath();x.fillStyle=top;x.fill();
+x.beginPath();x.moveTo(px,py-h);x.lineTo(px+d,py-h+d*a);x.lineTo(px+d,py+d*a);x.lineTo(px,py);x.closePath();x.fillStyle=left;x.fill();
+x.beginPath();x.moveTo(px+d,py-h+d*a);x.lineTo(px+w+d,py-h-w*a+d*a);x.lineTo(px+w+d,py-w*a+d*a);x.lineTo(px+d,py+d*a);x.closePath();x.fillStyle=right;x.fill();}
+x.fillStyle="#0b1426";x.fillRect(0,0,860,300);
+iso(40,250,520,260,0,"#12305a","#12305a","#12305a");
+iso(90,200,40,70,110,"#1e293b","#334155","#0f172a");
+x.fillStyle="#14b8a6";x.fillRect(118,108,22,34);x.fillStyle="#e2e8f0";x.font="13px system-ui";x.fillText("Chủ xe",86,232);
+iso(220,170,120,70,26,"#67e8f9","#0e7490","#155e75");
+x.fillStyle="#e2e8f0";x.fillText("Trợ lý AI",246,206);
+iso(380,175,90,60,60,"#f8fafc","#cbd5e1","#94a3b8");
+x.fillStyle="#0e7490";for(var i=0;i<3;i++)for(var j=0;j<3;j++){x.fillRect(398+i*20,122+j*12,14,8);}
+x.fillStyle="#f59e0b";x.fillRect(418,134,14,8);x.fillStyle="#e2e8f0";x.fillText("Lịch còn trống",376,216);
+iso(560,190,150,90,70,"#1e3a8a","#1e40af","#172554");
+x.fillStyle="#fbbf24";x.fillRect(600,112,70,10);x.fillStyle="#e2e8f0";x.fillText("Trung tâm đăng kiểm",578,252);
+iso(700,250,60,34,22,"#f97316","#c2410c","#9a3412");
+x.strokeStyle="#67e8f9";x.setLineDash([6,6]);x.lineWidth=2;x.beginPath();x.moveTo(150,140);x.lineTo(232,150);x.moveTo(340,150);x.lineTo(392,140);x.moveTo(470,140);x.lineTo(572,130);x.stroke();})();
+</script>
+<!-- toritech:foot -->
+<div id="tt-foot" role="contentinfo"><div class="tt-in"><h2>Cùng hạng mục: MCP &amp; AI Agent</h2><p class="tt-sub">Các dự án và hồ sơ khác của TORITECH trong hạng mục này.</p><ul><li><a href="van-thu-so-vi-pham-giao-thong.html"><img src="../assets/img/du-an/thumb/van-thu-so-vi-pham-giao-thong.webp" alt="" loading="lazy" width="112" height="59"><span><b>Văn thư số xử lý vi phạm giao thông</b><small>Mô phỏng 2.5D</small></span></a></li><li><a href="dvc-connector-ai.html"><img src="../assets/img/du-an/thumb/dvc-connector-ai.webp" alt="" loading="lazy" width="112" height="59"><span><b>Tra cứu, tải C12 BHXH bằng trợ lý AI – connector Dịch vụ công</b><small>Trang sản phẩm</small></span></a></li><li><a href="claude-van-hanh-nhan-tin-cskh-mcp.html"><img src="../assets/img/du-an/thumb/claude-van-hanh-nhan-tin-cskh-mcp.webp" alt="" loading="lazy" width="112" height="59"><span><b>Lên chiến dịch chăm sóc khách hàng đa kênh với trợ lý AI, dữ liệu vẫn ở CRM</b><small>Mô phỏng 2.5D</small></span></a></li><li><a href="tro-ly-ai-van-hanh-nen-tang-nhan-tin-sms-vmg.html"><img src="../assets/img/du-an/thumb/tro-ly-ai-van-hanh-nen-tang-nhan-tin-sms-vmg.webp" alt="" loading="lazy" width="112" height="59"><span><b>Trợ lý AI hỗ trợ vận hành Nền tảng nhắn tin SMS của VMG</b><small>Trang sản phẩm</small></span></a></li><li><a href="tu-dong-ban-bao-hiem-xe-qua-zalo.html"><img src="../assets/img/du-an/thumb/tu-dong-ban-bao-hiem-xe-qua-zalo.webp" alt="" loading="lazy" width="112" height="59"><span><b>Mô hình tự động hóa chiến dịch bảo hiểm xe qua Zalo</b><small>Trang sản phẩm</small></span></a></li><li><a href="tro-ly-giao-thong-bao-hiem-tnds.html"><img src="../assets/img/du-an/thumb/tro-ly-giao-thong-bao-hiem-tnds.webp" alt="" loading="lazy" width="112" height="59"><span><b>Tặng gói trợ lý giao thông kèm bảo hiểm TNDS ô tô, xe máy</b><small>Mô hình tương tác</small></span></a></li><li><a href="ai-ho-tro-thu-tuc-hanh-chinh-cong.html"><img src="../assets/img/du-an/thumb/ai-ho-tro-thu-tuc-hanh-chinh-cong.webp" alt="" loading="lazy" width="112" height="59"><span><b>Mô hình AI hỗ trợ thủ tục hành chính công</b><small>Mô hình tương tác</small></span></a></li><li><a href="tro-ly-dong-hanh-tinh-than.html"><img src="../assets/img/du-an/thumb/tro-ly-dong-hanh-tinh-than.webp" alt="" loading="lazy" width="112" height="59"><span><b>Trợ lý AI đồng hành tinh thần cho người đi làm</b><small>Mô hình tương tác</small></span></a></li><li><a href="cong-chuyen-tiep-thong-bao-thue.html"><img src="../assets/img/du-an/thumb/cong-chuyen-tiep-thong-bao-thue.webp" alt="" loading="lazy" width="112" height="59"><span><b>Cổng chuyển tiếp thông báo thuế lên ứng dụng ngân hàng, ví điện tử</b><small>Mô hình tương tác</small></span></a></li><li><a href="tro-ly-ai-thue-ho-kinh-doanh.html"><img src="../assets/img/du-an/thumb/tro-ly-ai-thue-ho-kinh-doanh.webp" alt="" loading="lazy" width="112" height="59"><span><b>Trợ lý AI thuế cho hộ kinh doanh: nhắc hạn, tổng hợp doanh thu, chuẩn bị tờ khai</b><small>Mô hình tương tác</small></span></a></li><li><a href="dang-ky-kenh-nhan-thong-bao-dong-y-ky-so.html"><img src="../assets/img/du-an/thumb/dang-ky-kenh-nhan-thong-bao-dong-y-ky-so.webp" alt="" loading="lazy" width="112" height="59"><span><b>Mô hình ghi nhận và quản lý sự đồng ý nhận thông báo</b><small>Mô hình tương tác</small></span></a></li><li><a href="dieu-phoi-lich-dang-kiem-khi-thai-xe-may.html"><img src="../assets/img/du-an/thumb/dieu-phoi-lich-dang-kiem-khi-thai-xe-may.webp" alt="" loading="lazy" width="112" height="59"><span><b>Điều phối lịch đăng kiểm ô tô và kiểm định khí thải xe máy, có AI Agent đặt lịch thay chủ xe</b><small>Mô hình tương tác</small></span></a></li><li><a href="doi-soat-hoa-don-dau-vao.html"><img src="../assets/img/du-an/thumb/doi-soat-hoa-don-dau-vao.webp" alt="" loading="lazy" width="112" height="59"><span><b>Trợ lý AI đối soát hoá đơn điện tử đầu vào với sổ mua hàng</b><small>Mô hình tương tác</small></span></a></li><li><a href="ke-toan-ai-mcp.html"><img src="../assets/img/du-an/thumb/ke-toan-ai-mcp.webp" alt="" loading="lazy" width="112" height="59"><span><b>Kế toán AI trên phần mềm MISA: chủ doanh nghiệp duyệt sổ sách trên điện thoại</b><small>Mô hình tương tác</small></span></a></li><li><a href="dvc-dvcbaohiemxahoi.html"><img src="../assets/img/du-an/thumb/dvc-dvcbaohiemxahoi.webp" alt="" loading="lazy" width="112" height="59"><span><b>Tra cứu và tải thông báo C12 BHXH bằng trợ lý AI</b><small>Trang sản phẩm</small></span></a></li><li><a href="dvc-misaketoan.html"><img src="../assets/img/du-an/thumb/dvc-misaketoan.webp" alt="" loading="lazy" width="112" height="59"><span><b>Hỏi số liệu tổng quan tài chính MISA Kế toán bằng trợ lý AI</b><small>Trang sản phẩm</small></span></a></li><li><a href="dvc-office365email.html"><img src="../assets/img/du-an/thumb/dvc-office365email.webp" alt="" loading="lazy" width="112" height="59"><span><b>Đọc, lọc và soạn email Microsoft 365 bằng trợ lý AI</b><small>Trang sản phẩm</small></span></a></li><li><a href="dvc-contentgenerator-phuong-an-ky-thuat.html"><img src="../assets/img/du-an/thumb/dvc-contentgenerator-phuong-an-ky-thuat.webp" alt="" loading="lazy" width="112" height="59"><span><b>Soạn phương án kỹ thuật dự án CNTT theo quy chuẩn bằng trợ lý AI</b><small>Trang sản phẩm</small></span></a></li><li><a href="quy-chuan-trinh-bay-ban-phuong-an-ky-thuat-du-an.html"><img src="../assets/img/du-an/thumb/quy-chuan-trinh-bay-ban-phuong-an-ky-thuat-du-an.webp" alt="" loading="lazy" width="112" height="59"><span><b>Quy chuẩn trình bày bản phương án kỹ thuật dự án (HTML5) và căn cứ pháp lý</b><small>Trang sản phẩm</small></span></a></li><li><a href="dvc-portalvmg.html"><img src="../assets/img/du-an/thumb/dvc-portalvmg.webp" alt="" loading="lazy" width="112" height="59"><span><b>Tra cứu số dư, lịch sử tin nhắn SMS và nhà mạng bằng trợ lý AI</b><small>Trang sản phẩm</small></span></a></li><li><a href="toripal-goc-nghi-cham-soc-tinh-than-nhan-vien.html"><img src="../assets/img/du-an/thumb/toripal-goc-nghi-cham-soc-tinh-than-nhan-vien.webp" alt="" loading="lazy" width="112" height="59"><span><b>ToriPal – góc nghỉ chăm sóc tinh thần nhân viên bằng AI</b><small>Mô hình tương tác</small></span></a></li><li><a href="mo-hinh-cong-chuyen-tiep-van-ban-thong-bao-da-kenh.html"><img src="../assets/img/du-an/thumb/mo-hinh-cong-chuyen-tiep-van-ban-thong-bao-da-kenh.webp" alt="" loading="lazy" width="112" height="59"><span><b>Gửi văn bản thông báo đến người dân qua ví điện tử và ngân hàng số</b><small>Đề xuất kiến trúc</small></span></a></li><li><a href="dvc-gptcontentwriter-soan-bai-dang-theo-nganh-bang-tro-ly-ai.html"><img src="../assets/img/du-an/thumb/dvc-gptcontentwriter-soan-bai-dang-theo-nganh-bang-tro-ly-ai.webp" alt="" loading="lazy" width="112" height="59"><span><b>Soạn bài đăng theo ngành đăng kiểm, bảo dưỡng xe, bảo hiểm bằng trợ lý AI</b><small>Trang sản phẩm</small></span></a></li><li><a href="tra-cuu-giay-to-xe-va-giay-phep-lai-xe-bang-tro-ly-ai.html"><img src="../assets/img/du-an/thumb/tra-cuu-giay-to-xe-va-giay-phep-lai-xe-bang-tro-ly-ai.webp" alt="" loading="lazy" width="112" height="59"><span><b>Tra cứu giấy tờ xe và giấy phép lái xe bằng trợ lý AI</b><small>Trang sản phẩm</small></span></a></li><li><a href="doc-giay-chung-nhan-dang-kiem-phu-hieu-xe-tu-ma-qr-bang-tro-ly-ai.html"><img src="../assets/img/du-an/thumb/doc-giay-chung-nhan-dang-kiem-phu-hieu-xe-tu-ma-qr-bang-tro-ly-ai.webp" alt="" loading="lazy" width="112" height="59"><span><b>Đọc giấy chứng nhận đăng kiểm, phù hiệu xe từ mã QR bằng trợ lý AI</b><small>Trang sản phẩm</small></span></a></li></ul><h2 style="margin-top:28px">Khám phá hạng mục liên quan</h2><p class="tt-sub">Một số dự án ở lĩnh vực khác có thể bổ trợ cho bài toán này.</p><ul><li><a href="kien-truc-du-lieu-dang-kiem.html"><img src="../assets/img/du-an/thumb/kien-truc-du-lieu-dang-kiem.webp" alt="" loading="lazy" width="112" height="59"><span><b>Kiến trúc dữ liệu đăng kiểm cho Đô thị thông minh</b><small>AI Vision &amp; VMS · Mô hình tương tác</small></span></a></li><li><a href="dat-lich-da-kenh-phan-tan.html"><img src="../assets/img/du-an/thumb/dat-lich-da-kenh-phan-tan.webp" alt="" loading="lazy" width="112" height="59"><span><b>Mở đặt lịch qua ngân hàng, ví điện tử với một sổ chỗ chung</b><small>Đặt lịch &amp; Điều phối · Đề xuất kiến trúc</small></span></a></li><li><a href="tran-bong-da-mo-phong-ngau-nhien-binh-luan-tieng-viet.html"><img src="../assets/img/du-an/thumb/tran-bong-da-mo-phong-ngau-nhien-binh-luan-tieng-viet.webp" alt="" loading="lazy" width="112" height="59"><span><b>Trận bóng đá mô phỏng ngẫu nhiên có bình luận tiếng Việt</b><small>Game &amp; Giải trí · Ứng dụng web</small></span></a></li></ul><a class="tt-more" href="../du-an-mcp-ai-agent.html">Xem toàn bộ hạng mục MCP &amp; AI Agent →</a><div class="tt-legal"><span>© CÔNG TY TNHH TORITECH · MST 0317545179</span><span>Hotline/Zalo <a href="tel:+84343902960">0343 902 960</a> · <a href="mailto:chau.nguyen@toritech.vn">chau.nguyen@toritech.vn</a></span><a href="../">Trang chủ</a><a href="../du-an.html">Tất cả dự án</a><a href="../lien-he.html">Liên hệ</a><a href="../chinh-sach-bao-ve-du-lieu-ca-nhan.html">Bảo vệ dữ liệu cá nhân</a></div></div></div><script>(function(){function fit(){var W=document.documentElement.clientWidth;["tt-top","tt-foot"].forEach(function(id){var e=document.getElementById(id);if(!e)return;e.style.marginLeft="0";e.style.width="";var r=e.getBoundingClientRect();if(Math.abs(r.left)>.5||Math.abs(r.width-W)>.5){e.style.marginLeft=(-r.left)+"px";e.style.width=W+"px";e.style.maxWidth="none"}});var t=document.getElementById("tt-top");if(t){t.style.marginTop="0";var y=t.getBoundingClientRect().top+(window.scrollY||0);if(y>.5)t.style.marginTop=(-y)+"px"}}fit();addEventListener("resize",fit);addEventListener("load",fit)})();</script>
+<!-- /toritech:foot -->
+</body>
+</html>

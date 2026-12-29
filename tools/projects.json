@@ -353,6 +353,15 @@
       "meta_desc": "Mô tả module đọc thông tin giấy chứng nhận đăng kiểm và phù hiệu xe từ mã QR; danh mục TORITECH MCP hiện chưa mở kết nối công khai.",
       "kind": "Trang sản phẩm",
       "date": "2026-12-27"
+    },
+    {
+      "artifact_slug": "mcp-ttdk-dat-lich",
+      "href": "du-an/dat-lich-dang-kiem-bao-duong-o-to-bang-tro-ly-ai.html",
+      "cat": "mcp",
+      "title": "Đặt lịch đăng kiểm, bảo dưỡng ô tô bằng trợ lý AI qua TTDK",
+      "desc": "Trợ lý AI tìm trung tâm đăng kiểm hoặc garage trên nền tảng TTDK, xem ngày giờ còn trống, đặt, xem và huỷ lịch hẹn bằng tài khoản TTDK của chủ xe. Kết nối qua TORITECH MCP, đăng nhập OAuth, không gửi mật khẩu trong cuộc trò chuyện.",
+      "kind": "Trang sản phẩm",
+      "date": "2026-12-29"
     }
   ],
   "docs": [],

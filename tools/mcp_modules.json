@@ -90,6 +90,32 @@
    ]
   },
   {
+   "module": "TTDKBookingMCP",
+   "nhom": "dvc",
+   "ten": "TTDK – Đặt lịch đăng kiểm, bảo dưỡng",
+   "mo_ta": "Tìm trung tâm đăng kiểm, garage trên nền tảng TTDK, xem giờ trống, đặt và huỷ lịch hẹn bằng tài khoản TTDK của chủ xe. Địa chỉ kết nối riêng, đăng nhập OAuth.",
+   "tinh_nang": [
+    "Tìm trung tâm đăng kiểm, garage theo khu vực",
+    "Xem ngày và khung giờ còn trống",
+    "Đặt lịch đăng kiểm hoặc bảo dưỡng sau khi người dùng xác nhận",
+    "Xem danh sách, chi tiết và huỷ lịch hẹn của mình"
+   ],
+   "quyen": "Đọc và ghi trên tài khoản TTDK của người dùng, đặt và huỷ cần người dùng xác nhận",
+   "dia_chi_rieng": "https://torimcp.toritech.vn/ttdk/mcp",
+   "bai": [
+    {
+     "id": "ttdk-dat-lich",
+     "loai": "module",
+     "uu_tien": 0,
+     "tieu_de": "Đặt lịch đăng kiểm, bảo dưỡng ô tô bằng trợ lý AI qua TTDK",
+     "slug": "dat-lich-dang-kiem-bao-duong-o-to-bang-tro-ly-ai",
+     "trang_thai": "da_dang",
+     "href": "du-an/dat-lich-dang-kiem-bao-duong-o-to-bang-tro-ly-ai.html",
+     "ngay": "2026-12-29"
+    }
+   ]
+  },
+  {
    "module": "VNeTraffic",
    "nhom": "dvc",
    "ten": "Tiện ích giao thông cho chủ xe",
