@@ -29,4 +29,11 @@
 <section><h2>6. Tài liệu trong workspace</h2><ul><li><a href="01-quy-trinh-trien-khai-va-review-ai-agent.html">Quy trình triển khai và review</a></li><li><a href="02-use-case-va-yeu-cau-nghiep-vu-ai-agent.html">Use case và yêu cầu nghiệp vụ</a></li><li><a href="03-phan-tich-module-agent-core.html">Phân tích Agent Core</a></li><li><a href="04-phan-tich-module-camera-connector.html">Phân tích Camera Connector</a></li><li><a href="05-phan-tich-module-visual-perception.html">Phân tích Visual Perception</a></li><li>Các phân tích module 06–10 sẽ được bổ sung cuốn chiếu.</li></ul></section>
 <section><h2>7. Quy tắc cập nhật tiến độ</h2><ul><li>Mỗi tài liệu là một deliverable độc lập, commit riêng ngay khi xong.</li><li>Trạng thái: Chưa bắt đầu → Đang phân tích → Chờ review → Đã duyệt → Sẵn sàng triển khai → Đã kiểm thử.</li><li>Không đánh dấu “đã triển khai” dựa trên tài liệu thiết kế.</li><li>Issue/PR và commit là bằng chứng tiến độ; trang tổng quan phản ánh trạng thái thực tế, không tự suy diễn.</li><li>Thay đổi boundary hoặc quyết định kiến trúc phải ghi rõ lý do và tác động.</li></ul></section>
 <p class="warn"><b>Lưu ý:</b> Đây là tài liệu thiết kế nội bộ trong workspace review. Chỉ nội dung được Founder duyệt mới được chuyển ra khu vực public.</p><small>TORITECH · AI Vision Agent · Workspace document v0.1</small>
-</main></body></html>
+<section><h2>8. System Overview & workflow diagrams</h2><div class="grid">
+<a class="card" href="11-system-overview-ai-vision-agent.html"><h3>System Overview</h3><p>Sơ đồ tổng thể các lớp, module boundaries, data/control plane và resource ownership.</p></a>
+<a class="card" href="12-workflow-01-task-onboarding-start.html"><h3>Workflow 01 · Task onboarding</h3><p>Caller → Adapter → Agent Core → Admission → Camera ready.</p></a>
+<a class="card" href="13-workflow-02-camera-perception-pipeline.html"><h3>Workflow 02 · Camera & perception</h3><p>RTSP → FrameEnvelope → sampling → CV/VLM → Observation.</p></a>
+<a class="card" href="14-workflow-03-event-reasoning-action.html"><h3>Workflow 03 · Event to action</h3><p>Observation → Event → Reasoning → Policy → Action delivery.</p></a>
+<a class="card" href="15-workflow-04-stop-reconfigure-cleanup.html"><h3>Workflow 04 · Stop & cleanup</h3><p>Revision fence → cancel/drain → unsubscribe → process cleanup → checkpoint.</p></a>
+<a class="card" href="16-workflow-05-resource-pressure-recovery.html"><h3>Workflow 05 · Resource recovery</h3><p>Telemetry → budget → degrade → owner recovery → restore.</p></a>
+</div></section></main></body></html>
