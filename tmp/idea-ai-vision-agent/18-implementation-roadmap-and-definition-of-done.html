@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Implementation Roadmap · AI Vision Agent</title>
+<style>
+:root{--ink:#17243b;--muted:#607087;--line:#dbe3ed;--bg:#f3f6fa;--navy:#102039;--blue:#2563eb;--cyan:#0891b2;--green:#0f766e;--amber:#b45309}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}.wrap{max-width:1160px;margin:auto;padding:24px}header{background:var(--navy);color:white;padding:28px;border-radius:18px}header p,header .eyebrow{color:#cbd5e1}h1{font-size:clamp(28px,4vw,42px);line-height:1.15;margin:8px 0}h2{margin:30px 0 12px;font-size:22px}.eyebrow,.muted,small{color:var(--muted)}a{color:var(--blue)}section{background:white;border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0}.notice{background:#eff6ff;border-left:4px solid var(--blue);padding:14px;border-radius:8px}.warning{background:#fff7ed;border-left:4px solid var(--amber);padding:14px;border-radius:8px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.card{border:1px solid var(--line);border-radius:12px;padding:14px}table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{border-bottom:1px solid var(--line);padding:9px;text-align:left;vertical-align:top;min-width:140px}th{background:#f8fafc}.tag{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700;background:#e0f2fe;color:#075985}pre{background:#0f172a;color:#e2e8f0;padding:14px;border-radius:10px;overflow:auto;font-size:12px}@media(max-width:650px){.wrap{padding:12px}header{padding:20px}}
+</style></head><body><main class="wrap">
+<header><div class="eyebrow">DELIVERY PLAN · 18 · DRAFT 0.2</div><h1>Implementation Roadmap<br>AI Vision Agent</h1><p>WBS, dependency order, Definition of Done, verification gates and rollout strategy for the approved Modular Monolith baseline.</p><p><a href="00-tong-quan-ke-hoach-ai-vision-agent.html" style="color:#93c5fd">← Dashboard</a> · <a href="17-cross-module-review-modular-monolith.html" style="color:#93c5fd">Cross-module Review</a></p></header>
+<div class="warning"><b>Planning status:</b> This is a ready-to-estimate implementation plan, not authorization to start coding. Phase 10 baseline approval and Founder decisions in the Cross-module Review are still required. No estimates or owners are fabricated.</div>
+<h2>1. Delivery principles</h2><ul><li>One Node.js codebase and one deployment unit; module boundaries remain enforced in source layout and dependency rules.</li><li>Build vertical slices that prove a real camera-to-action path early; avoid infrastructure for hypothetical scale.</li><li>Use SQLite/local files and in-process wrappers first. Redis/BullMQ/vector DB/message broker require measured justification.</li><li>Each module owns its domain aggregate and actual resource lifecycle; infrastructure module owns primitives only.</li><li>Every increment has tests, diagnostics, rollback path and a Git commit. No “done” based only on compilation.</li></ul>
+<h2>2. Dependency graph</h2><pre><code>Foundation / contracts
+        │
+        ▼
+Local Runtime & Storage ───────────────┐
+        │                              │
+        ▼                              ▼
+Agent Core  ◄────────────────── MCP Interface
+        │
+        ├──► Camera Connector
+        │        │
+        │        ▼
+        │    Visual Perception
+        │        │
+        │        ▼
+        │    Event Intelligence
+        │        │
+        │        ▼
+        ├──── Vision Reasoning
+        │        │
+        ▼        ▼
+     Policy / Authorization
+        │
+        ▼
+    Action Engine
+        │
+        ▼
+External notification / webhook destination
+
+All modules ──► telemetry / health / scoped repositories</code></pre>
+<p>Composition root is the only place that wires concrete adapters. Internal modules must not import private implementation files from another module. Use ports, typed contracts and explicit events.</p>
+<h2>3. Work breakdown structure</h2>
+<table><tr><th>Epic</th><th>Work items</th><th>Dependencies</th><th>Acceptance / exit criteria</th></tr>
+<tr><td>E00 · Foundation</td><td>Repository layout; TypeScript/JS convention decision; config loader; composition root; structured logger; error taxonomy; common envelope and ID factory; test harness.</td><td>Founder approves language/runtime and baseline.</td><td>Application boots; config validation; no secrets in logs; module dependency rule test exists.</td></tr>
+<tr><td>E01 · Local Runtime & Storage</td><td>SQLite migration runner; repository ports; owner-scoped tables; CAS/idempotency; local file adapter; TTL; in-process dispatcher; bounded queue; scheduler; lease/budget primitives; safe process manager.</td><td>E00</td><td>Migration/repository/queue/scheduler/lease tests pass; restart and disk/DB fault behavior explicit.</td></tr>
+<tr><td>E02 · Agent Core</td><td>TaskSpec schema; command gateway; operation store; task state machine; plan builder; module ports; policy coordination; cancellation; revision fence; startup reconciler.</td><td>E00, E01</td><td>Deterministic transition tests; duplicate commands stable; stop/reconfigure race tests; restart reconciliation proven.</td></tr>
+<tr><td>E03 · Camera Connector</td><td>Source resolver; secret refs; per-camera session registry; FFmpeg supervisor adapter; first-frame handshake; frame subscription; reconnect; remove/tombstone; cleanup verification.</td><td>E00, E01, E02</td><td>No false RUNNING; no orphan process in lifecycle suite; remove beats reconnect; shared subscribers isolated.</td></tr>
+<tr><td>E04 · Visual Perception</td><td>Frame ingress; sampling; preprocess/ROI; motion gate; detector adapter; optional VLM router; observation schema; evidence selector; bounded worker/queue.</td><td>E01, E03</td><td>Golden fixtures and labelled benchmark; stale frames dropped; evidence refs scoped/TTL-bound; no unbounded frame retention.</td></tr>
+<tr><td>E05 · Event Intelligence</td><td>Observation normalizer; event taxonomy; dedupe; temporal correlation; candidate lifecycle; event query; outbox decision; replay tests.</td><td>E01, E04</td><td>Duplicate/replay fixtures; late event policy; stable lifecycle versions; bounded event backlog.</td></tr>
+<tr><td>E06 · Vision Reasoning</td><td>Context assembler; evidence validator; rule-first strategy; model adapter; uncertainty/outcome schema; claim grounding; action proposal.</td><td>E01, E05</td><td>Evaluation set with known outcomes; no unsupported claim; UNKNOWN/OBSERVE_MORE/ESCALATE behavior tested.</td></tr>
+<tr><td>E07 · Action Engine</td><td>ActionIntent validation; policy gate; destination allowlist; notification/webhook connector; idempotency registry; bounded scheduler; retry and UNKNOWN_DELIVERY.</td><td>E01, E02, E06</td><td>Unauthorized dispatch impossible; duplicate and timeout tests; no false exactly-once guarantee; secrets redacted.</td></tr>
+<tr><td>E08 · MCP Interface</td><td>MCP host adapter; tool registry; schema validation; application facade; camera/task lifecycle tools; operation resources; event query; error mapping; capability/redaction.</td><td>E00, E02, E03, E07</td><td>Target host compatibility suite; tool calls map only to Agent Core; no direct DB/process access; cancellation and pending operations correct.</td></tr>
+<tr><td>E09 · System validation</td><td>End-to-end vertical slice; lifecycle/race; crash/restart; privacy/security; load/soak; resource benchmark; packaging; release notes and rollback.</td><td>E01–E08</td><td>All Must requirements traced to passing evidence; thresholds approved; no critical known issue without waiver.</td></tr>
+</table>
+<h2>4. First vertical slice</h2><ol><li>Start the MCP server and list tools.</li><li>Register one RTSP camera using an opaque source/secret reference.</li><li>Create one structured monitoring TaskSpec.</li><li>Open camera session and confirm first valid frame.</li><li>Run sampling + motion gate + one detector/fixture to emit Observation.</li><li>Normalize one event candidate and query its status.</li><li>Run a deterministic rule-first reasoning outcome; model call may be stubbed in this slice.</li><li>Authorize one safe notification/webhook test destination and receive ActionResult.</li><li>Stop task and camera; verify FFmpeg process and all handles are released.</li></ol>
+<p>This slice proves integration shape before model quality optimization. It is not production readiness; later benchmark and security gates still apply.</p>
+<h2>5. Definition of Done — per module</h2><ul><li>Scope, actors, FR/NFR and non-goals match approved module baseline.</li><li>Public module port and event schemas are versioned; no private cross-module imports.</li><li>State machine, idempotency, deadlines, cancellation, failure and recovery paths have tests.</li><li>Every resource has one lifecycle owner and verified cleanup.</li><li>All Must requirements link to test IDs and evidence.</li><li>Privacy, secret redaction, retention and bounded-resource tests pass.</li><li>Health metrics and correlation IDs support diagnosis.</li><li>Module README/config examples are sanitized and complete.</li><li>Changes are committed; dashboard and traceability matrix updated.</li></ul>
+<h2>6. System release gates</h2><table><tr><th>Gate</th><th>Must pass</th><th>Evidence</th></tr><tr><td>R1 Functional</td><td>All Must UC and FR in the first approved scope work end-to-end.</td><td>Traceability report + E2E run.</td></tr><tr><td>R2 Lifecycle</td><td>Start/pause/resume/reconfigure/stop/remove/re-add; no orphan process or stale resurrection.</td><td>Lifecycle and race suite.</td></tr><tr><td>R3 Reliability</td><td>Bounded retries/queues; host and dependency failures are surfaced truthfully.</td><td>Fault injection + restart report.</td></tr><tr><td>R4 Safety/privacy</td><td>Policy gate, secret redaction, evidence scope/TTL, prompt-injection isolation.</td><td>Security/privacy suite.</td></tr><tr><td>R5 Performance</td><td>Camera capacity, latency, quality and resource limits meet approved target profile.</td><td>Reproducible benchmark report.</td></tr><tr><td>R6 Release</td><td>Config, startup/shutdown, backup/recovery, logs, rollback and operator runbook are ready.</td><td>Release checklist + rollback rehearsal.</td></tr></table>
+<h2>7. Rollout and rollback</h2><ul><li>Start with local/dev profile and recorded RTSP fixtures; then one controlled camera; then a small representative multi-camera pilot.</li><li>Keep resource budgets conservative; expose degraded state and reason codes to caller.</li><li>SQLite schema migrations must be versioned and have backup/restore instructions. Avoid destructive migration without backup.</li><li>Feature flags/config switches gate optional VLM, evidence persistence and external actions.</li><li>Rollback disables new task admission, drains or stops active tasks, preserves diagnostic metadata, restores prior application artifact and compatible DB backup/schema where needed.</li><li>Do not roll back by deleting evidence or action receipts required for incident reconciliation.</li></ul>
+<h2>8. Estimate and ownership policy</h2><p>Do not estimate until Founder confirms first use case, target hardware/camera workload, recovery guarantee and initial action scope. Assign owners only after module baseline and interface dependencies are approved. This avoids false precision and rework.</p>
+<h2>9. Current readiness</h2><p><span class="tag">Ready for estimation after approval</span> WBS and dependencies are prepared. Implementation remains blocked by Phase 10 Founder approval and the decision register in the cross-module review.</p>
+<small>TORITECH · AI Vision Agent · Implementation roadmap draft 0.2 · Internal workspace</small>
+</main></body></html>
